@@ -3,11 +3,223 @@
   "year": 2018,
   "title": "devops REX 2018",
   "edition": "3e édition",
-  "start": "2018",
+  "theme": "Retours d'expérience DevOps, sans pitch commercial",
+  "start": "2018-10-16",
+  "end": "2018-10-16",
   "city": "Paris",
+  "venue": "Le Grand Rex",
   "url": "https://www.youtube.com/playlist?list=PL7l-zOgt89E5FrXJKs0y_mUYsw79rYI75",
-  "dateConfidence": "est",
-  "note": "Dates non retrouvées (vidéos publiées à partir du 12 novembre 2018).",
-  "status": "pending",
-  "sessions": []
+  "dateConfidence": "ok",
+  "note": "Date confirmée par LinuxFr.org (programme du 16 octobre 2018) et le blog Néosoft. Numérotation : LinuxFr parle de 2e édition, Programmez et Néosoft de 3e ; la 3e est retenue (devopsdays Paris 2013 et 2015, devops REX 2016 et 2017).",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-02",
+  "corpus": "Trois sources lues : le programme publié par LinuxFr.org, un compte-rendu détaillé de Néosoft (Benjamin Rousseau, 8 novembre 2018) couvrant les dix sessions, et les résultats de recherche de presse (Programmez, FrenchWeb). La liste des vidéos de la playlist YouTube a été relevée (titres seulement).",
+  "limits": "Un seul compte-rendu de participant (Néosoft), donc un regard unique et des résumés à lire comme sa restitution. Aucun transcript, slides ni post LinkedIn lu ; la Wayback Machine n'était pas accessible depuis cet environnement et le shell non plus (pas de yt-dlp). Les dates de publication des vidéos sont inconnues.",
+  "revisit": "Corpus mince : un seul compte-rendu de participant, aucun transcript ni slides lus. À reprendre avec les transcripts des vidéos (yt-dlp), les slides SlideShare et le programme archivé du site.",
+  "tldr": "Troisième **devops REX** (16 octobre 2018, Grand Rex), une journée **100 % retours d'expérience** où les témoignages ont tourné autour du même point : **le mur Dev/Ops se défait par la communication, l'organisation et la confiance, pas par l'outillage seul**.",
+  "keyTakeaways": [
+    "Réorganiser par domaine fonctionnel, avec développeurs et opérationnels ensemble, a nettement réduit les bugs en production chez Meetic (Néosoft, restitution du talk de Joris Calabrese).",
+    "Rejeter « You build it, you run it » est possible : au Crédit Mutuel Arkea, les développeurs gèrent le hors production, les Ops la production, avec un contrat fourni par les Ops (Néosoft).",
+    "Passer à une astreinte en binôme (un dev, un ops réveillés ensemble, sans escalade) réduit le stress et partage les responsabilités (Damien Pacaud, Teads, via Néosoft).",
+    "Organiser des GameDays réguliers, avec un scénario de chaos, un dev et un ops, puis les rejouer pour mesurer les progrès (Léo Cavaillé, Datadog, via Néosoft).",
+    "Intégrer des « abuser stories » (user stories de l'attaquant) dans le backlog sensibilise les développeurs à la sécurité (Thales, via Néosoft).",
+    "Des outils de design UX (Speed Boat, 5 pourquoi, 6 chapeaux de Bono, personas) aident à aligner Dev et Ops sur la communication, la visibilité et l'engagement (Elium, via Néosoft).",
+    "En relation client/fournisseur, partager rituels, backlog et outils, et faire du contrat un document évolutif (Ludovic Piot, SOAT, via Néosoft)."
+  ],
+  "sessions": [
+    {
+      "id": "devops-entreprise-classique-it-cm-arkea",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "La mise en oeuvre du devops dans une entreprise « classique » IT",
+      "speakers": [
+        "David Herviou — Crédit Mutuel Arkea",
+        "Philippe Le Guen — Crédit Mutuel Arkea"
+      ],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Point de départ : des **objectifs Dev et Ops non alignés** (time to market d'un côté, stabilité de la production de l'autre), des Ops sous ITIL et peu d'automatisation.\n- Démarche : une **équipe pilote de volontaires experts**, chargée notamment d'un cloud privé (Arkea On Demand), avec un point hebdomadaire, de l'intégration et du déploiement continus et une matrice de responsabilités.\n- Accompagnement du changement : présentation en plénière, nouvelles fiches métiers, module de formation, soutien spécifique aux Ops qui craignaient d'être automatisés.\n- Principe assumé : **« You build it, you run it » est exclu**. Les développeurs gèrent le hors production, les Ops la production ; le développeur est autonome tant qu'il respecte le contrat fourni par les Ops.\n- Bilan à 18 mois : investissement inégal des développeurs, et des Ops partagés entre opportunité d'apprendre et crainte pour leur poste. Leçons : adapter la mise en place, favoriser l'échange (coaching, office hours), anticiper.\n- Lecture critique : le refus du « run par les devs » est une position nette, que le compte-rendu rapporte sans la discuter.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "cO4h-6kFCxw",
+        "title": "devops REX 2018 - La mise en oeuvre du devops dans une entreprise « classique » IT - CM ARKEA",
+        "transcript": false
+      }
+    },
+    {
+      "id": "qualite-reflet-organisations-meetic",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "Comment la qualité reflète-t-elle nos organisations ?",
+      "speakers": ["Joris Calabrese — Meetic"],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Thèse : chez Meetic, la **qualité est d'abord de la gestion des risques** (changement de composant, mise à jour d'OS), donc des régressions potentielles.\n- Trois axes : automatiser (un bug coûte plus cher en production), réduire le temps de cycle (déployer ne doit pas être un événement) et passer de « gros changements rarement » à **« peu de changements souvent »**.\n- Situation initiale : cycle de 15 jours, passage à une équipe QA séparée puis à une TMA pour les bugs de production ; la charge de tests finissait par ne plus tenir l'engagement.\n- Solution : une **réorganisation par domaine fonctionnel** réunissant devs et ops, avec un effet net sur le nombre de bugs en production.\n- Citations rapportées : *« Nos organisations ont un impact sur ce que l'on va produire ! »* et *« Pour améliorer la qualité, améliorez votre organisation »*. Pas de recette magique : le DevOps est la capacité de l'organisation à créer de la valeur pour ses utilisateurs.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "hXGj0cMLVxI",
+        "title": "devops REX 2018 - Comment la qualité reflète-t-elle nos organisations ? - Meetic",
+        "transcript": false
+      }
+    },
+    {
+      "id": "approche-devops-ifs-alpha",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "L'approche DevOps @ IFS.alpha",
+      "speakers": [
+        "Aly Micki — IFS.alpha (groupe BNP)",
+        "Annick Amani — IFS.alpha (groupe BNP)",
+        "Dino Dona — IFS.alpha (groupe BNP)"
+      ],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Objectif : trouver de **nouvelles façons de travailler** au sein du groupe BNP, avec la question de produits commercialisables en 6 mois.\n- Organisation en **« Chapters »** (Scrum Masters, développeurs, opérationnels) inspirée du modèle Spotify, pour le partage et la montée en compétences.\n- Valeurs citées : culture, liberté, partage ; l'agilité a facilité les échanges et la réaction aux problèmes.\n- Pipeline : première version automatisant build, tests techniques et déploiement multi-environnements, sans tests fonctionnels automatisés au départ.\n- **Quality gate** élargie : au-delà du technique, elle couvre le réglementaire, la continuité, les sondes, à différents niveaux d'exigence.\n- Effet humain : des développeurs sont devenus Scrum Master ou Tech Lead.\n- Note : le programme de LinuxFr ne cite qu'Annick Amani ; les trois noms viennent de Néosoft.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "pQcQSsHOPBM",
+        "title": "devops REX 2018 - L'approche DevOps @ IFS.alpha",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-applicative-au-coeur-du-devops-thales",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "Immersion ! La sécurité applicative au coeur du DevOps",
+      "speakers": [
+        "Raphaël Hiet — Thales",
+        "Gérald Compoint — Thales"
+      ],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Contexte : Thales est exposé à des menaces d'acteurs étatiques et de cybercriminels organisés ; la démarche DevSecOps date d'environ 2013.\n- Constat : la fin du mur Dev/Ops fait apparaître un **nouveau mur entre les Dev(Ops) et la sécurité**, le RSSI pouvant passer pour un frein à l'agilité.\n- Approche : la sécurité intervient **avant, pendant et après** via l'automatisation (analyse statique, dynamique, tests d'intrusion).\n- **Abuser stories** : des user stories inversées (« en tant que hacker, je veux récupérer le mot de passe de la base ») ajoutées au backlog pour sensibiliser les développeurs.\n- Vision : la sécurité concerne toutes les équipes, et le DevSecOps devrait se fondre progressivement dans le DevOps.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "LDHrPPz8W-A",
+        "title": "devops REX 2018 - Immersion ! La sécurité applicative au cœur du DevOps - Thales",
+        "transcript": false
+      }
+    },
+    {
+      "id": "table-ronde-appris-depuis-devops-rex",
+      "day": "2018-10-16",
+      "type": "roundtable",
+      "title": "Table ronde : Qu'avez-vous appris depuis votre intervention à devops REX ?",
+      "speakers": [
+        "Thomas Chappe — Orange",
+        "Anna Dao — Photobox",
+        "Maziar Dowlatabadi — Radio France",
+        "Laurent Nyffels — AXA",
+        "Frédéric Simottel — 01 Business Forum (animation)"
+      ],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Table ronde d'anciens speakers des éditions 2016 et 2017, animée par Frédéric Simottel (01 Business Forum).\n- Les participants ont partagé leurs difficultés depuis leur intervention.\n- Mots-clés récurrents : **incompréhension, communication, non-responsabilisation**, des problèmes aussi rencontrés par les speakers de la journée.\n- Le compte-rendu en fait l'un des temps forts, sans détailler les échanges.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "Bu5GUhHsUrQ",
+        "title": "devops REX 2018 - Table ronde : Qu'avez-vous appris depuis votre intervention à devops REX ?",
+        "transcript": false
+      }
+    },
+    {
+      "id": "equipe-astreinte-forte-croissance-teads",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "Mise à l'échelle d'une équipe d'astreinte dans un contexte de forte croissance",
+      "speakers": ["Damien Pacaud — Teads"],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Contrainte : le **cadre légal de l'astreinte en France** s'accorde mal avec une croissance rapide.\n- Évolution : d'une astreinte reposant sur une seule personne à une équipe plus large, qui **réduit le stress** et augmente l'implication.\n- Principes de confiance : un ingénieur résout des problèmes, ne peut pas tout savoir, fait de son mieux, et l'erreur est acceptée.\n- **Pair-astreinte** : deux personnes complémentaires (dev et ops) réveillées ensemble, sans escalade, avec des responsabilités partagées.\n- Pistes : développeurs répartis sur plusieurs fuseaux pour éviter les réveils nocturnes ; traiter chaque bug d'astreinte pour l'automatiser.\n- Objectif de long terme : réduire, voire supprimer l'astreinte. La documentation reste un sujet souvent repoussé.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "cwrOHZhUxcI",
+        "title": "devops REX 2018 - Mise à l'échelle d'une équipe d'astreinte dans un contexte de forte croissance",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ux-a-sauve-mon-devops",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "L'UX a sauvé mon DevOps",
+      "speakers": [
+        "Estelle Landry — Elium",
+        "François Teychene — Saagie"
+      ],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Problème : le mur Dev/Ops, avec des Ops moins nombreux qui se sentent seuls face aux développeurs.\n- Essai 1, **communication** : réanalyse commune des demandes et exercice Speed Boat.\n- Essai 2, **visibilité** : objectifs d'automatisation intégrés à la roadmap, atelier des « 5 pourquoi » entre commit et mise en production.\n- Essai 3, **engagement** : méthode des 6 chapeaux de Bono et personas.\n- Ressources citées : Experience Map, crazy 8, « Méthodes de Design UX » (Carine Lallemand), « Game Storming ».\n- Le compte-rendu de Néosoft le range parmi les talks les plus instructifs de la journée (avis de l'auteur). Affiliation : le programme LinuxFr indique Elium pour Estelle Landry et Saagie pour François Teychene ; Néosoft place les deux chez Elium.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "Ta8U9Hn2vMc",
+        "title": "devops REX 2018 - L'UX a sauvé mon DevOps. - Estelle Landry, François Teychene",
+        "transcript": false
+      }
+    },
+    {
+      "id": "devops-relation-client-fournisseur-soat",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "DevOps dans une relation commerciale entre client (Dev) et fournisseur (Ops)",
+      "speakers": ["Ludovic Piot — SOAT"],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Problème : l'infogérance confie production et qualité technique à un tiers, dans un cadre strict où **la confiance s'érode** et où le client peut refuser de payer.\n- Renversement proposé : partager avec le client **rituels** (points quotidiens, réunions, workshops), **backlog commun** et choix techniques.\n- Le fournisseur utilise autant que possible les outils du client, ou en propose de nouveaux si nécessaire.\n- Le contrat devient un **document évolutif** décrivant l'opérationnel actuel et la cible.\n- Principe clé : la relation repose sur la confiance et le niveau de collaboration.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "22QQk-HkPmY",
+        "title": "devops REX 2018 - DevOps dans une relation commerciale entre client (Dev) et fournisseur (Ops)",
+        "transcript": false
+      }
+    },
+    {
+      "id": "gamedays-datadog",
+      "day": "2018-10-16",
+      "type": "talk",
+      "title": "Échouer pour mieux réussir : les GameDays chez Datadog",
+      "speakers": ["Léo Cavaillé — Datadog"],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Contexte : Datadog traite des milliards de données par jour, d'où un besoin de **fiabilité face aux pannes** (serveur arrêté, base inopérante).\n- Principe d'un GameDay : préparer un scénario de chaos pour un service, l'exécuter en observant, puis mettre en place des actions d'amélioration.\n- Équipe mixte : un développeur et un opérationnel réunis pour couvrir toutes les compétences.\n- Recommandations : en faire un **rituel ou des tâches de backlog**, documenter scénarios, commandes et serveurs touchés, et rejouer les scénarios pour vérifier les progrès.\n- Conclusion rapportée : l'échec est formateur et doit être partagé et célébré avec les équipes Dev et Ops.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "LkFFyfDT_A0",
+        "title": "devops REX 2018 - Échouer pour mieux réussir : les GameDays chez Datadog",
+        "transcript": false
+      }
+    },
+    {
+      "id": "keynote-cloture-women-in-tech",
+      "day": "2018-10-16",
+      "type": "keynote",
+      "title": "Keynote de clôture : women in Tech, que peut-on faire pour changer la donne ?",
+      "speakers": ["Aurore Malherbes — Bam.tech"],
+      "feedbackFrom": ["Blog Néosoft (Benjamin Rousseau)"],
+      "summary": "- Constat chiffré par l'oratrice : **26 % de femmes dans la tech et 6 % dans les métiers techniques** (développement, ops).\n- Historique : pas de déséquilibre marqué dans les années 1970 ; la chute date du début des années 1980, avec l'arrivée du PC, dont la communication et les jeux visaient les garçons (source citée : Isabelle Collet, 2011).\n- Méthode **PISCAR** (issue du Lean) appliquée au problème : écart avec le standard de 50 %, impact sur le recrutement, parcours de vie, causes (« Les jouets tech sont pour les garçons », « Je connais pas de femmes CTO »), actions.\n- Actions évoquées : initiation au code dès le plus jeune âge, exemples concrets, modèles, coaching et challenge.\n- Défi lancé à la salle : **faire entrer une fille dans la tech avant le 16 octobre 2019**.\n- Aurore Malherbes, développeuse mobile chez Bam.tech, était aussi maîtresse de cérémonie ; l'intitulé de « mystery speaker » du programme LinuxFr correspond à ce temps.",
+      "summarySources": ["blog", "program"],
+      "video": {
+        "youtubeId": "nAZpOZGCbgQ",
+        "title": "devops REX 2018 - Keynote de clôture : women in Tech, que peut-on faire pour changer la donne ?",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Pitchs sponsors : IBM (Platinum), AdmanTIC (Gold), RUDDER (Platinum), présents dans la playlist YouTube, sans contenu lu"
+  ],
+  "sources": [
+    {
+      "label": "Programme du 16 octobre 2018 (LinuxFr.org)",
+      "url": "https://linuxfr.org/news/devops-rex-programme-du-16-octobre-2018"
+    },
+    {
+      "label": "Retour sur DevOps Rex 2018 (Néosoft, Benjamin Rousseau, 8 novembre 2018)",
+      "url": "https://www.neosoft.fr/nos-publications/blog-tech/retour-sur-devops-rex-2018/"
+    },
+    {
+      "label": "devops REX 2018 dévoile son programme de conférences (Programmez)",
+      "url": "https://www.programmez.com/actualites/devops-rex-2018-devoile-son-programme-de-conferences-28002"
+    },
+    {
+      "label": "Playlist YouTube devops REX 2018 (titres relevés)",
+      "url": "https://www.youtube.com/playlist?list=PL7l-zOgt89E5FrXJKs0y_mUYsw79rYI75"
+    },
+    {
+      "label": "Slides sur SlideShare (non lues)",
+      "url": "https://www.slideshare.net/devopsrex"
+    }
+  ]
 }
