@@ -7,6 +7,186 @@
   "venue": "ENSEIRB-MATMECA",
   "url": "https://web.archive.org/web/20180903000038/https://www.bdx.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-03",
+  "edition": "5e édition",
+  "corpus": "Les 42 titres de la playlist officielle « Talks BDX I/O 2018 », les transcripts automatiques de 8 talks, le billet d'annonce du blog Zenika (7 novembre 2018) et le code archivé du site de l'événement (juillet 2018).",
+  "limits": "Aucun retour de participant n'a été lu en entier : le billet de Pierre Segalen sur Medium n'était pas accessible. Les transcripts sont automatiques (noms et chiffres à prendre avec prudence), les slides n'ont pas été lus et le programme détaillé n'a pas été retrouvé.",
+  "revisit": "Aucun retour participant lu (billet Medium de Pierre Segalen inaccessible), 34 talks sans contenu étudié.",
+  "tldr": "D'après les talks étudiés, BDX I/O 2018 liait la **technique à la responsabilité humaine** : prévenir les erreurs par la conception, outiller le déploiement et la sécurité, mais aussi questionner diversité, estimations et rapports de domination.",
+  "keyTakeaways": [
+    "Construire un environnement respectueux avant de chercher à recruter de la diversité : accepter la remarque, écouter, se mettre à la place de l'autre.",
+    "Rendre les états invalides impossibles à représenter, pour que le compilateur attrape les erreurs avant la production.",
+    "Remplacer les estimations par une prévision fondée sur l'historique (cycle time stabilisé, simulation de Monte-Carlo), comme aide à la décision.",
+    "Automatiser la boucle build et déploiement sur Kubernetes et réduire les images (multi-stage, distroless, Jib).",
+    "Sur la performance, explorer à la main sur de petits volumes avant d'automatiser les grandes campagnes de tir.",
+    "Déléguer l'authentification à un serveur d'identité (Keycloak) et revalider le jeton à chaque saut entre microservices.",
+    "Pour les données personnelles, chiffrer côté client et ne partager avec chaque service que le fragment nécessaire, pour une durée limitée.",
+    "Dans les dojos et les équipes, surveiller la domination symbolique qui dissuade de poser des questions."
+  ],
+  "sessions": [
+    {
+      "id": "the-hitchhikers-guide-to-diversity",
+      "day": "2018-11-09",
+      "type": "keynote",
+      "title": "The Hitchhiker's Guide to Diversity (Don't panic)",
+      "speakers": ["Audrey Neveu"],
+      "feedbackFrom": [],
+      "summary": "- La keynote s'adresse d'abord au profil majoritaire du métier et rappelle que la diversité ne se limite pas au genre : origine, orientation, âge, handicap.\n- Avant de recruter, il faut **créer un environnement égalitaire et respectueux** où chacun peut s'exprimer.\n- Trois étapes proposées : accepter qu'on a pu blesser, écouter, se mettre à la place de l'autre. *« Vous n'êtes pas vos blagues »*.\n- La menace du stéréotype et l'accumulation des remarques expliquent des effets réels sur les performances et les carrières (oratrice, qui cite 41 % de femmes quittant la technique après dix ans).\n- Appel aux hommes à utiliser leur voix, plus écoutée, comme un *« super pouvoir »*.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "znX4pFJdiYg",
+        "title": "BDX I/O 2018 - Keynote d'ouverture : The Hitchhiker's Guide to Diversity (Don't pani… - Audrey Neveu",
+        "publishedAt": "2018-11-10",
+        "transcript": true
+      }
+    },
+    {
+      "id": "developpeurs-n-estimez-plus-vos-taches",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Développeurs, n'estimez plus vos tâches ! #noEstimates",
+      "speakers": ["Julien Topçu — Société Générale"],
+      "feedbackFrom": [],
+      "summary": "- La prévisibilité repose sur le **cycle time** : suivre sa moyenne et surtout réduire sa dispersion.\n- Les tâches trop grosses sont découpées pour être calibrées en durée.\n- Une simulation de Monte-Carlo sur l'historique donne une date avec un intervalle de confiance, à la place d'une estimation.\n- Conditions : un flux stable. Turnover, absences ou nouveautés rendent la prévision inopérante.\n- L'orateur la présente comme une aide à la décision : sur des périodes de trois mois très stables, il évoque des écarts de deux semaines à un mois.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "gJjZaTdJOgg",
+        "title": "BDX I/O 2018 - Développeurs, n'estimez plus vos tâches ! #noEstimates - Julien Topçu",
+        "transcript": true
+      }
+    },
+    {
+      "id": "bug-free-by-design",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Bug-free by design",
+      "speakers": ["Jordane Grenat"],
+      "feedbackFrom": [],
+      "summary": "- Un code qui exige l'attention permanente du développeur traduit un **défaut de modélisation**.\n- Il faut rapprocher l'erreur du développeur : production, recette, revue, CI, IDE, puis compilateur.\n- Leviers : types dédiés à la place des primitives, validation à la construction, type `Either`, types algébriques pour éliminer les états impossibles.\n- La démarche est reliée au poka-yoke industriel, appliqué aussi à l'interface et à la configuration.\n- Limite abordée dans les questions : les types TypeScript ne valident pas les données externes à l'exécution.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "8xafl9VPiX8",
+        "title": "BDX I/O 2018 - Bug-free by design - Jordane Grenat",
+        "transcript": true
+      }
+    },
+    {
+      "id": "google-container-tools",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Google Container Tools : développer efficacement dans un monde de conteneurs",
+      "speakers": ["David Gageot — Google"],
+      "feedbackFrom": [],
+      "summary": "- Le cycle modifier, construire, taguer, déployer sur Kubernetes est présenté comme une souffrance à automatiser avec **Skaffold** (mode développement, synchronisation de fichiers).\n- Images plus petites et plus sûres avec le multi-stage build et les images distroless.\n- Jib construit des images Java sans Dockerfile ; Bazel est puissant mais jugé difficile à adopter.\n- Kaniko construit des images dans un cluster sans privilèges.\n- Kustomize adapte les manifestes par environnement avec des patchs, une alternative plus simple à Helm pour une partie des besoins.\n- Plusieurs démonstrations ont souffert du réseau.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "CkfybVqDGd8",
+        "title": "BDX I/O 2018 - Google Container Tools : développer efficacement dans un monde de… - David Gageot",
+        "transcript": true
+      }
+    },
+    {
+      "id": "performance-scalabilite-robustesse-architecture",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Quand performance, scalabilité et robustesse bousculent votre architecture",
+      "speakers": ["Céline Gillet — OCTO Technology"],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience sur un futur système comptable bancaire traitant de très gros volumes : composants à responsabilité claire, orchestrateur, Cassandra pour le métier.\n- Une clean architecture isole le métier des choix techniques, amenés à changer.\n- Performance : formaliser, explorer à la main, automatiser, puis optimiser. L'équipe reconnaît **avoir automatisé trop tôt** et avoir dû revenir en arrière.\n- Passage à l'échelle avec Kubernetes (réplicas fixes ou autoscaling), mécanismes de rejeu et chaos monkey pour la robustesse.\n- Conseil final : un combat à la fois, et rattacher ces sujets au métier.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "rcr2ngoNU7k",
+        "title": "BDX I/O 2018 - Quand performance, scalabilité et robustesse bousculent votre archite… - Céline GILET",
+        "transcript": true
+      }
+    },
+    {
+      "id": "securite-architecture-microservices",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "La sécurité dans une architecture microservices",
+      "speakers": ["Florian Garcia", "Vivien Maleze — Ippon Technologies"],
+      "feedbackFrom": [],
+      "summary": "- Retour d'un POC chez un client dont les microservices n'avaient aucune sécurité interne.\n- Choix de **Keycloak** (SSO, fédération d'identités, standards OAuth2 et OpenID Connect) plutôt qu'un développement maison.\n- Jetons JWT expliqués ; arbitrage entre durée de vie courte et introspection à chaque appel.\n- Les rôles sont contrôlés au plus près des routes côté back ; chaque service revalide le jeton propagé.\n- Points de vigilance : la propagation du jeton n'est pas automatique, il faut sensibiliser les développeurs ; l'industrialisation de Keycloak n'est pas traitée.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "_p0o-UVjQJs",
+        "title": "BDX I/O 2018 - La sécurité dans une architecture microservices ? … - Florian Garcia et Vivien MALEZE",
+        "transcript": true
+      }
+    },
+    {
+      "id": "architecture-zero-knowledge",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Architecture Zero Knowledge",
+      "speakers": ["Matthias Dugué (m4dz)"],
+      "feedbackFrom": [],
+      "summary": "- Un scénario autour de données de santé montre les dérives d'un partage non maîtrisé.\n- Principes : authentification à preuve nulle, chiffrement de bout en bout, données toujours chiffrées, partage **fragment par fragment** avec expiration.\n- Dans le navigateur : CORS, Content Security Policy, intégrité des ressources, WebCrypto, avec WebAssembly comme piste.\n- La perte des clés impose de choisir entre données éphémères et mécanisme de récupération.\n- Bilan de l'orateur : approche prometteuse mais complexe et coûteuse, qui ne supprime pas la question de la confiance (d'où l'open source et les audits).",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "7K7aW0GzONU",
+        "title": "BDX I/O 2018 - Architecture Zero Knowledge - m4dz Matthias Dugué",
+        "transcript": true
+      }
+    },
+    {
+      "id": "sociologie-appliquee-au-metier-de-developpeur",
+      "day": "2018-11-09",
+      "type": "talk",
+      "title": "Un peu de sociologie, appliquée à notre métier de développeur",
+      "speakers": ["Fabien Lamarque"],
+      "feedbackFrom": [],
+      "summary": "- Parti des coding dojos, l'orateur mobilise Bourdieu : capitaux, domination symbolique, habitus, champ.\n- Un management horizontal sans règles peut laisser s'installer une **hiérarchie implicite**, sans responsabilité associée.\n- Les conférences de développeurs consacrent certains sujets : elles reflètent les choix des organisateurs plus que l'état de l'art.\n- Lecture critique du discours *software craftsmanship*, porté par des figures dominantes.\n- En dojo, il tente de ne parler que de ce qui est à l'écran, sans arguments d'autorité.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "6n9Y5Ik4jGI",
+        "title": "BDX I/O 2018 - Un peu de sociologie, appliquée à notre métier de développeur - Fabien Lamarque",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Mon premier service en Rust (Francois Teychene)",
+    "Dessine moi... un DSL en Kotlin (Benoît Prioux)",
+    "Au pays des Gophers (Nicolas Lepage)",
+    "Étendre VS Code (Joan Rieu)",
+    "Ceinture noire Karate en tests d'API REST (Nicolas Comet, Benoît Prioux)",
+    "Even or Odd? (Thomas Pierrain, Bruno Boucard)",
+    "Fastlane et déploiement mobile (Elian Oriou)",
+    "Tests auto en Java (Jean-Baptiste Hembise)",
+    "Faut-il pousser mémé dans les applis ? (Arthur Retrou)",
+    "A case for Web Assembly (Elvina Valieva)",
+    "Gamification (Xavier Blanc, Sébastien Pannetier)",
+    "Application Performance Monitoring en Java (David Pilato)",
+    "La réalité virtuelle (Cédric Prudent)",
+    "Deviens un Ops avec Ansible (Denis Germain)",
+    "Apps intelligentes et Machine Learning (Laurent Picard)",
+    "Property Based Testing (Benoît Prioux)",
+    "Van Gogh et les réseaux de neurones (Paul Breton, Laurent Alvaro)",
+    "MongoDB et indexation (Nicolas Humblot)",
+    "Vanilla JS 2018 (Matthieu Lux)",
+    "Linuxkit (Pierre-Yves Aillet, Eric Briand)",
+    "Lost in serverless (Sébastien Moreno)",
+    "Design et accessibilité numérique (Julie Guillerm)",
+    "Natural Language Processing with Python (Justine Bel-Letoile)",
+    "La qualité pour améliorer la vélocité (Laurent Alvaro)",
+    "Vulnérabilités dans les dépendances (Julien Topçu)",
+    "Neural Compute Stick (Géraud Dugé de Bernonville)",
+    "Haxe 2018 (David Mouton)",
+    "Design + Code = Love (Pierre Ragois)",
+    "Product Manager, un métier d'interfaces (Claire Dufetrelle, Lauren Durand)",
+    "Microservices REST en pur Kotlin (Xavier Hanin)",
+    "Crafters en 2018 (Julien Carnelos)",
+    "Un job à vie ? (Maxime André)",
+    "UX is a team discipline (Dragana Trgovcevic, Marie Desnos)",
+    "Keynote de clôture : What makes a game fun (Sébastien Bénard)"
+  ],
+  "sources": [
+    { "label": "Playlist officielle Talks BDX I/O 2018 (transcripts automatiques de 8 talks)", "url": "https://www.youtube.com/playlist?list=PLUJzERpatfsWJ6qlXnlCPC5g0nFQN7Z5N" },
+    { "label": "Site bdx.io archivé (Wayback Machine)", "url": "https://web.archive.org/web/20180903000038/https://www.bdx.io/" },
+    { "label": "Blog Zenika : Zenika à BDX.IO (annonce, 7 novembre 2018)", "url": "https://blog.zenika.com/2018/11/07/zenika-a-bdx-io-cest-la-fete/" },
+    { "label": "jf-blog : BDX I/O 2018 (renvoi vers la playlist)", "url": "https://jf-blog.fr/bdxio-2018/" }
+  ]
 }

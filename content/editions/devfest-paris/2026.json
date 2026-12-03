@@ -13,11 +13,11 @@
   "dateConfidence": "ok",
   "note": "8e édition, vendredi 27 novembre 2026, à La Fabrique de la Connaissance (campus Arboretum COMET, Nanterre Université), organisée par les bénévoles du GDG Paris. Cinq salles annoncées (Main Hall, Salles 1 à 4), trois formats (conférence de 45 min, lunch talk de 20 min, atelier de 1h30). Billet « Late Bird » à 79 € (Billetweb).",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-02",
-  "revisit": "Contrôle du 02/12 (J+5) : deux vidéos GDG France publiées le 01/12 sont confirmées comme quick talks du DevFest Paris (descriptions YouTube) et résumées sur transcript. Le programme détaillé reste inaccessible (/agenda en 404, Conference Hall sans sessions), aucun retour participant public n'a été trouvé et les autres vidéos de l'édition ne sont pas encore listées. À reprendre quand la playlist GDG France complète, le programme archivé et des comptes-rendus de participants seront disponibles.",
-  "corpus": "Page d'accueil officielle devfest.gdgparis.fr (format, thèmes, salles, calendrier, chiffres cumulés) et page Conference Hall de l'édition, lues le 28/11/2026 et relues le 01/12/2026. Deux transcripts de vidéos GDG France publiées le 01/12/2026 (Tech Radar as Code ; RAGots et Hallucinations), lus en entier. Six recherches web (programme, retours, hashtag, LinkedIn, replay YouTube) n'ont remonté aucun post, article ni slide sur l'édition.",
-  "limits": "Édition à J+5 : seules deux sessions (quick talks) sont documentées, uniquement par leur transcript et la description YouTube, sans retour de participant ; le contenu des autres talks reste inconnu. Les résumés reflètent ce que disent les speakers de leur propre expérience. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
-  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**, La Fabrique de la Connaissance) et vise 30+ speakers sur **IA, Cloud, Web, Mobile et DevSecOps** ; seuls deux quick talks (un **Tech Radar as code** et l'**évaluation d'un RAG par un LLM juge**) sont documentés à ce stade.",
+  "synthesisUpdatedAt": "2026-12-03",
+  "revisit": "Contrôle du 03/12 (J+6) : quatre vidéos GDG France de l'édition (publiées les 01 et 02/12) sont résumées sur transcript. Le programme détaillé n'était pas accessible au dernier contrôle (/agenda en 404, Conference Hall sans sessions) et aucun retour participant public n'a été trouvé. À reprendre quand la playlist GDG France complète, le programme archivé et des comptes-rendus de participants seront disponibles.",
+  "corpus": "Page d'accueil officielle devfest.gdgparis.fr et page Conference Hall de l'édition, lues le 28/11/2026 et relues le 01/12/2026. Quatre transcripts de vidéos GDG France publiées les 01 et 02/12/2026 (Tech Radar as Code ; RAGots et Hallucinations ; architecture as code ; bundlers JavaScript). Les recherches web menées jusqu'au 03/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
+  "limits": "Édition à J+6 : seules quatre sessions sont documentées, uniquement par leur transcript (sous-titres automatiques) et la description YouTube, sans retour de participant ; le contenu des autres talks reste inconnu. Les résumés reflètent ce que disent les speakers. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
+  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les quatre talks documentés à ce stade portent sur un **Tech Radar as code**, l'**évaluation d'un RAG par un LLM juge**, l'**architecture as code** avec LikeC4 et le **fonctionnement des bundlers JavaScript**.",
   "keyTakeaways": [
     "Le DevFest Paris quitte Epitech (Le Kremlin-Bicêtre, 2025) pour Nanterre : lieu sur 4 niveaux avec 12 salles privatisées et 2 terrasses (site officiel).",
     "Trois formats : conférence (45 min, 50 avec questions), lunch talk (20 min) et atelier (1h30), répartis sur Main Hall et Salles 1 à 4 (site officiel, Conference Hall).",
@@ -25,7 +25,9 @@
     "Le public visé est majoritairement technique : 65 % développeurs et ingénieurs, 15 % étudiants et juniors, 15 % dirigeants, CTO et managers (chiffres du site officiel, cumulés sur les éditions).",
     "Google for Developers est partenaire Platinum ; le sponsoring a ouvert le 4 mai et fermé le 30 septembre 2026 (site officiel).",
     "Un Tech Radar peut être traité comme du code : fichier JSON versionné, merge requests ouvertes à tous, CI anti-doublons et revue tous les 3 mois (Yann Mougenel, transcript).",
-    "Avant de comparer deux architectures RAG, étalonner le LLM juge sur une copie de test de questions déjà jugées, avec une marge d'erreur calculée (Mehdi Elketroussi, transcript)."
+    "Avant de comparer deux architectures RAG, étalonner le LLM juge sur une copie de test de questions déjà jugées, avec une marge d'erreur calculée (Mehdi Elketroussi, transcript).",
+    "Modéliser l'architecture une seule fois (C4, LikeC4), en dériver les vues selon le public et la relire en pull request, plutôt que redessiner à chaque évolution (Alexis Scolan, transcript).",
+    "Pour alléger un bundle : préférer les dépendances ESM, se méfier des barrel files et des imports dynamiques trop ouverts, et vérifier le résultat avec un bundle analyzer (Étienne Idoux et Mickaël Alves, transcript)."
   ],
   "sessions": [
     {
@@ -67,10 +69,51 @@
         "publishedAt": "2026-12-01",
         "transcript": true
       }
+    },
+    {
+      "id": "ne-dessinez-plus-vos-architectures-codez-les",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "Ne dessinez plus vos architectures : codez-les",
+      "speakers": [
+        "Alexis Scolan (Onepoint)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le problème** : les schémas d'architecture sont dessinés une fois, existent en plusieurs versions, ne sont pas tenus à jour et aident mal à accueillir un nouveau développeur. Trois principes proposés : une source unique de vérité, plusieurs perspectives selon le public, une intégration au cycle de vie du logiciel (Alexis Scolan, transcript).\n- **L'outil et la méthode** : le modèle C4 (zoom du contexte vers les conteneurs, les composants et le code) décrit avec LikeC4. Sur un exemple fictif de stand de café en festival, parti d'un ADR, des éléments et des relations typés génèrent les vues, avec un placement en grande partie automatique ; Copilot a servi à produire un premier diagramme.\n- **Faire évoluer et expliquer** : la V2 (commande depuis l'application mobile du festival, notifications) étend le même modèle. Une **vue dynamique** déroule le parcours utilisateur pour le valider avec le PO ou le métier, et des diffs montrent ce qui est ajouté ou modifié.\n- **Comme du code** : fichiers texte dans Git, spécification visuelle partagée entre architectes, plugins de vérification (par exemple un flux non typé), génération d'images pour la revue et publication d'un **portail interactif** à côté du code.\n- **Face à Mermaid** : le speaker le garde pour de petits schémas ponctuels, mais le juge verbeux, peu composable et difficile à maintenir pour une architecture complexe. LikeC4 est open source et les données peuvent rester chez soi (utile pour le réseau et les adresses IP).\n- **Adopter progressivement** : commencer par un petit système puis documenter les systèmes voisins au fil des liens. Points d'attention : le modèle doit être compilé, et les vues très détaillées demandent un travail de mise en page.\n- **Lecture critique** : première présentation de ce talk en événement ; le speaker dit n'être lié au projet que par quelques contributions et propositions, et voit peu d'alternatives hormis de gros référentiels.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Y80ovNVp5-E",
+        "title": "Ne dessinez plus vos architectures : codez-les",
+        "publishedAt": "2026-12-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "du-frigo-a-l-assiette-ce-que-mijote-vraiment-votre-bundler-javascript",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "Du frigo à l'assiette : ce que mijote vraiment votre bundler JavaScript",
+      "speakers": [
+        "Étienne Idoux (Zenika)",
+        "Mickaël Alves (Zenika)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **La recette** : le navigateur ne comprend que HTML, CSS et JavaScript. Le bundler part d'un fichier d'entrée, construit le **graphe de dépendances** (il gère les cycles et les doublons), puis transpile TypeScript, JSX ou CSS via des loaders et des plugins. Dans leur benchmark, les outils en langage compilé sont bien plus rapides que Babel (Étienne Idoux et Mickaël Alves, transcript).\n- **ESM contre CommonJS** : l'ESM se résout au build, le CommonJS à l'exécution, ce qui embarque du code inutilisé et des helpers. D'où le conseil de **privilégier les dépendances ESM**.\n- **Tree shaking** : une dépendance installée mais jamais importée n'entre pas dans le bundle. Pièges : barrel files, déclaration `sideEffects` posée à tort, gros objets exportés, imports dynamiques à variable (tout le dossier est embarqué) ou opaques (non résolus). Dans leur mesure, Rolldown retire près de 50 % du bundle, bien plus que Webpack.\n- **Code splitting** : des chunks séparés via les imports dynamiques, la configuration ou l'arborescence des pages, avec les parties communes mises en cache. Le prefetch peut charger pour rien ; **trop de preload ralentit la page**.\n- **Minification** : réécriture, renommage des variables, suppression des espaces et commentaires ; le renommage des propriétés peut casser les appels d'API. Les résultats étant quasi identiques d'un outil à l'autre selon eux, autant prendre le plus rapide.\n- **Dev, prod et debug** : Vite sert les modules ESM à la demande en développement et produit un bundle en production ; les source maps se stockent hors des sources publiques (Datadog, New Relic) et un bundle analyzer montre ce qui pèse.\n- **Conclusion** : le bundling n'est pas de la magie mais une chaîne d'étapes nommées ; **aucun bundler ne gagne partout**, le choix est un compromis. Première présentation de ce talk ; les benchmarks sont les leurs.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "cQsvGvUSRi4",
+        "title": "Du frigo à l’assiette : ce que mijote vraiment votre bundler JavaScript",
+        "publishedAt": "2026-12-02",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
-    "Reste du programme 2026 (hors ces deux quick talks) : liste des sessions et des speakers non accessible au 02/12/2026"
+    "Reste du programme 2026 (hors les quatre talks résumés) : liste des sessions et des speakers non accessible au dernier contrôle"
   ],
   "sources": [
     {
@@ -92,6 +135,14 @@
     {
       "label": "Vidéo GDG France : RAGots et Hallucinations (Mehdi Elketroussi)",
       "url": "https://www.youtube.com/watch?v=DQWLxt6seYU"
+    },
+    {
+      "label": "Vidéo GDG France : Ne dessinez plus vos architectures (Alexis Scolan)",
+      "url": "https://www.youtube.com/watch?v=Y80ovNVp5-E"
+    },
+    {
+      "label": "Vidéo GDG France : Du frigo à l'assiette (Étienne Idoux, Mickaël Alves)",
+      "url": "https://www.youtube.com/watch?v=cQsvGvUSRi4"
     }
   ]
 }
