@@ -7,7 +7,115 @@
   "city": "Paris",
   "venue": "Marriott Rive Gauche",
   "url": "https://event.afup.org/forumphp2018/",
+  "programUrl": "https://event.afup.org/forumphp2018/planning/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-04",
+  "revisit": "aucun retour participant lu (compte-rendu JoliCode repéré mais URL non retrouvée) ; 6 vidéos transcrites sur 32",
+  "corpus": "Planning officiel, playlist YouTube de l'AFUP (32 vidéos) et transcriptions automatiques de 6 d'entre elles : keynotes d'ouverture et de clôture, serverless, complexité, sécurité, Kubernetes. Aucun retour de participant.",
+  "limits": "La synthèse reflète ce qui a été dit sur scène, pas sa réception. Les sous-titres automatiques sont approximatifs (noms, chiffres) et les autres conférences ne sont connues que par leur titre.",
+  "tldr": "Le Forum PHP 2018 regarde vers le cloud (serverless, Kubernetes) tout en rappelant qu'**une technologie se choisit selon le contexte et le problème réel**, pas selon la mode.",
+  "keyTakeaways": [
+    "Avant d'adopter une technologie, nommer le problème utilisateur qu'elle résout et le coût de la complexité ajoutée (Charles Desneuf).",
+    "Essayer un monolithe modulaire avant les microservices quand le problème est le couplage et non la montée en charge (Charles Desneuf).",
+    "Commencer le serverless par de petites applications et des workers : la technologie est mûre, l'écosystème pas encore (Matthieu Napoli).",
+    "Migrer vers Kubernetes progressivement, en basculant le trafic de 1 % à 100 % avec possibilité de retour (Pascal Martin).",
+    "Face au SSRF, filtrer les protocoles, les IP internes et les redirections, puis fixer l'IP résolue pour contrer le DNS rebinding (Xavier Leune).",
+    "Ouvrir un bug bounty seulement avec du temps et un budget pour traiter les rapports (Xavier Leune)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-ouverture",
+      "day": "2018-10-25",
+      "type": "keynote",
+      "title": "Keynote d'ouverture",
+      "speakers": ["Geoffrey Bachelet — AFUP"],
+      "summary": "- Organisation du forum portée par **une équipe de bénévoles** ; les antennes locales sont présentées comme le cœur de l'AFUP.\n- Nouveautés annoncées : boutique, village des antennes, espace détente et **coachs open source** (Matthieu Napoli, Julien Pauli selon la transcription, Kévin Dunglas).\n- Deux conférences « aliens », hors du thème habituel : mentorat et développement de jeux vidéo.\n- Anthony Ferrara, absent, est remplacé par la conférence de Titouan Galopin sur Symfony 4.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "QDaIup7xmE8", "title": "Keynote d'ouverture - Geoffrey Bachelet - Forum PHP 2018", "transcript": true }
+    },
+    {
+      "id": "serverless-et-php",
+      "day": "2018-10-25",
+      "type": "talk",
+      "title": "Serverless et PHP",
+      "speakers": ["Matthieu Napoli — Indépendant"],
+      "summary": "- Serverless : passer d'une logique de **ressources louées à une logique de services** payés à l'usage.\n- AWS Lambda ne supporte pas PHP nativement ; le projet open source **Bref** embarque le binaire, gère le déploiement et les frameworks.\n- Mesures du speaker : démarrage à froid d'environ 200 ms avec 1 Go de RAM, surcoût à chaud autour de 20 à 25 ms.\n- Retour d'un micro-service migré (start-up lyonnaise) : facture passée de **800 à 90 dollars par mois**.\n- Nuance du speaker : AWS Lambda est mûr, l'écosystème ne l'est pas ; commencer petit.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "nSLwPohkTmI", "title": "Serverless et PHP - Matthieu Napoli - Forum PHP 2018", "transcript": true }
+    },
+    {
+      "id": "vous-n-avez-pas-besoin-de-ca",
+      "day": "2018-10-25",
+      "type": "talk",
+      "title": "Vous n'avez pas besoin de ça !",
+      "speakers": ["Charles Desneuf — Evaneos"],
+      "summary": "- Contre le **cargo cult** : imiter Facebook, Google ou Netflix sans avoir leur contexte.\n- Distinguer complexité essentielle, obligatoire et accidentelle ; seule la dernière peut vraiment être réduite.\n- Microservices, GraphQL et SPA ont des bénéfices réels et des coûts souvent tus.\n- Alternatives citées : **monolithe modulaire**, code métier en librairies, vues SQL, backend for frontend.\n- *Simple* n'est pas *facile* ; le choix dépend des utilisateurs, de l'équipe, du budget et des échéances.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "sJLmVOy_h4M", "title": "Vous n'avez pas besoin de ça ! - Charles Desneuf - Forum PHP 2018", "transcript": true }
+    },
+    {
+      "id": "securite-bug-bounty-et-php",
+      "day": "2018-10-25",
+      "type": "talk",
+      "title": "Sécurité, Bug Bounty & PHP",
+      "speakers": ["Xavier Leune — CCM Benchmark Group"],
+      "summary": "- Démonstration de **SSRF** : une fonction qui récupère une URL permet de sonder le réseau interne, d'envoyer des mails ou de vider un index Elasticsearch.\n- Corrections successives contournées : redirections, domaines pointant sur une IP locale, **DNS rebinding** ; parade finale, imposer à cURL l'IP vérifiée.\n- Injection de retours à la ligne dans un en-tête de webhook.\n- Bug bounty ouvert depuis plus de deux ans : prévoir du temps, de la communication et environ **10 000 euros la première année**.\n- Message : les développeurs ne sont pas des experts sécurité et doivent porter le sujet dans leur entreprise.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "cELBvMvNJ1I", "title": "Sécurité, Bug Bounty & PHP - Xavier Leune - Forum PHP 2018", "transcript": true }
+    },
+    {
+      "id": "docker-en-prod-oui-avec-kubernetes",
+      "day": "2018-10-26",
+      "type": "talk",
+      "title": "Docker en prod ? Oui, avec Kubernetes !",
+      "speakers": ["Pascal Martin — M6 Web"],
+      "summary": "- Deux ans après avoir écarté Docker en production, retour d'expérience de migration de la plateforme 6play vers le cloud.\n- Quelques primitives suffisent pour démarrer : cluster, pods, services, autoscaling.\n- Services managés et infrastructure décrite avec Terraform ; même structure de répertoires dans tous les projets.\n- Bascule **progressive de 1 % à 100 %** du trafic via HAProxy.\n- Lucidité : courbe d'apprentissage très forte, outils de déploiement continu et environnement de développement jugés immatures. *« Avez-vous besoin de Kubernetes ? »*, en écho à la conférence de Charles Desneuf.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "Cq1sR005B2E", "title": "Docker en prod ? Oui, avec Kubernetes ! - Pascal Martin - Forum PHP 2018", "transcript": true }
+    },
+    {
+      "id": "keynote-cloture",
+      "day": "2018-10-26",
+      "type": "keynote",
+      "title": "Keynote de clôture",
+      "speakers": ["Adrien Gallou — AFUP"],
+      "summary": "- Vidéos annoncées environ un mois après l'événement.\n- Rappel des **16 antennes** de l'AFUP en France et au Luxembourg.\n- Annonce d'un nouvel événement, l'**AFUP Day**, en mai 2019 à Lille, Lyon et Rennes, avec appel à conférenciers ouvert et mentorat pour les nouveaux orateurs.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "Oe-bZxhDVC0", "title": "Keynote de clôture - Adrien Gallou - Forum PHP 2018", "transcript": true }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Design patterns (Samuel Roze)",
+    "Sylius quelques chocolats plus tard (Jacques Bodin-Hullin, Maxime Huran)",
+    "Maintenir et faire évoluer une API GraphQL (Aurélien David)",
+    "POMM et PostgreSQL (Mikael Paris)",
+    "Bash pour les développeurs PHP (David Buchmann)",
+    "Le temps, la dépendance oubliée (Baptiste Langlade)",
+    "Symfony 4 (Titouan Galopin)",
+    "Données binaires en JavaScript (Thomas Jarrand)",
+    "SOLID et Symfony (Vladyslav Riabchenko)",
+    "Cryptographie (Julien Pauli)",
+    "De 6play.fr à une plateforme internationale (Guillaume Bouyge)",
+    "Mentorat et reconversion (Anne-Laure de Boissieu, Éric Daspet)",
+    "Lightning talks",
+    "Symfony Messenger (Stéphane Hulard)",
+    "MySQL 8.0 (Frédéric Descamps au planning, Olivier Dasini sur la vidéo)",
+    "La cuillère n'existe pas (Timothée Barray)",
+    "Générateurs et programmation asynchrone (Benoit Viguier)",
+    "Machine learning (Frédéric Bouchery)",
+    "We got rid of management (Michelle Sanver)",
+    "Bon et mauvais repository (Arnaud Langlade)",
+    "Beyond design patterns and principles (Matthias Noback)",
+    "Analyse statique (Damien Seguy)",
+    "Cessons les estimations (Frédéric Leguédois)",
+    "Le front à Radio France (Jean-François Mougnot)",
+    "HTTP/2 (Kévin Dunglas)",
+    "Laravel Zero (Nuno Maduro)",
+    "Développeurs de jeux vidéo (Laurent Victorino)"
+  ],
+  "sources": [
+    { "label": "Planning officiel Forum PHP 2018", "url": "https://event.afup.org/forumphp2018/planning/" },
+    { "label": "Playlist YouTube AFUP, Forum PHP 2018", "url": "https://www.youtube.com/playlist?list=PL9zDdgiGjkIdVLEqGvKS5qYGlGJauQMjO" }
+  ]
 }

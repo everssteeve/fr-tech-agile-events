@@ -10,18 +10,43 @@
   "programUrl": "https://devfesttoulouse.fr/fr/conferences",
   "dateConfidence": "ok",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-03",
-  "revisit": "Synthèse à J+13 : toujours aucun post LinkedIn, blog, slide ni vidéo rattachée trouvé (recherches des 2026-11-21 à 27, du 2026-12-01 et du 2026-12-02 sans résultat ; page replays du site officiel limitée aux éditions 2017 à 2025). Les vidéos YouTube « Tech Radar as Code » (nd3eWcCUxwU) et « RAGots et Hallucinations » (DQWLxt6seYU), publiées le 2026-12-01, ne figurent pas dans le programme de 54 sessions de Toulouse : non rattachées. À revérifier : devfesttoulouse.fr/fr/replays, playlist YouTube du DevFest, Speaker Deck des speakers.",
-  "corpus": "Programme officiel (54 sessions) et page de présentation de Capgemini (stand et trois talks). Une dizaine de recherches web (LinkedIn, blogs, comptes-rendus) n'ont renvoyé aucun retour de participant.",
-  "limits": "Synthèse réalisée le lendemain de l'événement : aucun retour public, aucune vidéo, aucune slide indexés. Les trois résumés reposent sur le descriptif de Capgemini (annonce faite par les speakers), sans regard extérieur.",
-  "tldr": "Journée de 54 sessions au programme à Diagora, dominée par **l'IA appliquée au développement** (agents de code, design patterns agentiques, IA locale et souveraine), avec la sécurité, Rust, l'infra et l'éco-conception en toile de fond ; **aucun retour participant n'est encore disponible**.",
+  "synthesisUpdatedAt": "2026-12-04",
+  "revisit": "Contrôle du 04/12 (J+15) : 15 vidéos GDG France publiées le 03/12 rattachées (titres présents au programme officiel) et résumées sur transcript. Les recherches précédentes n'avaient trouvé aucun retour de participant ni slide. À reprendre si d'autres vidéos de l'édition sont publiées (39 sessions du programme sans vidéo rattachée) ou si des comptes-rendus paraissent.",
+  "corpus": "Transcripts (sous-titres automatiques) de 15 vidéos GDG France publiées le 03/12/2026, programme officiel (54 sessions) et page de présentation de Capgemini. Aucun retour de participant trouvé lors des recherches précédentes.",
+  "limits": "Les résumés reflètent ce que disent les speakers, sans regard de participants ; les sous-titres automatiques déforment noms propres et termes techniques. Un talk (Highway to DMX) repose sur le seul descriptif de Capgemini, et la majorité du programme n'est pas documentée.",
+  "tldr": "Pour ses 10 ans, le DevFest Toulouse montre une **IA installée dans le développement** mais conditionnée à la vérification, aux specs et à la maîtrise des modèles, à côté de Rust, de la sécurité npm et des passkeys, des plateformes en self-service, de l'UX et de l'éco-conception.",
   "keyTakeaways": [
-    "Le programme met l'IA au centre : keynote « L'usine logicielle IA » (Quentin Adam, Clever Cloud) et talks sur les agents de code en scale-up, les skills qui encodent les conventions d'équipe et les design patterns agentiques (annonce du programme).",
-    "L'IA est aussi présentée côté matériel et embarqué : générer et déboguer du code pour un contrôleur DMX sur ESP32 (Highway to DMX, annonce des speakers).",
-    "L'éco-conception est un fil du programme : API Green Score mesuré sur une API réelle (payloads, latence, cache) avec contrôles de non-régression automatisés (annonce des speakers).",
-    "Côté front, MSW et Orval permettent de travailler sans attendre le backend : interception réseau et clients typés générés depuis OpenAPI, démo Angular 21 avec SSR (annonce des speakers)."
+    "Avec des agents de code, l'effort se déplace vers **la spec et la vérification** : tests que l'agent ne peut pas modifier, simulation, pentest à chaque release (Quentin Adam, transcript).",
+    "Ne pas acheter modèle, inférence, harnais et interface en un seul bloc, pour garder la main face au risque de dépendance (Quentin Adam, transcript).",
+    "Une IA open weight hébergée par soi ou en cloud souverain est présentée comme abordable, avec une passerelle qui route entre modèles internes et externes (Julien Del Rio, transcript).",
+    "Contre les vers de la supply chain npm : bloquer les scripts d'installation et imposer un âge minimal aux versions, ce que pnpm propose (Arthur Murillo, transcript).",
+    "Les passkeys résistent au phishing car la clé est liée au domaine ; la récupération de compte reste la porte à protéger (Sébastien Buchoux, transcript).",
+    "Un contrat OpenAPI posé tôt, avec Orval et MSW, laisse le front avancer sans backend, à condition d'exclure les mocks des builds de production (Giovanni Scamandro, Yohann Ciurlik, transcript).",
+    "Le self-service cloud se construit par étapes qui coexistent avec les tickets, en formant et en clarifiant les rôles (Floriane Geoffroy, Louis Ayroles, transcript).",
+    "L'UX est une responsabilité collective : une maquette est une intention, les états vides, les erreurs et la latence se décident dans le code (Ludivine Dobigny, transcript).",
+    "Un design system vit par sa documentation, son sponsor et ses releases, pas seulement par ses composants (Cyril Van Staen, transcript)."
   ],
   "sessions": [
+    {
+      "id": "l-usine-logicielle-ia-clever-cloud",
+      "day": "2026-11-19",
+      "type": "keynote",
+      "title": "L'usine logicielle IA : comment Clever Cloud propulse ses développeurs",
+      "speakers": [
+        "Quentin Adam — Clever Cloud"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le métier a changé** : le mode agentique couplé au retour du compilateur et des tests a tout changé, durablement, même si la bulle économique éclatait.\n- **Garder la main** : modèle, inférence, harnais et interface sont interchangeables ; ne pas les acheter en bloc, combiner les modèles et croiser les revues, en tenant compte du risque d'une coupure décidée aux États-Unis.\n- **Culture imposée** : dépenses d'outils IA illimitées, partage hebdomadaire, accompagnement individuel, puis la règle « use AI daily or leave » ; environ 2 % de l'équipe est partie.\n- **Cas annoncé** : environ 400 microservices en 15 langages réécrits en une base Rust d'environ 300 000 lignes, à fonctionnalité identique (bugs et failles reproduits puis notés), en production le 23 août pour un objectif au 15. Les agents cloud ont signé 75 % des commits et 85 % du changelog.\n- **Specs et langages contraints** : un langage à boucle de retour faible (JavaScript) est pénalisant ; sans specs solides, on devient le contrôle qualité de la machine.\n- **Le budget est dans la vérification** : tests d'intégration, simulation distribuée déterministe, pentest par release ; sur une boucle, 50 générations sur 117 ont été jetées.\n- **La vitesse ressentie n'est pas une mesure** : le speaker cite une enquête auprès d'environ 6 000 dirigeants dont 89 % ne voient pas d'effet sur la productivité, et une stabilité de livraison en baisse : l'IA amplifie l'existant.\n- **Lecture critique** : dirigeant d'un fournisseur, chiffres maison et ton volontairement provocateur.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "7_6qo7-_U0A",
+        "title": "L'usine logicielle IA : comment Clever Cloud propulse ses développeurs",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
     {
       "id": "highway-to-dmx-du-web-a-l-embarque-grace-a-l-ia",
       "day": "2026-11-19",
@@ -47,10 +72,17 @@
         "Diallo Thierno — AXA France"
       ],
       "feedbackFrom": [],
-      "summary": "- Démo en direct du framework **API Green Score** appliqué à une API réelle.\n- Mesure des payloads, de la latence et du cache, puis calcul du score.\n- Application de règles pour alléger les échanges de données.\n- Automatisation de contrôles de non-régression.\n\nRésumé établi à partir du descriptif de Capgemini, aucun retour de participant lu.",
+      "summary": "- David De Carvalho a présenté **seul**, Thierno Diallo étant absent pour raison personnelle.\n- **API Green Score** : projet open source du collectif API Thinking, porté par Thierno Diallo, qui note une API de A à E sur 7 domaines (cycle de vie, échanges de données, sources, architecture, outillage, infrastructure, communication).\n- **D'Excel à l'outil** : le premier support, une auto-évaluation sur 6 000 points, est déclaratif et long à remplir.\n- **Nouvel analyseur open source** : analyse statique d'OpenAPI et appels dynamiques, code analysé avec Creedengo via un SonarQube éphémère, rapports JSON et tableau de bord avec estimations d'énergie et de CO2.\n- **En CI** : GitHub Actions avec seuil bloquant et badge.\n- **Démo** : sur 20 endpoints, pagination à 5 points sur 15 (4 endpoints éligibles sur 11) et compression à 0 ; selon l'outil, Gzip réduirait les payloads de 60 à 80 %.\n- **Lecture critique** : le score de démo est volontairement faible (9 sur 100, seuil fixé à 5) et plusieurs mix énergétiques par nœud ne sont pas encore gérés.",
       "summarySources": [
-        "program"
-      ]
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "S4Xme_tjkNs",
+        "title": "Green Architecture : moins de gras, plus d’impact, plus d'efficacité !",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
     },
     {
       "id": "developper-sans-attendre-le-backend-msw-et-orval",
@@ -62,21 +94,268 @@
         "Yohann Ciurlik — Capgemini"
       ],
       "feedbackFrom": [],
-      "summary": "- **MSW** (Mock Service Worker) intercepte les appels réseau pour simuler le backend.\n- Orval génère des clients typés à partir de spécifications OpenAPI.\n- Démo sur Angular 21 avec SSR : les équipes front avancent avant que le backend soit prêt.\n\nRésumé établi à partir du descriptif de Capgemini, aucun retour de participant lu.",
+      "summary": "- **Contrat d'abord** : OpenAPI défini dès le sprint 0 ou 1, dans la suite d'un talk donné deux ans plus tôt.\n- **Orval** génère clients typés, modèles et handlers MSW ; un changement cassant fait échouer le build.\n- **MSW** intercepte les appels dans le navigateur (service worker) et dans Node (SSR), avec des mocks partagés avec Vitest.\n- **Démo Angular 21** (SSR, CSR, prerender) avec trois modes, mock, hybride et réel, et des scénarios pilotés par en-tête (réseau lent à 2,5 s, erreurs).\n- **Garde-fous** : le build de release exclut les mocks et la CI le vérifie, les speakers ayant déjà livré des mocks. Les agents IA s'appuient aussi sur la spec.\n- **Limites dites** : un mock n'est pas un backend, le contract testing reste côté serveur, l'authentification n'est pas couverte et l'usage de données réelles demande l'accord du DPO.",
       "summarySources": [
-        "program"
-      ]
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "PrFWVe5DaDg",
+        "title": "Développer sans attendre le backend : MSW et Orval dans une stack headless moderne",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "atelier-llm-generations-avancees-multimodalite-contexte-etendu",
+      "day": "2026-11-19",
+      "type": "workshop",
+      "title": "Atelier LLM : générations avancées, multimodalité et contexte étendu",
+      "speakers": [
+        "Laurent Picard — Google"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Trois labs** sur Colab et Gemini : transcrire une vidéo (quoi, quand, qui a dit quoi), extraire un graphe de connaissances de documents, générer des images à partir d'une image d'archive.\n- **Méthode** : prototyper avec un petit modèle sur un cas court, demander au LLM le vocabulaire du domaine, écrire des prompts précis et concis, faire marquer les inconnues.\n- **Découper le problème** en deux tables liées (transcription avec identifiants de voix, locuteurs) et imposer une sortie structurée.\n- **Contexte étendu** : une keynote de 1h40 avec une quarantaine de locuteurs représente environ 540 000 tokens, pour une limite de 1 million.\n- **Coût du format** : des tables en TSV consomment nettement moins que du JSON (35 % de tokens en moins face au JSON compact dans l'exemple), donc moins de latence et de dépense.\n- **Graphes** : romans et contrat de près de 100 pages analysés en quelques secondes à moins d'une minute ; il faut préciser les types d'entités et de relations, et demander de n'utiliser que les données fournies.\n- **Images** : une fiche de personnage de référence garde la cohérence d'une scène à l'autre ; 10 images coûtent environ 39 centimes selon le speaker.\n- **Lecture critique** : atelier d'un developer advocate sur les produits de son employeur, résultats montrés sur ses propres exemples.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "YRO_FChKgrM",
+        "title": "Atelier LLM - Générations avancées - Multimodalité & contexte étendu",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "type-driven-magic-dans-les-coulisses-d-axum",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Type-Driven Magic : dans les coulisses d'Axum",
+      "speakers": [
+        "Igor Laborie — Darwin"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Axum** est une bibliothèque bâtie sur http, Hyper, matchit, Tower et Tokio.\n- **Un mini Axum codé en direct** montre comment les handlers sont résolus à la compilation : trait Handler, blanket impls, macros déclaratives pour N arguments.\n- **Extracteurs** : ceux qui lisent les en-têtes par référence (FromRequestParts) sont distincts de celui qui consomme le corps (FromRequest), placé en dernier.\n- **Le reste du modèle** : IntoResponse, injection d'état et types marqueurs pour lever un conflit de cohérence.\n- **La complexité reste dans la bibliothèque**, là où Spring s'appuie sur la réflexion à l'exécution.\n- **Lecture critique** : pour le speaker, Rust est le meilleur langage backend ; c'est un avis, pas une comparaison mesurée.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "FHtAnRRyhfk",
+        "title": "Type-Driven Magic 🪄— dans les coulisses d'Axum 🦀",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "shai-hulud-un-ver-geant-dans-mon-node-modules",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Shai-Hulud : un ver géant dans mon node_modules",
+      "speakers": [
+        "Arthur Murillo — Onepoint"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le ver** : après le phishing d'un mainteneur, une version piégée vole des secrets et se republie dans d'autres paquets npm.\n- **L'exécution** passe par les scripts postinstall, puis preinstall dans la seconde vague, avec les droits de l'utilisateur.\n- **Le hoisting** crée des dépendances fantômes, importées sans être déclarées.\n- **Parades avec pnpm** : store global et virtuel, **scripts d'installation bloqués par défaut** avec liste d'autorisation, âge minimal des versions, patch de dépendances.\n- **Retour de migration** : deux applications en production (1 500 dépendances, 750 tests Jest) migrées en un jour et demi ; la démo montre qu'un import fantôme casse.\n- **Si l'on reste sur npm** : npm audit, npm ci, Renovate ; selon le speaker, npm a ajouté un âge minimal (11.x) et le blocage des scripts (12).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "LmdzYT6QytU",
+        "title": "Shai-Hulud : Un ver géant dans mon node_modules 🪱 !",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mais-on-n-a-pas-deja-fait-ca",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Mais on n'a pas déjà fait çà ?",
+      "speakers": [
+        "Cyril Van Staen — BPCE SI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Contexte** : le design system Néo 3 sert 24 marques et plus de 400 applications, pour environ 1 000 développeurs et plus de 60 designers (36 millions de clients).\n- **Définition** : composants, règles graphiques et documentation, la documentation pesant le plus ; ce n'est ni un catalogue de toutes les interfaces ni du low-code.\n- **Bénéfices visés** : cohérence, thèmes de marque et mode sombre par design tokens, accessibilité (RGAA), souveraineté face aux bibliothèques tierces.\n- **Conditions** : un sponsor, un PM ou PO et des designers ; organisation centralisée qui tend vers l'hybride ; selon le speaker, 80 % des nouveaux projets n'ont besoin de rien de plus.\n- **Livrables** : Figma, Angular, web components (avec wrappers React), iOS et Android, avec une release mensuelle, des comités et de la formation.\n- **Migrations outillées** : schematics et skills IA ; question ouverte posée par le speaker, faut-il désormais documenter pour des IA autant que pour des personnes ?\n- **Lecture critique** : les gains cités (1 investi pour 3 gagnés, 30 % de gain de développement au Crédit Agricole) viennent d'autres présentations et ne sont pas vérifiés.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Qg9HTVidxxk",
+        "title": "\"Mais on n'a pas déjà fait çà ?\" 🤔",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "le-terminal-contre-attaque-tui-2",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Le Terminal Contre-Attaque : TUI 2 le retour !",
+      "speakers": [
+        "Thierry Chantier — Dataiku"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Les TUI** sont des applications interactives plein terminal ; le talk remonte des cartes Jacquard au VT100.\n- **Leur retour** accompagne les assistants de code.\n- **Frameworks présentés** : Textual (Python), Bubble Tea (Go), Ratatui (Rust), TamboUI (Java, de Cédric Champeau) avec JBang et Java 25.\n- **Démos** : slides sous forme de jeu Godot et pilotage d'un robot Reachy Mini (tête, antennes) via son API REST ; certaines démos ont échoué.\n- **Pièges** : encodage du terminal, ASCII et limites du responsive.\n- Conclusion du speaker : prendre soin des humains autour de soi.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "gI-VCKkKe0s",
+        "title": "Le Terminal Contre-Attaque : TUI 2 le retour !",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "l-ux-ne-se-dessine-pas-elle-se-code",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "L'UX ne se dessine pas : elle se code",
+      "speakers": [
+        "Ludivine Dobigny"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La speaker, UX designer qui ne code pas, défend une **responsabilité collective** de l'expérience utilisateur.\n- **Performance, fiabilité, feedback et accessibilité** se jouent dans le code.\n- **Le designer** porte la voix des utilisateurs et sert de médiateur ; une maquette est une fiction utile, une intention et non un inventaire exhaustif.\n- **Asymétrie de coût** entre une retouche dans Figma et dans le code.\n- **Cas à traiter** : états vides, latence, textes longs, double clic, toasts sans délai suffisant, messages d'erreur disant quoi, pourquoi et comment corriger.\n- La complexité ne disparaît pas, elle se déplace ; pour finir, l'UX se dessine **et** se code.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "me4jxUPyugU",
+        "title": "L’UX ne se dessine pas : elle se code.",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ctf-code-criminel-duckdb",
+      "day": "2026-11-19",
+      "type": "workshop",
+      "title": "CTF Code Criminel : résolvez l'enquête grâce à DuckDB",
+      "speakers": [
+        "Jeremy Nadal — Ippon Technologies",
+        "Pablo Farey — Betclic"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **DuckDB** : moteur SQL analytique (OLAP) in-process, sous licence MIT, lisant de nombreux formats, extensible, disponible en WASM et chez MotherDuck.\n- **Un seul nœud suffit souvent** : les speakers rappellent que 50 % des requêtes Redshift et Snowflake lisent moins de 100 Mo.\n- **Retours cités** d'Orange et d'Octo (800 000 euros économisés par an).\n- **Une enquête à résoudre** : lecture de JSON, rapprochement par similarité Jaro-Winkler, Postgres, appels HTTP et requêtes de graphe, avec des flags déposés sur S3.\n- Le dépôt de l'atelier est sur GitHub.\n- **Lecture critique** : les speakers n'ont pas eux-mêmes mis DuckDB en production.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "v0lDFycQwWE",
+        "title": "CTF - Code Criminel : Résolvez l'enquête grâce à DuckDB",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "rust-pour-les-applications-metier-haut-niveau",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Rust pour le développement d'applications métier haut-niveau",
+      "speakers": [
+        "Stéphane Trebel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Modéliser le métier par les types** : newtypes et principe « parse, don't validate ».\n- **Pattern matching exhaustif** et retours du compilateur et de Clippy, utiles aussi aux LLM.\n- **Option et Result** remplacent null et exceptions ; prudence avec unwrap, avec l'exemple de la panne Cloudflare de novembre 2025.\n- **Architecture** : traits, blanket impls et architecture hexagonale.\n- **Tests** au plus près du code et doctests, Wiremock, requêtes SQLx vérifiées à la compilation.\n- **Écosystème** : Axum, Actix Web, Dioxus, Loco ; lecture conseillée, Zero To Production in Rust.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "GYY665fKxYY",
+        "title": "Rust pour le développement d'applications métier haut-niveau ! 🦀",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "de-tickets-a-self-service-dev-et-ops-dans-le-cloud",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "De tickets à self-service : comment rapprocher DEV et OPS dans le Cloud",
+      "speakers": [
+        "Floriane Geoffroy — Air France KLM",
+        "Louis Ayroles — Air France KLM"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Échelle** : 250 équipes produit, environ 1 200 applications et 307 clusters AKS.\n- **Trois époques qui coexistent**. Les tickets (formulaire ITSM, Ansible, Terraform) : environ une semaine et des erreurs manuelles.\n- **Le tremplin** : les équipes dev ont leurs dépôts, avec GitHub Actions et Terraform Enterprise réutilisables, puis des étapes automatisées (TLS, HAProxy, Sysdig, Dynatrace, smoke tests) ; environ 20 minutes de provisioning.\n- **Le self-service** : modules Terraform versionnés maintenus par les ops, pipelines centraux, politiques de contrôle, plan et apply pour les services Azure et GCP.\n- **Suite** : passer la configuration post-déploiement en GitOps avec Flux.\n- **Clés** : former, clarifier les rôles et laisser du temps ; le public classe en priorité sécurité et fiabilité, délais courts et standard commun.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "XtEG5oP_QtQ",
+        "title": "De tickets à self-service : comment rapprocher DEV et OPS dans le Cloud",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "fatigues-de-la-poo-passez-a-la-dop",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Fatigués de la POO ? Passez à la DOP !",
+      "speakers": [
+        "Jérôme Tama — Onepoint"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Un kata de refactoring** autour d'un jeu de tarot, en Java.\n- **Outils** : pattern matching, chaînes formatées, switch avec motifs de type et gardes, records et déconstruction, interfaces scellées.\n- **Exprimer l'intention** dans le code, d'autant plus quand un LLM en génère une partie.\n- Environ **60 % de code en moins** sur ce petit exemple, que le speaker dit non généralisable.\n- Une remarque du public rapproche ces constructions de Kotlin.\n- **Reste ouvert** : le cas de la carte « excuse » n'est pas résolu.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "sxaPHjpX8Mw",
+        "title": "Fatigués de la POO ? Passez à la DOP !",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "passkeys-adieu-les-mots-de-passe",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Passkeys : adieu les mots de passe, bonjour la sécurité sans friction",
+      "speakers": [
+        "Sébastien Buchoux — Onepoint"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Limite du TOTP** : le second facteur reste hameçonnable et repose sur un secret partagé.\n- **FIDO2** réunit CTAP et WebAuthn ; une passkey est une paire de clés découvrable, avec cérémonies d'enregistrement et d'authentification.\n- **Résistance au phishing** par la liaison au domaine (RP ID) ; vérification de l'utilisateur de préférence demandée, sans attestation pour le grand public.\n- **Démo TypeScript** avec SimpleWebAuthn, API natives du navigateur, autocomplétion et compte sans mot de passe.\n- **Usage réel** : QR code et Bluetooth entre appareils, fichier .well-known/webauthn pour les domaines liés.\n- **Point faible** : la récupération par lien e-mail ouvre une autre porte à protéger.\n- **Migration progressive** : ajouter les passkeys, créer les nouveaux comptes sans mot de passe, puis retirer les anciens.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "t3Hu8-yKxXM",
+        "title": "Passkeys : Adieu les mots de passe, bonjour la sécurité sans friction !",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-plateforme-ia-a-la-demande-100-open-source",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "Une plateforme IA à la demande, 100 % open source : du GPU local au cloud souverain",
+      "speakers": [
+        "Julien Del Rio"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le speaker remplace un autre intervenant avec un talk donné au Capitole du Libre le samedi précédent.\n- **Coût annoncé** : environ 50 000 à 70 000 euros à l'achat, ou une location à partir d'environ 500 euros par mois.\n- **Open weight n'est pas open source** : licences et données d'entraînement à regarder ; familles de modèles, VRAM et quantification conditionnent le choix.\n- **Pile** : moteurs vLLM ou SGLang, passerelle LLM (LiteLLM, Bifrost) avec suivi des tokens et routage interne, France, États-Unis avec débordement.\n- **Adoption** : LibreChat préféré à Open WebUI ; comptes-rendus de réunion, RAG et petits modèles de décision comme usages.\n- **Charge** : les agents de développement lancent des sous-agents et saturent la concurrence ; le harnais compte.\n- Selon lui, un Qwen de 27 milliards de paramètres couvre environ 90 % des usages génériques.\n- **Lecture critique** : moins simple qu'il n'y paraît et en dessous des modèles de pointe.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "6li9EixDRbY",
+        "title": "Une plateforme IA à la demande, 100 % open source : du GPU local au cloud souverain",
+        "publishedAt": "2026-12-03",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
-    "L'usine logicielle IA : comment Clever Cloud propulse ses développeurs (keynote, Quentin Adam)",
     "AI4FUN : brûlons du token avec le sourire (keynote, Anne-Flore Bernard, David Rousset, Eric Mittelette, Mitsuru Furuta)",
     "Les design patterns agentiques dont vous êtes le héros (Guillaume Laforge)",
     "De l'agent perso à l'agentic factory (Fabien Marty)",
     "Industrialiser l'IA en équipe : des skills qui encodent vos conventions (Guillaume Leroy, Mazlum Tosun)",
     "Votre architecture cloud est en réalité un organigramme (Horacio Gonzalez)",
-    "Shai-Hulud : un ver géant dans mon node_modules (Arthur Murillo)",
-    "Les 47 autres sessions du programme"
+    "Les 33 autres sessions du programme"
   ],
   "sources": [
     {
@@ -90,6 +369,66 @@
     {
       "label": "Sessionize : appel à propositions DevFest Toulouse 2026",
       "url": "https://sessionize.com/devfest-toulouse-2026"
+    },
+    {
+      "label": "Vidéo GDG France : L'usine logicielle IA (Quentin Adam)",
+      "url": "https://www.youtube.com/watch?v=7_6qo7-_U0A"
+    },
+    {
+      "label": "Vidéo GDG France : Atelier LLM (Laurent Picard)",
+      "url": "https://www.youtube.com/watch?v=YRO_FChKgrM"
+    },
+    {
+      "label": "Vidéo GDG France : Type-Driven Magic, Axum (Igor Laborie)",
+      "url": "https://www.youtube.com/watch?v=FHtAnRRyhfk"
+    },
+    {
+      "label": "Vidéo GDG France : Shai-Hulud (Arthur Murillo)",
+      "url": "https://www.youtube.com/watch?v=LmdzYT6QytU"
+    },
+    {
+      "label": "Vidéo GDG France : Mais on n'a pas déjà fait çà (Cyril Van Staen)",
+      "url": "https://www.youtube.com/watch?v=Qg9HTVidxxk"
+    },
+    {
+      "label": "Vidéo GDG France : Green Architecture (David De Carvalho)",
+      "url": "https://www.youtube.com/watch?v=S4Xme_tjkNs"
+    },
+    {
+      "label": "Vidéo GDG France : TUI 2 le retour (Thierry Chantier)",
+      "url": "https://www.youtube.com/watch?v=gI-VCKkKe0s"
+    },
+    {
+      "label": "Vidéo GDG France : L'UX ne se dessine pas (Ludivine Dobigny)",
+      "url": "https://www.youtube.com/watch?v=me4jxUPyugU"
+    },
+    {
+      "label": "Vidéo GDG France : CTF DuckDB (Jeremy Nadal, Pablo Farey)",
+      "url": "https://www.youtube.com/watch?v=v0lDFycQwWE"
+    },
+    {
+      "label": "Vidéo GDG France : Rust pour les applications métier (Stéphane Trebel)",
+      "url": "https://www.youtube.com/watch?v=GYY665fKxYY"
+    },
+    {
+      "label": "Vidéo GDG France : MSW et Orval (Giovanni Scamandro, Yohann Ciurlik)",
+      "url": "https://www.youtube.com/watch?v=PrFWVe5DaDg"
+    },
+    {
+      "label": "Vidéo GDG France : De tickets à self-service (Floriane Geoffroy, Louis Ayroles)",
+      "url": "https://www.youtube.com/watch?v=XtEG5oP_QtQ"
+    },
+    {
+      "label": "Vidéo GDG France : De la POO à la DOP (Jérôme Tama)",
+      "url": "https://www.youtube.com/watch?v=sxaPHjpX8Mw"
+    },
+    {
+      "label": "Vidéo GDG France : Passkeys (Sébastien Buchoux)",
+      "url": "https://www.youtube.com/watch?v=t3Hu8-yKxXM"
+    },
+    {
+      "label": "Vidéo GDG France : Plateforme IA open source (Julien Del Rio)",
+      "url": "https://www.youtube.com/watch?v=6li9EixDRbY"
     }
   ]
 }
