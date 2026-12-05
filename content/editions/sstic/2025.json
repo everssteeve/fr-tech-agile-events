@@ -6,7 +6,603 @@
   "end": "2025-06-06",
   "city": "Rennes",
   "url": "https://www.sstic.org/2025/",
+  "programUrl": "https://www.sstic.org/2025/programme/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "corpus": "Programme officiel et sous-titres français publiés par le SSTIC (lus par extraits : début, passages centraux, conclusion et questions). Deux sessions reposent sur le seul programme ; aucun retour participant sur l'édition 2025 n'a été trouvé.",
+  "limits": "Synthèse du contenu annoncé et dit sur scène, sans réception par le public ; les slides et les actes n'ont pas été dépouillés. Les sous-titres comportent des erreurs de transcription (noms, chiffres, termes techniques).",
+  "tldr": "Au SSTIC 2025, le risque se loge dans **les couches qu'on croit acquises** : identités et secrets du cloud, microcontrôleurs, radio, voire une simple collecte de températures.",
+  "keyTakeaways": [
+    "Traiter le secret Argo CD comme un accès administrateur de cluster et empêcher les autres clusters de le lire.",
+    "Sur Kubernetes avec autoscaling, vérifier par politique la cohérence entre nom de nœud et provider ID.",
+    "Sur Azure, exiger le MFA par utilisateur et partout, plutôt que cibler des applications.",
+    "Sur SCCM : forcer HTTPS, interdire l'accès anonyme et l'approbation automatique, activer EPA.",
+    "En OT, privilégier l'écoute passive et considérer fragile tout équipement dont on ignore la tolérance aux tests.",
+    "Commencer à se former à la cryptographie post-quantique et à l'hybridation sans attendre l'ordinateur quantique.",
+    "Mesurer la couverture de ses campagnes de fuzzing pour ajuster le corpus.",
+    "Soutenir les mainteneurs open source dont on dépend, y compris pour trier les rapports de vulnérabilité."
+  ],
+  "sessions": [
+    {
+      "id": "sovereign-tech-agency-infrastructure",
+      "day": "2025-06-04",
+      "type": "keynote",
+      "title": "Sovereign Tech Agency: Investing in the Infrastructure of the 21st Century",
+      "speakers": [
+        "Tara Tarakiyee — Sovereign Tech Agency"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les briques open source sont une **infrastructure aussi critique que les routes**, souvent invisible jusqu'à la casse (Heartbleed, Log4Shell).\n- Chiffres cités sur scène : 70 à 90 % d'un logiciel contient de l'open source ; parmi les projets les plus actifs étudiés, 64 % dépendent d'un ou deux mainteneurs.\n- L'agence allemande dit avoir financé plus de 23 M€ via son fonds et propose un programme de résilience : bug bounty, primes à la correction, aide au triage (avec YesWeHack).\n- Les **rapports générés par IA** coûtent cher aux mainteneurs : assez plausibles pour exiger une vérification complète.\n- Débat : la souveraineté est définie comme la capacité de faire ses propres choix, pas comme une préférence stricte pour des projets européens.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/ouverture_2025.mp4",
+        "title": "Sovereign Tech Agency: Investing in the Infrastructure of the 21st Century",
+        "transcript": true
+      }
+    },
+    {
+      "id": "kubernetes-autoscalers-compromise",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Kube, Scale Me One More Time ! Exploiting Autoscalers for Kubernetes Cluster Compromise",
+      "speakers": [
+        "Alexandre Hervé — Theodo Cloud",
+        "Paul Viossat — Theodo Cloud"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La recherche sur le passage « nœud vers cluster » visait surtout des clusters statiques ; ici, **l'autoscaling ouvre de nouveaux chemins**.\n- Les identifiants du kubelet restent valides après la suppression d'un nœud : l'attaquant le recrée pour attirer un pod privilégié et en tirer le jeton de son compte de service.\n- Conditions : accès à l'API server pendant toute l'attaque et un autoscaling actif.\n- Parades proposées : invalidation des identifiants (côté fournisseur cloud) et politiques vérifiant la cohérence entre nom du nœud et provider ID.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/kube_scale_me_one_more_time__exploiting_autoscalers_for_kubernetes_cluster_compromise.mp4",
+        "title": "Kube, Scale Me One More Time ! Exploiting Autoscalers for Kubernetes Cluster Compromise",
+        "transcript": true
+      }
+    },
+    {
+      "id": "argo-cd-secrets",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Argo CD Secrets",
+      "speakers": [
+        "Nicolas Iooss"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Argo CD tourne par défaut avec des droits d'administrateur de cluster : ses secrets Kubernetes sont très sensibles.\n- Scénario : depuis un cluster compromis, l'attaquant lit le secret Argo CD synchronisé via un coffre partagé (External Secrets Operator).\n- La **`server.secretkey` permet de forger un jeton de session administrateur**, puis de déployer une application privilégiée.\n- Parades : restreindre l'accès au secret, désactiver le compte admin local avec le SSO, réduire les privilèges ; en cas de fuite, considérer le cluster compromis.\n- Il s'agit d'un défaut de déploiement, pas d'une vulnérabilité du projet (donc pas de CVE).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/argo_cd_secrets.mp4",
+        "title": "Argo CD Secrets",
+        "transcript": true
+      }
+    },
+    {
+      "id": "bluetooth-mesh-directed-forwarding",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Tous les chemins mènent à DROP : une évaluation de la sécurité d'un mécanisme de routage du Bluetooth Mesh",
+      "speakers": [
+        "Elies Tali — LAAS-CNRS",
+        "Guillaume Auriol",
+        "Romain Cayre",
+        "Vincent Nicomette"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Bluetooth Mesh 1.1 (2023) ajoute le **Directed Forwarding**, un routage à la demande plus efficace que l'inondation.\n- Un attaquant membre du réseau peut **empoisonner les chemins** et provoquer des dénis de service, avec un succès qui dépend de la topologie.\n- Des pistes de détection existent (messages portant des plages d'adresses aberrantes).\n- Débat en questions : le Bluetooth SIG, contacté tardivement, n'avait pas répondu ; l'orateur juge étrange de peu se soucier d'un attaquant déjà dans le réseau.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/tous_les_chemins_mnent__drop__une_valuation_de_la_scurit_dun_mcanisme_de_routage_du_bluetooth_mesh.mp4",
+        "title": "Tous les chemins mènent à DROP : une évaluation de la sécurité d'un mécanisme de routage du Bluetooth Mesh",
+        "transcript": true
+      }
+    },
+    {
+      "id": "wireless-attack-primitives",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "We Have A Deal: we provide the lego bricks, you build cool wireless attacks",
+      "speakers": [
+        "Damien Cauquil",
+        "Romain Cayre"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Constat : les outils d'attaque radio sont fragmentés, chacun lié à un protocole, ce qui freine la réutilisation.\n- Proposition : décrire les attaques comme des combinaisons de **onze primitives**, avec l'outillage correspondant.\n- Cas annoncés : analyse de Meshtastic et chaînes d'attaque sur RF4CE et Logitech Unifying.\n- Résumé fondé sur le seul descriptif officiel (pas de sous-titres consultés).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/we_have_a_deal_we_provide_the_lego_bricks_you_build_cool_wireless_attacks.mp4",
+        "title": "We Have A Deal: we provide the lego bricks, you build cool wireless attacks",
+        "transcript": false
+      }
+    },
+    {
+      "id": "stm32wb55-radio-firmware-key",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Récupération de la clé des firmwares radio du STM32WB55",
+      "speakers": [
+        "Thomas Cougnard — Withings"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : une coupure pendant la mise à jour du firmware radio de ST peut rendre un produit inutilisable.\n- Une **condition de course** entre les deux cœurs (en ralentissant fortement le cœur radio) laisse des pages du firmware chiffré déchiffrées en mémoire, puis permet de remonter aux clés.\n- L'orateur juge l'architecture bancale : pas de vraie séparation entre les deux cœurs, ressources partagées.\n- ST a publié une nouvelle version (FUS 2.0) juste avant la conférence : d'après sa première analyse, elle reste contournable.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/recupration_de_la_cle_des_firmwares_radio_du_stm32wb55.mp4",
+        "title": "Récupération de la clé des firmwares radio du STM32WB55",
+        "transcript": true
+      }
+    },
+    {
+      "id": "afl-cov-fast",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "afl-cov-fast: code-coverage for AFL++ fuzzing campaigns",
+      "speakers": [
+        "Jean-Romain Garnier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Sans mesure de couverture, impossible de savoir ce qu'une campagne de fuzzing n'explore jamais.\n- L'outil est un script Python qui assemble des outils standards (GCC, LLVM, QEMU, Frida), parallélise et **produit le rapport en presque une commande**, y compris sans code source.\n- Démonstration sur l'analyse de certificats : une fonction clé à 28 % de couverture, nettement améliorée avec un corpus plus riche.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/afl-cov-fast.mp4",
+        "title": "afl-cov-fast: code-coverage for AFL++ fuzzing campaigns",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pyrrha-firmware-cartography",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Pyrrha & Friends: Diving into Firmware Cartography",
+      "speakers": [
+        "Eloïse Brocas — Quarkslab",
+        "Robin David — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un firmware Linux compte des centaines ou milliers de fichiers : le plus dur est de comprendre **qui interagit avec quoi**.\n- Pyrrha combine des « mappers » d'analyse et une visualisation en graphe reprise de SourceTrail, forké car plus maintenu.\n- Objectif : gagner du temps en reconnaissance avant de passer à la rétro-ingénierie.\n- Limites dites sur scène : heuristiques pensées pour des firmwares Linux en C/C++, pas d'annotation dans l'outil.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/pyrrha_diving_into_firmware_cartography.mp4",
+        "title": "Pyrrha & Friends: Diving into Firmware Cartography",
+        "transcript": true
+      }
+    },
+    {
+      "id": "car-infotainment-remote-takeover",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "300 secondes chrono : prise de contrôle d'un infodivertissement automobile à distance",
+      "speakers": [
+        "Guillaume Bouffard — ANSSI",
+        "Philippe Trébuchet — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cible représentative du début des années 2020, sous un vieil Android 4.4, étudiée en boîte noire.\n- Une faille connue de la bibliothèque Bluetooth, avec une exploitation entièrement différente, mène à une **exécution de code root à distance sans interaction**.\n- Correctif publié par le développeur de la bibliothèque, qui peut être embarquée sur d'autres modèles et marques.\n- Réserve : le constructeur affirme que les commandes CAN critiques sont filtrées, les auteurs n'ont pas pu le vérifier.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/300_secondes_chrono__prise_de_contrle_dun_infodivertissement_automobile__distance.mp4",
+        "title": "300 secondes chrono : prise de contrôle d'un infodivertissement automobile à distance",
+        "transcript": true
+      }
+    },
+    {
+      "id": "identification-images-micrologiciels",
+      "day": "2025-06-04",
+      "type": "talk",
+      "title": "Identification d'images de micrologiciels",
+      "speakers": [
+        "Ambre Iooss — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Face à un dump de flash sans métadonnées, `file` répond simplement « data ».\n- La structure des premières adresses d'un firmware Cortex-M permet d'écrire des **signatures libmagic**, contribuées en amont.\n- Une fois la puce identifiée, charger son fichier SVD dans Ghidra nomme les périphériques et rend le code décompilé lisible.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/identification_images_de_micrologiciels.mp4",
+        "title": "Identification d'images de micrologiciels",
+        "transcript": true
+      }
+    },
+    {
+      "id": "eurydice-guichet-de-diodes",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Eurydice : guichet de diodes opensource par l'ANSSI",
+      "speakers": [
+        "Grégoire Molveau — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Besoin : transférer des fichiers vers un réseau sensible **sans aucune remontée d'information**, ce que clé USB et pare-feu ne garantissent pas.\n- Eurydice ajoute autour d'une diode réseau une API REST, une interface web, des métriques et un déploiement Docker.\n- L'outil est présenté comme critique pour la sous-direction opération ; chiffrement côté navigateur et client Python annoncés.\n- Limite assumée : le développement se fait en interne, GitHub ne reçoit que des versions.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/eurydice_guichet_de_diodes_opensource_anssi.mp4",
+        "title": "Eurydice : guichet de diodes opensource par l'ANSSI",
+        "transcript": true
+      }
+    },
+    {
+      "id": "wirego-plugins-wireshark",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Wirego : un framework de développement de plugins Wireshark",
+      "speakers": [
+        "Benoît Girard — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Écrire un dissecteur Wireshark en C est trop coûteux quand on fait de la rétro-ingénierie de protocole.\n- Avec Wirego, il suffit d'implémenter **sept méthodes** en Go, Python ou Rust.\n- Démonstration : un plugin fonctionnel en quelques minutes à partir d'un exemple.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/wirego_un_framework_de_developpement_de_plugins_wireshark.mp4",
+        "title": "Wirego : un framework de développement de plugins Wireshark",
+        "transcript": true
+      }
+    },
+    {
+      "id": "apkpatcher-android",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "apkpatcher: fast analysis and modification to Android applications without root access or emulation",
+      "speakers": [
+        "Benoît Forgette"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Patcher l'APK évite le root (de plus en plus détecté) et l'émulation (sans accès aux composants externes).\n- L'outil modifie durablement l'application ; des plugins génériques peuvent par exemple **retirer les traqueurs**.\n- Un benchmark le compare à d'autres solutions de patching, dont Objection, sur le taux de réussite et la vitesse.\n- Question du public : la stabilité à l'exécution des applications instrumentées n'a pas été mesurée.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/apkpatcherv2.mp4",
+        "title": "apkpatcher: fast analysis and modification to Android applications without root access or emulation",
+        "transcript": true
+      }
+    },
+    {
+      "id": "hrtng-analyse-malware",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Analysez des logiciels malveillants plus rapidement avec hrtng",
+      "speakers": [
+        "Georgy Kucherin — Kaspersky"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plugin IDA Pro développé depuis 2016, publié sous GPLv3 en 2024 et primé au concours Hex-Rays.\n- Démonstration sur un échantillon proche de PlugX : déchiffrement de la charge, objets virtuels, résolution des API hachées.\n- But : **extraire vite des indicateurs de compromission**, comme l'adresse du serveur de commande.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/analysez_des_logiciels_malveillants_plus_rapidement_avec_hrtng.mp4",
+        "title": "Analysez des logiciels malveillants plus rapidement avec hrtng",
+        "transcript": true
+      }
+    },
+    {
+      "id": "windows-kernel-shadow-stack",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Analyzing the Windows kernel shadow stack mitigation",
+      "speakers": [
+        "Alexandre Aulnette — Synacktiv",
+        "Rémi Jullian — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La shadow stack noyau protège les adresses de retour et s'appuie sur la virtualisation (EPT, noyau sécurisé).\n- Verdict : **efficace contre le ROP**, y compris face à un attaquant capable de lire et d'écrire.\n- Elle ne couvre pas les détournements par sauts (JOP), et n'était pas activée par défaut au moment de l'étude.\n- Question restée ouverte : pourquoi le noyau corrige la pile au lieu de s'arrêter dans certains cas.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/windows_kernel_shadow_stack_mitigation.mp4",
+        "title": "Analyzing the Windows kernel shadow stack mitigation",
+        "transcript": true
+      }
+    },
+    {
+      "id": "protocoles-reseau-windows-scapy",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Protocoles réseau Windows : enjeux d'implémentation et perspectives offensives",
+      "speakers": [
+        "Gabriel Potter"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les implémentations existantes des protocoles Windows ne sont pas pensées pour la recherche de vulnérabilités.\n- Trois ans de travail pour apporter à **Scapy** des briques réutilisables : authentification (SSP), SMB, DCE/RPC, LDAP, Kerberos.\n- La documentation est présentée, avec humour, comme une fonctionnalité qui change tout.\n- Sur l'IA : son essai de génération de code sur QUIC mélangeait l'ordre des champs ; il a tout écrit à la main.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/l_outillage_reseau_windows_une_affaire_d_implementation.mp4",
+        "title": "Protocoles réseau Windows : enjeux d'implémentation et perspectives offensives",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mofos-machines-virtuelles",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Mofos, framework de manipulation de machines virtuelles",
+      "speakers": [
+        "Florian Guilbert — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cloisonnement inspiré de Qubes OS sur un Linux classique (libvirt, QEMU/KVM, Python), pensé pour le pentest.\n- Machine jetable prête en une vingtaine de secondes ; outil utilisé par une vingtaine de personnes chez Synacktiv.\n- Mise en garde : **l'accès à libvirt permet de devenir root** sur l'hôte.\n- Honnêteté de l'auteur : Qubes OS reste probablement un meilleur choix pour qui peut l'utiliser.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/mofos_framework_de_manipulation_de_machines_virtuelles.mp4",
+        "title": "Mofos, framework de manipulation de machines virtuelles",
+        "transcript": true
+      }
+    },
+    {
+      "id": "azure-conditional-access",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Les politiques d'accès conditionnel Azure : un monde aux mille merveilles",
+      "speakers": [
+        "Matthieu Barjole — Synacktiv",
+        "Paul Barbé — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les politiques ciblant des applications laissent de nombreux contournements via les clients Microsoft « first party » et leurs permissions peu documentées.\n- Inventaire annoncé : 1 887 identifiants de clients, près de 11 000 jetons, 306 clients avec des permissions sur Microsoft Graph.\n- Des applications d'apparence bénigne portent des permissions dangereuses sans relever des portails d'administration.\n- Recommandation : **raisonner par utilisateur et exiger le MFA partout**, plutôt que par application.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/les_politiques_dacces_conditionnel_azure_un_monde_aux_mille_merveilles.mp4",
+        "title": "Les politiques d'accès conditionnel Azure : un monde aux mille merveilles",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cryptographie-post-quantique-audit",
+      "day": "2025-06-05",
+      "type": "talk",
+      "title": "Retour d'expérience sur la montée en compétence d'un cabinet d'audit en cryptographie post-quantique",
+      "speakers": [
+        "Alexandre Brenner — Synacktiv",
+        "Antoine Gicquel — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La menace est actuelle : des communications **enregistrées aujourd'hui pourront être déchiffrées plus tard**.\n- Pour un auditeur, les réflexes restent ceux de la cryptographie classique : « même cuisine, nouveaux ingrédients ».\n- L'ANSSI recommande l'hybridation pour les produits dont la sécurité doit tenir au-delà de 2030.\n- Limite reconnue : pas encore de mission d'audit post-quantique réalisée au moment du talk.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/retour_dexprience_sur_la_monte_en_comptence_dun_cabinet_daudit_en_cryptographie_post-quantique.mp4",
+        "title": "Retour d'expérience sur la montée en compétence d'un cabinet d'audit en cryptographie post-quantique",
+        "transcript": true
+      }
+    },
+    {
+      "id": "solution-challenge-2025",
+      "day": "2025-06-05",
+      "type": "other",
+      "title": "Solution du challenge SSTIC 2025",
+      "speakers": [
+        "Concepteurs du challenge, dont Benoît Morgan",
+        "Participants au challenge"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Challenge du 25 avril au 25 mai : prologue, quatre étapes et épilogue autour de clients lourds, **volontairement plus accessible qu'en 2024**.\n- Une solution présentée détaille la rétro-ingénierie d'un binaire obfusqué n'utilisant que des instructions `mov`.\n- Ratés assumés par les concepteurs : première étape trop orientée stéganographie, une étape non bêta-testée avec une solution non prévue.\n- Calendrier très serré et petite équipe : l'organisation appelle des volontaires pour les prochains challenges.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/challenge_2025.mp4",
+        "title": "Solution du challenge SSTIC 2025",
+        "transcript": true
+      }
+    },
+    {
+      "id": "rumps-2025",
+      "day": "2025-06-05",
+      "type": "lightning",
+      "title": "Rumps",
+      "speakers": [],
+      "feedbackFrom": [],
+      "summary": "- Deux heures de présentations éclair, avec une vingtaine de vidéos en ligne.\n- Parmi les sujets : registre Docker sur site statique, MLA et cryptographie post-quantique, fuite d'APP_KEY Laravel menant à une RCE, contournements d'EDR.\n- Aussi : TACACS+, pwn de bootloader, identification de formats de fichiers, Suricata Language Server, évolutions de la supervision à l'ANSSI.\n- Résumé fondé sur la seule liste des titres.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "quic-identifiants-de-connexion",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "QUIC : de la RFC au monde sauvage",
+      "speakers": [
+        "Chloé Huet - Le Rumeur"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les identifiants de connexion permettent à QUIC de survivre à un changement d'adresse IP ou de port.\n- Observés sur le terrain, ils suivent des motifs qui permettent de **deviner l'implémentation côté serveur**.\n- Certains sont prédictibles, contrairement à la RFC, ce qui peut permettre de suivre une connexion.\n- Conseil : se méfier de la documentation antérieure à la normalisation de 2021.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/quic_from_rfc_into_the_wild.mp4",
+        "title": "QUIC : de la RFC au monde sauvage",
+        "transcript": true
+      }
+    },
+    {
+      "id": "soxy-rdp-virtual-channels",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "soxy: a suite of services over Citrix, VMware Horizon and native Windows RDP",
+      "speakers": [
+        "Arnaud Fontaine — Airbus",
+        "Jean-Romain Garnier — Airbus",
+        "Nicolas Devillers — Airbus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cas de pentest : un bureau distant où presse-papiers et partage de fichiers sont désactivés.\n- soxy fait passer ses propres services (transfert de fichiers, presse-papiers, proxy) par les **canaux virtuels RDP**.\n- Défense : journaux d'événements, listes de blocage chez Citrix et VMware, contrôle applicatif ; les auteurs jugent AppLocker probablement insuffisant face à une DLL et évoquent WDAC.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/soxy_a_suite_of_services_over_citrix_vmware_horizon_and_native_windows_rdp.mp4",
+        "title": "soxy: a suite of services over Citrix, VMware Horizon and native Windows RDP",
+        "transcript": true
+      }
+    },
+    {
+      "id": "bbs-proxychains-udp",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "bbs et proxychains-udp : deux outils proxy pour le pentest",
+      "speakers": [
+        "Hugo Clout — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les missions à pivots multiples rendent la gestion des proxys vite ingérable.\n- L'auteur ajoute l'**UDP à ProxyChains** (utile pour DNS ou Kerberos) et présente bbs, un routeur de proxys SOCKS et HTTP avec tables de routage et journalisation.\n- Limites : bbs ne gère pas encore UDP Associate, et les problèmes de MTU ne sont pas traités.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/bbs_et_proxychains-udp__deux_outils_proxy_pour_le_pentest.mp4",
+        "title": "bbs et proxychains-udp : deux outils proxy pour le pentest",
+        "transcript": true
+      }
+    },
+    {
+      "id": "sccmsecrets-politiques-sccm",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "SCCMSecrets.py: exploiting SCCM policies distribution for credentials harvesting",
+      "speakers": [
+        "Quentin Roland — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les politiques SCCM distribuent des secrets qu'un faux appareil enregistré, ou un relais NTLM, peut récupérer.\n- L'orateur dit **rencontrer régulièrement ces mauvaises configurations** en mission.\n- Parades : HTTPS forcé, pas d'accès anonyme aux distribution points, pas d'approbation automatique des appareils, EPA contre le relais, revue des secrets distribués.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/sccmsecretspy_exploiting_sccm_policies_distribution_for_credentials_harvesting.mp4",
+        "title": "SCCMSecrets.py: exploiting SCCM policies distribution for credentials harvesting",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pentest-systemes-industriels",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "Ça fait quoi si j'appuie là ? Retour d'expérience de tests d'intrusion sur systèmes industriels",
+      "speakers": [
+        "Claire Vacherot — Orange Cyberdefense"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Environ sept ans et cinquante missions : en OT, **on ne teste pas comme en bureautique**, car un effet de bord peut arrêter un procédé physique.\n- Privilégier l'écoute passive et les découvertes légères ; si l'on ne sait pas si un équipement supportera un test, le supposer trop fragile.\n- Constats fréquents : vulnérabilités basiques et mots de passe d'intégrateur reconnaissables et réutilisés.\n- Les bonnes pratiques IT ne sont pas toujours applicables : adapter les recommandations à l'environnement, soigner le cloisonnement réseau.\n- Note d'espoir : des clients de plus en plus matures, en partie sous l'effet de la réglementation.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/retex_tests_industriels.mp4",
+        "title": "Ça fait quoi si j'appuie là ? Retour d'expérience de tests d'intrusion sur systèmes industriels",
+        "transcript": true
+      }
+    },
+    {
+      "id": "reset-factory-aleatoire",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "Investigation aux frontières du système : cas d'un reset factory aléatoire",
+      "speakers": [
+        "Mikaël Smaha — ANSSI",
+        "Pierre-Michel Ricordel — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une passerelle sensible de l'ANSSI perdait sa configuration : le système voyait un appui sur le bouton de réinitialisation que personne ne faisait.\n- Pistes environnementales et matérielles écartées une à une, jusqu'à l'instrumentation du bus LPC de la carte mère.\n- Cause : une **condition de course** sur les accès au composant d'entrées-sorties, entre un script de supervision des températures (via l'ACPI) et le pilote du matériel.\n- Leçon : une collecte anodine peut, très rarement, perturber un GPIO ; l'enquête a représenté plusieurs mois de travail étalés sur des années.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/investigation_aux_frontieres_du_systeme_cas_d_un_reset_factory_aleatoire.mp4",
+        "title": "Investigation aux frontières du système : cas d'un reset factory aléatoire",
+        "transcript": true
+      }
+    },
+    {
+      "id": "explicabilite-malconv2",
+      "day": "2025-06-06",
+      "type": "talk",
+      "title": "From Black Box to Clear Insights: Explainable AI in Malware Detection with MalConv2",
+      "speakers": [
+        "Adrien Laigle — GLIMPS",
+        "Anthony Chesneau",
+        "Marie Salmon — GLIMPS"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un verdict de réseau de neurones doit pouvoir être **vérifié par un analyste**.\n- L'explicabilité locale (DeepLift) classe les fonctions qui ont le plus pesé dans la détection.\n- Exemple LokiBot : sur 400 fonctions, trois des quatre premières remontées sont jugées pertinentes par un analyste.\n- Limites débattues : jeu de données biaisé, logiciels légitimes qui chiffrent absents, malwares packés.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/from_black_box_to_clear_insights_explainable_ai_in_malware_detection_with_malconv2.mp4",
+        "title": "From Black Box to Clear Insights: Explainable AI in Malware Detection with MalConv2",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cloture-section-cyber-parquet",
+      "day": "2025-06-06",
+      "type": "keynote",
+      "title": "Clôture 2025 : l'action de la section cyber du parquet de Paris",
+      "speakers": [
+        "Johanna Brousse"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Petite section (cinq magistrats, des greffiers, des assistants spécialisés) avec une compétence nationale pour les dossiers les plus complexes.\n- **Pas d'enquête cyber sans coopération internationale** (équipes communes, Eurojust, Europol) ; exemples Sky ECC et EncroChat.\n- Le changement actuel : la criminalité organisée classique s'empare du cyber ; l'IA n'est « pas encore la révolution ».\n- Besoin de refondre des textes de procédure pénale.\n- Aux équipes SOC et CERT : travailler chacun sur son segment, et ne pas voir la justice comme une menace.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2025/1080p/cloture_2025.mp4",
+        "title": "Clôture 2025 : l'action de la section cyber du parquet de Paris",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2025 (actes, slides et vidéos sur chaque page)",
+      "url": "https://www.sstic.org/2025/programme/"
+    },
+    {
+      "label": "Actes SSTIC 2025",
+      "url": "https://www.sstic.org/2025/actes/"
+    },
+    {
+      "label": "Sous-titres des présentations 2025 (GitLab SSTIC)",
+      "url": "https://gitlab.com/sstic/subtitles/-/tree/main/public/2025"
+    },
+    {
+      "label": "Challenge SSTIC 2025",
+      "url": "https://www.sstic.org/2025/challenge/"
+    }
+  ],
+  "revisit": "aucun retour participant lu ; synthèse fondée sur le programme et les sous-titres"
 }

@@ -8,6 +8,563 @@
   "venue": "Couvent des Jacobins",
   "url": "https://www.sstic.org/2019/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "sessions": [
+    {
+      "id": "keynote-alex-ionescu",
+      "day": "2019-06-05",
+      "type": "keynote",
+      "title": "Keynote d'ouverture",
+      "speakers": [
+        "Alex Ionescu"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ni descriptif ni support publiés : ce qui suit vient **indirectement** de la réponse de Jordan Rabet dans ses slides de clôture.\n- Rabet dit être d'accord sur le fond : la sécurité n'a pas assez de place dans la formation des ingénieurs logiciels, et l'économie respective des travaux offensifs et défensifs a un impact négatif encore mal compris.\n- Il cite un bug de logique présenté par Ionescu (NtDxgkEnumProcessList) : réécrire en Rust n'empêcherait pas ce type d'erreur.\n- Nuance apportée par Rabet : la complexité des systèmes demandés aux ingénieurs pèse au moins autant que leur formation.",
+      "summarySources": [
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "side-channel-hardware-wallets",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "Side-Channel assessment of Open Source Hardware Wallets",
+      "speakers": [
+        "Charles Guillemet — Ledger",
+        "Manuel San Pedro — Ledger",
+        "Victor Servant — Ledger"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Deux attaques par canaux auxiliaires profilées contre le portefeuille matériel open source **Trezor One**, avec accès physique.\n- La première retrouve le PIN en 5 essais, sous la limite de 15 normalement imposée (article).\n- La seconde extrait le nonce d'une signature ECDSA en une seule exécution, donc la clé privée.\n- **L'ouverture du code et du matériel facilite le profilage** (conclusion des auteurs).\n- Trezor a corrigé la faille du PIN, pas l'extraction du nonce, qui suppose de connaître le PIN. Les auteurs présentent aussi Rainbow, un outil d'émulation pour repérer ces fuites.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "side-channel-mobile-firmware",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "Side-Channel Attack on Mobile Firmware Encryption",
+      "speakers": [
+        "Aurélien Vasselle"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Récupération d'une **clé AES du cryptoprocesseur matériel** d'un smartphone, dans un scénario visant le déchiffrement du bootloader (descriptif officiel).\n- Difficulté mise en avant : capter un signal utile sur un SoC complexe, l'empilement Package-on-Package gênant les mesures électromagnétiques en champ proche.\n- Le scénario vaut pour tout équipement dont la chaîne de confiance repose en partie sur le chiffrement du firmware.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "leia-iso7816-analyzer",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "LEIA: the Lab Embedded ISO7816 Analyzer",
+      "speakers": [
+        "David El-Baze — ANSSI",
+        "Mathieu Renard — ANSSI",
+        "Philippe Trebuchet — ANSSI",
+        "Ryad Benadjila — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Constat : la plateforme ChipWhisperer, populaire pour l'analyse par canaux auxiliaires, n'a pas de lecteur de carte à puce prêt à l'emploi.\n- **LEIA** comble ce manque : une carte fille ouverte (matériel et logiciel) pour mener des analyses SPA, DPA ou CPA sur des cartes à puce.\n- Le lecteur peut aussi servir seul, comme plateforme ISO7816.\n- Les auteurs rappellent que des contre-mesures existent et encouragent les industriels à partir de composants certifiés.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "idrackar",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "iDRACKAR, integrated Dell Remote Access Controller's Kind Approach to the RAM",
+      "speakers": [
+        "Nicolas Iooss — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Question : un contrôleur de gestion Dell (iDRAC 8) compromis peut-il lire et écrire la mémoire du serveur par DMA, comme cela a été montré chez HP ?\n- **Résultat négatif sur les périphériques étudiés** (USB virtuels, carte graphique, PBI) : ils ne donnent pas cet accès.\n- Piste encore ouverte à la rédaction (avril 2019) : un microcontrôleur H8S lié au bus PCIe.\n- Recommandations : isoler les services de l'iDRAC sur un réseau dédié, désactiver les inutiles et maintenir le firmware à jour.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "wen-eta-jb",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "WEN ETA JB? A 2 million dollars problem",
+      "speakers": [
+        "Eloi Benoist-Vanderbeken — Synacktiv",
+        "Fabien Perigaud — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Objectif : montrer que la prime de 2 M$ offerte par Zerodium pour un jailbreak iOS à distance n'est peut-être pas surévaluée.\n- Apple ajoute des protections par étapes ; les premières versions, parfois contournables, ont été complétées jusqu'à devenir robustes (conclusion).\n- **Bloquer les attaquants suppose de bloquer les jailbreaks**, contrairement à ce qu'avancent certaines voix de la communauté.\n- Un jailbreak stable et complet est devenu très coûteux ; les auteurs attendent de Memory Tagging (ARM v8.5-A) un nouveau durcissement.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "everybody-be-cool-hsm",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "Everybody be cool, this is a robbery!",
+      "speakers": [
+        "Gabriel Campana — Ledger Donjon",
+        "Jean-Baptiste Bédrune — Ledger Donjon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Évaluation d'un modèle de HSM (boîtier cryptographique de confiance) : plusieurs vulnérabilités trouvées en quelques semaines.\n- **Un attaquant non authentifié peut prendre le contrôle total** du HSM, extraire tous les secrets et poser une porte dérobée qui survit à une mise à jour du firmware.\n- Remède proposé : un module de filtrage des requêtes dans le HSM, qui réduit fortement la surface d'attaque.\n- Critiques des auteurs : aucun durcissement du firmware, et des certificats pas forcément représentatifs des attentes des utilisateurs.\n- Failles divulguées au fabricant ; l'étude ne porte que sur un modèle et ne se veut pas un état de l'art.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "audit-des-gpo",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "L'audit des GPO",
+      "speakers": [
+        "Aurélien Bordes"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les stratégies de groupe sont très utilisées et certains domaines en comptent plusieurs milliers : leurs paramètres deviennent difficiles à maîtriser.\n- Audit en deux volets : **la forme** (configuration des GPO) et **le fond** (paramètres qu'elles définissent).\n- Outil `gpocheck` : détecter des problèmes de configuration, notamment les désynchronisations de droits entre Active Directory et SYSVOL.\n- Outil `gpo2sql` : importer les paramètres en base SQL pour les analyser.\n- Les points d'audit doivent être contrôlés périodiquement (conclusion).",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "idarling",
+      "day": "2019-06-05",
+      "type": "talk",
+      "title": "IDArling, la première plateforme de rencontre entre reversers",
+      "speakers": [
+        "Alexandre Adamski — Quarkslab",
+        "Joffrey Guilbon — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plugin open source de rétro-ingénierie collaborative en temps réel pour IDA Pro et Hex-Rays, né de l'attente de Sol[IDA]rity, annoncé en 2016 et jamais publié.\n- Difficultés racontées : changer de base IDB, colorer une fonction, bindings Python cassés ou absents.\n- **YaCo reste préférable pour le travail déconnecté** et la gestion des conflits ; IDArling vise l'interaction en direct.\n- État annoncé : un produit minimum viable, à la recherche de contributeurs.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-05_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "rte-free-x509-parser",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "Journey to a RTE-free X.509 parser",
+      "speakers": [
+        "Arnaud Ebalard — ANSSI",
+        "Patricia Mouy — ANSSI",
+        "Ryad Benadjila — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un parseur de certificats X.509 en C99 (environ 9 000 lignes) vérifié avec **Frama-C sans erreurs à l'exécution**.\n- Démarche à mi-chemin : écrire un code qui se prête à l'analyse (fonctions et boucles simples), puis l'annoter ; stratégie « EVA puis WP ».\n- Pour les auteurs, l'outil est accessible à des développeurs C peu familiers du formel et évite de longues heures sur des faux positifs.\n- Limite explicite : **absence d'erreurs à l'exécution ne veut pas dire absence de bugs**. Comparer avec Ada ou Rust reste à faire.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dll-shell-game",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "DLL shell game and other misdirections",
+      "speakers": [
+        "Lucas Georges — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Panorama des redirections de DLL que le chargeur Windows empile pour préserver la rétrocompatibilité, et de **l'ordre dans lequel elles s'appliquent**.\n- Des produits grand public restent vulnérables au détournement de DLL.\n- Hypothèse de l'auteur : l'outillage est faible, peu d'outils tenant compte des redirections de noms.\n- Il publie Dependencies, un outil open source pour analyser les dépendances des binaires Windows.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mirage-bluetooth-low-energy",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "Mirage : un framework offensif pour l'audit du Bluetooth Low Energy",
+      "speakers": [
+        "Romain Cayre — LAAS-CNRS, Apsys",
+        "Jonathan Roux — LAAS-CNRS",
+        "Eric Alata — LAAS-CNRS",
+        "Vincent Nicomette — LAAS-CNRS",
+        "Guillaume Auriol — LAAS-CNRS"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Auditer un objet connecté impose des outils hétérogènes, souvent incompatibles.\n- **Mirage** : framework Python modulaire sous licence libre, avec une API unifiée pour construire des attaques sans réécrire le code technique.\n- L'exposé détaille le Bluetooth Low Energy et un audit d'un objet du commerce ; d'autres technologies (Wi-Fi, Zigbee, infrarouge) sont aussi intégrées.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "monitoring-bgp-geometrie",
+      "day": "2019-06-06",
+      "type": "keynote",
+      "title": "Le monitoring de BGP : où la sécurité rencontre la géométrie riemannienne",
+      "speakers": [
+        "Kavé Salamatian"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence invitée sur la surveillance en temps réel de grands graphes dynamiques, où la coupure d'un seul lien peut changer les propriétés globales.\n- Approche géométrique : **courbure de Ricci** et plongement de graphes.\n- Application à Internet : détecter les événements majeurs à partir de plusieurs flux BGP (descriptif officiel).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "gustave",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "GUSTAVE : Fuzz It Like It's App",
+      "speakers": [
+        "Anaïs Gantet — Airbus",
+        "Stéphane Duverger — Airbus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Outil pour chercher des vulnérabilités dans des systèmes d'exploitation embarqués en combinant **AFL et QEMU** sans les modifier significativement.\n- Idée clé : faire croire à AFL que le noyau fuzzé est une simple application.\n- Sur le système minimaliste POK (x86), il détecte une vulnérabilité connue d'écriture mémoire arbitraire et trouve d'autres portions de code touchées.\n- Limite : la détection dépend des oracles mémoire, à définir selon la cible.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dissection-hyperviseur-vmware",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "Dissection de l'hyperviseur VMware",
+      "speakers": [
+        "Brice L'Helgouarc'h — Amossys"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rétro-ingénierie des mécanismes internes de VMware, en particulier du **mode Unity**, non documenté publiquement jusque-là.\n- Le fuzzing employé rencontre une certaine résistance, mais les bugs observés désignent deux surfaces d'attaque : l'interface graphique et le son.\n- Conseil : désactiver sur les VM à risque les fonctions et périphériques inutiles.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "watermarking-electromagnetique-drones",
+      "day": "2019-06-06",
+      "type": "talk",
+      "title": "Watermarking électromagnétique de drones",
+      "speakers": [
+        "José Lopes Esteves — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Concept présenté comme nouveau : **inscrire un marqueur dans les journaux d'une cible** par des perturbations électromagnétiques, sans sa coopération et sans l'ouvrir.\n- Application : relier après coup un drone grand public à un survol, quand le neutraliser est impossible.\n- Bilan nuancé : preuve de concept, mise en œuvre complexe, performances limitées et forte dépendance à la cible.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-06_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "russian-style-lack-of-randomness",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Russian Style (Lack of) Randomness",
+      "speakers": [
+        "Léo Perrin — Inria",
+        "Xavier Bonnetain — Inria"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un composant commun au hachage Streebog et au chiffrement Kuznyechik, standards russes, cache une **structure très forte que les concepteurs n'ont pas déclarée**.\n- Selon les auteurs, elle a été dissimulée volontairement.\n- Recommandation : **éviter ces deux algorithmes**.\n- Au-delà : vérifier l'origine d'un algorithme même normalisé, les choix de standards étant rarement transparents.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "le-quantique-c-est-fantastique",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Le quantique, c'est fantastique !",
+      "speakers": [
+        "Xavier Bonnetain — Inria"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Panorama des conséquences de l'ordinateur quantique pour la cryptographie.\n- **La cryptographie à clé publique doit être renouvelée** : la standardisation est en cours et les protocoles doivent se préparer aux nouvelles primitives.\n- En symétrique, des clés plus longues peuvent suffire, mais certaines constructions restent cassables.\n- La distribution quantique de clés ne suffit pas à remplacer l'échange de clés classique.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ethereum-contrats-vulnerables",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Ethereum : chasse aux contrats intelligents vulnérables",
+      "speakers": [
+        "Korantin Auguste — indépendant"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Deux méthodes : **Pakala**, moteur d'exécution symbolique sur le code des contrats, et l'analyse de l'historique des transactions pour repérer des vidages de fonds.\n- Constat : les contrats sont scannés en permanence, un contrat vulnérable qui détient de l'argent est vite siphonné, surtout pour des bugs simples.\n- L'auteur critique l'absence de processus rigoureux et fait le parallèle avec l'avionique et ses preuves formelles.\n- Solidity paraît simple à aborder, alors qu'il faut des bases en cryptographie et en théorie des jeux.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "exodus-portefeuille-materiel-smartphone",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Analyse de sécurité d'un portefeuille matériel sur smartphone",
+      "speakers": [
+        "Jean-Baptiste Bédrune — Ledger Donjon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cible : la sauvegarde « sociale » de la seed du HTC EXODUS 1, partagée entre contacts avec le schéma de Shamir (trois parts requises).\n- Le générateur aléatoire de la bibliothèque renvoie les mêmes valeurs d'un appel à l'autre.\n- Conséquence : deux parts suffisent, et une seconde attaque montre que **chaque contact peut à lui seul reconstruire la seed** et voler les fonds.\n- Failles corrigées par HTC ; les correctifs sont décrits.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "tale-of-chakra-bugs",
+      "day": "2019-06-07",
+      "type": "keynote",
+      "title": "A tale of Chakra bugs through the years",
+      "speakers": [
+        "Bruno Keith — chercheur indépendant"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence invitée sur les familles de bugs du moteur JavaScript Chakra (Edge), avec une portée annoncée pour les autres moteurs.\n- Trois familles : effets de bord observables, non observables, et **bugs d'interaction entre composants**, où le compilateur JIT rend exploitable une faute logique anodine.\n- Trouver des variantes à partir de quelques rapports n'est plus aussi simple : le ticket d'entrée monte avec les mitigations.\n- *« We will all probably need a new job in a few years, preferably later than sooner »* (citation d'un ami, reprise en conclusion).",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "v2g-injector",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "V2G Injector: Whispering to cars and charging units through the Power-Line",
+      "speakers": [
+        "Sébastien Dudek — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le Vehicle-to-Grid fait communiquer véhicules et bornes par courant porteur, un vecteur peu étudié et sans outil public.\n- **V2G Injector** permet d'observer et d'injecter du trafic, via la ligne Control Pilot ou une prise partageant le même réseau.\n- Avec les bons outils, s'introduire dans le réseau est facile, surtout quand les données circulent en clair.\n- Risque à explorer : les équipements V2G comme pivot vers d'autres réseaux internes. L'article associe Jean-Christophe Delaunay et Vincent Fargues.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "firmwares-points-d-acces",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Analyse de firmwares de points d'accès, rétro-ingénierie et élévation de privilèges",
+      "speakers": [
+        "Florent Fourcot — Wifirst",
+        "Romain Bellan — Wifirst",
+        "Victorien Molle — Wifirst"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Points d'accès Wi-Fi Ruckus et Aerohive : des **firmwares modifiés sont acceptés** par le matériel.\n- Des portes dérobées, laissées pour le débogage, donnent l'accès root depuis la ligne de commande restreinte.\n- L'usage de ces accès ne génère ni alerte ni journal dans les gestionnaires centralisés.\n- Reste à produire un noyau maison pour contrôler entièrement l'équipement.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "under-the-dom",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "Under the DOM : instrumentation de navigateurs pour l'analyse de code JavaScript",
+      "speakers": [
+        "Erwan Abgrall — DGA-MI, IMT Atlantique",
+        "Sylvain Gombault — IMT Atlantique"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le JavaScript malveillant, très obfusqué, se lie au navigateur et déjoue les honeyclients.\n- Proposition : **transformer un navigateur du commerce en outil d'analyse** par détournement de fonctions.\n- Les auteurs présentent la levée d'un verrou technique, pas une analyse automatique aboutie.\n- Ils souhaitent que les éditeurs de navigateurs offrent une API pour les plugins de sécurité.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "sourcefu",
+      "day": "2019-06-07",
+      "type": "talk",
+      "title": "SourceFu, utilisation de l'interprétation partielle pour la désobfuscation de sources",
+      "speakers": [
+        "Nicolas Zilio"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Voie intermédiaire entre les expressions régulières et la sandbox : construire l'arbre syntaxique et **n'interpréter que les parties constantes**.\n- L'analyste garde ainsi accès au source, sans exécuter le code malveillant en entier.\n- L'auteur reconnaît que l'approche n'est pas nouvelle (JsDetox, JStillery, travaux antérieurs).\n- État très précoce (pre-alpha) : un peu de VBA, à peine de JavaScript, pas de PowerShell. Appel à contributeurs.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cloture-hyper-v",
+      "day": "2019-06-07",
+      "type": "keynote",
+      "title": "Hyper-V : techniques d'attaque et de défense contre la corruption de mémoire",
+      "speakers": [
+        "Jordan Rabet — Microsoft OSR"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Exploit détaillé contre **vmswitch**, composant réseau d'Hyper-V, à partir d'une condition de concurrence sur le tampon de réception, avec démo annoncée.\n- Rôle de l'équipe : de l'offensif au service du défensif, chaque opération devant produire des idées de mitigations.\n- Il y aura toujours des bugs : viser des langages sûrs en mémoire et des mitigations, et présumer tout logiciel potentiellement exploitable.\n- Durcissements cités : isolation des piles noyau, initialisation automatique de variables, HVCI, KCFG, sandbox du VM Worker Process.\n- La présentation s'ouvre sur une réponse à la keynote d'Alex Ionescu ; la prime Hyper-V monte à 250 000 $.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2019/1080p/SSTIC_2019-06-07_P10.mp4",
+        "transcript": false
+      }
+    }
+  ],
+  "programUrl": "https://www.sstic.org/2019/programme/",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "aucun retour participant lu (4 recherches web sans résultat sur 2019) ; vidéos non transcrites.",
+  "corpus": "Programme officiel et descriptifs, articles des actes et slides publiés sur sstic.org (lus en partie : introductions, conclusions, extraits). Aucun retour participant ni transcript.",
+  "limits": "Synthèse établie en 2026 à partir des seuls supports des auteurs : elle dit ce qui a été présenté, pas la réception en salle. La keynote d'ouverture n'est connue que par la réponse qu'en fait la conférence de clôture.",
+  "tldr": "En 2019, SSTIC met à l'épreuve **les composants censés être des refuges** (HSM, portefeuilles matériels, contrôleurs de gestion, hyperviseurs) et rappelle qu'ils ont aussi leurs bugs.",
+  "keyTakeaways": [
+    "Ne pas déduire la sécurité d'un HSM de son certificat : analyser le produit et filtrer les requêtes pour réduire sa surface (Bédrune, Campana).",
+    "Isoler les interfaces iDRAC sur un réseau dédié, désactiver les services inutiles et mettre le firmware à jour (Iooss).",
+    "Auditer régulièrement les GPO, y compris la cohérence des droits entre Active Directory et SYSVOL (Bordes).",
+    "Éviter Streebog et Kuznyechik, et vérifier l'origine des algorithmes même normalisés (Perrin, Bonnetain).",
+    "Préparer les protocoles à la cryptographie post-quantique (Bonnetain).",
+    "Écrire du C analysable puis l'annoter avec Frama-C pour éliminer les erreurs à l'exécution des parseurs (Ebalard, Mouy, Benadjila).",
+    "Désactiver les fonctions et périphériques inutiles des machines virtuelles à risque (L'Helgouarc'h).",
+    "Vérifier le générateur aléatoire derrière un partage de secret, pas seulement le schéma mathématique (Bédrune, EXODUS 1)."
+  ],
+  "sessionsWithoutFeedback": [
+    "Résultats et solution du challenge",
+    "Rumps (25 interventions diffusées, une non diffusée)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2019 (descriptifs, articles, slides, vidéos)",
+      "url": "https://www.sstic.org/2019/programme/"
+    },
+    {
+      "label": "Actes SSTIC 2019",
+      "url": "https://actes.sstic.org/SSTIC19/actes-2019.pdf"
+    }
+  ]
 }

@@ -6,8 +6,654 @@
   "end": "2020-06-05",
   "city": "Rennes",
   "url": "https://www.sstic.org/2020/",
+  "programUrl": "https://www.sstic.org/2020/programme/",
   "dateConfidence": "ok",
   "note": "Édition tenue entièrement en ligne.",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "aucun retour participant lu ; vidéos non transcrites.",
+  "corpus": "Programme officiel, descriptifs, articles des actes et slides publiés sur sstic.org (lus par extraits : surtout introductions et conclusions), et la page du challenge.",
+  "limits": "Synthèse établie en 2026 à partir des supports des auteurs : aucun retour participant, aucune vidéo transcrite. Les résumés disent ce que les auteurs ont écrit ou projeté, pas ce qui a été dit ni comment cela a été reçu ; les rumps et Moon ne sont pas détaillés.",
+  "tldr": "En 2020, en ligne, SSTIC montre que **les protections ajoutent leurs propres surfaces d'attaque** (NLA, opérations factices, « se souvenir de moi ») et que des attaques réputées coûteuses deviennent accessibles.",
+  "keyTakeaways": [
+    "Traiter la sûreté mémoire par catégories de failles : langages plus sûrs, code non sûr durci, protections matérielles (Miller).",
+    "Intégrer les attaques physiques à bas coût au modèle de menace des équipements embarqués (ANSSI et CESTI).",
+    "Vérifier la configuration matérielle et firmware des postes, par exemple avec Chipsec (Malard, Perez).",
+    "Ne pas supposer que NLA protège RDP de l'interception (Bertoli, Bourguenolle).",
+    "Garder des sauvegardes hors ligne : récupérer des fichiers après un rançongiciel reste l'exception (Guillot).",
+    "Auditer les options de confort autour du second facteur, comme la mémorisation de l'appareil (Patat, Sabt).",
+    "Exploiter les événements ETW pour savoir si un parc Windows est touché par une menace précise (Peyrefitte)."
+  ],
+  "sessions": [
+    {
+      "id": "pursuing-durable-safety-for-systems-software",
+      "day": "2020-06-03",
+      "type": "keynote",
+      "title": "Pursuing Durable Safety for Systems Software",
+      "speakers": [
+        "Matt Miller — Microsoft"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ouverture sur la sûreté mémoire : selon les slides, **environ 70 % des CVE** corrigées chez Microsoft en relèvent, et d'autres éditeurs publient des proportions comparables.\n- L'orateur donne en exemple une faille (CVE-2019-1345) qu'il avait lui-même introduite dans le noyau Windows en 2016.\n- Les langages comme C et C++ obligent le développeur à choisir consciemment le geste sûr ; la sûreté « durable » doit le rendre vérifiable sans sacrifier la productivité.\n- Pistes examinées : rendre le code non sûr plus sûr, passer à des langages plus sûrs (Rust), memory tagging et CHERI.\n- Les vulnérabilités liées à la durée de vie des objets et à la concurrence restent difficiles à éliminer par catégorie.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/ouverture_2020.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "pivoter-tel-bernard",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Pivoter tel Bernard, ou comment monitorer des attaquants négligents",
+      "speakers": [
+        "Daniel Lunghi — Trend Micro"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cas réel : le groupe **DRBControl**, qui vise des entreprises de paris en ligne en Asie du Sud-Est (attaques observées de juillet 2019 à mars 2020).\n- Partant d'une quinzaine d'échantillons de 4 familles, 5 domaines et 3 adresses IP, l'enquête aboutit à 4 familles, 14 domaines et 6 IP supplémentaires, un vecteur d'infection et une victimologie.\n- **Le pivot paie mais coûte du temps** : il faut parfois attendre des semaines avant d'obtenir du contexte.\n- Limites assumées : certaines méthodes exigent des plateformes payantes ou de la télémétrie, et chaque acteur n'a qu'une vue partielle.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/pivoter_tel_bernard_ou_comment_monitorer_des_attaquants_ngligents.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "quand-les-bleus-cherchent-des-vulnerabilites",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Quand les bleus se prennent pour des chercheurs de vulnérabilités",
+      "speakers": [
+        "Sylvain Peyrefitte — Airbus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Question de départ : face à une faille comme BlueKeep, quelle mesure permet de dire si le parc a été ou est touché ?\n- Réponse : exploiter les **événements ETW de Windows**, trouvés et analysés avec Wireshark, IDA et WinDbg.\n- L'outil Winshark (plugins Wireshark) dissèque ces événements et aide à remonter au processus qui les émet.\n- Les auteurs jugent ETW la meilleure méthode de détection sur Windows, tout en regrettant le manque de documentation et le besoin de compétences bas niveau.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/quand_les_bleus_se_prennent_pour_des_chercheurs_de_vulnrabilites.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-reseau-operateur-denis-de-service",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Sécurité du réseau fixe d'un opérateur : focus sur les dénis de service",
+      "speakers": [
+        "David Roy — Orange",
+        "Pascal Nourry — Orange"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Tour d'horizon du réseau fixe d'Orange France : menaces, réglementation, évolution des attaques par déni de service sur vingt ans.\n- Contre-mesures **automatisées** avec BGP Flowspec et Netconf ; détection dans les L2VPN à partir des remontées IPFIX.\n- Après un pic lié aux Gilets jaunes (fin 2018 à début 2019), la tendance observée est à la décrue.\n- Vigilance annoncée : montée des débits d'accès (fibre, 5G) et objets connectés mal sécurisés, propices à des botnets de type Mirai plus puissants.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/securit_du_reseau_dun_operateur__focus_sur_les_denis_de_service.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "blackbox-laser-fault-injection",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Blackbox Laser Fault Injection on a Secure Memory",
+      "speakers": [
+        "Olivier Hériveaux — Ledger"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cible : la mémoire sécurisée **ATECC508A** de Microchip, répandue dans l'IoT et utilisée par le portefeuille matériel Coldcard Mk2.\n- En boîte noire, une injection de faute par laser contourne l'authentification et lit des emplacements secrets ; la faille a été trouvée en moins d'un mois.\n- L'attaque demande un équipement coûteux et du savoir-faire, mais reste jugée praticable, par exemple sur un portefeuille volé.\n- Portée limitée : elle ne vaut que pour une configuration particulière des emplacements de données.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/blackbox_laser_fault_injection_on_a_secure_memory.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "chipsec-securite-materielle",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Utilisation de Chipsec pour valider la sécurité de plate-formes matérielles",
+      "speakers": [
+        "Arnaud Malard — ANSSI",
+        "Yves-Alexis Perez — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'ANSSI a rédigé des **exigences de sécurité matérielle** pour les postes achetés par l'État, avec la Direction des achats de l'État.\n- Plutôt que de développer un outil, elle s'appuie sur Chipsec, projet libre en Python soutenu par Intel, pour vérifier la configuration du matériel et des firmwares.\n- Pour les auteurs, les implants BIOS sont très probablement utilisés mais rarement détectés : le matériel doit entrer dans les analyses de risque.\n- Ils constatent une maturité en progrès chez les fabricants, et proposent exigences et tests à tous.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/chipsec_securite_materielle.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "inter-cesti",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Inter-CESTI: Methodological and Technical Feedbacks on Hardware Devices Evaluations",
+      "speakers": [
+        "Ryad Benadjila (pour l'ANSSI et les CESTI)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- En 2019, les **10 CESTI** agréés CSPN ont attaqué une cible commune, WooKey, projet ouvert présenté à SSTIC 2018, en boîte blanche.\n- Attaques logicielles, matérielles et hybrides ont été menées efficacement par les laboratoires, au-delà de leur spécialité.\n- **Les attaques physiques se font avec du matériel abordable** (ChipWhisperer, ChipSHOUTER, FPGA) : elles ne sont pas réservées à des adversaires très dotés.\n- Suites : réflexion sur un domaine « Hardware Device » dans la CSPN, et corrections intégrées à WooKey.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/Inter-CESTI_Methodological_and_Technical_Feedbacks_on_Hardware_Devices_Evaluations.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "l-agent-qui-parlait-trop",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "L'agent qui parlait trop",
+      "speakers": [
+        "Yvan Genuer — Onapsis"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le SAP Solution Manager, connecté à tous les autres systèmes SAP, est comparé à un contrôleur de domaine.\n- Recherche sur son agent de diagnostic : analyse du protocole, détournement d'authentification et contournement d'une liste noire.\n- En chaînant ces failles : **exécution de commandes à distance sans authentification**, puis extraction d'identifiants critiques.\n- Action recommandée : appliquer les correctifs SAP et les mesures d'atténuation fournies.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/l_agent_qui_parlait_trop.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-rdp-nla-credsspy",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "Sécurité RDP : interception d'authentification sur NLA avec CredSSPy",
+      "speakers": [
+        "Geoffrey Bertoli — Synacktiv",
+        "Thomas Bourguenolle — EY"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Étude des attaques d'interception sur des connexions RDP protégées par NLA.\n- Conclusion contre-intuitive : **imposer NLA semble ajouter du risque** par rapport à une authentification TLS, car une empreinte NTLMv2 peut être récupérée sans alerte.\n- L'outil CredSSPy (Python, impacket) démontre ces faiblesses ; son intégration à PyRDP était en cours.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/analyse_de_la_scurit_rdp__nla_quel_apport_pour_votre_scurit_.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cananalyze",
+      "day": "2020-06-03",
+      "type": "talk",
+      "title": "CANanalyze: a python framework for automotive protocols",
+      "speakers": [
+        "Erwan Le Disez — Renault",
+        "Etienne Charron — Renault"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Framework Python publié par Renault pour les protocoles CAN, ISO-TP et UDS.\n- Usages : validation cybersécurité de calculateurs complexes, détection de services de débogage, tests du routage et du filtrage de la passerelle centrale.\n- L'enjeu principal mis en avant est la **sûreté des passagers**, avant la confidentialité des données.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/CANanalyze.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "android-emuroot",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Android Emuroot : outils de rooting d'un émulateur Android Google API PlayStore",
+      "speakers": [
+        "Anaïs Gantet — Airbus",
+        "Mouad Abouhali — Airbus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les émulateurs « Google API Playstore » n'offrent pas d'accès root, alors que certaines applications ne tournent que sur eux.\n- Android_Emuroot obtient ce **root à chaud**, en s'appuyant sur ADB et GDB (émulateur lancé avec l'option de débogage QEMU).\n- Intérêt : analyse dynamique (Frida) d'applications dotées de détection de rooting ; outil publié sur GitHub.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/android_emuroot_outils_de_rooting_dun_mulateur_android_google_api_playstore.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dexcalibur",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Dexcalibur : Hook it yourself !",
+      "speakers": [
+        "Georges-B. Michel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plateforme libre de rétro-ingénierie Android, projet personnel démarré en 2018, avec interface graphique et analyse statique intégrée.\n- Principe : **réinjecter dans l'analyse statique ce que l'instrumentation Frida observe** (fichiers Dex chargés dynamiquement, appels par réflexion).\n- Vise les applications obfusquées ; propose aussi de la simplification de bytecode. Installation via npm.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/Dexcalibur_hook_it_yourself.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "how-to-design-a-baseband-debugger",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "How to design a baseband debugger",
+      "speakers": [
+        "David Berard — Synacktiv",
+        "Vincent Fargues — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Sans débogueur, la rétro-ingénierie des modems reste difficile.\n- Une faille 1-day de la TrustZone Samsung permet de réécrire la mémoire du baseband **Shannon** d'un Galaxy S7 et d'y installer un débogueur.\n- Usages : analyser des plantages, activer des journaux cachés, injecter du trafic GPRS. Code publié ; l'adaptation à un modèle plus récent suppose une autre faille publique.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/How_to_design_a_baseband_debuger.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "exploiting-dummy-codes-ecc",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Exploiting dummy codes in Elliptic Curve Cryptography implementations",
+      "speakers": [
+        "Andy Russon — Orange"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les opérations factices, contre-mesure aux canaux auxiliaires, **ouvrent la porte à des attaques par fautes** (C safe-error).\n- OpenSSL, BoringSSL et LibreSSL sont concernés : quelques bits des nonces ECDSA suffisent à retrouver la clé privée.\n- La démonstration est faite en simulation sur P-256, avec scripts de reproduction.\n- L'article propose des correctifs qui conservent performance et protection contre les attaques passives.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/exploiting_dummy_codes_in_elliptic_curve_cryptography_implementations.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "weak-key-management-ble",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Testing for Weak Key Management in Bluetooth Low Energy Implementations",
+      "speakers": [
+        "Tristan Claverie — ANSSI",
+        "José Lopes Esteves — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Synthèse des travaux antérieurs sur la sécurité des communications BLE, puis étude de la génération et de l'échange de clés.\n- La méthode « Key Hierarchy » **manque d'entropie** : un attaquant pouvant s'appairer à répétition retrouve les clés que produira l'appareil.\n- Seconde faiblesse : une extension de CVE-2018-5383 sur l'échange de clés.\n- Des procédures de test en boîte noire permettent de vérifier qu'un appareil n'a pas ces défauts.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/testing_weak_key_management_ble.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "wombat-bleichenbacher",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Wombat: one more Bleichenbacher attack toolkit",
+      "speakers": [
+        "Aina Toky Rasoamanana — Télécom SudParis",
+        "Olivier Levillain — Télécom SudParis"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'attaque de Bleichenbacher date de 1998 et **touche encore des implémentations** de PKCS#1 v1.5.\n- Wombat, outil libre et modulaire, identifie les oracles et vérifie la faisabilité de l'attaque (TLS, défis d'entraînement).\n- Les slides signalent des oracles sur des serveurs du Top Alexa 1M et dans xmlsec1 ; la piste OpenPGP restait à confirmer.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/wombat.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "les-aleas-d-un-ransomware",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Les aléas d'un ransomware",
+      "speakers": [
+        "Yoann Guillot — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un rançongiciel initialisait son chiffrement avec l'heure, source d'aléa très faible : une grande partie des fichiers a pu être récupérée.\n- La faille est simple, mais l'exploiter à grande échelle a demandé beaucoup de temps, pendant lequel la victime restait privée de ses données.\n- La plupart des rançongiciels n'ont pas de faiblesse aussi grossière : **la meilleure protection reste la sauvegarde hors ligne** (article).",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/Aleas_ransomware.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "fuzz-and-profit-with-whvp",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "Fuzz and Profit with WHVP",
+      "speakers": [
+        "Damien Aumaitre — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'API Windows Hypervisor Platform sert à créer des **mini-machines virtuelles dédiées à une fonction** du noyau Windows, pour la tracer et la fuzzer avec couverture.\n- Code publié par Quarkslab.\n- Limites : un seul processeur sans interruption (code synchrone uniquement) et des sorties de VM coûteuses.\n- Comparé à Bochs, plus précis et plus rapide pour tracer tout le contexte processeur ; WHVP l'emporte sur le code qui ne sort pas de la VM.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/FuzzAndProfitWithWHVP.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "afl-taenia-mt",
+      "day": "2020-06-04",
+      "type": "talk",
+      "title": "afl-taenia-mt : fuzzing en mémoire pour des cibles multi-threadées et en boîte noire",
+      "speakers": [
+        "Julien Rembinski — DGA-MI",
+        "Benjamin Dufour — DGA-MI",
+        "Simon Lebreton — DGA-MI",
+        "Frédéric Garreau — DGA-MI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Contexte : une cible Unix complexe, sans sources, faite de nombreux processus interdépendants.\n- Réponses aux limites d'afl : **fuzzing en mémoire**, suivi des threads qui traitent l'entrée et couverture des bibliothèques choisies.\n- Un mode avec état aide à retrouver la suite d'entrées responsable d'un défaut dans le reste de l'écosystème.\n- Présenté comme une preuve de concept, pas comme un outil clé en main.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/afl-taenia-mt.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "resultats-du-challenge-2020",
+      "day": "2020-06-04",
+      "type": "other",
+      "title": "Présentation des résultats du challenge",
+      "speakers": [
+        "Nicolas Iooss",
+        "Vincent Dehors",
+        "Pierre Bienaimé (gagnant qualité)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Scénario fictif : à partir du disque saisi d'un suspect, accéder aux échanges d'une messagerie chiffrée, jusqu'à trouver une adresse électronique.\n- **26 personnes** ont validé la dernière étape (page du challenge).\n- Classement rapidité remporté par Fabien Perigaud ; classement qualité par Pierre Bienaimé, qui a présenté sa solution.",
+      "summarySources": [
+        "program",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/challenge_2020.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "vbulletin-0-days",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Finding vBulletin 0-days through poor man's symbolic execution",
+      "speakers": [
+        "Charles Fol — Lexfo"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Après la porte dérobée de 2019, audit des centaines de requêtes SQL dynamiques du logiciel de forum vBulletin.\n- **Deux outils volontairement basiques** explorent les branches qui permettent de contrôler partiellement une requête.\n- Résultat : une injection SQL avant authentification, menant au compte administrateur puis à l'exécution de code.\n- La démarche est jugée réutilisable sur d'autres produits PHP.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/finding_vbulletin_0-days_through_poor_mans_symbolic_execution.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-des-infrastructures-kubernetes",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Sécurité des infrastructures basées sur Kubernetes",
+      "speakers": [
+        "Xavier Mehrenberger — Airbus Seclab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Vue d'ensemble accessible sans connaître Kubernetes : fonctionnement, durcissement du cluster, protections offertes aux applications.\n- L'orchestrateur apporte **beaucoup de complexité**, mais aussi de vrais atouts : infrastructure immuable, seccomp, règles réseau déclaratives.\n- Pour réduire la surface d'attaque : gVisor ou Kata ; pour contrôler la configuration : kubesec et kube-bench.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/securite_des_infrastructures_basees_sur_kubernetes.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "network-security-ebpf",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Process level network security monitoring and enforcement with eBPF",
+      "speakers": [
+        "Guillaume Fournier — Datadog"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Avec le cloud et Kubernetes, les règles réseau fondées sur des adresses IP fixes deviennent obsolètes.\n- Proposition : surveiller et filtrer le réseau **au niveau du processus** avec eBPF, ce qui facilite l'enquête et évite des coupures inutiles.\n- Pas encore prêt pour la production ; la portabilité entre versions de noyau reste à travailler. Code publié.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/process_level_network_security_monitoring_and_enforcement_with_ebpf.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "hacking-excel-online",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Hacking Excel Online - How to exploit Calc",
+      "speakers": [
+        "Nicolas Joly — Microsoft"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Projet mené en 2018 : un document peut-il compromettre le serveur Office Online ?\n- Un dépassement d'entier dans la concaténation (CVE-2018-8331), enchaîné avec des **formules Excel**, mène à l'exécution de code côté serveur.\n- L'auteur précise que l'exploit fonctionne bien en laboratoire mais serait moins fiable avec de nombreux utilisateurs simultanés.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/joly_hacking_excel_online.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "scoop-the-windows-10-pool",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Scoop the Windows 10 Pool!",
+      "speakers": [
+        "Corentin Bayet — Synacktiv",
+        "Paul Fariello — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Depuis la mise à jour 19H1, le tas noyau de Windows 10 repose sur le Segment Heap.\n- L'ancien en-tête de pool subsiste mais sert différemment, ce qui ouvre **de nouvelles techniques d'exploitation**.\n- Un débordement minime dans le tas permet de passer d'un niveau d'intégrité faible à SYSTEM (x64 étudié).",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/pool_overflow_exploitation_since_windows_10_19h1.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mi-lxc",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "MI-LXC : une plateforme pédagogique pour la sécurité réseau",
+      "speakers": [
+        "François Lesueur — INSA Lyon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un **mini-internet virtuel** en conteneurs LXC : systèmes autonomes en BGP, DNS, autorité de certification, organisation avec LDAP et postes clients.\n- Décrit en infrastructure as code, donc modifiable et partageable (licence AGPL).\n- Motivation : un exercice de pare-feu n'a de sens que sur un système assez complexe pour réfléchir au cloisonnement.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/mi-lxc_une_plateforme_pedagogique_pour_la_securite_reseau.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "wazabee",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "WazaBee : attaque de réseaux Zigbee par détournement de puces Bluetooth Low Energy",
+      "speakers": [
+        "Romain Cayre",
+        "Florent Galtier",
+        "Guillaume Auriol",
+        "Vincent Nicomette",
+        "Géraldine Marconato"
+      ],
+      "feedbackFrom": [],
+      "summary": "- En modifiant le firmware d'une puce BLE, on peut **émettre et recevoir des trames 802.15.4** et attaquer des réseaux Zigbee voisins.\n- Attaque implémentée sur deux puces d'architectures différentes et évaluée pour sa fiabilité.\n- Conséquence : la coexistence des protocoles élargit fortement la surface d'attaque (pivot, canal caché d'exfiltration).",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/wazabee_attaque_de_reseaux_zigbee_par_detournement_de_puces_bluetooth_low_energy.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "que-faut-il-attendre-de-doh",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Que faut-il attendre de DNS-over-HTTPS ?",
+      "speakers": [
+        "François Contat — ANSSI",
+        "Olivier Levillain — Télécom Paris"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Analyse de l'implémentation de DoH dans Firefox et Chromium, à partir d'un projet étudiant.\n- L'utilité de DoT et DoH n'est pas contestée, mais **la façon de l'implémenter compte** : les auteurs critiquent la volonté de Mozilla de l'imposer (peu de visibilité sur son bon fonctionnement, données envoyées à un tiers mal connu).\n- Les deux navigateurs sont jugés trop bavards envers les serveurs DoH.\n- Conseil : choisir un résolveur tenu par un organisme à but non lucratif ou héberger le sien, et penser à la concentration des données.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/doh.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "please-remember-me-u2f",
+      "day": "2020-06-05",
+      "type": "talk",
+      "title": "Please Remember Me: Security Analysis of U2F Remember Me Implementations in The Wild",
+      "speakers": [
+        "Gwendal Patat — IRISA",
+        "Mohamed Sabt — IRISA"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Première analyse systématique de l'option « se souvenir de moi », qui dispense du second facteur et n'est pas décrite par la norme.\n- Les implémentations observées **affaiblissent nettement la sécurité promise par U2F** ; deux attaques sont construites.\n- Une attaque contre Facebook, via la récupération du second facteur, permet de le désactiver.\n- Les auteurs jugent pourtant l'option essentielle à l'adoption et proposent des contre-mesures.",
+      "summarySources": [
+        "program",
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/presentation_vid_Please_Remember_Me_G_Patat_M_Sabt.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "exploits-of-a-google-tag-analyst",
+      "day": "2020-06-05",
+      "type": "keynote",
+      "title": "The exploits of a Google TAG analyst chasing in the wild",
+      "speakers": [
+        "Clément Lecigne — Google"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Clôture par le Threat Analysis Group (environ 30 personnes) sur les exploits utilisés dans des attaques réelles, zero-days et failles déjà connues.\n- Exemples détaillés sur Internet Explorer et sur des chaînes d'exploitation iOS.\n- Les exploits coûtent cher face aux protections, et **les attaquants font aussi de l'analyse de variantes** : les collisions de bugs sont réelles.\n- Réponses mises en avant : réduire la surface d'attaque, éliminer les variantes, limiter l'impact des failles connues.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2020/1080p/cloture_2020.mp4",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Moon : un framework pour la gestion des autorisations (Thomas Duval) : non détaillé",
+    "Rumps (collectif) : non détaillées"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2020 (articles, slides, vidéos)",
+      "url": "https://www.sstic.org/2020/programme/"
+    },
+    {
+      "label": "Actes SSTIC 2020",
+      "url": "https://actes.sstic.org/SSTIC20/sstic-2020-actes.pdf"
+    },
+    {
+      "label": "Challenge SSTIC 2020",
+      "url": "https://www.sstic.org/2020/challenge/"
+    }
+  ]
 }

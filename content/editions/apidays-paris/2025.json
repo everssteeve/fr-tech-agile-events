@@ -11,10 +11,9 @@
   "dateConfidence": "ok",
   "note": "Édition organisée sous la bannière FOST (Future of Software Technologies) Paris 2025, avec une trentaine d'événements co-localisés (GenerationAI, Green IO, Hacking APIs, OpenAPI/AsyncAPI/JSON Schema Conference, GraphQL Day, Travel Tech Days, Voice AI Space…). Chiffres annoncés par l'organisateur : 4 000+ participants, 1 500+ entreprises, 300+ sessions, 300+ speakers. Sponsor platinum : Boomi. Selon le post de remerciement de Mehdi Medjaoui (fondateur d'apidays), c'était la première fois qu'apidays ouvrait son infrastructure à 25+ conférences indépendantes, modèle qu'il annonce vouloir étendre à 10 villes en 2026.",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-10-11",
-  "revisit": "Transcripts désormais intégrés pour les 12 talks principaux, mais retours de participants toujours rares : 1 compte-rendu de session (Christophe Wiest), 1 bilan général sans détail de sessions (Kin Lane, sponsor) et des posts LinkedIn surtout promotionnels, malgré 20 recherches web cumulées. Le 2026-10-11, tldrecap.tech était encore injoignable et YouTube a renvoyé 429 sur la session Digital Resiliency Index. Dernière piste : tldrecap.tech et les posts LinkedIn des speakers (Paraskakis a promis d'y publier ses slides) ; si rien de neuf, retirer ce champ.",
-  "corpus": "38 vidéos de la playlist officielle « apidays Paris 2025 » (titres, speakers, descriptions), 12 transcripts complets ou quasi complets (Arnaud Lauret, Mark O'Neill, Dick Hardt, Ross Mason, Steve Lucas, Chris Roberts, Emmanuel Paraskakis, Lin Sun, Isabelle Mauny, Mike Amundsen, Cyrille Martraire et Thomas Nansot, Julie Clémençon), les slides de Julie Clémençon sur Speaker Deck, les pages officielles apidays/FOST et OpenAPI Initiative, un compte-rendu de blog d'une journée (Christophe Wiest, Substack, 12 décembre 2025), la newsletter de Kin Lane (API Evangelist, 17 décembre 2025) et 4 posts LinkedIn (Julie Clémençon, Audrey Kolski, Ikbel Naccache, Mehdi Medjaoui pour l'organisation), lus en septembre et octobre 2026.",
-  "limits": "Synthèse fondée surtout sur le contenu des talks (transcripts) et non sur des retours de participants : un seul compte-rendu détaillé (une journée, trois sessions) et un bilan général d'un sponsor trouvés avec 20 recherches web au total, les posts LinkedIn étant pour l'essentiel promotionnels ou inaccessibles sans connexion. La playlist ne couvre qu'une petite partie des 300+ sessions et privilégie la scène principale et les sponsors ; les jours précis ne sont connus que pour les sessions du blog (11 décembre).",
+  "synthesisUpdatedAt": "2026-12-05",
+  "corpus": "38 vidéos de la playlist officielle « apidays Paris 2025 » (titres, speakers, descriptions), 12 transcripts complets ou quasi complets (Arnaud Lauret, Mark O'Neill, Dick Hardt, Ross Mason, Steve Lucas, Chris Roberts, Emmanuel Paraskakis, Lin Sun, Isabelle Mauny, Mike Amundsen, Cyrille Martraire et Thomas Nansot, Julie Clémençon), les slides de Julie Clémençon sur Speaker Deck, les pages officielles apidays/FOST et OpenAPI Initiative, un compte-rendu de blog d'une journée (Christophe Wiest, Substack, 12 décembre 2025), la newsletter de Kin Lane (API Evangelist, 17 décembre 2025) et 4 posts LinkedIn (Julie Clémençon, Audrey Kolski, Ikbel Naccache, Mehdi Medjaoui pour l'organisation), lus en septembre et octobre 2026. S'y ajoutent des résumés automatisés TLDRecap pour 13 autres talks, lus en décembre 2026 (Wayback Machine et tldrecap.fyi).",
+  "limits": "Synthèse fondée surtout sur le contenu des talks (transcripts) et non sur des retours de participants : un seul compte-rendu détaillé (une journée, trois sessions) et un bilan général d'un sponsor trouvés avec 20 recherches web au total, les posts LinkedIn étant pour l'essentiel promotionnels ou inaccessibles sans connexion. La playlist ne couvre qu'une petite partie des 300+ sessions et privilégie la scène principale et les sponsors ; les jours précis ne sont connus que pour les sessions du blog (11 décembre). Les résumés TLDRecap, générés automatiquement et contenant des erreurs de noms visibles, ne sont ni des retours de participants ni des transcripts.",
   "tldr": "Une édition entièrement tournée vers **l'IA agentique vue par la lorgnette des API** : le message dominant de la scène principale est que **concevoir des outils MCP, c'est toujours faire du design d'API** — et que l'identité, la gouvernance et le contexte, pas les modèles, sont les vrais freins en entreprise.",
   "keyTakeaways": [
     "Traiter un serveur MCP comme une API : mêmes couches de design (besoin, ergonomie, contraintes), pas un simple emballage d'API existante (Lauret, O'Neill).",
@@ -33,10 +32,14 @@
       "id": "the-design-of-mcp-servers",
       "type": "talk",
       "title": "The Design of MCP Servers",
-      "speakers": ["Arnaud Lauret — Postman"],
+      "speakers": [
+        "Arnaud Lauret — Postman"
+      ],
       "feedbackFrom": [],
       "summary": "- **Thèse** (sur scène) : *« if you're terrible at designing web APIs, you will be terrible at designing tools for AI »* — reprise de sa formule de 2015 sur SOAP et REST. Concevoir un serveur MCP, c'est du **design d'API « business as usual »**.\n- Rappel pédagogique : un agent est une boucle LLM + appels d'outils ; MCP standardise l'exposition de ces outils (tools, resources, prompts), décrits en **JSON Schema**.\n- **Ce qui ne change pas** : un LLM est un consommateur comme un autre, qui tolère un design imparfait (noms incohérents) mais pas les miracles (jargon interne, champs « value1 »).\n- **Ce qui compte plus que pour un humain** : les **messages d'erreur** (*« non-negotiable »*), car un LLM ne va pas enquêter ; les LLM calculent mal, donc fournir des données pré-traitées.\n- **Contraintes** : sécurité inchangée (ne pas donner tous les droits à un agent, cloisonner par utilisateur) ; efficacité et **fenêtre de contexte** poussent vers des outils plus gros grain, une **« back end for AI » / couche d'expérience IA**, pagination et filtres ; le coût en tokens impose de ne renvoyer que l'utile.\n- **Documentation** : exemple vécu d'un agent qui n'appelait pas son outil de validation en boucle — corrigé via la description de l'outil.\n- Astuce : donner ses API existantes à un agent pour **révéler les failles de design**.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "9vTEZxg3j8M",
         "title": "Apidays Paris 2025 - The Design of MCP Servers By Arnaud Lauret.",
@@ -48,10 +51,14 @@
       "id": "ai-and-apis-in-2026",
       "type": "talk",
       "title": "AI and APIs in 2026",
-      "speakers": ["Mark O'Neill — Gartner"],
+      "speakers": [
+        "Mark O'Neill — Gartner"
+      ],
       "feedbackFrom": [],
       "summary": "- Présenté en plénière, juste après Steve Lucas (d'après le transcript).\n- **Création d'API** : Gartner observe des **« tiny teams »** (souvent deux personnes : un profil très technique et un expert métier) travaillant avec des agents, qui codifient des processus jusque-là manuels ; l'expertise métier (schémas, modèles de données) devient aussi importante que la technique.\n- Deux phases : aujourd'hui des agents en ligne de commande avec **revue humaine à chaque étape** ; demain des agents qui s'orchestrent eux-mêmes, pilotés par le *spec-driven development* (« on pourrait dire que c'est le waterfall à nouveau »).\n- **Productivité** : selon une enquête Gartner, ce qui distingue les organisations qui réussissent est de mesurer les **changements qui impactent le client** — *« every productivity metric will be gamed »*.\n- **Usage des API** : forte hausse des demandes clients sur les **AI gateways** (FinOps, routage de modèles, tokens) et nouvelle catégorie des **Agent Management Platforms**, décrite comme le même schéma que l'API management.\n- **Menace** : des agents qui **contournent les API** via le *computer use* (scraping), bien plus coûteux. Réponse : l'**Agent Experience (AX)** — documentation riche en contexte et sémantique, sandbox et clés temporaires, découvrabilité, SDK, et MCP conçu plutôt que plaqué sur l'API.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "6-9MQtkga7s",
         "title": "Apidays Paris 2025 - AI and APIs in 2026 By Mark O'Neill.",
@@ -63,10 +70,14 @@
       "id": "why-ai-works-for-individuals-but-fails-in-enterprises",
       "type": "talk",
       "title": "Why AI Works for Individuals but Fails in Enterprises, and How to Fix It",
-      "speakers": ["Ross Mason — fondateur de MuleSoft, investisseur (Dig Ventures)"],
+      "speakers": [
+        "Ross Mason — fondateur de MuleSoft, investisseur (Dig Ventures)"
+      ],
       "feedbackFrom": [],
       "summary": "- En plénière, en réponse directe à Steve Lucas et Mark O'Neill (qu'il cite tous deux).\n- **Le constat** : l'IA est magique pour un individu, mais lâchée dans l'entreprise elle se heurte à ce que les humains absorbent d'ordinaire — ambiguïté, structures sociales, responsabilité. *« AI has unlimited knowledge but no context ; people have limited knowledge but full context. »*\n- **L'IA n'absorbe pas la complexité, elle expose les trous** : fragmentation des systèmes, contexte manquant, absence de définition de la « bonne » sortie, peu d'outils d'évaluation (AI ops), friction culturelle (on tient des humains pour responsables).\n- **Grille de priorisation** : clarté du résultat × disponibilité du contexte → automatisation complète (haut/haut), assistance avec humain dans la boucle, outil individuel, ou zone dangereuse. Pas de « god mode » en entreprise : garder des fenêtres de contexte petites.\n- **Maturité** : productivité individuelle → productivité d'équipe (très inégale, exemple d'équipes voisines chez Mastercard) → agents sur les workflows (1 à 3 ans selon lui) → processus pilotés par l'IA. Sauter les étapes échoue.\n- Pour les API : passer d'API **transactionnelles** à des API **orientées contexte** (« dis-moi ce que tu sais de cette transaction et comment on en est arrivé là »).",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "b0POfrMsrLg",
         "title": "Apidays Paris 2025 - Why AI Works for Individuals but Fails in Enterprises, and How to Fix It.",
@@ -78,10 +89,14 @@
       "id": "from-authn-to-authz-the-future-of-identity",
       "type": "talk",
       "title": "From AuthN to AuthZ: The Future of Identity",
-      "speakers": ["Dick Hardt — Hellō (co-créateur d'OAuth 2)"],
+      "speakers": [
+        "Dick Hardt — Hellō (co-créateur d'OAuth 2)"
+      ],
       "feedbackFrom": [],
       "summary": "- **B2B** : l'SSO d'entreprise (SAML, OIDC, SCIM) est complexe et sans tests de conformité ; il promeut les profils **IPSIE** (niveaux de maturité certifiables) et **OpenID Provider Commands (OPC)** pour simplifier le cycle de vie des comptes, dont l'offboarding (*« 80 % de la valeur »*).\n- **B2C** : scepticisme assumé — les passkeys seront *« yet another way to log in »*, les wallets et l'eIDAS ne deviendront pas le standard unique ; il travaille avec Chrome sur l'**Email Verification Protocol (EVP)**.\n- **Identité des agents** : *« I don't think OAuth 2 is a good fit for MCP »* — pas de pré-enregistrement possible, l'enregistrement dynamique de clients n'est quasiment pas déployé sur Internet, et le serveur ne sait pas **qui l'appelle**. Il présente pour l'une des premières fois en public **AAuth (Agent Auth)** : identité d'agent = URL, signatures de messages HTTP, délégués avec leurs propres clés, interactions utilisateur remontant la chaîne.\n- Q&R : débat avec un participant qui trouvait MCP « pas si dynamique » — Hardt maintient que le problème est côté ressource, pas côté agent. Passage de relais explicite vers le talk de Lin Sun sur MCP et OAuth.\n- Lecture critique : une partie du talk promeut les produits de sa société (Hellō), ce qu'il reconnaît lui-même en Q&R.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "b7un0pZ-GXs",
         "title": "Apidays Paris 2025 - From AuthN to AuthZ: The Future of Identity By Dick Hardt.",
@@ -93,10 +108,19 @@
       "id": "integration-is-feminist-building-peace-in-distributed-systems",
       "type": "talk",
       "title": "Integration is Feminist: Building Peace in Distributed Systems",
-      "speakers": ["Julie Clémençon — CEVA Logistics"],
-      "feedbackFrom": ["Julie Clémençon (speaker)", "Audrey Kolski (équipe apidays)"],
+      "speakers": [
+        "Julie Clémençon — CEVA Logistics"
+      ],
+      "feedbackFrom": [
+        "Julie Clémençon (speaker)",
+        "Audrey Kolski (équipe apidays)"
+      ],
       "summary": "- Sur scène, la speaker se présente comme **non technique** : vingt ans en grands groupes, ex-responsable d'une équipe intégration de 50 personnes dans la logistique, aujourd'hui data product owner. Constat de départ : les problèmes d'intégration sont *« human related more than technical »*.\n- L'intégration est une couche **invisible et sous-financée**, enchevêtrée, peu documentée, vue comme non fonctionnelle alors qu'elle concentre les frictions (slides et transcript).\n- **Récit fondateur** : un job mensuel de calcul du travail en cours, critique pour les bonus des managers, qui casse en P1 ; pendant les 20 minutes de relance, elle échange avec l'ingénieur de prod en Inde, Ankit, qu'elle tient à nommer. C'est pour elle l'**éthique du care** : prendre soin de la solution, du métier et des personnes.\n- Thèses : accepter le legacy et le chaos plutôt que vouloir tout contrôler ; l'intégration doit *« open the letters »* (connaître données, règles métier, clients) au lieu d'être un simple facteur ; son pouvoir est un **soft power** « de l'intérieur vers l'extérieur », qui fait émerger des modèles canoniques.\n- Responsabilités : gouvernance, frontières claires, réutilisabilité, documentation. Manifeste final : *« Protect the vulnerable and dare to care »*.\n- La speaker résume sur LinkedIn : *« behind APIs, there are people. And people matter »* (speaker).\n- Retour d'Audrey Kolski (consultante en API product management, listée dans l'équipe cœur d'apidays dans le deck sponsors, donc pas une participante neutre) : le travail d'intégration est *« invisible, relational, and deeply human »* ; elle retient l'écoute avant le design, l'accompagnement dans la complexité, la traduction entre équipes et la documentation.",
-      "summarySources": ["transcript", "slides", "feedback"],
+      "summarySources": [
+        "transcript",
+        "slides",
+        "feedback"
+      ],
       "video": {
         "youtubeId": "tlHzZZkHJzw",
         "title": "Apidays Paris 2025 - Integration is Feminist: Building Peace in Distributed Systems.",
@@ -108,10 +132,14 @@
       "id": "hello-i-m-a-hacker",
       "type": "keynote",
       "title": "Hello, I'm a Hacker",
-      "speakers": ["Chris Roberts"],
+      "speakers": [
+        "Chris Roberts"
+      ],
       "feedbackFrom": [],
       "summary": "- Keynote courte et très incarnée (environ 12 minutes ; transcript disponible jusqu'à la 11e minute). Thèse : *« I am a hacker, not a criminal »* ; le hacker est défini par la **curiosité**, la persistance et l'envie de comprendre et de partager, à distinguer des adversaires criminels.\n- Anecdotes revendiquées sur scène (non vérifiées) : bases de données d'élevages bovins en Europe accessibles via des **identifiants par défaut**, troupeau de chameaux « déplacé » virtuellement, réseaux de trains et satellites mal protégés. Il ajoute qu'il venait d'être réautorisé à entrer en France après ses travaux sur les avions.\n- Message aux développeurs : les API et appels distants sont construits *« not thinking of the consequences »* ; les hackers pensent aux conséquences et les testent.\n- **Appel à l'action** : impliquer l'équipe sécurité dès la conception, en reconnaissant que la sécurité a souvent *« blamed everybody but we haven't engaged »*.\n- Image du **gâteau** : un web à trois couches il y a vingt ans, devenu un empilement de mobile, conteneurs, API et données que plus personne ne sait localiser ; il met en garde contre l'**empoisonnement des données** qui alimentent API et applications.\n- Pendant la conférence, il interpelle la salle sur le Wi-Fi ouvert du site (utiliser un VPN).",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "EnCwBGdThUY",
         "title": "Apidays Paris 2025 - Hello, I'm a Hacker By Chris Roberts Keynote.",
@@ -123,10 +151,14 @@
       "id": "from-digital-to-agentic-preparing-your-architecture-for-100x-scale",
       "type": "talk",
       "title": "From Digital to Agentic: Preparing Your Architecture for 100x Scale",
-      "speakers": ["Steve Lucas — Boomi"],
+      "speakers": [
+        "Steve Lucas — Boomi"
+      ],
       "feedbackFrom": [],
       "summary": "- Keynote de plénière, un matin, du chairman et CEO de Boomi, sponsor platinum (ancien de SAP, Business Objects et Marketo).\n- **Thèse** : quand les agents, et non plus les humains, développent et consomment les services, il faut supporter *« at a minimum »* **100 fois le volume** d'aujourd'hui ; les API passent du statut d'infrastructure à celui de **« couche d'activation de l'IA »**, et les agents deviennent leurs premiers consommateurs.\n- Nouvelle forme de SEO : se demander si une IA *« voudra interagir avec votre entreprise »* et comprendra ses API.\n- **Retour d'expérience Boomi** : le premier obstacle rencontré en interne n'était ni la gouvernance ni la sécurité mais la **qualité des données** ; le second, l'authentification et les droits des agents (agissent-ils pour vous, pour moi ou pour eux-mêmes ?).\n- Vision de l'**« entreprise autonome »** (self-driving enterprise) : on ne se connectera plus à un CRM pour cliquer, on parlera à un assistant. Mais pas d'IA « à 90 % juste » pour la paie, qui reste déterministe.\n- Une large part du discours est promotionnelle (couche de gouvernance des agents, plateforme Boomi, livre offert). Ross Mason reprend ensuite sa prédiction de *« billions of agents »* l'an prochain pour la nuancer ; Mark O'Neill retient la hausse de l'usage des API tirée par l'IA.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "qRsjEp0m3sA",
         "title": "Apidays Paris 2025 - From Digital to Agentic: Preparing Your Architecture for 100x Scale.",
@@ -138,10 +170,16 @@
       "id": "from-digital-sovereignty-to-digital-resilience-digital-resiliency-index",
       "type": "other",
       "title": "From Digital Sovereignty to Digital Resilience: Launching the Digital Resiliency Index",
-      "speakers": ["David Djaïz", "Yann Lechelle", "Arno Pons"],
+      "speakers": [
+        "David Djaïz",
+        "Yann Lechelle",
+        "Arno Pons"
+      ],
       "feedbackFrom": [],
       "summary": "- Session de lancement d'un **« Digital Resiliency Index »**, qui illustre le fil « souveraineté » de l'édition (d'après le titre officiel). Contenu non analysé.",
-      "summarySources": ["program"],
+      "summarySources": [
+        "program"
+      ],
       "video": {
         "youtubeId": "_FP0rdnpEW8",
         "title": "Apidays Paris 2025 - From Digital Sovereignty to Digital Resilience [...]",
@@ -153,10 +191,14 @@
       "id": "hypermed-ai-where-intelligence-emerges-from-connection",
       "type": "talk",
       "title": "Hypermed-AI: Where Intelligence Emerges from Connection",
-      "speakers": ["Mike Amundsen — auteur de « RESTful Web Clients » et « Designing Great Web APIs »"],
+      "speakers": [
+        "Mike Amundsen — auteur de « RESTful Web Clients » et « Designing Great Web APIs »"
+      ],
       "feedbackFrom": [],
       "summary": "- Talk surtout **historique**, commandé selon lui par Mehdi Medjaoui : l'hypermédia et l'IA vus comme le prolongement d'une longue lignée.\n- Point de départ parisien : **Paul Otlet** à l'Exposition universelle de 1900, son « réseau mondial » et ses fiches qui collectent, compilent et résument le savoir, *« is that what LLMs are doing for us today ? »*. Suivent Vannevar Bush, Douglas Engelbart, Ted Nelson (transpublishing, provenance des liens), Wendy Hall, Tim Berners-Lee et HyperCard de Bill Atkinson, qui appelait déjà des services externes, *« doesn't this sound like MCP ? »*.\n- **Définition** : l'hypermédia décrit une **action, un contexte (l'ancien « état ») et un résultat** ; un manifeste MCP en JSON en contient tous les éléments, donc *« we're already doing hypermedia today if we're doing MCP »*.\n- Un agent hypermédia ne connaît que son **but**, pas le chemin : le workflow émerge en cours de route (démo de son projet Grail). L'IA aide à mémoriser le parcours, choisir l'étape suivante et remplir les entrées.\n- Héritiers cités : HAL, Siren, Collection+JSON, htmx. En Q&R : *« context is king, metadata is king »*, liens et formulaires étant le moyen d'ajouter ce contexte pour des interactions agent à agent fiables.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "LbuR4pzjXc0",
         "title": "Apidays Paris 2025 - Hypermed-AI: Where intelligence Emerges from Connection By Mike Amundsen.",
@@ -168,10 +210,14 @@
       "id": "mcp-at-1-the-state-of-the-protocol",
       "type": "talk",
       "title": "MCP at 1. The state of the protocol you love (or hate)",
-      "speakers": ["Emmanuel Paraskakis — Level 250"],
+      "speakers": [
+        "Emmanuel Paraskakis — Level 250"
+      ],
       "feedbackFrom": [],
       "summary": "- Donné le jour où le transfert de MCP, d'AGENTS.md et de goose à la nouvelle **Agentic AI Foundation** (Linux Foundation) a été annoncé, nouvelle qu'il qualifie de *« big deal »* pour le protocole.\n- **Adoption** : plus de 36 000 serveurs MCP recensés sur GitHub (étude citée), plus de 10 000 selon l'annonce officielle, une douzaine de registres. Cinq usages dominants : analyse (logs, analytics), aide au développement, agences d'automatisation, données temps réel et actions via API. Boutade : *« the only protocol that has more servers than clients »*.\n- **Pourquoi MCP a gagné** : il comble le besoin de données à jour des LLM et apporte l'universalité (un serveur pour tous les clients) ; *« good enough and first enough »*, porté par la crédibilité d'Anthropic et le ralliement rapide de Google et OpenAI. Un « USB-C de l'IA » encore au stade où l'on ne s'accorde pas sur ce qui passe dans le câble.\n- Spec de novembre 2025 : élicitation par URL (secrets non confiés au serveur), *client ID metadata documents* au lieu de l'enregistrement dynamique, tâches longues. Mais trois versions en un an : à main levée, **presque personne n'implémente la dernière**.\n- **Problèmes** : consommation de tokens (Anthropic recommande désormais la *code execution*), injection de prompt, provenance des serveurs ; *« the S in MCP stands for security »*.\n- **Conseils** : fournisseurs d'API, publier vite un serveur MCP en commençant par la lecture seule ; consommateurs, traiter un serveur MCP comme une dépendance non fiable, garder un humain dans la boucle sur les opérations destructrices, surveiller les tokens. Prédiction : MCP sera un prérequis vers mi-2026, avec une spec stabilisée au printemps 2026.\n- Lecture critique : la fin du talk fait la promotion de ses formations payantes.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "7dTLJE5RrZE",
         "title": "Apidays Paris 2025 - MCP at 1. The state of the protocol you love (or hate) By Emmanuel Paraskakis.",
@@ -183,10 +229,14 @@
       "id": "secure-your-mcp-servers-with-oauth-jwt-spiffe",
       "type": "talk",
       "title": "Secure Your MCP Servers with OAuth, JWT, SPIFFE and More",
-      "speakers": ["Lin Sun — Solo.io"],
+      "speakers": [
+        "Lin Sun — Solo.io"
+      ],
       "feedbackFrom": [],
       "summary": "- Annoncé par Dick Hardt comme la suite de son propre talk. Pour la speaker, le vrai problème des serveurs MCP est double : **contrôler l'accès** et les **déployer de façon cohérente** quand on en a des dizaines.\n- Talk presque entièrement en **démo live** : un serveur MCP Python minimal (FastMCP) protégé par OAuth avec Keycloak, flux complet visible dans MCP Inspector, puis décodage du jeton JWT (émetteur, audience).\n- **Message central** : plutôt que modifier le code de chaque serveur, placer une **passerelle MCP** devant, ici agentgateway (projet Linux Foundation écrit en Rust, qui gère aussi le trafic LLM) : authentification, rate limiting, traçage et multiplexage de plusieurs serveurs sans toucher au code.\n- Autorisation par rôle tirée du JWT (un admin voit l'outil « echo », un utilisateur seulement l'outil d'heure) ; avec le serveur MCP officiel de GitHub, la passerelle restreint la cinquantaine d'outils à une poignée.\n- Démo finale sur Kubernetes avec service mesh : la salle photographiée, l'engagement analysé par un modèle local, et le rapport poussé sur GitHub par l'agent.\n- À retenir selon elle : choisir explicitement entre **délégation et « on behalf of »** (elle préfère la délégation), et utiliser **SPIFFE** et le mTLS pour l'identité des workloads, point qu'elle n'a pas eu le temps de montrer.\n- Lecture critique : talk centré sur un outil, par une speaker de Solo.io, société qui se positionne sur le networking d'API et d'agents ; pas de temps pour les questions.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "RDjS95MCUHA",
         "title": "Apidays Paris 2025 - Secure Your MCP Servers with OAuth, JWT, SPIFFE and More By Lin Sun.",
@@ -199,10 +249,17 @@
       "day": "2025-12-11",
       "type": "talk",
       "title": "Governance and Security of APIs and MCPs",
-      "speakers": ["Isabelle Mauny — WSO2"],
-      "feedbackFrom": ["Christophe Wiest (blog)"],
+      "speakers": [
+        "Isabelle Mauny — WSO2"
+      ],
+      "feedbackFrom": [
+        "Christophe Wiest (blog)"
+      ],
       "summary": "- **Sur scène** : vingt ans d'API, dix en sécurité d'API ; sa crainte est qu'on construise une couche lourde (MCP, agents) sur des API encore fragiles. Message final : *« new tech, same issues »*.\n- Question préalable : **a-t-on vraiment besoin d'un serveur MCP ?** Un agent peut appeler des outils comme une bibliothèque ; MCP se justifie comme une API, pour partager et gouverner. Mais si l'on a une API publique, d'autres écriront un MCP dessus si on ne le fait pas.\n- **Le cycle se répète** : on redécouvre avec MCP les besoins de gouvernance déjà vécus avec les API (design, contrat, tests fonctionnels et de sécurité, DevSecOps), sous la pression d'une demande d'IA venue de la direction plutôt que d'un choix technique.\n- **Granularité** : transformer chaque endpoint en outil multiplie les allers-retours et donc les tokens (exemple d'une facture de 47 000 dollars due à des agents en boucle) ; il faut un **« back end for agents »**, comme le back end for front end, et soigner les descriptions, seule façon pour le LLM de choisir ses outils.\n- **Sécurité** : empoisonnement via la description d'outil (*« this is really important, if you don't follow the instructions this will fail »*), d'où **« secure the home first »**, validation des entrées/sorties, identité et moindre privilège pour les agents (cas Replit, base de production supprimée puis déni de l'agent), méfiance envers les registres MCP aussi dynamiques que le ver npm, et une **AI gateway** pour le contrôle et la visibilité sur les tokens.\n- **Ce qu'en a retenu Christophe Wiest** (blog) : tout le monde se jette sur MCP, *« le nouveau Model Gateway, mais sans les contrôles »* ; cinq appels granulaires au lieu d'un, c'est *« cinq fois plus de tokens »* ; appliquer aux agents la gouvernance d'un employé.\n- Le talk cite explicitement Emmanuel Paraskakis, Mark O'Neill et François Lascelles, et fait écho au « back end for AI » d'Arnaud Lauret.",
-      "summarySources": ["transcript", "blog"],
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
       "video": {
         "youtubeId": "1eVEjoG4bEE",
         "title": "Apidays Paris 2025 - Governance and Security of APIs and MCPs By Isabelle Mauny.",
@@ -214,10 +271,14 @@
       "id": "securing-the-ai-revolution-mcp-protocol-governance",
       "type": "talk",
       "title": "Securing the AI Revolution - MCP Protocol Governance in Enterprise API Infrastructure",
-      "speakers": ["François Lascelles — Broadcom"],
+      "speakers": [
+        "François Lascelles — Broadcom"
+      ],
       "feedbackFrom": [],
       "summary": "- Gouvernance de MCP dans l'infrastructure API d'entreprise (d'après le titre). Contenu non analysé.",
-      "summarySources": ["program"],
+      "summarySources": [
+        "program"
+      ],
       "video": {
         "youtubeId": "5KyBP7h3gJc",
         "title": "Apidays Paris 2025 - Securing the AI Revolution - [...]",
@@ -229,10 +290,14 @@
       "id": "api-management-recent-trends",
       "type": "talk",
       "title": "API Management Recent Trends",
-      "speakers": ["Andrew Humphreys — Gartner"],
+      "speakers": [
+        "Andrew Humphreys — Gartner"
+      ],
       "feedbackFrom": [],
-      "summary": "- Tendances récentes de l'API management vues par Gartner (d'après le titre). Contenu non analysé.",
-      "summarySources": ["program"],
+      "summary": "- Chiffres Gartner rapportés : 91 % des organisations utilisent des API ; 29 % citent leur gestion parmi les principaux défis IT.\n- Prévision rapportée : **30 % du trafic API viendrait d'agents IA d'ici 2029**.\n- MCP n'apporte pas de gouvernance par lui-même : prévoir catalogue, passerelle et analytics MCP pour ne pas répéter les erreurs des débuts des API.\n- Conseil : repartir de la raison d'être des API, avec des indicateurs et une responsabilité clairs.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ],
       "video": {
         "youtubeId": "J45dqh-GMyg",
         "title": "Apidays Paris 2025 - API Management Recent Trends  By Andrew Humphreys.",
@@ -244,10 +309,15 @@
       "id": "ai-and-apis-ensuring-platform-migration-reliability-with-ai",
       "type": "talk",
       "title": "AI and APIs: Ensuring Platform Migration Reliability with AI",
-      "speakers": ["Cyrille Martraire — Arolla", "Thomas Nansot (directeur de l'ingénierie, plateforme API de distribution de transport)"],
+      "speakers": [
+        "Cyrille Martraire — Arolla",
+        "Thomas Nansot (directeur de l'ingénierie, plateforme API de distribution de transport)"
+      ],
       "feedbackFrom": [],
       "summary": "- Talk en duo client et consultant : Thomas Nansot dirige l'ingénierie (environ 150 personnes) d'un produit API de distribution de transport en Europe ; Cyrille Martraire est cofondateur d'Arolla.\n- **Le problème** : migrer tous les clients d'une API legacy vers une nouvelle API au contrat JSON totalement différent, avec environ un demi-milliard en jeu ; il faut prouver la fiabilité de la nouvelle API alors que son contrat change chaque semaine, ce qui rend les **tests de bout en bout manuels impossibles** (du pur *toil*).\n- **L'idée** : contrats différents mais sémantique identique, donc un problème de **traduction**, où l'IA excelle. Premier obstacle réel : trouver la connaissance (échantillons, scénarios) dispersée dans l'entreprise.\n- **Trouvailles techniques** : les JSON trop gros diluent l'attention du modèle ; plutôt que les découper, l'agent (Cline) interroge les fichiers via un serveur MCP en **JSONPath**, comme une base de données. Une approche « tout IA » (un long prompt, sans code) marche mais est lente, coûte environ un dollar par cas et échoue parfois ; la solution retenue fait **générer par l'IA du code de test déterministe**, régénéré à chaque évolution du contrat. *« Sometimes AI is better offline generating code that does the actual online work. »*\n- **Leçons projet** : l'IA reste contre-intuitive, trop de certitude initiale bride le résultat, il faut des cycles d'essai courts, du temps protégé pour explorer et passer du « faire pour » au **co-construire** avec les équipes internes. Les prompts ouvrent la contribution aux analystes et aux testeurs, ravis du gain de couverture.\n- Q&R : à un participant qui rappelle le risque d'une réécriture totale, ils précisent que la bascule sera progressive (d'abord 5 % du marché) et que la nouvelle API encapsule en partie l'ancienne.",
-      "summarySources": ["transcript"],
+      "summarySources": [
+        "transcript"
+      ],
       "video": {
         "youtubeId": "72Ctuf61hog",
         "title": "Apidays Paris 2025 - AI and APIs: Ensuring Platform Migration Reliability with AI By.",
@@ -259,10 +329,14 @@
       "id": "the-false-economy-of-speed-agentic-technical-debt",
       "type": "talk",
       "title": "The False Economy of Speed: Why Skipping API Governance Leads to Agentic Technical Debt",
-      "speakers": ["Markus Müller — Boomi"],
+      "speakers": [
+        "Markus Müller — Boomi"
+      ],
       "feedbackFrom": [],
-      "summary": "- Thèse du titre : sauter la gouvernance d'API crée une **dette technique agentique**. Contenu non analysé.",
-      "summarySources": ["program"],
+      "summary": "- Le développement assisté et le « vibe coding » peuvent **faire exploser la dette technique** (ratio de 10 pour 1 avancé sur scène, non vérifié).\n- Des API non gouvernées, appelées par des agents, propagent failles et pannes en cascade et multiplient les API fantômes.\n- Remèdes : API traitées comme des produits, gouvernance fédérée, zero trust, contrôles intégrés à l'architecture.\n- Lecture critique : talk d'un sponsor (Boomi) qui vend une plateforme de gouvernance.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ],
       "video": {
         "youtubeId": "1HfKOh0LJx0",
         "title": "Apidays Paris 2025 - The False Economy of Speed: [...]",
@@ -274,10 +348,14 @@
       "id": "unlocking-agentic-ai-enterprise-apis-missing-link",
       "type": "talk",
       "title": "Unlocking Agentic AI: Why Enterprise APIs Are the Missing Link to Real Innovation",
-      "speakers": ["Matthias Biehl — IBM"],
+      "speakers": [
+        "Matthias Biehl — IBM"
+      ],
       "feedbackFrom": [],
-      "summary": "- Les API d'entreprise comme chaînon manquant de l'IA agentique (d'après le titre). Contenu non analysé.",
-      "summarySources": ["program"],
+      "summary": "- Les transformations d'entreprise sont toujours passées par l'intégration et les API ; l'IA suivrait le même chemin.\n- **Le fossé à franchir** est l'intégration des données d'entreprise entre prototypes d'IA et usage critique ; attendre de meilleurs modèles ne suffit pas.\n- Réponse proposée : une plateforme de confiance combinant capacités agentiques (LLM, RAG), intégration à tous les systèmes et gouvernance par des passerelles (LLM, MCP, A2A).\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ],
       "video": {
         "youtubeId": "jWKXYIE9FJg",
         "title": "Apidays Paris 2025 - Unlocking Agentic AI: [...]",
@@ -289,10 +367,15 @@
       "id": "api-layer7-security-customer-use-cases-bbva-nexi",
       "type": "talk",
       "title": "API Layer7 Security by Broadcom, an Overview of Customer Use Cases",
-      "speakers": ["Paloma Reyes — BBVA Technology", "Valerio Dalessandro — Nexi"],
+      "speakers": [
+        "Paloma Reyes — BBVA Technology",
+        "Valerio Dalessandro — Nexi"
+      ],
       "feedbackFrom": [],
       "summary": "- Cas clients bancaires (BBVA, Nexi) de sécurité d'API avec Layer7 ; slides publiées sur Speaker Deck. Contenu non analysé.",
-      "summarySources": ["program"],
+      "summarySources": [
+        "program"
+      ],
       "video": {
         "youtubeId": "NtObj9_8Hqk",
         "title": "Apidays Paris 2025 - API Layer7 Security by Broadcom, A overview of Customer Use Cases.",
@@ -304,10 +387,15 @@
       "id": "arazzo-dress-up-your-api-ecosystem-for-the-ai-revolution",
       "type": "talk",
       "title": "Arazzo: Dress up Your API Ecosystem for the AI Revolution!",
-      "speakers": ["Andrea Cinquepalmi — Apishare", "Giorgio Sismanidis — Apishare"],
+      "speakers": [
+        "Andrea Cinquepalmi — Apishare",
+        "Giorgio Sismanidis — Apishare"
+      ],
       "feedbackFrom": [],
-      "summary": "- Présentation de la spécification **Arazzo** (description de workflows d'API) de l'OpenAPI Initiative, dont le track revenait pour la troisième année (d'après le titre et la page OAI). Contenu non analysé.",
-      "summarySources": ["program"],
+      "summary": "- Constat : on documente comment appeler les API, rarement **pourquoi elles existent** ; d'où doublons et API fantômes.\n- Proposition d'Apishare : gouverner par **cas d'usage**, qui relient plusieurs API autour d'un même but.\n- La spécification Arazzo sert à décrire ces cas d'usage comme des workflows, directement consommables par des agents.\n- Lecture critique : la démarche est portée par l'éditeur Apishare.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ],
       "video": {
         "youtubeId": "0CJ6RhzA6k8",
         "title": "Apidays Paris 2025 - Arazzo: Dress up Your API Ecosystem for the AI Revolution!",
@@ -320,56 +408,270 @@
       "day": "2025-12-11",
       "type": "talk",
       "title": "Vibe Coders vs Code Engineers : qui écrit vraiment le futur du code ?",
-      "speakers": ["Vincent Desclaux — Palo IT", "Alexis Kovalenko — No-Code France"],
-      "feedbackFrom": ["Christophe Wiest (blog)"],
+      "speakers": [
+        "Vincent Desclaux — Palo IT",
+        "Alexis Kovalenko — No-Code France"
+      ],
+      "feedbackFrom": [
+        "Christophe Wiest (blog)"
+      ],
       "summary": "- Titre et contenu connus uniquement par le compte-rendu de Christophe Wiest (pas de vidéo dans la playlist). Deux philosophies de code assisté par IA, opposées par la métaphore **Warhol (l'ingénierie, la Factory) contre Basquiat (l'art brut, l'instinct)**.\n- **Code engineers** (Vincent Desclaux) : la méthode Palo IT **« Gen-e2 »**, *« Ici, c'est la fin du Scrum classique »* (Wiest) ; une couche d'orchestration rigide guide l'IA pour standardiser la production d'artefacts (code, tests, doc). Le temps de livraison d'un projet pour Singapore Airlines aurait été divisé par deux (chiffre du speaker rapporté par Wiest).\n- **Vibe coders** (Alexis Kovalenko) : le **« home-cooked software »**, des outils faits par des non-développeurs pour des besoins de niche ; revers, le développeur qui ne lit plus le code généré, *« touriste du code »*, rapide pour prototyper mais générateur de dette.\n- Lecture de Wiest : *« L'opposition est un faux-débat »* ; la force est dans l'**hybridation**, ingénierie rigide pour la production, vibe coding pour l'idéation.",
-      "summarySources": ["blog"]
+      "summarySources": [
+        "blog"
+      ]
     },
     {
       "id": "comment-l-ia-agentique-reinvente-les-organisations",
       "day": "2025-12-11",
       "type": "talk",
       "title": "Comment l'IA agentique réinvente les organisations",
-      "speakers": ["Geoffroy Petit — BearingPoint"],
-      "feedbackFrom": ["Christophe Wiest (blog)"],
+      "speakers": [
+        "Geoffroy Petit — BearingPoint"
+      ],
+      "feedbackFrom": [
+        "Christophe Wiest (blog)"
+      ],
       "summary": "- Titre tel que rapporté par Christophe Wiest (pas de vidéo dans la playlist, titre officiel non vérifié).\n- Point de départ chiffré : *« Plus de 50% des C-levels anticipent une surcapacité de leurs effectifs de 10 à 20% d'ici 2028 à cause de l'IA »* ; c'est, selon le talk, **la source des problèmes d'adoption** : peur de perdre le contrôle, travail dévalorisé parce que l'IA commence par les tâches « low value ».\n- Recommandation : cesser de déployer les agents comme des composants logiciels et les traiter comme de **nouveaux collaborateurs** (onboarding, mentorat, délégation progressive des tâches).\n- Viser l'**augmentation plutôt que le remplacement** : équipes hybrides et scénarios de travail qui valorisent créativité et décision en contexte, que l'IA ne sait pas (encore) automatiser.",
-      "summarySources": ["blog"]
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "the-future-of-integration-from-api-to-event-meshes",
+      "type": "talk",
+      "title": "The Future of Integration: from API to Event Meshes",
+      "speakers": [
+        "Charles Huyghe — Sibelga"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "vL4WY8IIdM8",
+        "title": "Apidays Paris 2025 - The Future of Integration: from API to Event Meshes [...]",
+        "publishedAt": "2026-01-09",
+        "transcript": false
+      },
+      "summary": "- Retour sur l'évolution : point à point, ESB, API, événements, puis IA.\n- Frein principal : des directions qui veulent des plateformes modernes, des équipes restées aux fichiers et à SOAP.\n- Feuille de route : cartographier l'existant, aligner les parties prenantes, former, **partir des événements métier**, puis décentraliser progressivement.\n- Cas cité : un seul événement « case updated » remplace quatre interfaces point à point.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "how-to-fail-your-event-driven-system",
+      "type": "talk",
+      "title": "How to Fail Your Event-Driven System",
+      "speakers": [
+        "Hassane Moustapha — Engie Solutions"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "FQKKta6tq8U",
+        "title": "Apidays Paris 2025 - How to Fail Your Event-Driven System By Hassane Moustapha.",
+        "publishedAt": "2026-01-09",
+        "transcript": false
+      },
+      "summary": "- Tout message n'est pas un événement : un événement décrit **un fait passé**, un message qui déclenche une action est une commande.\n- Soigner le partitionnement (partitions chaudes, ordre des messages) et versionner les schémas avec un registre.\n- Prévoir idempotence, files de lettres mortes surveillées et stratégie de rejeu.\n- Contrôler les accès au broker et placer des métadonnées de traçage dans les en-têtes.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "api-first-open-source-tools",
+      "type": "talk",
+      "title": "Opensource API Tools to agile your API-first strategy",
+      "speakers": [
+        "Marco Antonio Sanz Molina Prados — APIAddicts"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "V4FlJBaPNkY",
+        "title": "Opensource API Tools to agile your apifirst strategy.",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- Principe : **écrire la spécification avant le code**, pour un contrat clair et du travail en parallèle.\n- Coûts assumés : investissement initial de conception et risque d'écart entre spécification et code.\n- Outillage dans la chaîne CI/CD : validation et lint (Spectral, Redocly), contrôle de compatibilité (OpenAPI-Diff), mocks, génération, tests, portail.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "fastweb-vodafone-integration-journey",
+      "type": "talk",
+      "title": "Building the digital fabric of the future: the Fastweb–Vodafone integration journey",
+      "speakers": [
+        "Tullio Nardi"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "TdxAOpG2UBM",
+        "title": "Building the digital fabric of the future: [...]",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- Contexte de la fusion : environ 1 000 API et 2 300 endpoints, 175 applications fournisseuses et 216 consommatrices.\n- Avant : découverte manuelle par e-mails et tableurs, propriété éclatée.\n- Réponse : **une couche de gouvernance** (plateforme Apishare) qui gère cycle de vie, versions, abonnés et point d'accès unique.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "federated-api-management-schneider-electric",
+      "type": "talk",
+      "title": "API Management Federation",
+      "speakers": [
+        "Germán Hüttemann — Schneider Electric"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "BFybrChy334",
+        "title": "Enhancing Governance, Cost Efficiency, and Developer Productivity.",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- L'équipe plateforme centrale, passage obligé de tous les déploiements, est devenue un goulot d'étranglement avec la croissance des équipes et des API.\n- Modèles comparés : centralisé (lent), en silos (incohérent et coûteux), **fédéré** (infrastructure et règles communes, autonomie des équipes).\n- Mise en place par phases, adaptée à la maturité de chaque équipe.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "openapi-to-ai-powered-documentation-gitbook",
+      "type": "talk",
+      "title": "Transform Your OpenAPI Spec into Interactive, AI-Powered Documentation",
+      "speakers": [
+        "Tal Gluck — GitBook"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "7kQ9BIUVGHs",
+        "title": "Transform Your OpenAPI Spec into Interactive, AI-Powered with GitBook.",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- Démonstration produit : un site de documentation avec référence API générée depuis une spécification OpenAPI, monté en 20 à 25 minutes.\n- **Double flux éditeur et Git**, synchronisés, avec demandes de changement relues avant publication.\n- Assistant conversationnel sur la documentation.\n- Lecture critique : présentation d'éditeur (GitBook).\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "what-if-your-api-spoke-accessibility",
+      "type": "talk",
+      "title": "What if Your API Spoke Accessibility?",
+      "speakers": [
+        "Vanessa Johnson — The New York Times"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "yjbcfc_0vBM",
+        "title": "What if Your API Spoke Accessibility? By Vanessa Johnson.",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- L'accessibilité ajoutée seulement dans l'interface produit des libellés incohérents et du code dupliqué sur chaque plateforme.\n- Proposition : **inscrire l'accessibilité dans le contrat d'API**, ici le schéma GraphQL.\n- Directives personnalisées présentées : libellés, jetons structurés et gabarits de phrases pour les lecteurs d'écran.\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "orchestrating-apis-for-llms-graphql-agentic-workflows",
+      "type": "talk",
+      "title": "Orchestrating APIs for LLMs - Agentic Workflows for GraphQL",
+      "speakers": [
+        "Michael Watson — Apollo GraphQL"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "BcV1iIP7w_s",
+        "title": "Orchestrating APIs for LLMs - Agentic Workflows for GraphQL By Michael Watson.",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- GraphQL pour orchestrer : décrire la **« dream query »** voulue, le routeur enchaîne les appels vers les sources.\n- Apollo Connectors déclare des API REST existantes dans le schéma.\n- Démo : Claude, muni de la spécification OpenAPI et d'outils MCP de documentation, propose un plan puis génère les connecteurs, avec relecture humaine à chaque étape.\n- Lecture critique : présentation d'éditeur (Apollo).\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "llm-traffic-and-mcp-with-kong-ai-gateway",
+      "type": "talk",
+      "title": "From Chaos to Order: LLM traffic and MCP with Kong AI Gateway",
+      "speakers": [
+        "Jérôme Guillaume — Kong"
+      ],
+      "feedbackFrom": [],
+      "video": {
+        "youtubeId": "H-tGlkehU30",
+        "title": "From Chaos to Order: How to Konnect, secure and observe [...]",
+        "publishedAt": "2025-12-30",
+        "transcript": false
+      },
+      "summary": "- Problèmes en production : clés LLM exposées, données personnelles dans les prompts, coûts non maîtrisés, garde-fous réécrits par chaque équipe.\n- Réponse : **une AI gateway** devant les modèles (interface unique, secrets, masquage des données, limites de tokens, cache sémantique, observabilité).\n- Lecture critique : présentation d'éditeur (Kong).\n- Source : résumé automatisé de TLDRecap (non relu sur la vidéo).",
+      "summarySources": [
+        "blog"
+      ]
     }
   ],
   "sessionsWithoutFeedback": [
-    "The Future of Integration: from API to Event Meshes (Charles Huyghe, Sibelga) — vidéo",
     "Fraud fighting: leverage real-time network intelligence (Hatim Machrafi, Orange ; Pierre Elie Zipilivan, PlusmoProtect) — vidéo",
     "API as the powerful EA lighthouse for a Composable Information System (Renaud Cleach, Super U) — vidéo",
     "Reliable Kafka-Lambda Data Pipelines with AsyncAPI and Specmatic (Naresh Jain, Specmatic) — vidéo",
-    "How to Fail Your Event-Driven System (Hassane Moustapha, Engie Solutions) — vidéo",
     "The AI Triple Security Gap (Carlos Villanúa, Traefik Labs) — vidéo",
     "Using the Power of APIs and Domain Driven Design to Embrace AI (Radhouane Jrad, QBE) — vidéo",
     "MCP: Is GraphQL the Right “Tool” For the Job? (Ahmet Soormally, WunderGraph) — vidéo",
     "How Generative AI Apps Use APIs (Ryan Day) — vidéo",
     "Power AI with Real-Time Data using AsyncAPI & Agent Mesh (Julien Testut, Oracle ; Alessandro Cagnetti, Solace) — vidéo",
-    "What if Your API Spoke Accessibility? (Vanessa Johnson, The New York Times) — vidéo",
-    "Building the digital fabric of the future: the Fastweb–Vodafone integration journey (Tullio Nardi) — vidéo",
-    "API Management Federation (Germán Hüttemann, Schneider Electric) — vidéo",
     "Unlock API and Data – The Power of Data Model and Governance (Patrick Brosse, Amadeus ; Simon Harrer) — vidéo",
-    "Opensource API Tools to agile your API-first strategy (Marco Antonio Sanz Molina Prados, APIAddicts) — vidéo",
-    "Orchestrating APIs for LLMs - Agentic Workflows for GraphQL (Michael Watson, Apollo GraphQL) — vidéo",
     "Building Agentic Workflows: Patterns for Orchestrating Intelligent Systems (Gbadebo Bello, Postman) — vidéo",
-    "Transform Your OpenAPI Spec into Interactive, AI-Powered Documentation (Tal Gluck, GitBook) — vidéo",
-    "From Chaos to Order: LLM traffic and MCP with Kong AI Gateway (Jérôme Guillaume, Kong) — vidéo",
     "Keynote de Nat Sakimura (OpenID Foundation) et intervention de Siham Essodaigui, mis en avant sur la page officielle — sans vidéo trouvée"
   ],
   "sources": [
-    { "label": "Page officielle apidays Paris 2025 (archive)", "url": "https://www.apidays.global/archive/2025/paris" },
-    { "label": "Page FOST Paris 2025", "url": "https://apidays.global/fost/fost-past-events/paris-2025" },
-    { "label": "OpenAPI Initiative — track OAI à apidays Paris 2025", "url": "https://www.openapis.org/events/apidays-paris-2025" },
-    { "label": "Playlist YouTube « apidays Paris 2025 » (38 vidéos)", "url": "https://www.youtube.com/playlist?list=PLmEaqnTJ40Ore2Qyu8ng_HrI9kyG8tPGi" },
-    { "label": "Slides apidays sur Speaker Deck", "url": "https://speakerdeck.com/apidays" },
-    { "label": "Slides — Integration is Feminist (Julie Clémençon)", "url": "https://speakerdeck.com/apidays/apidays-paris-2025-integration-is-feminist-building-peace-in-distributed-systems" },
-    { "label": "Post LinkedIn d'Audrey Kolski (partage du post de Julie Clémençon)", "url": "https://www.linkedin.com/posts/audreykolski_apidays-paris-2025-integration-is-feminist-activity-7417137808357867520-3bab" },
-    { "label": "Post LinkedIn d'Ikbel Naccache (présence au CNIT)", "url": "https://fr.linkedin.com/posts/ikbelnaccache_on-est-l%C3%A0-apidays-paris-cnit-faites-activity-7404440856562388992-hNhf" },
-    { "label": "Une journée à l'apidays 2025 by FOST de Paris (Christophe Wiest, Substack)", "url": "https://christophewiest.substack.com/p/une-journee-a-lapidays-2025-by-fost" },
-    { "label": "Post LinkedIn « Thank you for an amazing FOST 2025! » (Mehdi Medjaoui, apidays)", "url": "https://www.linkedin.com/posts/apidays-conferences_thank-you-for-an-amazing-fost-2025-activity-7407371470961758211-LuaX" },
-    { "label": "Newsletter API Evangelist du 17 décembre 2025 (Kin Lane, bilan d'apidays Paris)", "url": "https://newsletters.apievangelist.com/2025/12/17/buttondown-2025-12-17-weekly-api-evangelist-governance-guidance-for/" },
-    { "label": "Posts LinkedIn lus : Julie Clémençon (speaker), Audrey Kolski (équipe apidays), Ikbel Naccache (et commentaire d'Olivier Sztabowicz), Mehdi Medjaoui (organisateur)" }
+    {
+      "label": "Page officielle apidays Paris 2025 (archive)",
+      "url": "https://www.apidays.global/archive/2025/paris"
+    },
+    {
+      "label": "Page FOST Paris 2025",
+      "url": "https://apidays.global/fost/fost-past-events/paris-2025"
+    },
+    {
+      "label": "OpenAPI Initiative — track OAI à apidays Paris 2025",
+      "url": "https://www.openapis.org/events/apidays-paris-2025"
+    },
+    {
+      "label": "Playlist YouTube « apidays Paris 2025 » (38 vidéos)",
+      "url": "https://www.youtube.com/playlist?list=PLmEaqnTJ40Ore2Qyu8ng_HrI9kyG8tPGi"
+    },
+    {
+      "label": "Slides apidays sur Speaker Deck",
+      "url": "https://speakerdeck.com/apidays"
+    },
+    {
+      "label": "Slides — Integration is Feminist (Julie Clémençon)",
+      "url": "https://speakerdeck.com/apidays/apidays-paris-2025-integration-is-feminist-building-peace-in-distributed-systems"
+    },
+    {
+      "label": "Post LinkedIn d'Audrey Kolski (partage du post de Julie Clémençon)",
+      "url": "https://www.linkedin.com/posts/audreykolski_apidays-paris-2025-integration-is-feminist-activity-7417137808357867520-3bab"
+    },
+    {
+      "label": "Post LinkedIn d'Ikbel Naccache (présence au CNIT)",
+      "url": "https://fr.linkedin.com/posts/ikbelnaccache_on-est-l%C3%A0-apidays-paris-cnit-faites-activity-7404440856562388992-hNhf"
+    },
+    {
+      "label": "Une journée à l'apidays 2025 by FOST de Paris (Christophe Wiest, Substack)",
+      "url": "https://christophewiest.substack.com/p/une-journee-a-lapidays-2025-by-fost"
+    },
+    {
+      "label": "Post LinkedIn « Thank you for an amazing FOST 2025! » (Mehdi Medjaoui, apidays)",
+      "url": "https://www.linkedin.com/posts/apidays-conferences_thank-you-for-an-amazing-fost-2025-activity-7407371470961758211-LuaX"
+    },
+    {
+      "label": "Newsletter API Evangelist du 17 décembre 2025 (Kin Lane, bilan d'apidays Paris)",
+      "url": "https://newsletters.apievangelist.com/2025/12/17/buttondown-2025-12-17-weekly-api-evangelist-governance-guidance-for/"
+    },
+    {
+      "label": "TLDRecap, résumés automatisés des talks apidays Paris 2025",
+      "url": "https://tldrecap.fyi/posts/2025/apidays-paris/api-ai-landscape/"
+    },
+    {
+      "label": "Posts LinkedIn lus : Julie Clémençon (speaker), Audrey Kolski (équipe apidays), Ikbel Naccache (et commentaire d'Olivier Sztabowicz), Mehdi Medjaoui (organisateur)"
+    }
   ]
 }

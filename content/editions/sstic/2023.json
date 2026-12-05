@@ -6,7 +6,660 @@
   "end": "2023-06-09",
   "city": "Rennes",
   "url": "https://www.sstic.org/2023/",
+  "programUrl": "https://www.sstic.org/2023/programme/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "un seul retour participant lu (blog Intrinsec) ; vidéos non transcrites.",
+  "corpus": "Programme officiel, descriptifs, slides et articles des actes publiés sur sstic.org (lus en partie), deux billets d'Intrinsec de juillet 2023 et une brève de Next.ink.",
+  "limits": "Synthèse établie en 2026, essentiellement à partir des supports des auteurs : un seul retour participant, aucune vidéo transcrite, aucun post LinkedIn lu ; rumps, solution du challenge, Memory Forensics 2.0, TurboTLS et l'étude sur les canaux auxiliaires ne sont pas détaillés. Les résumés disent ce qui a été présenté, pas la réception dans la salle.",
+  "tldr": "En 2023, SSTIC montre que **la sécurité se joue dans les couches qu'on suppose fiables** : aléa, firmware, protocoles propriétaires, règles de détection et outils d'administration.",
+  "keyTakeaways": [
+    "Vérifier la conception et les sources d'entropie, pas seulement les valeurs produites : un aléa faible peut ne jamais montrer de collision (Ebalard, Benadjila).",
+    "Traiter les sources de règles de détection comme une chaîne d'approvisionnement et confiner le moteur, par exemple avec Landlock (Leblond).",
+    "Protéger en priorité les clés et bases des serveurs de sauvegarde, et tenir compte de leurs services très privilégiés (équipe Airbus).",
+    "Collecter les journaux Windows avec le mécanisme natif WEF plutôt qu'avec un agent supplémentaire (Ruello, Bruneau).",
+    "Cartographier le SI avant de prétendre le défendre (Barzin).",
+    "En recherche de failles, choisir la surface avec des critères explicites (Palmiotti) et chercher des motifs plutôt que des vulnérabilités (Denis).",
+    "Ne pas compter sur le seul chiffrement pour protéger un modèle embarqué dans une application mobile (Paindavoine et coauteurs)."
+  ],
+  "sessions": [
+    {
+      "id": "15-years-of-oss-security",
+      "day": "2023-06-07",
+      "type": "keynote",
+      "title": "15+ years of oss-security",
+      "speakers": [
+        "Solar Designer — Openwall"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ouverture du symposium : les coulisses de la liste **oss-security** (animée depuis 2008) et de son pendant privé (linux-)distros (depuis 2011).\n- Au programme annoncé : raison d'être des listes, prédécesseurs, décisions difficiles, participation de la communauté, chronologie et statistiques.\n- La conférence promettait aussi d'expliquer **s'il faut utiliser ces listes, quand et comment** (descriptif officiel).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/ouverture_2023.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "toward-an-effective-trusted-ui",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "From dusk till dawn: toward an effective trusted UI",
+      "speakers": [
+        "Florent Valette — Ledger",
+        "Patrice Hameau — Ledger",
+        "Philippe Thierry — Ledger"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Sur les terminaux à écran haute résolution, l'interface de confiance repose souvent sur ARM TrustZone, donc sur **les mêmes cœurs que l'OS applicatif**.\n- Les auteurs jugent ce modèle, conçu en 2004, pas toujours adapté aux systèmes et chemins d'attaque actuels.\n- Leur architecture confie l'affichage à un cœur protégé distinct (Cortex-M), relié à un Secure Element, pour tenir même si TrustZone est compromis.\n- Limites annoncées dans l'article : la preuve de concept reste à affiner sur la consommation et l'expérience utilisateur.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/from_dusk_till_dawn_toward_an_effective_trusted_ui.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ultrablue",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Ultrablue : contrôle d'intégrité du démarrage d'un PC via Bluetooth",
+      "speakers": [
+        "Gabriel Kerneis",
+        "Loic Buckwell",
+        "Nicolas Bouchinet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Attestation distante par TPM : le PC prouve à un **téléphone de confiance** que sa chaîne de démarrage n'a pas changé.\n- Cas d'usage principal : vérifier la machine avant de saisir le mot de passe disque, contre les attaques hors ligne sur un portable laissé sans surveillance.\n- Sert aussi à déboguer le measured boot après une mise à jour de firmware, ou de second facteur pour le déchiffrement du disque.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/ultrablue.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "gmsad",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "gmsad : utilisation de gMSA dans un environnement Linux",
+      "speakers": [
+        "Vincent Ruello — CEA",
+        "William Bruneau — CEA"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Outil Python qui récupère depuis Linux le secret d'un compte de service gMSA et **maintient une keytab à jour** à chaque renouvellement.\n- Évite le compte utilisateur classique avec mot de passe sans expiration, et permet redondance et répartition de charge.\n- Environ 1000 lignes de Python typé, publié sur github.com/cea-sec/gmsad ; utile en production comme en audit (slides).",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/gmsad.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "openwec",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "OpenWEC : collecter les journaux d'événements Windows depuis Linux",
+      "speakers": [
+        "Vincent Ruello — CEA",
+        "William Bruneau — CEA"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Implémentation en Rust du mode « push » de Windows Event Forwarding : **aucun agent à ajouter** sur les postes, donc peu de surface d'attaque en plus.\n- Motivations : le collecteur de Windows Server n'offre pas de redondance et omet des informations sur le client.\n- Authentification et chiffrement par Kerberos, sorties fichier, TCP ou Kafka.\n- Retour d'expérience des auteurs : déployé sur quelques milliers de machines ; support TLS encore à faire à la date de la présentation.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/openwec.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "supply-chain-suricata",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Attaques de type supply chain sur Suricata",
+      "speakers": [
+        "Eric Leblond — Stamus Networks"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une signature malveillante peut abuser des options save ou state des datasets pour **écraser des fichiers**, souvent avec les droits root.\n- Parade mise en avant : le bac à sable Landlock, qui limite l'écriture aux répertoires de logs et d'état pour un faible coût de développement.\n- Contre-mesures dans Suricata : fin des chemins absolus pour les datasets et possibilité de désactiver Lua.\n- Leçon : **les sources de règles sont un vecteur d'attaque** et doivent recevoir un niveau de confiance.",
+      "summarySources": [
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/attaque_supply_chain_suricata.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "anticiper-la-menace-mustang-panda",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Comment anticiper la menace : l'exemple de Mustang Panda",
+      "speakers": [
+        "Charles Hourtoule — ANSSI",
+        "Simon Msika — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Méthode de renseignement sur la menace : modélisation STIX 2.1 et outils d'investigation internes.\n- Chaîne observée : hameçonnage, archive, fichier LNK, DLL sideloading puis variante de PlugX.\n- Pivot sur les certificats TLS, les réponses HTTP et l'empreinte JARM : **une vingtaine de serveurs** identifiés.\n- La détection précoce a permis de signaler l'attaque à une victime potentielle, qui a réagi rapidement.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/comment_anticiper_la_menace_lexemple_de_mustang_panda.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "randomness-cisco-asa",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Randomness of random in Cisco ASA",
+      "speakers": [
+        "Arnaud Ebalard — ANSSI",
+        "Ryad Benadjila"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : des **clés et nonces ECDSA dupliqués** dans de nombreux certificats générés par des passerelles Cisco ASA.\n- L'analyse des firmwares a abouti à des keygens retrouvant clés RSA, clés ECDSA et nonces (CVE-2023-20107).\n- Un aléa mauvais ne produit pas forcément de collisions : l'observer de l'extérieur ne suffit pas à le valider.\n- Recommandation : empiler les couches ne crée pas d'entropie ; mieux vaut un DRBG éprouvé, des sources fortes mélangées et des codes d'erreur vérifiés.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/randomness_of_random_in_cisco_asa.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "openssl-engines",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Exploring OpenSSL Engines to Smash Cryptography",
+      "speakers": [
+        "Dahmun Goudarzi — Quarkslab",
+        "Guillaume Valadon — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les engines OpenSSL offrent un moyen **simple, portable et légal** de modifier son comportement, donc d'y glisser une porte dérobée.\n- Démonstrations : récupération de la clé d'une autorité de certification par réutilisation de nonce ECDSA, et détournement de SSL_write.\n- Appel à la prudence quand de nouvelles implémentations, par exemple post-quantiques, arrivent sous forme d'engines.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/exploring_openssl_engines_to_smash_cryptography.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cry-me",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "CRY.ME : un challenge de cryptographie sur une messagerie sécurisée",
+      "speakers": [
+        "Équipes ANSSI et CryptoExperts"
+      ],
+      "feedbackFrom": [
+        "Next.ink (brève)"
+      ],
+      "summary": "- Messagerie basée sur Matrix et Element, **volontairement vulnérable**, spécifiée par l'ANSSI et développée par CryptoExperts.\n- Conçue pour évaluer en 2022 les compétences cryptographiques des CESTI (centres d'évaluation).\n- Toutes les primitives ont été réimplémentées pour y introduire des failles de difficultés variées.\n- Code publié sur github.com/ANSSI-FR/cry-me avec les spécifications, pour s'entraîner ; Next.ink a relayé la publication.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/cryme__un_challenge_de_cryptographie_sur_une_messagerie_scurise.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "passe-partout-biometriques",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Construction et analyse de passe-partout biométriques",
+      "speakers": [
+        "Patrick Lacharme — ENSICAEN",
+        "Tanguy Gernot — Université de Caen"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un passe-partout biométrique est une donnée unique permettant d'**usurper de nombreuses personnes**.\n- Premier scénario : le construire à partir d'une fuite de gabarits, avec une partie de la capacité d'usurpation conservée sur d'autres données.\n- Second scénario : agir dès l'enrôlement permet d'usurper toutes les cibles, pour du contrôle d'accès ou comme porte dérobée.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/construction_et_analyse_de_passe-partout_biometriques.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "jauges-de-carburant",
+      "day": "2023-06-07",
+      "type": "talk",
+      "title": "Batterie à bord : quand les jauges de carburant dépassent les limites",
+      "speakers": [
+        "Vincent Giraud — ENS"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les circuits qui mesurent l'état de la batterie sont assez précis pour servir de **canal auxiliaire**.\n- L'article montre comment contourner l'isolation entre applications Android et retrouver un code PIN saisi dans un autre processus.\n- Les développeurs d'applications sensibles doivent prendre des précautions ; les parades étaient encore à l'étude (article cosigné avec David Naccache).",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/quand_les_jauges_de_carburant_depassent_les_limites.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "bug-hunting-steam-remote-play",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Bug hunting in Steam: a journey into the Remote Play protocol",
+      "speakers": [
+        "Valentino Ricotta — Thalium"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Rétro-ingénierie d'un protocole non documenté, peu exploré, entre hôte et invité Steam.\n- Un fuzzer maison, rpfuzz, a mis au jour **une dizaine de vulnérabilités** (Intrinsec), dont une chaîne de format et une falsification de requêtes.\n- Conclusion de l'auteur : un fuzzer artisanal et simple suffit parfois à obtenir vite des résultats.\n- Un des trois coups de cœur du blog Intrinsec.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/bug_hunting_in_steam_remote_play.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "android-permissions-solver",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Leveraging Android Permissions: A Solver Approach",
+      "speakers": [
+        "Jérémy Breton"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le système de permissions Android a été peu étudié, surtout par fuzzing.\n- L'auteur le **modélise pour un solveur** (niveaux, groupes, installation, mise à jour, redémarrage) afin de chercher des états interdits.\n- Résultat : une nouvelle vulnérabilité, CVE-2023-20947 ; l'approche, qui a des limites, peut s'appliquer à d'autres systèmes.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/leveraging_android_permissions.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-netbackup",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Analyse de sécurité de NetBackup",
+      "speakers": [
+        "Anaïs Gantet — Airbus",
+        "Benoît Camredon — Airbus",
+        "Jean-Romain Garnier — Airbus",
+        "Mouad Abouhali — Airbus",
+        "Nicolas Devillers — Airbus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un logiciel de sauvegarde très répandu, aux protocoles propriétaires et aux services **exposés et fortement privilégiés**.\n- Publication du fonctionnement interne de cinq binaires et d'outils de cartographie et de reconnaissance.\n- À surveiller en priorité : clés privées et bases de données des serveurs primaires et OpsCenter.\n- Le point d'entrée pbx_exchange rend le filtrage des flux difficile.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/analyse_securite_netbackup.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mercator-cartographie-si",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Mercator, la cartographie des systèmes d'information",
+      "speakers": [
+        "Didier Barzin"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Application web open source qui suit le guide de cartographie de l'ANSSI.\n- La cartographie est présentée comme **un préalable à la maîtrise et à la défense du SI**, distinct d'un simple inventaire.\n- Fonctions montrées : recherche de CVE sur les applications, alertes d'expiration de certificats.\n- Utilisateurs cités : des centres hospitaliers en France et au Luxembourg, des communes, une banque.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/mercator_-_la_cartographie_des_systmes_dinformation.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "chromedump",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "ChromeDump: All your scripts are belong to us",
+      "speakers": [
+        "Erwan Abgrall"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Utilise le Chrome DevTools Protocol pour **enregistrer tous les scripts, ressources et requêtes** d'une navigation.\n- Usages : analyse de sites suspects, attaques par point d'eau, codes de fingerprinting, désobscurcissement partiel de JavaScript.\n- Intrinsec note que l'outil, pensé pour la défense, peut aussi servir en pentest.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/chromedump.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "deep-attack-surfaces-shallow-bugs",
+      "day": "2023-06-08",
+      "type": "keynote",
+      "title": "Deep Attack Surfaces, Shallow Bugs",
+      "speakers": [
+        "Valentina Palmiotti"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- **Le plus difficile est de savoir où chercher**, davantage que de reconnaître le bug (compte rendu Intrinsec).\n- Critères de choix d'une surface : impact élevé, présence par défaut, complexité, et si possible peu d'audits antérieurs.\n- Application à l'authentification SMB : une race condition dans SPNego NegoEx menant à une exécution de code à distance (CVE-2022-37958).\n- Elle regrette qu'on publie rarement les échecs, pourtant le cas le plus fréquent.\n- Un des trois coups de cœur du blog Intrinsec.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/invite_2023_1.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "client-side-desync-werkzeug",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Abusing Client-Side Desync on Werkzeug to perform XSS on default configurations",
+      "speakers": [
+        "Kévin Gervot"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Parti d'un simple bug de développement Flask : des paramètres POST non lus restent dans la connexion et préfixent la requête suivante.\n- Combinée à une redirection ouverte dont le correctif était contournable, la désynchronisation devient **une XSS** (CVE-2022-29361, selon Intrinsec).\n- Correctif : fermer la connexion après la réponse.",
+      "summarySources": [
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/abusing_client-side_desync_on_werkzeug_to_perform_xss_on_default_configurations.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "piles-protocolaires-esp32",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Rétro-ingénierie et détournement de piles protocolaires embarquées : l'ESP32",
+      "speakers": [
+        "Damien Cauquil — Quarkslab",
+        "Romain Cayre — EURECOM"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rétro-ingénierie du contrôleur Bluetooth Low Energy de l'ESP32, composant bon marché de plus en plus présent dans des produits commerciaux.\n- Détourné, il permet fuzzing, interception de clavier et capteur cardiaque, brouillage et **attaques entre protocoles** non pris en charge nativement.\n- Des protocoles comme ANT+ ou Mosart transportent des données sensibles avec peu ou pas de sécurité.",
+      "summarySources": [
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/reverse_de_piles_protocolaires_embarquees_esp32.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "voler-les-modeles-dl-android",
+      "day": "2023-06-08",
+      "type": "talk",
+      "title": "Your Mind is Mine: How to Automatically Steal DL Models From Android Apps",
+      "speakers": [
+        "Marie Paindavoine",
+        "Maxence Despres",
+        "Mohamed Sabt"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La protection des modèles embarqués dans les applications est **absente ou trop faible**.\n- Outil open source ModelHunter pour les trouver automatiquement.\n- 10 % des modèles sont chiffrés ; la protection progresse mais le chiffrement seul se contourne facilement.\n- Les frameworks propriétaires, de plus en plus utilisés, sont peu obscurcis ; les résultats ont été signalés aux parties concernées.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/your_mind_is_mine_how_to_automatically_steal_dl_models_from_android_apps.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "semgrep",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Analyse statique de code avec Semgrep",
+      "speakers": [
+        "Claudio Merloni — Semgrep"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Recherche de motifs dans le code avec des règles YAML simples, utilisable en local ou en CI/CD.\n- Modes d'analyse présentés : recherche, **taint**, extraction de code embarqué et jointure entre fichiers.\n- Usages : détecter injections SQL, XSS ou secrets en dur, imposer des choix sûrs par défaut, explorer une base de code.\n- Présentation faite par un salarié de l'éditeur de l'outil.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/analyse_statique_de_code_avec_semgrep.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "analyse-automatique-weggli",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Recherche de vulnérabilités à l'aide d'outils d'analyse automatique de code",
+      "speakers": [
+        "Kevin Denis — Synacktiv"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Retour d'une recherche avec weggli, appliqué à Qemu, Samba et VLC.\n- Conseil : **chercher des motifs de vulnérabilités**, pas des vulnérabilités, et toujours tester ses règles sur du code connu.\n- Résultat : une faille critique dans VLC (CVE-2022-41325), corrigée très vite par l'équipe.\n- Limites : analyse bornée à une fonction, pas de comparaisons numériques, beaucoup de faux positifs.",
+      "summarySources": [
+        "program",
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/analyseautomatique.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "peetch",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "peetch, an eBPF based networking tool",
+      "speakers": [
+        "Guillaume Valadon — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Outils eBPF pour capturer le trafic en l'associant au **processus émetteur** et extraire les secrets TLS d'OpenSSL.\n- Combinées, les deux commandes permettent de déchiffrer des échanges enregistrés en PCAPng.\n- Un proxy transparent de déchiffrement était montré comme travail en cours.\n- Des contributions ont été reversées à Scapy et bcc.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/peetch.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "decret",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Reproduction automatisée de vulnérabilités dans un environnement conteneurisé (DECRET)",
+      "speakers": [
+        "Clément Parssegny — ANSSI",
+        "Olivier Levillain",
+        "Maxime Bélair",
+        "Mathieu Bacou",
+        "Gaël Thomas"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Génère des **images Docker Debian vulnérables à une CVE donnée** à partir de données publiques.\n- Né d'un besoin d'évaluation d'un outil de politiques de sécurité ; utile aussi en enseignement et en administration.\n- Limites : pas d'avis de sécurité Debian, pas de résultat ; pas de failles noyau ; isolation limitée.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/reproduction_automatisee_de_vulnerabilites_logicielles_dans_un_environnement_conteneurise_decret.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-reseau-mobile-operateur",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Sécurité d'un réseau mobile et responsabilité d'un opérateur",
+      "speakers": [
+        "Pascal Nourry — Orange"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Angle inhabituel : non pas la seule radio ou la signalisation, mais l'évolution de la sécurité **d'une génération à l'autre**.\n- Chaque génération a amélioré la sécurité tout en ouvrant de nouvelles surfaces d'attaque.\n- Le contexte géopolitique et réglementaire a fait du réseau mobile une activité vitale pour la nation.\n- Exemples sur la 5G et premières perspectives sur la 6G.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/securite_dun_reseau_mobile_et_responsabilite_dun_operateur.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "symless",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Symless, un outil de documentation automatique de base IDA",
+      "speakers": [
+        "Baptiste Verstraeten — Thalium",
+        "Royal Midget — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plugin IDA en Python qui **reconstruit automatiquement les structures** et propage les types.\n- Résout seul les conflits entre structures par heuristiques, là où d'autres outils interrogent l'analyste.\n- Le choix des noms et des types reste à l'utilisateur ; binaires x86 et x64.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/symless_un_outil_de_documentation_automatique_de_base_ida.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "securite-voitures-tesla",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Sécurité des voitures connectées : Tesla ou t'es pas là ?",
+      "speakers": [
+        "David Berard — Synacktiv",
+        "Vincent Dehors — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour des concours Pwn2Own 2022 et 2023, avec des compromissions à distance démontrées.\n- Pourtant, l'architecture moderne rend ces attaques **complexes et moins impactantes** : barrières, cloisonnement, mises à jour OTA.\n- Angle volontairement défensif, avec des conseils pour obtenir les firmwares et des moyens de test.\n- Les auteurs souhaitent que ce niveau devienne la norme chez les constructeurs et équipementiers.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/securite_des_voitures_connectees_tesla.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "retro-ingenierie-autosar",
+      "day": "2023-06-09",
+      "type": "talk",
+      "title": "Rétro-ingénierie de systèmes embarqués AUTOSAR",
+      "speakers": [
+        "Axel Tillequin — Renault",
+        "Etienne Charron — Renault"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction à l'analyse statique de calculateurs AUTOSAR Classic.\n- Trois approches : identifiants du module d'erreurs (DET), services de diagnostic UDS, et **signatures de structures**.\n- Les deux premières s'automatisent mais ne retrouvent qu'une part limitée des fonctions ; la troisième demande plus d'interaction.\n- La démarche peut s'étendre à FreeRTOS ou Zephyr.",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/Retro-ingenierie_de_systemes_embarques_AUTOSAR.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cert-fr-20-ans",
+      "day": "2023-06-09",
+      "type": "keynote",
+      "title": "CERTA / CERT-FR : retour sur 20+ ans de CERT à l'ANSSI",
+      "speakers": [
+        "Mathieu Feuillet — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec (POV: A pentester at SSTIC 2023)"
+      ],
+      "summary": "- Clôture : du CERTA créé avant le bug de l'an 2000 au CERT-FR (compte rendu Intrinsec).\n- La compromission de Bercy en 2011 a fondé l'activité opérationnelle de l'agence.\n- Cibles de plus en plus indirectes et petites : ESN à partir de 2017, structures peu dotées depuis 2021, équipements de bordure.\n- Sur le rançongiciel, citation rapportée : *« faut pas courir plus vite que le lion, faut courir plus vite que quelqu'un d'autre »*.\n- Conclusion : **la défense est indispensable et elle fonctionne**.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2023/1080p/cloture_2023.mp4",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2023 (pages, slides, articles, vidéos)",
+      "url": "https://www.sstic.org/2023/programme/"
+    },
+    {
+      "label": "Intrinsec, POV: A pentester at SSTIC 2023, partie 1",
+      "url": "https://www.intrinsec.com/en/pov-un-pentester-au-sstic-2023-partie-1/"
+    },
+    {
+      "label": "Intrinsec, POV: A pentester at SSTIC 2023, partie 2",
+      "url": "https://www.intrinsec.com/en/pov-un-pentester-au-sstic-2023-partie-2/"
+    },
+    {
+      "label": "Next.ink, brève sur CRY.ME",
+      "url": "https://next.ink/brief-article/cry-me-une-messagerie-securisee-truffee-de-vulnerabilites-a-des-fins-pedagogiques/"
+    }
+  ]
 }

@@ -10,6 +10,105 @@
   "url": "https://www.youtube.com/playlist?list=PL-Wbj9VN8zDSntQKtZGLwT-Lq9wRt8Z51",
   "dateConfidence": "ok",
   "note": "Ancien nom de Swift Connection. Dates et lieu (Pan Piper, 4 impasse Lamier, Paris 11e ; complet) issus du site frenchkit.fr archivé (Wayback Machine, 2018-2019). Vidéos publiées mi-octobre 2018.",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "theme": "Développement iOS et Swift : outillage, architecture et retours de terrain",
+  "corpus": "Quatre jeux de slides publiés sur Speaker Deck, la liste des 21 vidéos de la playlist officielle (titres seulement) et, de façon indirecte, des extraits de recherche d'un compte-rendu du blog STRV.",
+  "limits": "Aucun transcript lu et aucun retour participant lu en entier : le téléchargement des sous-titres n'a pas été autorisé, la Wayback Machine était hors ligne, l'article STRV s'est affiché vide et l'article iAdvize a répondu 403. La plupart des sessions ne sont connues que par leur titre.",
+  "tldr": "D'après le peu de matière lue, FrenchKit 2018 montre des développeurs iOS occupés à **outiller et structurer leur travail** : génération de client d'API, injection de dépendances, contribution au projet Swift et premiers essais de classification d'images.",
+  "keyTakeaways": [
+    "Générer le client d'API à partir d'un fichier de description (Swagger) et de templates plutôt que de l'écrire à la main (Jeffrey Macko, slides).",
+    "Dépendre d'abstractions et injecter les dépendances par l'initialiseur ; regrouper les dépendances nombreuses dans un alias de type (Yoichi Tagaya, slides).",
+    "Le projet Swift se compile et se modifie depuis Xcode : refactorings, diagnostics et bibliothèque standard sont des points d'entrée pour contribuer (Dimitri Dupuis-Latour, slides).",
+    "Avant d'entraîner un modèle d'images, nettoyer les données et fusionner les classes qu'un humain ne distingue pas (Mathieu Hausherr, slides).",
+    "Traiter la sortie d'un modèle comme une indication, pas comme une vérité (Mathieu Hausherr, slides)."
+  ],
+  "sessions": [
+    {
+      "id": "automating-your-api-client-library",
+      "day": "2018-09-21",
+      "type": "talk",
+      "title": "Automating your API Client Library",
+      "speakers": ["Jeffrey Macko"],
+      "summary": "- Motivation : une API de webservice **volumineuse et changeante**, et du travail répétitif à réduire.\n- Un fichier de description (Swagger, OpenAPI, API Blueprint, RAML) et des templates pilotent la génération du code client avec SwagGen.\n- Chiffres des slides : 44 opérations et 330 définitions donnent 390 fichiers, générés en 6,42 secondes.\n- L'écriture à la main est estimée à environ 31 jours, avec plus de risques de bugs.",
+      "summarySources": ["slides"],
+      "video": { "youtubeId": "BpF5lXGT4MM", "title": "Automating your API Client Library - Jeffrey Macko", "transcript": false }
+    },
+    {
+      "id": "dependency-injection-patterns-for-ios-apps",
+      "day": "2018-09-21",
+      "type": "talk",
+      "title": "Dependency Injection Patterns for iOS Apps",
+      "speakers": ["Yoichi Tagaya"],
+      "summary": "- L'architecture évolue avec les besoins : le code doit **rester souple**.\n- Dépendre de protocoles plutôt que de types concrets, et passer les dépendances de l'extérieur.\n- Démonstration du conteneur register/resolve de Swinject, dont l'orateur est l'auteur.\n- Quand les initialiseurs s'allongent : grouper les dépendances dans un alias de type tuple, puis suivre les erreurs du compilateur.",
+      "summarySources": ["slides"],
+      "video": { "youtubeId": "v31dSiRjyQc", "title": "Dependency Injection Patterns for iOS Apps - Yoichi Tagaya", "transcript": false }
+    },
+    {
+      "id": "improving-your-developer-experience-with-open-source-swift",
+      "day": "2018-09-21",
+      "type": "talk",
+      "title": "Improving Your Developer Experience With Open-Source Swift",
+      "speakers": ["Dimitri Dupuis-Latour"],
+      "summary": "- Comment **télécharger, compiler et modifier le projet Swift** depuis Xcode : environ 14 dépôts (2 Go), une heure de build debug complet et 70 Go d'artefacts.\n- Démonstration : ajout d'une action de refactoring fantaisiste qui insère « Le » devant une expression.\n- Exemples d'ajouts à la bibliothèque standard via Swift Evolution : `Bool.toggle()`, `compactMapValues()`, `count(where:)`.\n- Message adressé à ceux qui pensent que contribuer au compilateur n'est pas pour eux.",
+      "summarySources": ["slides"],
+      "video": { "youtubeId": "olS5w9fBxog", "title": "Improving Your Developper Experience With Open-Source Swift - Dimitri Dupuis-Latour", "transcript": false }
+    },
+    {
+      "id": "image-classification-car-rental-damage-report",
+      "day": "2018-09-21",
+      "type": "talk",
+      "title": "Image classification in real world: Car rental damage report",
+      "speakers": ["Mathieu Hausherr"],
+      "summary": "- Jeu de données : **41 269 photos** déjà classées par des utilisateurs.\n- Avec Create ML, la précision top-1 passe de 34 % à 37 % après fusion des classes proches.\n- Modèle Create ML de 1,5 Mo, contre 2,2 Mo pour MobileNet et 87 Mo pour Inception v3.\n- Conseils : le machine learning est accessible aux développeurs mobiles, un jeu de données plus gros n'aide pas toujours.\n- Lecture critique : la précision top-1 reste faible, d'où le conseil d'utiliser le résultat comme une indication.",
+      "summarySources": ["slides"],
+      "video": { "youtubeId": "uwqY0_Zm4HE", "title": "Image classification in real world: Car rental damage report - Mathieu Hausherr", "transcript": false }
+    },
+    {
+      "id": "going-prod-with-server-side-swift",
+      "type": "talk",
+      "title": "Going Prod with Server-Side Swift",
+      "speakers": ["Pim Stolk"],
+      "feedbackFrom": ["Blog STRV (extrait de recherche)"],
+      "summary": "- Source indirecte (extrait de recherche, article non lu) : l'orateur aurait présenté un usage de **Kitura chez ING**.\n- Son équipe aurait construit « Bank of Things », un framework reliant des objets connectés à la banque.",
+      "summarySources": ["blog"],
+      "video": { "youtubeId": "tRakjsKwdg4", "title": "Going Prod with Server-Side Swift - Pim Stolk", "transcript": false }
+    },
+    {
+      "id": "why-an-investment-in-tooling-pays-dividends",
+      "type": "talk",
+      "title": "Why an Investment in Tooling Pays Dividends",
+      "speakers": ["Andy Bennett"],
+      "feedbackFrom": ["Blog STRV (extrait de recherche)"],
+      "summary": "- Source indirecte (extrait de recherche, article non lu) : présentation de « Configurator », un **écran réservé aux développeurs** pour consulter et surcharger les UserDefaults de l'application.",
+      "summarySources": ["blog"],
+      "video": { "youtubeId": "cXfZhy4fCUE", "title": "Why an Investment in Tooling Pays Dividends - Andy Bennett", "transcript": false }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Opening keynote",
+    "ELDIM: From Research Laboratories to Mass Production lines for Apple (Vincent Leroux)",
+    "Sharing Swift: writing code that scales (Florent Pillet)",
+    "Brew create (Max Howell)",
+    "Developer Experience is the New Black (Egor Tolstoy)",
+    "The Lost Art of System Design (John Sundell)",
+    "Swift Strings Seven Ways (Mattt)",
+    "We're Sure you're Going To Be Blown Away By This... (Jean-Michel ML)",
+    "The Next 700 Devices (Chris Eidhof)",
+    "Tracking Concepts in the Zalando App (Kateryna Gridina)",
+    "Product Management for Independent iOS Developers (Dave Verwer)",
+    "Answering the Existential Question (Sam Giddins)",
+    "Building a Compiler in Swift (Nick Lockwood)",
+    "The Underestimated Power of KeyPaths (Vincent Pradeilles)",
+    "Safe Injection (Jean-Christophe Pastant)"
+  ],
+  "sources": [
+    { "label": "Playlist YouTube FrenchKit 2018 (titres des 21 vidéos)", "url": "https://www.youtube.com/playlist?list=PL-Wbj9VN8zDSntQKtZGLwT-Lq9wRt8Z51" },
+    { "label": "Slides : Automating your API Client Library (Jeffrey Macko)", "url": "https://speakerdeck.com/mackoj/automating-your-api-client-library" },
+    { "label": "Slides : Dependency Injection Pattern for iOS Apps (Yoichi Tagaya)", "url": "https://speakerdeck.com/yoichitgy/dependency-injection-pattern-for-ios-apps" },
+    { "label": "Slides : Improving your Developer Experience with Open-Source Swift (Dimitri Dupuis-Latour)", "url": "https://speakerdeck.com/dimdl/opensource-swift" },
+    { "label": "Slides : Image classification in real world (Mathieu Hausherr)", "url": "https://speakerdeck.com/mhausherr/image-classification-in-real-world-car-rental-damage-report" },
+    { "label": "STRV : iOS on wine, FrenchKit (connu par des extraits de recherche)", "url": "https://strv.com/blog/ios-on-wine-frenchkit" }
+  ],
+  "revisit": "Aucun transcript : le téléchargement yt-dlp des sous-titres de la playlist a été refusé par les permissions. À compléter avec les transcripts, les articles STRV et iAdvize (année de ce dernier à confirmer) et le site archivé."
 }

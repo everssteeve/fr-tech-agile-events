@@ -7,7 +7,653 @@
   "city": "Rennes",
   "venue": "Couvent des Jacobins",
   "url": "https://www.sstic.org/2026/",
+  "programUrl": "https://www.sstic.org/2026/programme/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "presque aucun retour participant lu (un seul fil LinuxFr, sur la clôture)",
+  "corpus": "30 sessions résumées à partir du programme officiel, des descriptifs et, pour la plupart, d'extraits des sous-titres français officiels (début, passages choisis et fin, pas l'intégralité). Un seul retour participant : un journal LinuxFr du 5 juin 2026 et ses commentaires.",
+  "limits": "Slides et actes PDF non dépouillés ; sous-titres issus d'une transcription qui déforme noms et termes. La synthèse reflète surtout ce que disent les orateurs, très peu la réception ; la solution du challenge, Fuzzwizard et Clear NDR ne sont pas détaillés.",
+  "tldr": "Un SSTIC très technique où reviennent **la chaîne de développement comme cible**, la migration post-quantique et les LLM, ces derniers jusqu'à une clôture contestée.",
+  "keyTakeaways": [
+    "Traiter les runners CI/CD comme des actifs critiques : éphémères, segmentés, au moindre privilège et journalisés.",
+    "Dans Helm, valider les valeurs par un schéma, les échapper et retirer à ArgoCD les droits d'administrateur du cluster inutiles.",
+    "Après une fuite de clé privée, révoquer le certificat et générer une nouvelle clé, pas seulement renouveler.",
+    "Anticiper dans la migration post-quantique la taille des clés et des messages, et vérifier l'effacement mémoire des secrets.",
+    "Interdire ou borner la récursion sur toute donnée non fiable, y compris en Rust.",
+    "Mettre à jour et surveiller les équipements de bordure.",
+    "Exécuter le code et les outils non fiables dans un bac à sable (Landlock, Island).",
+    "Auditer les droits d'écriture sur les GPO et les droits de lecture de fichiers sur SAP."
+  ],
+  "sessions": [
+    {
+      "id": "ouverture-enseignements-cyber-ukraine",
+      "day": "2026-06-03",
+      "type": "keynote",
+      "title": "Ouverture : les enseignements cyber du conflit en Ukraine",
+      "speakers": [
+        "Céline Entfellner — Commissariat au numérique de défense, ministère des Armées"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence volontairement peu technique : ce que la guerre cyber Russie-Ukraine apprend à la France.\n- Les **équipements de bordure** (routeurs, pare-feu, VPN), moins souvent mis à jour et moins surveillés, ont été des cibles prioritaires de prépositionnement.\n- WhisperGate est présenté comme un outil de signalement et de déni, maquillé en attaque polonaise.\n- L'Ukraine a modifié sa loi pour exporter ses données vers des clouds étrangers : gain de résilience, mais **dépendance forte** pour la détection des attaques.\n- Pour la France : réfléchir à la souveraineté en couches, cartographier les dépendances et élargir la réserve (échange avec la salle sur une « IT Army » à l'ukrainienne).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/ouverture_2026.mp4",
+        "title": "Ouverture : les enseignements cyber du conflit en Ukraine",
+        "transcript": true
+      }
+    },
+    {
+      "id": "flicker-and-fall-philips-hue-bridge",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Flicker and fall: rooting the Philips Hue Bridge both remotely and wirelessly",
+      "speakers": [
+        "Anthony Remy — Thalium (Thales)",
+        "Baptiste Verstraeten",
+        "Guillaume Chantrel",
+        "Maxime Turlure",
+        "Valentino Ricotta"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Travaux menés pour Pwn2Own Ireland 2025 : **deux chaînes d'exploitation** jusqu'au root, l'une par le réseau, l'autre par Zigbee.\n- Dans l'implémentation HomeKit, un drapeau relu à chaque requête peut être écrasé : contournement complet de l'authentification.\n- La chaîne Zigbee (débordement de tas) a été jugée trop instable pour le concours.\n- Leçons (speaker) : réimplémenter un protocole depuis la spécification est risqué ; langages à mémoire sûre, analyse statique, fuzzing et mitigations de base auraient aidé.\n- Pour les utilisateurs : mettre à jour, ne pas exposer le pont sur Internet, l'isoler dans un VLAN.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/flicker_and_fall_rooting_the_philips_hue_bridge_both_remotely_and_wirelessly.mp4",
+        "title": "Flicker and fall: rooting the Philips Hue Bridge both remotely and wirelessly",
+        "transcript": true
+      }
+    },
+    {
+      "id": "unblob-extraction-de-firmwares",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Unblob : évolution d'un outil d'extraction de firmwares",
+      "speakers": [
+        "Quentin Kaiser — ONEKEY"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Suite d'extraction open source (MIT) qui identifie le début **et la fin** de chaque format, ce qui fait ressortir les zones inconnues.\n- Certains échantillons dépassent quinze niveaux d'imbrication (speaker).\n- Modèle de menace assumé : les échantillons des clients sont potentiellement hostiles.\n- Une API de fichiers protège les extracteurs du path traversal, et **Landlock** confine les outils tiers comme 7-Zip.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/unblob_evolution_dun_outil_dextraction_de_firmwares.mp4",
+        "title": "Unblob : évolution d'un outil d'extraction de firmwares",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mla-hybridation-cryptographique",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "MLA et l'implémentation d'une hybridation cryptographique",
+      "speakers": [
+        "Camille Mougey — ANSSI",
+        "Jérémy Barallon — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- MLA, format d'archive chiffrée et compressée de l'ANSSI écrit en Rust, passe en version 2 face au risque « harvest now, decrypt later ».\n- Constat : **aucun standard d'hybridation commun** ; TLS (encore en draft), Signal, Apple et OpenSSH font chacun leurs choix.\n- Chiffrement hybride dérivant un secret partagé, et double signature (classique et post-quantique) vérifiées conjointement.\n- Choix conservateurs (famille SHA-2), audit de sécurité réalisé, signature ajoutée à partir des retours de terrain.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/mla_et_l_implementation_d_une_hybridation_cryptographique.mp4",
+        "title": "MLA et l'implémentation d'une hybridation cryptographique",
+        "transcript": true
+      }
+    },
+    {
+      "id": "triple-ratchet-signal-post-quantique",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Migrating Protocols to the Post-Quantum Setting: The Case of Signal's Double Ratchet",
+      "speakers": [
+        "Thomas Prest — PQShield"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les protocoles pensés pour ECDH cassent avec ML-KEM, pour des raisons de **syntaxe et de taille** (environ 30 fois plus gros).\n- PQ3 n'actualise la partie post-quantique qu'environ tous les 50 messages et retransmet beaucoup si le correspondant est hors ligne.\n- Triple Ratchet découpe clé et chiffré avec des **codes à effacement** : surcoût faible et continu par message.\n- La variante Katana réduit le couple clé et chiffré de 2272 à 1416 octets (programme) ; des idées sont en production chez Signal.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/triple_ratchet.mp4",
+        "title": "Migrating Protocols to the Post-Quantum Setting: The Case of Signal's Double Ratchet",
+        "transcript": true
+      }
+    },
+    {
+      "id": "wireguard-post-quantique",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Migrating Protocols to the Post-Quantum Setting: The Case of Wireguard",
+      "speakers": [
+        "Guilhem Niot — PQShield"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Pas d'équivalent post-quantique direct de Diffie-Hellman : il faut retoucher le protocole en profondeur pour garder ses propriétés.\n- Les messages doivent tenir dans un paquet UDP ; une proposition antérieure y parvenait avec McEliece, au prix de clés d'environ 260 ko par client côté serveur.\n- Un KEM modifié, qui partage une partie du chiffré entre clé long terme et clé éphémère, tient dans la limite avec des clés clientes d'environ 1 ko.\n- Stockage serveur réduit d'un facteur **190 à 390** (programme).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/post_quantum_wireguard.mp4",
+        "title": "Migrating Protocols to the Post-Quantum Setting: The Case of Wireguard",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mlkemkeyfind-cles-en-memoire",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "mlkemkeyfind : reconstruire des clés depuis des résidus mémoire",
+      "speakers": [
+        "Andy Russon — Almond"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le standard demande d'effacer les données intermédiaires de ML-KEM ; l'outil exploite celles qui restent.\n- Il repère les polynômes secrets (représentation NTT) dans un processus ou un dump, puis reconstruit clé privée ou secret partagé à l'aide de la clé publique.\n- Écrit en C sans dépendance ; certaines représentations (AVX2 par exemple) ne sont pas encore couvertes.\n- À retenir : migrer vers le post-quantique ne dispense pas de **vérifier l'effacement mémoire**.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/mlkemkeyfind__reconstruire_des_cles_depuis_des_residus_memoire.mp4",
+        "title": "mlkemkeyfind : reconstruire des clés depuis des résidus mémoire",
+        "transcript": true
+      }
+    },
+    {
+      "id": "spatial-frinet-traces-execution",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Spatial Frinet : application des index spatiaux aux traces d'exécution",
+      "speakers": [
+        "Théo Emeriau — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Frinet intègre des traces d'exécution dans IDA ; l'ancien backend saturait vers 200 millions d'instructions (programme).\n- Idée : représenter registres et accès mémoire comme des **rectangles** et les indexer avec des R-trees, comme en cartographie.\n- Backend et interface réécrits ; la vue du graphe d'appels n'est pas encore revenue (speaker).\n- Parti pris défendu en questions : tracer large et traiter vite plutôt que micro-optimiser les points d'accroche.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/spatial_frinet.mp4",
+        "title": "Spatial Frinet : application des index spatiaux aux traces d'exécution",
+        "transcript": true
+      }
+    },
+    {
+      "id": "graphes-de-provenance-etats-etendus",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Les graphes de provenance à états étendus pour la recherche de scénarios d'attaque dans les systèmes complexes",
+      "speakers": [
+        "Eric Lacombe — Airbus",
+        "Loïc Robert",
+        "Vincent Nicomette — LAAS-CNRS"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Objectif : réduire la part d'intuition dans l'évaluation des systèmes avioniques et rendre la couverture justifiable.\n- Le graphe est construit à partir des traces d'appels système des tests fonctionnels déjà réalisés.\n- Des propriétés de causalité saisies par l'évaluateur limitent la **sur-connexion** qui noie les vrais chemins d'attaque.\n- Limites annoncées : analyse d'une seule trace à la fois, qualité dépendante de l'évaluateur.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/les_graphes_de_provenance_a_etats_etendus_pour_la_recherche_de_scenarios_d_attaque_dans_les_systemes.mp4",
+        "title": "Les graphes de provenance à états étendus pour la recherche de scénarios d'attaque dans les systèmes complexes",
+        "transcript": true
+      }
+    },
+    {
+      "id": "denial-of-service-recursions",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Denial of Service using recursions: not even Rust is going to save you",
+      "speakers": [
+        "Alexis Challande — Trail of Bits"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une **récursion sur des données contrôlées par l'attaquant** offre un déni de service facile à exploiter et facile à manquer en revue.\n- Une requête CodeQL publiée sur le GitHub de Trail of Bits détecte les fonctions récursives ; le tri des résultats est désormais confié à un LLM (speaker).\n- Rust protège de classes d'erreurs mémoire, pas de la consommation incontrôlée de ressources.\n- Débat en salle sur le modèle d'attaque quand l'attaquant doit déjà être authentifié.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/dos_using_recursions_not_even_rust_is_going_to_save_you.mp4",
+        "title": "Denial of Service using recursions: not even Rust is going to save you",
+        "transcript": true
+      }
+    },
+    {
+      "id": "analyse-carte-sd-securisee",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Bas les masques : analyse d'une carte SD sécurisée",
+      "speakers": [
+        "Nicolas Oberli"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une carte SD protégée par mot de passe, dont l'échange est obscurci mais pas sûr.\n- Une commande non documentée, accessible sans authentification, permet de **lire les données sans le mot de passe**.\n- Le fabricant, contacté à plusieurs adresses, n'a pas répondu.\n- Message aux entreprises : publier un contact sécurité ; « le full disclosure, ça reste une super option » (speaker).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/bas_les_masques_analyse_dune_carte_sd_scurise.mp4",
+        "title": "Bas les masques : analyse d'une carte SD sécurisée",
+        "transcript": true
+      }
+    },
+    {
+      "id": "fuzzing-boite-noire-libafl-intel-pt",
+      "day": "2026-06-03",
+      "type": "talk",
+      "title": "Fuzzing en boîte noire assisté par trace matérielle avec LibAFL et Intel PT",
+      "speakers": [
+        "Marco Cavenati",
+        "Romain Malmain"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Intel PT fournit la couverture d'exécution sans instrumentation ni émulation.\n- L'intégration à LibAFL s'appuie sur perf et évite les modules noyau personnalisés d'autres approches.\n- Démonstrations sur un bootloader sous QEMU/KVM et sur libpng.\n- Limites : processeur Intel compatible, coût de décodage des traces, CmpLog et Windows encore à faire.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/fuzzing_en_bote_noire_assist_par_trace_matrielle_avec_libafl_et_intel_pt.mp4",
+        "title": "Fuzzing en boîte noire assisté par trace matérielle avec LibAFL et Intel PT",
+        "transcript": true
+      }
+    },
+    {
+      "id": "retro-ingenierie-micrologiciel-pi32v2",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Rétro-ingénierie d'un micrologiciel pour architecture Pi32v2",
+      "speakers": [
+        "Damien Cauquil — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : une montre connectée à environ 12 euros dont les mesures de santé paraissaient douteuses.\n- L'architecture n'était que partiellement gérée par Ghidra : il a fallu retrouver l'encodage des instructions et les décrire en SLEIGH.\n- Jeu d'instructions couvert à **90-95 % au mieux** (speaker), implémentation publiée sur GitHub.\n- L'article des actes, d'une quarantaine de pages, détaille la méthode.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/retro-ingenierie-micrologiciel-pi32v2.mp4",
+        "title": "Rétro-ingénierie d'un micrologiciel pour architecture Pi32v2",
+        "transcript": true
+      }
+    },
+    {
+      "id": "securite-protocole-wirelesshart",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Étude expérimentale de la sécurité du protocole WirelessHART",
+      "speakers": [
+        "Kais Sellami — INSA Toulouse",
+        "Elies Tali",
+        "Pierre Ayoub",
+        "Romain Cayre",
+        "Guillaume Auriol",
+        "Vincent Nicomette"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Protocole industriel très déployé mais étudié surtout en simulation, faute d'outils ouverts et abordables.\n- Sniffer et injecteur développés en étendant le framework WHAD, sur un banc de capteurs réel.\n- Avec la clé d'un seul capteur compromis, une commande de suspension diffusée peut **arrêter tout le réseau** ; une désynchronisation temporelle a aussi été identifiée.\n- Recommandations : une clé par nœud, interdire cette commande en diffusion, rejeter les dérives d'horloge anormales.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/wirelessHART_security.mp4",
+        "title": "Étude expérimentale de la sécurité du protocole WirelessHART",
+        "transcript": true
+      }
+    },
+    {
+      "id": "grouppolicybackdoor-gpo-active-directory",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "GroupPolicyBackdoor : un outil offensif stable et modulaire pour l'exploitation des GPOs Active Directory",
+      "speakers": [
+        "Quentin Roland — Synacktiv (présenté par un collègue)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les GPO sont un vecteur de compromission sous-estimé, en partie à cause d'un outillage limité et sans retour arrière.\n- L'outil Python permet d'énumérer, de modifier avec des **filtres ciblant une seule machine**, puis de nettoyer.\n- Démonstrations : ajout à un groupe d'administration local, puis tâche planifiée menant au groupe des administrateurs du domaine.\n- Pour les défenseurs : auditer les droits d'écriture sur les GPO liées à des serveurs sensibles.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/grouppolicybackdoor_un_outil_offensif_stable_et_modulaire_pour_lexploitation_des_gpos_ad.mp4",
+        "title": "GroupPolicyBackdoor : un outil offensif stable et modulaire pour l'exploitation des GPOs Active Directory",
+        "transcript": true
+      }
+    },
+    {
+      "id": "metamorph-telemetrie-etw-edr",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Metamorph : un outil pour répliquer la télémétrie ETW des EDR",
+      "speakers": [
+        "Jean-Baptiste Mesnard-Sense"
+      ],
+      "feedbackFrom": [],
+      "summary": "- ETW est devenu un canal central de détection comportementale pour les EDR.\n- L'outil recrée en une commande des sessions de télémétrie équivalentes à celles de certains EDR et les enregistre au format .etl.\n- Usage visé : laboratoires et exercices purple team, pour voir **ce que le défenseur voit réellement**.\n- Les EDR français ne sont pas encore couverts (réponse à la salle).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/metamorph-un_outil_pour_repliquer_la_telemetrie_etw_des_edr.mp4",
+        "title": "Metamorph : un outil pour répliquer la télémétrie ETW des EDR",
+        "transcript": true
+      }
+    },
+    {
+      "id": "threat-landscape-video-game-industry",
+      "day": "2026-06-04",
+      "type": "keynote",
+      "title": "High Score, High Risk: The Evolving Threat Landscape of the Video Game Industry",
+      "speakers": [
+        "Philippe Paquet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence invitée par un ancien développeur de moteurs de jeu passé à la défense (Disney, Activision, Bungie).\n- Panorama : piratage, triche, vol de comptes, fraude, ingénierie sociale, chaîne d'approvisionnement.\n- La triche est un écosystème structuré et proche du malware ; le logiciel acheté pour tricher est souvent la compromission elle-même (programme).\n- Des comptes avec objets rares se revendent plus de 2000 dollars.\n- Sur mobile, la défense reste très limitée : **déporter les fonctions importantes sur le serveur**.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/invite_2026_1.mp4",
+        "title": "High Score, High Risk: The Evolving Threat Landscape of the Video Game Industry",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cicd-prisme-offensif-environnement-execution",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "CI/CD sous le prisme offensif : exploitation de l'environnement d'exécution",
+      "speakers": [
+        "Adrien Monteiro — XMCO",
+        "Lucas Pech — XMCO"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les chaînes CI/CD déploient des services critiques mais restent **peu surveillées**.\n- Chemins montrés : empoisonnement d'artefacts partagés entre pipelines, accès au service de métadonnées cloud depuis un job.\n- Remèdes : moindre privilège, versions figées et contrôle d'intégrité, segmentation, séparation entre l'infrastructure de CI et celle qu'elle déploie.\n- En détection, commencer par les journaux d'exécution des pipelines.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/cicd_sous_le_prisme_offensif__exploitation_de_lenvironnement_dexecution.mp4",
+        "title": "CI/CD sous le prisme offensif : exploitation de l'environnement d'exécution",
+        "transcript": true
+      }
+    },
+    {
+      "id": "injection-de-templates-helm",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Charting your way in : injection de templates Helm",
+      "speakers": [
+        "Paul Barbé — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une valeur insérée sans échappement dans un template permet d'**injecter du YAML** et d'ajouter des attributs ou des ressources.\n- Découverte lors d'un audit d'un déploiement ArgoCD, dont le compte de service est souvent administrateur du cluster par défaut.\n- Parades : schéma des valeurs (la plus efficace), quote et conversions de type, restriction des ressources dans le projet ArgoCD.\n- Compléter par des politiques d'admission.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/charting_your_way_in_injection_de_templates_helm.mp4",
+        "title": "Charting your way in : injection de templates Helm",
+        "transcript": true
+      }
+    },
+    {
+      "id": "github-kingdom-acces-interne",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Github Kingdom: From Internet to Internal Privileged Access",
+      "speakers": [
+        "Anthony Corsiez — Amadeus"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Chaîne d'attaque : hameçonnage par **OAuth device code** (sans voler d'identifiant ni contourner le MFA), puis workflows GitHub Actions sur des runners auto-hébergés.\n- Extraction des secrets en mémoire, et vol de l'identité d'un runner à partir de trois fichiers pour intercepter les jobs suivants.\n- Défenses : liste blanche d'IP, runners éphémères, journaux d'audit avec alertes, durcissement.\n- En cas de compromission, supprimer et réenregistrer le runner.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/github_kingdom_from_internet_to_internal_privileged_access.mp4",
+        "title": "Github Kingdom: From Internet to Internal Privileged Access",
+        "transcript": true
+      }
+    },
+    {
+      "id": "autorisation-authentification-sap",
+      "day": "2026-06-04",
+      "type": "talk",
+      "title": "Un ticket pour les gouverner tous : autorisation et authentification sur SAP",
+      "speakers": [
+        "Aloïs Colléaux-Le Chêne — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- SAP concentre des données sensibles mais reste peu étudié, avec un outillage public vieillissant.\n- Un nouvel outil collecte les autorisations et les analyse localement (SQLite) pour repérer les combinaisons dangereuses.\n- Les « logon tickets », fonction prévue par l'éditeur, transforment une **lecture de fichier arbitraire en compromission totale** dans la configuration par défaut.\n- Mitigations : désactiver l'acceptation des tickets si possible, restreindre les répertoires téléchargeables et les autorisations.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/un_ticket_pour_les_gouverner_tous_-_autorisation_et_authentification_sur_sap.mp4",
+        "title": "Un ticket pour les gouverner tous : autorisation et authentification sur SAP",
+        "transcript": true
+      }
+    },
+    {
+      "id": "rumps-2026",
+      "day": "2026-06-04",
+      "type": "lightning",
+      "title": "Rumps",
+      "speakers": [],
+      "feedbackFrom": [],
+      "summary": "- Session de présentations très courtes du jeudi soir.\n- Au programme notamment : crypto-agilité en milieu industriel, mots de passe générés par des LLM, stockage des secrets sur GitHub, méthode de purple team, Hackropole, suite de la montre connectée.\n- Résumé fondé sur la seule liste officielle des titres ; les vidéos n'ont pas été dépouillées.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "apt28-analyse-assistee-par-ia",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "APT28, sarA is watching you!",
+      "speakers": [
+        "Robin Kwiatkowski"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Chaîne d'infection d'APT28 observée depuis décembre 2024 : plusieurs implants C, C++ et .NET conçus pour être réutilisés.\n- Infrastructure appuyée sur des équipements de bordure compromis, peu supervisés.\n- Les LLM accélèrent l'analyse de maliciels, mais il manquait une **couche d'orchestration**, d'où un outil d'aide à la rétro-ingénierie.\n- Résumé fondé sur le seul descriptif officiel (pas de sous-titres trouvés).",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "private-key-leaks-certificate-transparency",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "Private Key Leaks in the Wild: Insights from Certificate Transparency",
+      "speakers": [
+        "Gaetan Ferry — GitGuardian",
+        "Guillaume Valadon — GitGuardian"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Croisement de 945 560 clés privées fuitées avec les journaux Certificate Transparency (travail avec Google) : 42 690 clés reliées à 139 767 certificats, dont **2 622 encore valides**.\n- Seuls 80 certificats avaient été révoqués ; 20 % des certificats valides reposaient sur une clé exposée depuis plus de deux ans.\n- Divulgation : environ 4 000 courriels vers 600 organisations pour 54 réponses (speaker).\n- Le passage par neuf autorités de certification a fait révoquer 2 193 certificats presque immédiatement, parfois à la surprise des propriétaires.\n- Renouveler un certificat sans **changer la clé** ne sert à rien ; la réduction de durée de vie ne suffit pas.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/private-key-leaks_insights-from-certificate-transparency.mp4",
+        "title": "Private Key Leaks in the Wild: Insights from Certificate Transparency",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ironhusky-nouvelles-aventures",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "Nouvelles aventures d'IronHusky, un acteur de menace sinophone passionné par les États-Unis",
+      "speakers": [
+        "Georgy Kucherin — Kaspersky"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Acteur d'espionnage actif depuis 2017, réapparu avec une campagne de mi-2024 à fin 2025.\n- Nouvelles versions de la porte dérobée MysterySnail, réécrites rapidement après chaque détection.\n- Erreurs d'opsec décisives : **mêmes serveurs C2**, faute de frappe conservée dans un nom de module, traces d'ancienne infrastructure dans un certificat.\n- Les nombreuses références aux États-Unis ressemblent plus à un clin d'œil qu'à un faux drapeau (speaker).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/nouvelles_aventures_dironhusky_un_acteur_de_menace_sinophone_passionn_par_les_tats-unis.mp4",
+        "title": "Nouvelles aventures d'IronHusky, un acteur de menace sinophone passionné par les États-Unis",
+        "transcript": true
+      }
+    },
+    {
+      "id": "island-sandboxing-transparent",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "Island : intégration transparente du sandboxing",
+      "speakers": [
+        "Mickaël Salaün — Cloudflare, créateur de Landlock"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Landlock est dans le noyau et les distributions ; l'étape suivante est de le rendre simple à utiliser.\n- Island sandboxe automatiquement les commandes du terminal selon le dossier courant, **sans privilège administrateur**.\n- Profils déclaratifs et composables ; cas visé : lancer le Makefile ou le paquet d'un projet inconnu sans exposer ses clés.\n- Intégration shell limitée à Zsh pour l'instant, Fish en cours.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/island.mp4",
+        "title": "Island : intégration transparente du sandboxing",
+        "transcript": true
+      }
+    },
+    {
+      "id": "windows-context-menus-command-injection",
+      "day": "2026-06-05",
+      "type": "keynote",
+      "title": "Shift Happens: Uncovering two built-in command injections in Windows context menus",
+      "speakers": [
+        "Rémi Gascou"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un message d'erreur sur « Ouvrir PowerShell ici » mène à **deux injections de commandes** intégrées à Windows, sur Windows 10 et 11.\n- Cause : le chemin du dossier est réinterprété par PowerShell ; le nom du dossier peut donc porter la charge.\n- Scénarios d'ingénierie sociale : raccourcis, arborescences profondes, partages réseau, noms de compte avec parenthèses.\n- L'éditeur a opposé la nécessité d'une interaction utilisateur pour la variante du menu étendu (speaker).\n- Le correctif par -WorkingDirectory n'est pas présent partout ; vérifier les clés de registre, notamment après migration.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/invite_2026_2.mp4",
+        "title": "Shift Happens: Uncovering two built-in command injections in Windows context menus",
+        "transcript": true
+      }
+    },
+    {
+      "id": "active-automata-learning-network-stacks",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "Using Active Automata Learning to Find Vulnerabilities in Network Stacks",
+      "speakers": [
+        "Aina Toky Rasoamanana",
+        "Olivier Levillain — Télécom SudParis",
+        "Yohan Pipereau"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'apprentissage actif d'automates reconstruit en boîte noire la machine à états réelle d'une implémentation.\n- Résultats : bugs connus reproduits et nouvelles vulnérabilités, dont des **contournements d'authentification** TLS et SSH.\n- Compromis central entre exhaustivité de la recherche de contre-exemples et temps de calcul.\n- Le « mapper » et les propriétés s'écrivent une fois par protocole, puis servent à plusieurs implémentations.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/using_active_automata_learning_to_find_vulnerabilities_in_network_stacks.mp4",
+        "title": "Using Active Automata Learning to Find Vulnerabilities in Network Stacks",
+        "transcript": true
+      }
+    },
+    {
+      "id": "shovel-suricata-ctf",
+      "day": "2026-06-05",
+      "type": "talk",
+      "title": "Shovel : utiliser Suricata pour mieux se défendre en CTF",
+      "speakers": [
+        "Ambre Iooss"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Interface web au-dessus de Suricata pour les CTF attaque-défense, développée pour l'équipe de France depuis environ quatre ans.\n- Elle repère les flux suspects, filtre par règle et génère un script Python pour **rejouer l'attaque**.\n- Le trafic de la machine de jeu est dupliqué en direct via un tunnel OpenSSH.\n- Retombées : jeunes joueurs devenus familiers de Suricata, bugs remontés à la sonde.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/shovel__utiliser_suricata_pour_mieux_se_dfendre_en_ctf.mp4",
+        "title": "Shovel : utiliser Suricata pour mieux se défendre en CTF",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cloture-impact-ia-industrie-cyber",
+      "day": "2026-06-05",
+      "type": "keynote",
+      "title": "Clôture : l'impact de l'IA sur l'industrie cyber",
+      "speakers": [
+        "Renaud Deraison — ex-cofondateur de Tenable"
+      ],
+      "feedbackFrom": [
+        "octane (LinuxFr)",
+        "pyroblast (LinuxFr)"
+      ],
+      "summary": "- Sur scène : retour à la pratique après Tenable, démonstration de Bromure (navigateur isolé dans une machine virtuelle) et de contrôles sur les agents IA, projet développé avec Claude.\n- Thèse : la valeur du code tend vers zéro, les marges des éditeurs seront sous pression et les équipes assembleront elles-mêmes leur « plomberie » de sécurité, sans pour autant réécrire EDR ou pare-feu.\n- Critique d'un auditeur en streaming : « publicité éhontée » et discours trop marketing sur les LLM pour le SSTIC (journal LinuxFr d'octane).\n- Une personne présente dit avoir eu « la nausée » et **estime** que c'était le sentiment majoritaire dans la salle (commentaire LinuxFr de pyroblast, non vérifiable).\n- Point de débat : liberté laissée aux conférenciers invités face à l'exigence technique habituelle du symposium.",
+      "summarySources": [
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2026/1080p/cloture_2026.mp4",
+        "title": "Clôture : l'impact de l'IA sur l'industrie cyber",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Solution du challenge 2026 (non résumée)",
+    "Fuzzwizard, Marion Lafon (non résumée)",
+    "Clear NDR Community, Eric Leblond et Valentin Vivier (non résumée)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2026 (descriptifs, slides, actes, vidéos)",
+      "url": "https://www.sstic.org/2026/programme/"
+    },
+    {
+      "label": "Sous-titres officiels 2026",
+      "url": "https://gitlab.com/sstic/subtitles/-/tree/main/public/2026"
+    },
+    {
+      "label": "Challenge SSTIC 2026 et solutions",
+      "url": "https://www.sstic.org/2026/challenge/"
+    },
+    {
+      "label": "Journal LinuxFr d'octane et commentaires sur la clôture",
+      "url": "https://linuxfr.org/users/octane/journaux/comment-l-ia-va-impacter-l-industrie-cyber"
+    }
+  ]
 }

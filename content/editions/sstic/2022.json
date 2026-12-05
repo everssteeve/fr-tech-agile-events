@@ -7,8 +7,570 @@
   "city": "Rennes",
   "venue": "Couvent des Jacobins",
   "url": "https://www.sstic.org/2022/",
+  "programUrl": "https://www.sstic.org/2022/programme/",
   "edition": "20e édition",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "aucun retour participant lu (5 recherches web sans compte-rendu exploitable)",
+  "corpus": "26 sessions résumées à partir du programme officiel et, pour la plupart, d'extraits des actes (résumé, introduction, conclusion) ou des slides. Aucun retour participant ; vidéos officielles référencées mais non transcrites.",
+  "limits": "La synthèse reflète ce que disent les orateurs, pas la réception en salle. Actes lus partiellement, slides parfois très visuelles, et la clôture, la conférence invitée et la solution du challenge ne sont pas documentées.",
+  "tldr": "Pour sa 20e édition, SSTIC reste très technique : **les couches de confiance** (téléphones, firmwares, puces, TPM) sont mises à l'épreuve, et plusieurs équipes publient leurs outils.",
+  "keyTakeaways": [
+    "Inventorier les délégations Active Directory et réduire les privilèges des comptes de service des portails de réinitialisation.",
+    "Ne pas compter sur un TPM seul pour le disque : vérifier les mesures PCR, le démarrage sécurisé et le démarrage USB.",
+    "Activer les listes d'autorisation de canaux virtuels Citrix et surveiller leurs journaux.",
+    "En embarqué, vérifier que la bibliothèque cryptographique résiste aux canaux auxiliaires.",
+    "Pour chercher des traces de Pégasus, analyser une sauvegarde chiffrée de l'iPhone avec MVT.",
+    "Compléter les signatures par de la détection d'anomalies et par les données réseau.",
+    "Isoler les traitements à risque (navigateur, clés USB) avec le moindre privilège."
+  ],
+  "sessions": [
+    {
+      "id": "building-open-security-tooling",
+      "day": "2022-06-01",
+      "type": "keynote",
+      "title": "Building Open Security Tooling For Fun & Profit",
+      "speakers": [
+        "Colin O'Flynn"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence d'ouverture sur les outils de sécurité matérielle, devenus **plus ouverts et accessibles** (descriptif officiel).\n- Projets évoqués : analyse de consommation et injection de fautes.\n- Invitation à partager ses résultats et montages, même quand ils ne forment pas un projet complet.\n- Retour d'expérience annoncé sur le passage de l'outil ouvert à l'offre commerciale.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/ouverture_2022.mp4",
+        "title": "Building Open Security Tooling For Fun & Profit",
+        "transcript": false
+      }
+    },
+    {
+      "id": "pegasus-forensique-smartphone",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Smartphone et forensique : comment attraper Pégasus for fun and non-profit",
+      "speakers": [
+        "Étienne Maynier — Amnesty International"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour sur le projet Pégasus (juillet 2021) : histoire de NSO Group, fonctionnement du logiciel espion et méthode d'investigation (actes).\n- La méthode s'appuie sur la **sauvegarde chiffrée de l'iPhone**, analysée avec Mobile Verification Toolkit (MVT).\n- Des fichiers comme DataUsage.sqlite conservent des traces de processus exploitables.\n- Conclusion (auteur) : pas de solution durable sans accords internationaux ; Amnesty appelle à un moratoire.\n- Il interpelle aussi la communauté sécurité sur son rôle, la frontière entre offensif et surveillance pouvant être poreuse.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/smartphone_et_forensic__comment_attraper_pgasus_for_fun_and_non-profit.mp4",
+        "title": "Smartphone et forensique : comment attraper Pégasus for fun and non-profit",
+        "transcript": false
+      }
+    },
+    {
+      "id": "analyse-forensique-memoire-gnupg",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Analyse forensique de la mémoire de GnuPG",
+      "speakers": [
+        "Nils Amiet — Kudelski Security",
+        "Sylvain Pelissier — Kudelski Security"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un défaut de nettoyage mémoire de libgcrypt laisse lire **8 octets de la phrase de passe** mise en cache par gpg-agent.\n- Des techniques permettent de retrouver la phrase de passe complète depuis une image mémoire du processus ou du système.\n- Deux modules Volatility3 sont fournis.\n- Recommandation des auteurs : compléter GPG par un TPM ou une enclave sécurisée contre les attaques physiques.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/gnupg_memory_forensics.mp4",
+        "title": "Analyse forensique de la mémoire de GnuPG",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dfir-iris-reponse-sur-incident",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "DFIR-IRIS : plateforme collaborative de réponse sur incident",
+      "speakers": [
+        "Paul Amicelli",
+        "Théo Letailleur"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Application web Python open source pour **partager les informations entre analystes** et tracer l'investigation.\n- Elle gère IOC, actifs, chronologie, preuves, tâches et rapports, avec API et modules.\n- Code publié sur GitHub début 2022 après un développement entamé fin 2019.\n- Feuille de route : OpenID Connect, authentification multifacteur, gestion des rôles et nouveaux modules.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/dfir_iris.mp4",
+        "title": "DFIR-IRIS : plateforme collaborative de réponse sur incident",
+        "transcript": false
+      }
+    },
+    {
+      "id": "adeleg-permissions-active-directory",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "ADeleg, un outil de gestion des permissions d'un Active Directory",
+      "speakers": [
+        "Aurélien Bordes",
+        "Matthieu Buffet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les délégations sont **faciles à poser mais difficiles à inventorier**.\n- L'outil repère les anomalies : ordre des ACE non canonique, comptes supprimés, héritage bloqué, propriétaire modifié.\n- Un modèle de délégation décrit en JSON (qui, où, quoi) permet de calculer les ACE attendues et de signaler les écarts.\n- Outil publié sur GitHub (mtth-bfft/adeleg).",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/adeleg_un_outil_de_gestion_des_permissions_dun_active_directory.mp4",
+        "title": "ADeleg, un outil de gestion des permissions d'un Active Directory",
+        "transcript": false
+      }
+    },
+    {
+      "id": "surface-attaque-ad-self-service",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Surface d'attaque des solutions Active Directory Self-Service",
+      "speakers": [
+        "Antoine Cervoise — Synacktiv",
+        "Wilfried Bécard — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les solutions de réinitialisation de mot de passe en libre-service ajoutent une **surface d'attaque vers l'Active Directory**.\n- Failles montrées côté client lourd avant authentification (HTTP ou certificat non validé) et côté serveur, chez ManageEngine et Lepide.\n- Le compte de service peut être très privilégié, parfois membre des administrateurs du domaine.\n- Conseils : appliquer les correctifs, réduire les privilèges, restreindre l'interface d'administration, segmenter.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/surface_dattaque_des_solutions_active_directory_self_service.mp4",
+        "title": "Surface d'attaque des solutions Active Directory Self-Service",
+        "transcript": false
+      }
+    },
+    {
+      "id": "fuzzing-client-rdp-virtual-channels",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Fuzzing Microsoft's RDP Client using Virtual Channels",
+      "speakers": [
+        "Valentino Ricotta — Thalium"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le **client RDP**, moins étudié que le serveur, offre une large surface d'attaque.\n- Architecture de fuzzing basée sur WinAFL et l'API WTS, ciblant les canaux virtuels (son, presse-papiers, imprimantes, cartes à puce).\n- Deux CVE côté Microsoft : une fuite d'information (CVE-2021-38665) et une exécution de code critique (CVE-2021-38666).\n- Le fuzzer a aussi servi sur FreeRDP et mené à d'autres CVE.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/fuzzing_microsofts_rdp_client_using_virtual_channels.mp4",
+        "title": "Fuzzing Microsoft's RDP Client using Virtual Channels",
+        "transcript": false
+      }
+    },
+    {
+      "id": "supreme-ttd-ppl",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Suprême TTD - That's my PPL",
+      "speakers": [
+        "Lucas Georges — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Utiliser le Time Travel Debugging de Windows sur des **processus protégés (PPL)**, normalement fermés aux débogueurs.\n- Les slides détaillent le mécanisme PplDebugAuthorization du noyau et de ci.dll, fondé sur des politiques signées.\n- Constats (slides) : cryptographie solide, mais pas d'attestation à l'exécution ni de télémétrie, et peu de contrôle par PatchGuard.\n- La preuve de concept est « laissée en exercice au lecteur ».",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/supreme_ttd_-_that_s_my_ppl.mp4",
+        "title": "Suprême TTD - That's my PPL",
+        "transcript": false
+      }
+    },
+    {
+      "id": "signalisation-operateurs-mobiles",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "La signalisation chez les opérateurs mobiles",
+      "speakers": [
+        "Benoit Michau — P1 Security",
+        "Marin Moulinier — P1 Security"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Panorama de SS7, Diameter, GTP et de l'interface 5G, ainsi que du routage entre opérateurs pour l'itinérance.\n- L'exposition entre opérateurs permet **fraude et espionnage** : localisation, statut, communications des abonnés.\n- Ces attaques ne laissent presque aucune trace sur les terminaux, et les opérateurs sont parfois peu incités à s'en protéger.\n- Conclusion : l'abonné ne peut pas se défendre sur la signalisation ; il peut protéger ses contenus avec des messageries sécurisées.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/la_signalisation_chez_les_oprateurs_mobiles.mp4",
+        "title": "La signalisation chez les opérateurs mobiles",
+        "transcript": false
+      }
+    },
+    {
+      "id": "binbloom-v2",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Binbloom v2",
+      "speakers": [
+        "Damien Cauquil — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retrouver **l'adresse de chargement** d'un micrologiciel, préalable à son analyse dans un désassembleur.\n- L'outil déduit les adresses candidates à partir de pointeurs vers des points d'intérêt, au lieu de les essayer par force brute.\n- Prise en charge du 32 et du 64 bits, détection de l'endianness et des bases UDS.\n- Piste d'amélioration citée : la classification entre code et données.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/binbloom_v2.mp4",
+        "title": "Binbloom v2",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ica2tcp-proxy-socks-citrix",
+      "day": "2022-06-01",
+      "type": "talk",
+      "title": "Ica2Tcp : un proxy SOCKS pour Citrix",
+      "speakers": [
+        "Hugo Clout — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Outil qui fait passer des connexions TCP dans une session Citrix via les **canaux virtuels** ICA, à la manière de `ssh -D`.\n- Usage visé : mener un audit avec ses propres outils quand le client ne fournit qu'un accès Citrix.\n- Le filtrage réseau ne suffit pas à le bloquer.\n- Parade : les listes d'autorisation de canaux virtuels (activées par défaut depuis octobre 2021) et leur journalisation.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/ica2tcp.mp4",
+        "title": "Ica2Tcp : un proxy SOCKS pour Citrix",
+        "transcript": false
+      }
+    },
+    {
+      "id": "timing-sema-ecdsa-openssl",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "Practical timing and SEMA on embedded OpenSSL's ECDSA",
+      "speakers": [
+        "Julien Eynard — ANSSI",
+        "Guenaël Renault — ANSSI",
+        "Franck Rondepierre — ANSSI",
+        "Adrian Thillard — Ledger Donjon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Mise en pratique sur un équipement réel d'une attaque temporelle publiée à Usenix 2020, étendue à davantage de courbes.\n- Une observation électromagnétique simple (SEMA) permet une exploitation de bout en bout.\n- OpenSSL considère désormais ces attaques **hors de son modèle de menace**.\n- Conséquence (auteurs) : en embarqué, choisir avec soin une bibliothèque résistante aux canaux auxiliaires.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/practical_timing_and_sema_on_embedded_openssls_ecdsa.mp4",
+        "title": "Practical timing and SEMA on embedded OpenSSL's ECDSA",
+        "transcript": false
+      }
+    },
+    {
+      "id": "canal-auxiliaire-elephant-dumbo",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "Fast Side-Channel Key Recovery Attack against Elephant-Dumbo",
+      "speakers": [
+        "Louis Vialar — EPFL, Kudelski Security"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Attaque par analyse de consommation contre Elephant, finaliste du concours de cryptographie légère du NIST.\n- Sur Cortex-M4, la **clé complète est retrouvée en environ une minute** avec une trentaine de traces.\n- Présentée comme la première attaque de ce type contre Elephant, à la connaissance de l'auteur.\n- Question ouverte : la résistance des implémentations matérielles.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/fast_side-channel_key_recovery_attack_against_elephant-dumbo.mp4",
+        "title": "Fast Side-Channel Key Recovery Attack against Elephant-Dumbo",
+        "transcript": false
+      }
+    },
+    {
+      "id": "attestation-distance-verifiee-formellement",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "Attaque et sécurisation d'un schéma d'attestation à distance vérifié formellement",
+      "speakers": [
+        "Jonathan Certes — IRIT",
+        "Benoît Morgan — IRIT, Intel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Étendre l'attestation à distance vérifiée formellement des microcontrôleurs aux processeurs ARM du commerce (Cortex-A9).\n- Un support matériel vérifie l'environnement d'exécution en observant des signaux d'accès.\n- La preuve repose sur une **hypothèse** : un attaquant ne peut pas reproduire ces signaux sans exécuter l'algorithme de confiance.\n- Les auteurs l'éprouvent par des attaques bas niveau sans parvenir à l'infirmer, et préviennent qu'une attaque future pourrait le faire.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/attaques_de_moniteurs_materiels_verifies_formellement.mp4",
+        "title": "Attaque et sécurisation d'un schéma d'attestation à distance vérifié formellement",
+        "transcript": false
+      }
+    },
+    {
+      "id": "oasis-detection-intrusion-ble",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "OASIS : détection d'intrusion embarquée dans les contrôleurs Bluetooth Low Energy",
+      "speakers": [
+        "Romain Cayre — LAAS-CNRS",
+        "Clément Chaine",
+        "Guillaume Auriol",
+        "Vincent Nicomette",
+        "Géraldine Marconato"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Placer la **détection dans les contrôleurs eux-mêmes**, car des sondes externes sont coûteuses et n'ont qu'une vue partielle.\n- Des heuristiques légères détectent 6 attaques majeures (descriptif officiel).\n- Les modules de détection s'écrivent en C, sans rétro-ingénierie des firmwares ; puces Broadcom, Cypress et Nordic visées.\n- Perspective : une détection collaborative et décentralisée, extensible à d'autres protocoles comme Zigbee.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/oasis_un_framework_pour_la_detection_dintrusion_embarquee_dans_les_controleurs_bluetooth_low_energy.mp4",
+        "title": "OASIS : détection d'intrusion embarquée dans les contrôleurs Bluetooth Low Energy",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ghost-in-the-wireless-iwlwifi",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "Ghost in the Wireless, iwlwifi edition",
+      "speakers": [
+        "Gabriel Campana — Ledger Donjon",
+        "Nicolas Iooss — Ledger Donjon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Étude du fonctionnement interne d'une puce Wi-Fi Intel, partie d'un plantage reproductible du firmware observé sur un portable.\n- Résultats : **exécution de code arbitraire sur la puce** et contournement du démarrage sécurisé, signalés au fabricant.\n- Le contournement permet désormais d'instrumenter le firmware pour comprendre des parties non documentées.\n- Pistes : l'interface radio, le lien avec le Bluetooth et avec Intel CSME.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/intel_wifi.mp4",
+        "title": "Ghost in the Wireless, iwlwifi edition",
+        "transcript": false
+      }
+    },
+    {
+      "id": "droidguard-safetynet",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "DroidGuard: A Deep Dive into SafetyNet",
+      "speakers": [
+        "Romain Thomas"
+      ],
+      "feedbackFrom": [],
+      "summary": "- SafetyNet s'appuie sur DroidGuard, module natif qui exécute dans une **machine virtuelle maison** un bytecode fourni par Google.\n- Contrôles décrits : Magisk, root, émulateurs, et des indices suggérant une détection de Pégasus.\n- Jugement de l'auteur : solution fiable et efficace, difficile à analyser (environ cinq semaines cumulées, puis deux d'outillage).\n- Limite : les contrôles tournent dans un processus dédié et ne voient pas une altération locale de l'application ; un RASP reste utile.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/droidguard_a_deep_dive_into_safetynet.mp4",
+        "title": "DroidGuard: A Deep Dive into SafetyNet",
+        "transcript": false
+      }
+    },
+    {
+      "id": "an-apple-a-day",
+      "day": "2022-06-02",
+      "type": "talk",
+      "title": "An Apple a day keeps the exploiter away",
+      "speakers": [
+        "Eloi Benoist-Vanderbeken — Synacktiv",
+        "Fabien Perigaud — Synacktiv"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Suite d'une présentation de 2019 : trois versions d'iOS plus tard, **Apple a nettement relevé la barre**.\n- Davantage de pointeurs signés par PAC, des classes entières de vulnérabilités et de stratégies d'exploitation éliminées.\n- Aucun jailbreak complet connu pour iOS 15 au moment de l'article.\n- Nuance des auteurs : le noyau reste très exposé aux applications et des failles logiques puissantes contournent encore les protections.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/an_apple_a_day.mp4",
+        "title": "An Apple a day keeps the exploiter away",
+        "transcript": false
+      }
+    },
+    {
+      "id": "rumps-2022",
+      "day": "2022-06-02",
+      "type": "lightning",
+      "title": "Rumps",
+      "speakers": [],
+      "feedbackFrom": [],
+      "summary": "- Présentations éclair, filmées une à une et listées sur la page officielle.\n- Quelques sujets : injection SQL avec Metasploit, collisions MD5 de documents Office, liaisons pour TTD, SHAttered dans IPFS, bac à sable multiplateforme.\n- Résumé limité aux titres du programme.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "evolution-securite-reseaux-locaux",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "Évolution de la sécurité défensive des réseaux locaux : SD-LAN, micro-segmentation et zero trust",
+      "speakers": [
+        "Josselin Mouette — EDF"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Historique depuis les réseaux à plat de la fin des années 1990 ; en 2009, Conficker a frappé violemment EDF.\n- Retour d'expérience sur un SD-LAN : authentification 802.1X, overlay et micro-segmentation.\n- **Gains défensifs considérables**, au prix d'un investissement humain et technique important (auteur).\n- Cap à long terme vers le Zero Trust, avec la contrainte d'applications et d'équipements industriels à très longue durée de vie.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/evolution_de_la_securite_des_lan.mp4",
+        "title": "Évolution de la sécurité défensive des réseaux locaux : SD-LAN, micro-segmentation et zero trust",
+        "transcript": false
+      }
+    },
+    {
+      "id": "network-detection-is-not-dead",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "Network detection is not dead (or why we aren't always too late)",
+      "speakers": [
+        "Chloé Huet - Le Rumeur"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Réponse à l'idée reçue que le chiffrement aurait rendu la **détection réseau** inutile.\n- Au quotidien : repérer des actions flagrantes ou plus discrètes et vérifier le respect des politiques.\n- Sur incident : pivoter sur les éléments d'intérêt, le contenu des requêtes n'étant pas fondamental.\n- Les slides sont très visuelles : le détail de l'argumentaire n'y figure pas.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/network_detection_is_not_dead.mp4",
+        "title": "Network detection is not dead (or why we aren't always too late)",
+        "transcript": false
+      }
+    },
+    {
+      "id": "anomark-anomalies-lignes-de-commande",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "AnoMark : détection d'anomalies dans des lignes de commande à l'aide de chaînes de Markov",
+      "speakers": [
+        "Alexandre Junius — ANSSI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Modèle de n-grammes de caractères entraîné sur les créations de processus, qui **note la vraisemblance** de chaque nouvelle ligne de commande.\n- Utilisable en chasse ponctuelle comme en alerte continue ; il a déjà permis de détecter des comportements malveillants.\n- Ne remplace pas les signatures : il signale un changement de comportement, que l'analyste doit qualifier.\n- Conception volontairement simple pour rester portable.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/anomark_detection_anomalies_dans_des_lignes_de_commande_chaines_de_markov.mp4",
+        "title": "AnoMark : détection d'anomalies dans des lignes de commande à l'aide de chaînes de Markov",
+        "transcript": false
+      }
+    },
+    {
+      "id": "tpm-is-not-the-holy-way",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "TPM is not the holy way",
+      "speakers": [
+        "Benoît Forgette — Quarkslab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Attaques logicielles contre le déchiffrement automatique du disque par TPM, en émulant le système d'exploitation, sans soudure.\n- Prérequis explicites : démarrage sécurisé désactivé et démarrage USB autorisé, par exemple après contournement du BIOS.\n- On ne peut **pas faire confiance aveuglément** aux implémentations actuelles ; la mesure des PCR doit être vérifiée.\n- Outil publié : TPMEE.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/tpm_is_not_the_holy_way.mp4",
+        "title": "TPM is not the holy way",
+        "transcript": false
+      }
+    },
+    {
+      "id": "codeql-appsec-developpeurs",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "Lost in translation : combler le fossé entre AppSec et développeurs avec CodeQL",
+      "speakers": [
+        "Xavier René-Corail — GitHub Security Lab"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : Log4Shell, instance d'un motif connu depuis 2016 (descriptif officiel).\n- Question posée : comment faire que le travail des chercheurs **se traduise en code plus sûr** chez les développeurs.\n- CodeQL est proposé comme pont entre équipes AppSec et développement, en open source comme en entreprise.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/lost_in_translation_comblez_le_fosse_entre_AppSec_et_developpeurs_avec_CodeQL.mp4",
+        "title": "Lost in translation : combler le fossé entre AppSec et développeurs avec CodeQL",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mise-en-quarantaine-du-navigateur",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "Mise en quarantaine du navigateur",
+      "speakers": [
+        "Fabrice Desclaux — CEA",
+        "Frédéric Vannière — CEA"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Sortir le navigateur du poste client** et ne lui renvoyer qu'un déport vidéo, face aux limites des proxys et de l'interception TLS.\n- Outil Sanzu, écrit en Rust avec le moindre privilège et une surface d'attaque réduite.\n- Accent sur la latence et la fluidité, pour approcher le confort d'un navigateur local.\n- Pistes : client Android et variante WebRTC testée sur téléphone.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/mise_en_quarantaine_du_navigateur.mp4",
+        "title": "Mise en quarantaine du navigateur",
+        "transcript": false
+      }
+    },
+    {
+      "id": "usbsas-protocole-sanitaire-usb",
+      "day": "2022-06-03",
+      "type": "talk",
+      "title": "SASUSB : présentation d'un protocole sanitaire pour l'USB",
+      "speakers": [
+        "Fabrice Desclaux — CEA",
+        "Louis Syoën — CEA"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Outil d'import depuis des supports USB non maîtrisés, les solutions existantes ne répondant que partiellement aux menaces (auteurs).\n- **Défense en profondeur** : deux périphériques distincts, code en espace utilisateur non privilégié et confiné par seccomp, analyse antivirale.\n- Écrit en Rust, inspiré des micro-noyaux, publié sur GitHub (cea-sec/usbsas).\n- Reste à faire : remplacer des bibliothèques C, fuzzer, signer les clés de confiance.",
+      "summarySources": [
+        "slides",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2022/1080p/sasusb_presentation_dun_protocole_sanitaire_pour_lusb.mp4",
+        "title": "SASUSB : présentation d'un protocole sanitaire pour l'USB",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Conférence invitée, spéciale 20ème édition",
+    "Résultats et solution du challenge",
+    "Conférence de clôture (Amaelle Guiton)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2022",
+      "url": "https://www.sstic.org/2022/programme/"
+    },
+    {
+      "label": "Actes, slides et vidéos SSTIC 2022",
+      "url": "https://www.sstic.org/2022/actes/"
+    },
+    {
+      "label": "Vidéos des rumps",
+      "url": "https://www.sstic.org/2022/presentation/rumps_2022/"
+    }
+  ]
 }

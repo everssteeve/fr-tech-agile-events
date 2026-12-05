@@ -5,8 +5,751 @@
   "start": "2024-06-05",
   "end": "2024-06-07",
   "city": "Rennes",
+  "venue": "Couvent des Jacobins",
   "url": "https://www.sstic.org/2024/",
+  "programUrl": "https://www.sstic.org/2024/programme/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "corpus": "Programme officiel, pages de présentation, articles des actes et slides publiés sur sstic.org (lus par extraits : résumés, introductions, conclusions), et liveblog en trois billets de n0secure (5 au 7 juin 2024, lu via la Wayback Machine).",
+  "limits": "Un seul retour participant détaillé, aucun post LinkedIn lu ; les vidéos officielles n'ont pas été transcrites et le podcast NoLimitSecu consacré à l'édition n'a pas été écouté. Les résultats chiffrés sont ceux annoncés par les auteurs.",
+  "revisit": "Un seul retour participant (liveblog n0secure) ; vidéos non transcrites, aucun post LinkedIn lu.",
+  "tldr": "Une édition très technique où l'on apprend surtout que **les failles se logent dans les couches que l'on tient pour acquises** (bootloader, scheduler, CI/CD, DHCP, DNSSEC), et qu'il faut isoler et vérifier plutôt que faire confiance.",
+  "keyTakeaways": [
+    "Auditer les workflows GitHub Actions qui traitent des données externes avec des privilèges, par exemple avec octoscan.",
+    "Dans Kubernetes, isoler les charges avec NodeRestriction et des labels qu'un nœud compromis ne peut pas modifier.",
+    "Sur les pare-feux et routeurs, refuser les routes DHCP non voulues et ne pas accepter les connexions établies sans vérifier les interfaces.",
+    "Considérer les appliances boîtes noires (MDM, passerelles) comme des angles morts à surveiller et à cloisonner.",
+    "Ne pas faire reposer un titre de transport sur le seul compteur monotone d'un tag ST25TB.",
+    "Revoir les hypothèses de distance des lecteurs sans contact dans les analyses de risque.",
+    "Pour ses applications Linux, envisager le bac à sable Landlock, défini par les développeurs.",
+    "En détection par apprentissage, relire les erreurs du modèle pour corriger les étiquettes du jeu de données."
+  ],
+  "sessions": [
+    {
+      "id": "conference-ouverture-surete-aeronautique",
+      "day": "2024-06-05",
+      "type": "keynote",
+      "title": "Conférence d'ouverture : la sûreté dans l'aéronautique",
+      "speakers": [
+        "Pascal Andrei — Airbus"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- D'après le liveblog, la sûreté vise à rendre l'avion **résilient à des menaces de toute nature**, du site de production aux systèmes embarqués.\n- Il a fallu casser les silos, dépasser l'image de « Men In Black » et montrer que la sécurité sert la production et le business.\n- Un avion s'achète pour 20 ou 30 ans : le patch management est délicat et les exigences doivent descendre contractuellement chez les fournisseurs.\n- Menaces concrètes citées : brouillage et usurpation GPS, avec bascule sur la centrale inertielle en cas de brouillage.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/ouverture_2024.mp4",
+        "title": "Conférence d'ouverture : la sûreté dans l'aéronautique",
+        "transcript": false
+      }
+    },
+    {
+      "id": "evolution-protections-v8",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "Évolution des protections du moteur Javascript V8",
+      "speakers": [
+        "Francois Jolivet — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Prend les **typer bugs** comme fil rouge, du déclenchement de la vulnérabilité à l'exécution de code arbitraire.\n- La **sandbox V8** neutralise les stratégies habituelles en confinant les capacités de lecture et d'écriture.\n- L'article présente des techniques d'évasion modernes et les parades développées : les attaquants s'adaptent.\n- Pistes annoncées : intégrité du flot de contrôle appuyée sur le matériel (shadow stack, PAC) et protection de la mémoire JIT.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/evolution_des_protections_du_moteur_javascript_v8.mp4",
+        "title": "Évolution des protections du moteur Javascript V8",
+        "transcript": false
+      }
+    },
+    {
+      "id": "crypto-condor",
+      "day": "2024-06-05",
+      "type": "lightning",
+      "title": "Testez vos primitives cryptographiques avec crypto-condor",
+      "speakers": [
+        "Angèle Bossuat — Quarkslab",
+        "Dahmun Goudarzi",
+        "Julio Loayza Meneses"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Bibliothèque Python et CLI pour **tester la conformité** d'implémentations de primitives cryptographiques.\n- Vecteurs de test issus surtout du NIST CAVP (conformité) et du projet Wycheproof (résistance).\n- La documentation couvre les primitives supportées, post-quantiques comprises, avec les règles de l'ANSSI.\n- Cas d'usage montré : CRY.ME, messagerie volontairement vulnérable présentée à SSTIC 2023.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/testez_vos_primitives_cryptographiques_avec_crypto_condor.mp4",
+        "title": "Testez vos primitives cryptographiques avec crypto-condor",
+        "transcript": false
+      }
+    },
+    {
+      "id": "frinet",
+      "day": "2024-06-05",
+      "type": "lightning",
+      "title": "Frinet : rétro-ingénierie avec Frida et Tenet",
+      "speakers": [
+        "Louis Jacotot — Synacktiv",
+        "Martin Perrier — Synacktiv"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Combine un **traceur basé sur Frida** (iOS, Android, Linux, Windows) et une version enrichie du visualiseur de traces Tenet.\n- Ajouts : vue en arbre d'appels et recherche en mémoire dans l'espace et dans le temps.\n- Démonstration sur le service de mise à jour OTA d'Android : la trace aide à localiser le contrôle anti-retour, mais la signature bloque le downgrade.\n- Open source ; le plugin nécessite IDA Pro.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/frinet.mp4",
+        "title": "Frinet : rétro-ingénierie avec Frida et Tenet",
+        "transcript": false
+      }
+    },
+    {
+      "id": "zed-files",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "Zed-Files : Aux frontières du réel",
+      "speakers": [
+        "Camille Mougey — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Étude sans connaissance préalable de la suite Prim'X (Zed!, ZoneCentral), **très déployée pour les données Diffusion Restreinte**.\n- Rappel : un agrément n'est pas une garantie absolue ; la cible de certification ne couvre pas tous les usages et les conditions d'emploi comptent (liveblog).\n- La rétro-ingénierie des formats montre qu'un mot de passe faible expose les conteneurs à la force brute (liveblog).\n- L'article détaille la méthode, l'outillage, les vulnérabilités trouvées (avec CVE) et leurs corrections.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/zed-files__aux_frontires_du_rel.mp4",
+        "title": "Zed-Files : Aux frontières du réel",
+        "transcript": false
+      }
+    },
+    {
+      "id": "qbindiff",
+      "day": "2024-06-05",
+      "type": "lightning",
+      "title": "QBinDiff: A modular differ to enhance binary diffing and graph alignment",
+      "speakers": [
+        "Roxane Cohen — Quarkslab",
+        "Robin David — Quarkslab",
+        "Riccardo Mori — Quarkslab",
+        "Florian Yger",
+        "Fabrice Rossi"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Outil de comparaison de binaires traité comme un **alignement de graphes** (similarité des fonctions et structure d'appel).\n- Sa modularité permet de changer la mesure de similarité et le désassembleur selon le cas (analyse de correctif, obfuscation).\n- Les auteurs annoncent de meilleurs résultats que les differs existants sur des binaires standards.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/qbindiff_a_modular_differ.mp4",
+        "title": "QBinDiff: A modular differ to enhance binary diffing and graph alignment",
+        "transcript": false
+      }
+    },
+    {
+      "id": "retro-ingenierie-cti",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "La rétro-ingénierie de code malveillant dans la CTI : évolution d'une chaîne d'infection",
+      "speakers": [
+        "Charles Meslay — Sekoia.io"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Cas réel : la chaîne d'infection **FlowCloud**, liée au mode opératoire TA410.\n- Analyse des protections anti-analyse et du chiffrement des différentes étapes.\n- Un motif d'obfuscation caractéristique sert à écrire des **règles YARA**, affinées au fil des variants.\n- Résultat : un variant à zéro détection sur VirusTotal retrouvé grâce à la règle.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/la_retro-ingnierie_de_code_malveillant_dans_la_cti_-_analyse_de_levolution_dune_chaine_dinfection.mp4",
+        "title": "La rétro-ingénierie de code malveillant dans la CTI : évolution d'une chaîne d'infection",
+        "transcript": false
+      }
+    },
+    {
+      "id": "retex-organisation-ctf-fcsc",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "Retour d'expérience sur l'organisation d'un CTF",
+      "speakers": [
+        "Adrien Thuau — ANSSI",
+        "Ambre Iooss — ANSSI",
+        "Emilien Court — ANSSI",
+        "Jérémy Jean — ANSSI",
+        "Matthieu Olivier — ANSSI",
+        "Tristan Claverie — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Bilan du FCSC, organisé par l'ANSSI depuis 2019, qui sert aussi à constituer l'équipe de France pour l'ECSC.\n- Face aux DDoS, l'équipe a créé **Hodor**, qui bloque en eBPF les IP déclenchant le rate limiting (liveblog).\n- Isoler les épreuves coûte cher en durcissement ; la conteneurisation peut même changer la difficulté d'un challenge de pwn (liveblog).\n- Les anciennes épreuves vivent désormais sur **Hackropole** ; des microVM individuelles à la demande sont envisagées.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/ctf_fcsc.mp4",
+        "title": "Retour d'expérience sur l'organisation d'un CTF",
+        "transcript": false
+      }
+    },
+    {
+      "id": "red-team-apt-mobileiron",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "Simulation d'un APT en Red Team : recherche et découverte de 0-day sur MobileIron",
+      "speakers": [
+        "Mehdi Elyassa — Synacktiv"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Face à une surface exposée bien maîtrisée, l'équipe a choisi de **chercher des 0-day** dans le MDM MobileIron / Ivanti EPMM.\n- La chaîne mène de l'accès initial à la compromission de l'infrastructure interne, en abusant aussi de fonctions légitimes du produit.\n- Leçon de l'article : les **appliances boîtes noires créent des angles morts** pour la supervision.\n- La divulgation à l'éditeur a été laborieuse (article) ; le liveblog note qu'un zip slip signalé n'était pas corrigé.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/simulation_dun_apt_en_red_team__recherche_et_dcouverte_de_0-day_sur_mobileiron.mp4",
+        "title": "Simulation d'un APT en Red Team : recherche et découverte de 0-day sur MobileIron",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dnssec-zone-walking",
+      "day": "2024-06-05",
+      "type": "talk",
+      "title": "dig .com AXFR +dnssec : Lister l'Internet grâce à DNSSEC",
+      "speakers": [
+        "Aris Adamantiadis"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Les réponses NSEC et NSEC3 permettent le **zone walking**, y compris sur de très gros TLD.\n- Revue des protections des TLD et outil **Malifar** pour les lister, puis cassage des hachés NSEC3 sur GPU avec hashcat.\n- La couverture reste partielle : environ 50 % des noms de .com après 24 h de cassage (slides).\n- Recommandation : suivre SWITCH et **publier les zones en open data**, la protection du contenu étant vouée à l'échec.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/dig_com_axfr_dnssec__lister_linternet_grce__dnssec.mp4",
+        "title": "dig .com AXFR +dnssec : Lister l'Internet grâce à DNSSEC",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dhcp-contournement-pare-feux",
+      "day": "2024-06-05",
+      "type": "lightning",
+      "title": "Utilisation de DHCP pour contourner routeurs et pare-feux",
+      "speakers": [
+        "Olivier Bal-Pétré — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- L'option DHCP 121 permet d'**injecter des routes** chez un client, y compris sur un pare-feu.\n- Combiné à des règles qui acceptent trop largement les connexions établies, cela ouvre des accès en théorie interdits.\n- Remède : refuser ces routes et écrire des règles aller et retour qui **vérifient les interfaces**.\n- La majorité des pare-feux testés étaient vulnérables (article) ; certains éditeurs ont corrigé, dont Stormshield et pfSense selon le liveblog.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/utilisation_de_dhcp_pour_contourner_routeurs_et_pare-feux.mp4",
+        "title": "Utilisation de DHCP pour contourner routeurs et pare-feux",
+        "transcript": false
+      }
+    },
+    {
+      "id": "landlock",
+      "day": "2024-06-06",
+      "type": "talk",
+      "title": "Landlock: From a security mechanism idea to a widely available implementation",
+      "speakers": [
+        "Mickaël Salaün — Microsoft"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Landlock permet à une application Linux de **se mettre elle-même en bac à sable, sans privilèges**.\n- La politique est écrite et maintenue par les développeurs, au plus près du code, et ne peut pas être relâchée ensuite (liveblog).\n- Retour sur le long chemin entre l'idée (RFC en 2016), l'intégration au noyau et l'adoption.\n- Signe de maturité relevé par le liveblog : la porte dérobée de xz cherchait à neutraliser Landlock.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/landlock-design.mp4",
+        "title": "Landlock: From a security mechanism idea to a widely available implementation",
+        "transcript": false
+      }
+    },
+    {
+      "id": "samsung-mediatek-bug-chain",
+      "day": "2024-06-06",
+      "type": "talk",
+      "title": "When Samsung meets Mediatek: the story of a small bug chain",
+      "speakers": [
+        "Maxime Rossi Bellom — Quarkslab",
+        "Raphaël Neveu — Quarkslab"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Sur des Samsung d'entrée de gamme à puce MediaTek, un **parseur JPEG du bootloader** permet l'exécution de code.\n- Une faille du protocole Odin permet d'écrire en flash sans authentification, d'où la persistance.\n- Deux vulnérabilités dans ARM Trusted Firmware permettent ensuite de lire la mémoire et d'**extraire les clés du Keystore**.\n- Accès physique requis ; les vulnérabilités ont été signalées à l'éditeur.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/when_vendor1_meets_vendor2_the_story_of_a_small_bug_chain.mp4",
+        "title": "When Samsung meets Mediatek: the story of a small bug chain",
+        "transcript": false
+      }
+    },
+    {
+      "id": "iso-14443-longue-distance",
+      "day": "2024-06-06",
+      "type": "lightning",
+      "title": "Communications à grande distance avec un lecteur ISO 14443",
+      "speakers": [
+        "Pierre-Michel Ricordel — ANSSI",
+        "Yoan Burny"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Scénario peu étudié : dialoguer à distance avec un **lecteur** sans contact, et non avec la carte.\n- Le démonstrateur multiplie par dix la distance d'interaction par rayonnement, jusqu'à l'échelle du mètre.\n- Des distances plus grandes sont possibles en conduction avec des pinces de couplage.\n- Conséquence : revoir les **hypothèses de proximité** dans les analyses de risque.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/communications_a_grande_distance_avec_un_lecteur_iso_14443.mp4",
+        "title": "Communications à grande distance avec un lecteur ISO 14443",
+        "transcript": false
+      }
+    },
+    {
+      "id": "tears-for-fears-rfid",
+      "day": "2024-06-06",
+      "type": "lightning",
+      "title": "Tears for fears, breaking an RFID counter",
+      "speakers": [
+        "Jean-Joseph Marty — Amossys",
+        "Pierre Granier — Université de Rennes",
+        "Rémy Delion — Amossys"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Attaque par arrachage répété contre le **compteur monotone** des tags ST25TB, utilisés comme titres de transport.\n- Moins de 50 euros de matériel et quelques minutes suffisent (programme).\n- STMicroelectronics a confirmé le problème sur la famille et mis à jour ses recommandations.\n- Leçon : un mécanisme conçu contre les accidents (safety) ne résiste pas forcément à un attaquant (security).",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/tears_for_fears_breaking_an_rfid_counter.mp4",
+        "title": "Tears for fears, breaking an RFID counter",
+        "transcript": false
+      }
+    },
+    {
+      "id": "transition-post-quantique",
+      "day": "2024-06-06",
+      "type": "keynote",
+      "title": "La transition à la cryptographie post quantique, fardeau ou aubaine ?",
+      "speakers": [
+        "Carlos Aguilar Melchor"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- D'après le liveblog, la cryptographie post-quantique **arrivera quoi qu'il en soit**.\n- L'ampleur du changement est une occasion de faire mieux.\n- Shor menace RSA et Diffie-Hellman ; Grover impose des clés symétriques plus grandes.\n- Combiner deux algorithmes est évoqué au cas où l'un des deux casserait.",
+      "summarySources": [
+        "blog",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/invite_2024_1.mp4",
+        "title": "La transition à la cryptographie post quantique, fardeau ou aubaine ?",
+        "transcript": false
+      }
+    },
+    {
+      "id": "damn-vuln-iot-soc",
+      "day": "2024-06-06",
+      "type": "lightning",
+      "title": "Damn Vuln IoT SoC: A Modular Platform To Learn Hardware Bug Exploitation",
+      "speakers": [
+        "Adam Henault — Université Bretagne Sud",
+        "Philippe Tanguy — Lab-STICC"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Plateforme pédagogique qui **injecte des bugs matériels** dans un SoC généré avec LiteX, pour FPGA.\n- Huit vulnérabilités sur deux composants (JTAG et clavier), reliées à des CWE.\n- Open source, encore jeune ; usage visé en cours et en CTF.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/damn_vuln_iot_soc.mp4",
+        "title": "Damn Vuln IoT SoC: A Modular Platform To Learn Hardware Bug Exploitation",
+        "transcript": false
+      }
+    },
+    {
+      "id": "kubernetes-scheduler-lateralisation",
+      "day": "2024-06-06",
+      "type": "talk",
+      "title": "Getting ahead of the schedule: manipulating the Kubernetes scheduler to perform lateral movement",
+      "speakers": [
+        "Paul Viossat — Padok"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Introduit les **domaines de faisabilité** pour analyser quels pods peuvent atterrir sur un nœud compromis.\n- Avec le compte kubelet, un attaquant peut **influencer le scheduler** : attirer des pods ou en envoyer ailleurs.\n- L'isolation des charges suppose le plugin d'admission NodeRestriction et les bons labels.\n- La compromission d'un nœud dépend des droits RBAC présents, mais aussi de l'isolation des nœuds.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/getting_ahead_of_the_schedule_manipulating_the_k8s_scheduler_to_perform_lateral_moves_in_a_cluster.mp4",
+        "title": "Getting ahead of the schedule: manipulating the Kubernetes scheduler to perform lateral movement",
+        "transcript": false
+      }
+    },
+    {
+      "id": "github-actions-exploitation",
+      "day": "2024-06-06",
+      "type": "talk",
+      "title": "Action Man VS Octocat: GitHub action exploitation",
+      "speakers": [
+        "Hugo Vincent — Synacktiv"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Des workflows manipulent des **données contrôlées par l'extérieur dans un contexte privilégié** : exécution de code, vol de secrets.\n- Exemples : injections de commandes, pull_request_target, variables d'environnement via GITHUB_ENV.\n- Une première contribution anodine suffit parfois à contourner l'approbation des nouveaux contributeurs (liveblog).\n- Outil publié : **octoscan**, analyse statique des workflows, qui a servi à trouver les failles présentées.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/action_man_vs_octocat_github_action_exploitation.mp4",
+        "title": "Action Man VS Octocat: GitHub action exploitation",
+        "transcript": false
+      }
+    },
+    {
+      "id": "coercedpotato",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "Les patates et Windows, une histoire d'amour et de privesc",
+      "speakers": [
+        "Raphaël Huon",
+        "Théo Bertrand"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Avec le privilège **SeImpersonate**, un compte de service peut viser SYSTEM.\n- **CoercedPotato** teste des fonctions RPC (MS-RPRN, MS-EFSR) pour forcer une authentification sur un named pipe.\n- Intérêt : continuer à fonctionner quand le spouleur d'impression est désactivé, limite de PrintSpoofer.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/les_patates_et_windows_une_histoire_damour_et_de_privesc.mp4",
+        "title": "Les patates et Windows, une histoire d'amour et de privesc",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ntdissector",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "ntdissector, a swiss-army knife for your NTDS files",
+      "speakers": [
+        "Julien Legras — Synacktiv",
+        "Mehdi Elyassa — Synacktiv"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Convertit les bases NTDS et ADAM NTDS en **objets JSON**, en Python pur, au-delà des seuls secrets.\n- S'appuie sur dissect.esedb de Fox-IT ; une contribution amont a divisé par dix le temps de traitement sur un échantillon (40 à 4 minutes).\n- Déchiffre les secrets, dont ceux de Windows LAPS.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/ntdissector_a_swiss-army_knife_for_your_ntds_files.mp4",
+        "title": "ntdissector, a swiss-army knife for your NTDS files",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ad-miner",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "AD Miner : analyse Active Directory",
+      "speakers": [
+        "Emilien Vannier — Mazars",
+        "Jean-Michel Besnard — Mazars",
+        "Tanguy Boisset — Mazars"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Rapport d'audit Active Directory et Azure fondé sur la **théorie des graphes**, à partir des données BloodHound.\n- Chemins pondérés : privilégier le **plus facile à exploiter** plutôt que le plus court.\n- Points d'étranglement pour prioriser les corrections et suivi de l'évolution entre extractions.\n- Publié en open source après deux ans de développement.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/AD_Miner_Active_Directory_Audit_Control.mp4",
+        "title": "AD Miner : analyse Active Directory",
+        "transcript": false
+      }
+    },
+    {
+      "id": "outpost-os-iot",
+      "day": "2024-06-07",
+      "type": "talk",
+      "title": "Once upon a time in IoT: an industry-grade OS perspective for IoT security",
+      "speakers": [
+        "Florent Valette — Ledger",
+        "Patrice Hameau — Ledger",
+        "Philippe Thierry — Ledger",
+        "Victor Servant — Ledger"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Besoin : une **interface utilisateur de confiance déportée**, pilotée par un élément sécurisé, avec un rendu moderne.\n- Faute de solution ouverte convaincante sur microcontrôleur, l'équipe développe **Outpost OS**, à micro-noyau.\n- Exigences : isolation à l'exécution, plusieurs langages, chaîne de build et nomenclature logicielle (SBOM).\n- Implémentation en cours ; l'intention affichée est de le partager en open source.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/once_upon_a_time_in_iot_an_industry-grade_os_perspective_for_iot_security.mp4",
+        "title": "Once upon a time in IoT: an industry-grade OS perspective for IoT security",
+        "transcript": false
+      }
+    },
+    {
+      "id": "tame-the-qemu",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "Tame the (q)emu: debug firmware on custom emulated board",
+      "speakers": [
+        "Damien Cauquil — Quarkslab"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Ajouter une carte à microcontrôleur dans QEMU est **moins difficile qu'il n'y paraît**.\n- Le QEMU Object Model et un petit sous-ensemble d'API suffisent pour la plupart des périphériques.\n- Usages : formation, CTF, débogage et recherche de vulnérabilités sans risquer le matériel.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/tame_the_qemu_debug_firmware_on_custom_emulated_board.mp4",
+        "title": "Tame the (q)emu: debug firmware on custom emulated board",
+        "transcript": false
+      }
+    },
+    {
+      "id": "spatial-safety-c-linux",
+      "day": "2024-06-07",
+      "type": "keynote",
+      "title": "Enhancing spatial safety: Better array-bounds checking in C (and Linux)",
+      "speakers": [
+        "Gustavo A. R. Silva — Kernel Self-Protection Project"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- C ne vérifie pas les bornes : le Kernel Self-Protection Project traite le problème **à la racine, en amont**.\n- Transformer les tableaux ambigus en membres flexibles et compiler avec -fstrict-flex-arrays=3.\n- Annoter avec **__counted_by__** pour obtenir des contrôles à l'exécution.\n- Nettoyage de -Wflex-array-member-not-at-end en cours : de 650 à moins de 400 avertissements.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/invite_2024_2.mp4",
+        "title": "Enhancing spatial safety: Better array-bounds checking in C (and Linux)",
+        "transcript": false
+      }
+    },
+    {
+      "id": "powershellm",
+      "day": "2024-06-07",
+      "type": "talk",
+      "title": "PowersheLLM : un Large Language Model à l'épreuve de l'horreur",
+      "speakers": [
+        "Frédéric Grelot — GLIMPS",
+        "Pierre-Adrien Fons — GLIMPS",
+        "Sylvio Hoarau — GLIMPS"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Un modèle pré-entraîné sur du code (StarEncoder) est **affiné pour détecter le PowerShell malveillant**.\n- Annoncé dans la conclusion : plus de 93 % de détection à 0,1 % de faux positifs.\n- Interroger les erreurs du modèle révèle des **étiquettes fausses dans les données**, corrigées de façon itérative.\n- Débat : la frontière est ténue entre script d'administration « malsain » et script malveillant.\n- Limite notée par le liveblog : une fenêtre de 1024 tokens.",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/powershellm_ou_la_detection_powershell_via_llm.mp4",
+        "title": "PowersheLLM : un Large Language Model à l'épreuve de l'horreur",
+        "transcript": false
+      }
+    },
+    {
+      "id": "powershell-normalisation-semantique",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "Détection de Powershell malveillant par normalisation sémantique",
+      "speakers": [
+        "Sylvain Peyrefitte — Airbus"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Les expressions régulières d'un SIEM peinent face à un langage où chaque élément peut être réencodé.\n- L'équipe du CERT Airbus a écrit une **grammaire PowerShell pour tree-sitter** afin de raisonner sur l'arbre syntaxique.\n- L'arbre est simplifié pour éliminer prédicats opaques et artifices, avant d'appliquer les règles.\n- Objectif : couvrir plus de schémas malveillants avec moins de faux positifs.",
+      "summarySources": [
+        "blog",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/dtection_de_powershell_malveillant_par_normalisation_smantique.mp4",
+        "title": "Détection de Powershell malveillant par normalisation sémantique",
+        "transcript": false
+      }
+    },
+    {
+      "id": "sigma-correlation",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "Sigma : la corrélation au service de la détection",
+      "speakers": [
+        "Alain Menelet",
+        "Francois Hubaut"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Sigma exprime des règles de détection génériques, compilées vers le SIEM de son choix.\n- La nouvelle version ajoute des **règles de corrélation** : comptage, séquence, fenêtre temporelle.\n- Elles étaient très difficiles à exprimer en v1.\n- Il faut bien connaître sa télémétrie et choisir la taille de la fenêtre.",
+      "summarySources": [
+        "blog",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/sigma__la_correlation_au_service_de_la_detection.mp4",
+        "title": "Sigma : la corrélation au service de la détection",
+        "transcript": false
+      }
+    },
+    {
+      "id": "belenios-certification",
+      "day": "2024-06-07",
+      "type": "lightning",
+      "title": "Belenios: the Certification Campaign",
+      "speakers": [
+        "Angèle Bossuat — Quarkslab",
+        "Eloïse Brocas — Quarkslab",
+        "Nicolas Kovacs — Quarkslab",
+        "Véronique Cortier — LORIA",
+        "Pierrick Gaudry — LORIA",
+        "Stéphane Glondu — Inria"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- Évaluation **CSPN** du système de vote électronique Belenios, avec le LORIA, Quarkslab et l'ANSSI.\n- Pas de vulnérabilité sur le protocole cryptographique ; des failles web existaient mais hors cible de sécurité (liveblog).\n- L'article discute les **limites du cadre CSPN** pour le vote électronique.\n- Ouvre le débat : comment évaluer des systèmes dont une faille peut avoir un impact massif ?",
+      "summarySources": [
+        "blog",
+        "slides"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/belenios_the_certification_campaign.mp4",
+        "title": "Belenios: the Certification Campaign",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cloture-de-la-complexite",
+      "day": "2024-06-07",
+      "type": "keynote",
+      "title": "De la complexité",
+      "speakers": [
+        "Philippe Biondi"
+      ],
+      "feedbackFrom": [
+        "Liveblog n0secure (g4l4drim)"
+      ],
+      "summary": "- D'après le liveblog, la complexité est **inéluctable** : elle a amélioré la sûreté aéronautique, à un prix.\n- Les couches d'abstraction masquent des détails qui réapparaissent en bugs (WHOIS, Shellshock).\n- La complexité est aussi autour du code : dépendances (incident left-pad), réseaux de neurones.\n- Vivre avec : rester simple, langages plus sûrs comme Rust, analyse, **défense en profondeur** et isolation.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2024/540p/cloture_2024.mp4",
+        "title": "De la complexité",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Solution du challenge SSTIC 2024",
+    "PyAxml (Benoît Forgette), non détaillé dans cette synthèse",
+    "Rumps (une vingtaine d'interventions courtes, vidéos sur la page officielle)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel SSTIC 2024",
+      "url": "https://www.sstic.org/2024/programme/"
+    },
+    {
+      "label": "Actes officiels (articles)",
+      "url": "https://actes.sstic.org/SSTIC24/sstic-2024-actes.pdf"
+    },
+    {
+      "label": "Rumps SSTIC 2024",
+      "url": "https://www.sstic.org/2024/presentation/rumps_2024/"
+    },
+    {
+      "label": "Liveblog n0secure, jour 1 (archive)",
+      "url": "https://web.archive.org/web/20250713115934/https://n0secure.org/2024/06/sstic-2024-j1.html/"
+    },
+    {
+      "label": "Liveblog n0secure, jour 2 (archive)",
+      "url": "https://web.archive.org/web/20250718075324/https://n0secure.org/2024/06/sstic-2024-j2.html/"
+    },
+    {
+      "label": "Liveblog n0secure, jour 3 (archive)",
+      "url": "https://web.archive.org/web/20241213062054/https://n0secure.org/2024/06/sstic-2024-j3.html/"
+    },
+    {
+      "label": "NoLimitSecu, épisode 459 sur SSTIC 2024 (non écouté)",
+      "url": "https://nolimitsecu.fr/sstic-2024"
+    }
+  ]
 }

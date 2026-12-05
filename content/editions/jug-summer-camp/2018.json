@@ -5,8 +5,533 @@
   "edition": "9e édition",
   "start": "2018-09-14",
   "city": "La Rochelle",
+  "venue": "Espace Encan",
   "url": "https://www.jugsummercamp.org/edition/9",
+  "programUrl": "https://www.jugsummercamp.org/edition/9/planning",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-05",
+  "revisit": "Aucun retour de participant ni compte-rendu trouvé : synthèse fondée sur le programme et les transcripts automatiques, lus par extraits.",
+  "corpus": "Programme officiel (planning et descriptifs des 25 sessions) et transcripts automatiques des 23 sessions publiées sur la chaîne du Poitou-Charentes JUG (mises en ligne du 27 septembre au 19 octobre 2018), plus l'aftermovie. Aucun post ou article de participant n'a été trouvé.",
+  "limits": "Les transcripts automatiques sont très bruités et ont été lus par extraits (début, deux passages centraux, fin) : des arguments peuvent manquer. Les résumés reflètent le propos des orateurs, sans regard extérieur ; les deux labs n'ont pas de vidéo.",
+  "tldr": "Une journée à La Rochelle, complète, où **les conteneurs, les microservices et le front moderne** dominent, avec un fil conducteur : **ajouter des outils sans tout réécrire**, et seulement si le besoin le justifie.",
+  "keyTakeaways": [
+    "S'aligner sur le problème avant de débattre de la solution (Freddy Mallet).",
+    "Migrer progressivement : routage via un proxy, typage fichier par fichier, legacy modernisé à iso-fonctionnalités (Ancelin, Giraudou et Gouyou, Benois).",
+    "Sécuriser les API en amont du back end avec un serveur d'identité et une passerelle (David Brassely).",
+    "Centraliser logs, métriques, pings et traces avant que la panne ne devienne une enquête (David Pilato).",
+    "Raccourcir la boucle de développement sur Kubernetes avec Skaffold, Jib et des images distroless, et tester la structure des images (Gageot, Landuré).",
+    "Avant d'ajouter un framework ou une bibliothèque, vérifier que le besoin le justifie (Amélie Benoit, Romain Durand Saint Omer).",
+    "Garder le domaine métier libre de tout framework pour le tester vite (Youen Chené).",
+    "Dans les formulaires, des erreurs explicites, des étapes visibles et le bon clavier mobile (Bruno Sabot)."
+  ],
+  "sessions": [
+    {
+      "id": "developpeurs-expert-incompris-ou-leader-d-opinions",
+      "day": "2018-09-14",
+      "type": "keynote",
+      "title": "Développeurs, être un expert incompris ou un leader d'opinions ne dépend que de nous",
+      "speakers": [
+        "Freddy Mallet — SonarSource"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Objectif posé d'emblée : **transformer les idées rapportées de la conférence en actions et en décisions**, malgré la rigidité de l'organisation.\n- S'aligner sur le problème avant de débattre des solutions : un outil n'est bon ou mauvais qu'au regard d'un problème précis.\n- Chez SonarSource, que l'orateur a cofondé, pas de chefs de projet : chacun est censé piloter sa propre activité (speaker).\n- Leviers cités : accepter le conflit en gérant ses émotions, donner du feedback positif et critique avec franchise et bienveillance, mettre de l'énergie dans ce qu'on propose.\n- Appel à agir dans son cercle proche sans attendre qu'un manager ou l'organisation change.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "2YMb-k-BWwo",
+        "title": "Développeurs, être un expert incompris ou un leader d'opinions ne dépend que de nous (F. Mallet)",
+        "publishedAt": "2018-09-28",
+        "transcript": true
+      }
+    },
+    {
+      "id": "simplifiez-vous-les-microservices-avec-otoroshi",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Simplifiez vous les microservices avec Otoroshi",
+      "speakers": [
+        "Mathieu Ancelin — Serli (en mission à la MAIF)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Otoroshi** est un reverse proxy avec une fine couche d'API management, développé et open sourcé par la MAIF (speaker, lead développeur du projet).\n- Contexte : une plateforme de services MAIF pensée pour de nouveaux produits numériques, face à la baisse attendue de l'assurance automobile.\n- Démo : un petit monolithe de gestion de séries télé est découpé progressivement, **en ne changeant que le routage**, sans toucher à l'application historique.\n- Une API prévue pour le seul mode connecté est exposée à l'extérieur avec clé d'API, via l'ajout d'un en-tête par le proxy (présenté comme une astuce de démo, pas comme une pratique à reproduire).\n- Message : ces étapes peuvent s'étaler sur plusieurs mois, sans tout basculer d'un coup.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ER3yaiql0tM",
+        "title": "Simplifiez-vous les microservices avec Otoroshi (M. Ancelin)",
+        "publishedAt": "2018-09-27",
+        "transcript": true
+      }
+    },
+    {
+      "id": "monitorer-vos-microservices-java-logs-metriques-pings-traces",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Monitorer vos microservices Java avec des logs, des métriques, des pings et des traces",
+      "speakers": [
+        "David Pilato — Elastic"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : avec des microservices, chaque panne devient **une enquête policière** si l'information reste dispersée entre les machines.\n- Conseil de l'orateur : collecter le plus possible (logs, métriques, pings, performance) et tout croiser dans des tableaux de bord (speaker, éditeur de la solution montrée).\n- Démo sur des services Spring Boot : métriques par instance, Heartbeat pour la disponibilité et les temps de réponse, audit des tentatives de connexion SSH.\n- L'agent **APM** montre les appels SQL d'une requête ; le tracing distribué entre front et back manquait encore à cette date.\n- Alerting et machine learning relèvent de licences payantes, l'APM montré est gratuit.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "qSCyDSJ_Imw",
+        "title": "Monitorer vos microservices Java avec logs, métriques, pings, traces (D. Pilato)",
+        "publishedAt": "2018-10-19",
+        "transcript": true
+      }
+    },
+    {
+      "id": "l-open-source-a-la-rescousse-de-mes-apis-gravitee-keycloak",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "L'open-source à la rescousse de mes APIs : les sécuriser grâce à Gravitee.io et Keycloak",
+      "speakers": [
+        "David Brassely — GraviteeSource"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : la fiche de bonnes pratiques de l'**OWASP** (contrôle d'accès, authentification, validation, protection du back end, CORS).\n- Objectif : sécuriser une API **de façon peu intrusive** pour le front et le back.\n- Keycloak : un royaume de sécurité, un client par composant, des adaptateurs prêts à l'emploi (JavaScript, Java, Spring).\n- Gravitee.io se place en passerelle devant le back end, valide les jetons et gère plans, souscriptions et clés d'API (speaker, société derrière Gravitee).\n- La passerelle permet aussi rate limiting, audit et validation des entrées.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "5fZSznn2CWQ",
+        "title": "L'open Source à la rescousse de mes APIS : Gravitee.io et Keycloak (D. Brassely)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "typage-en-javascript-typescript-vs-flow",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Typage en JavaScript : TypeScript VS Flow",
+      "speakers": [
+        "Benoît Giraudou",
+        "Ludovic Gouyou"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Live coding croisé : le même projet React (un jeu à deux joueurs contre IA) migré d'un côté vers Flow, de l'autre vers TypeScript.\n- La migration peut se faire **fichier par fichier**, le projet continuant à fonctionner.\n- Les types unions permettent d'exprimer les notions métier au lieu de simples chaînes.\n- Flow : configuration simple et bonne intégration avec React, mais inférence parfois limitée et outillage plus restreint.\n- Conclusion des orateurs : les deux sont viables, **la tendance du marché penche vers TypeScript** (outillage et définitions de types des bibliothèques).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "nsSz5XvlROw",
+        "title": "Typage en JavaScript : Typescript vs Flow (B. Giraudou, L. Gouyou)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "vanilla-is-the-new-black",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Vanilla is the new black",
+      "speakers": [
+        "Amélie Benoit — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour sur le chemin du jQuery et PHP des débuts jusqu'aux frameworks.\n- Les frameworks apportent vélocité, composants métier et intégration rapide des nouveaux arrivants.\n- Coûts : mises à jour douloureuses, choix qui en enferment d'autres (bibliothèques de composants incompatibles).\n- Expérience personnelle : partir sans framework et n'ajouter une bibliothèque qu'une fois le besoin reformulé (speaker).\n- Message : **se concentrer sur le besoin plutôt que sur le moyen**, sans exclure React au bout du compte.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "tEmkm27rm58",
+        "title": "Vanilla is the new black (A. Benoit)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-phantom-types-pour-les-nuls",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Les Phantom Types pour les nuls",
+      "speakers": [
+        "Jean-Baptiste Joffre — Serli"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un **phantom type** est un paramètre générique jamais utilisé à l'exécution, qui sert à poser des contraintes à la compilation.\n- Démo en Swift sur les chemins de fichiers : l'ajout d'un élément n'est autorisé que sur un chemin typé comme répertoire.\n- Deuxième exemple : des unités de mesure qui interdisent de convertir des kilomètres en secondes.\n- Autre usage suggéré : empêcher des transitions interdites dans une machine à états.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "NqNH8HfdAUU",
+        "title": "Les Phantom Types pour les Nuls (JB Joffre)",
+        "publishedAt": "2018-09-28",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ux-les-formulaires",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "UX : les formulaires",
+      "speakers": [
+        "Bruno Sabot — Zenika"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Mots de passe : ne pas les faire saisir deux fois et proposer de les afficher.\n- Formulaires longs : découper en étapes thématiques avec un indicateur de progression ; accepter les formats de saisie variés (numéros de téléphone).\n- Mobile : bon type de champ pour afficher le bon clavier, cibles d'environ 48 pixels.\n- Signaler les champs **facultatifs** plutôt que les obligatoires ; écrire des messages d'erreur qui disent comment corriger, sous le champ.\n- Dernier mot : si ces règles ne conviennent pas à vos utilisateurs, **les observer et ajuster**.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "H2KWVDH64EY",
+        "title": "UX : les formulaires (B. Sabot)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "voyage-dans-le-temps-avec-react-suspense",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Voyage dans le temps avec React Suspense",
+      "speakers": [
+        "Romain Durand Saint Omer — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Suspense** permet de suspendre le rendu d'un composant tant que ses données ne sont pas là, pendant que React travaille ailleurs dans l'arbre.\n- Un délai avant d'afficher le loader évite le clignotement quand la réponse arrive vite.\n- Démo sur une liste de Pokémon : attendre aussi le chargement des images pour afficher l'ensemble d'un coup.\n- Avertissement : l'API **n'était pas prête pour la production** ; la démo utilise une version construite depuis la branche principale de React.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "W1LBYNceR1c",
+        "title": "Voyage dans le temps avec React Suspense (R. Durand St Omer)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "developper-son-projet-perso-comme-un-pro-en-deploiement-continu",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Développer son projet perso comme un pro en déploiement continu",
+      "speakers": [
+        "Lionnel Dupouy — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- But : écrire du code sans passer de temps sur l'infrastructure ni le déploiement.\n- Chaîne **CircleCI + Clever Cloud** en trois étapes, jusqu'à la production, avec notifications Slack.\n- CircleCI choisi pour son offre gratuite compatible avec un dépôt GitHub privé (speaker, à la date du talk).\n- Les secrets passent par des variables d'environnement ; en cas d'échec du déploiement, la version précédente continue de tourner.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "bKsrqA4_K7c",
+        "title": "Développer son projet perso comme un pro en déploiement continu (L. Dupouy)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "stream-processing-et-sql",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Stream processing et SQL",
+      "speakers": [
+        "Bruno Bonnin — Saagie"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un stream est un flux continu et sans fin (capteurs, logs, transactions) ; les requêtes s'exécutent en continu et mettent à jour leur résultat.\n- Plusieurs moteurs (Flink, Storm, Samza) s'appuient sur **Apache Calcite** pour leur SQL, enrichi de fenêtres temporelles.\n- Démo avec Flink : filtrer les erreurs 500 et agréger des logs par fenêtre.\n- Exemple d'AthenaX (Uber), qui transforme les requêtes SQL des utilisateurs en jobs Flink.\n- Argument central : **SQL reste la langue commune** à des profils pas forcément très techniques.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "LF-8XZSeCuc",
+        "title": "Stream Processing et SQL (B. Bonnin)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "au-pays-des-gophers",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "Au pays des Gophers (à partir de 3 ans)",
+      "speakers": [
+        "Nicolas Lepage — Zenika"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **La concurrence en Go racontée comme un conte pour enfants** : goroutines, channels de « bisous » et « bonbons ».\n- Notions couvertes : mot-clé go, WaitGroup, pipelines, channels avec buffer, select avec délai d'expiration, ordonnanceur du runtime.\n- L'orateur juge le format peu adapté à ceux qui découvrent vraiment le sujet (réponse en fin de talk).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "yHevC2aspfg",
+        "title": "Au pays des Gophers (N. Lepage)",
+        "publishedAt": "2018-10-01",
+        "transcript": true
+      }
+    },
+    {
+      "id": "la-cncf-et-son-ecosysteme",
+      "day": "2018-09-14",
+      "type": "lightning",
+      "title": "La CNCF et son écosystème",
+      "speakers": [
+        "Julien Landuré — Zenika"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La CNCF replacée dans la lignée des fondations Apache et Eclipse.\n- Organisation : gouvernance et marketing, comité technique, communauté d'utilisateurs ; financement par des membres dont les grands fournisseurs de cloud.\n- Les projets suivent des niveaux de maturité calqués sur la courbe d'adoption ; la « landscape » et la « trail map » aident à se repérer.\n- Événements réguliers, meetups (dont un nouveau à Nantes), certifications Kubernetes.\n- Conseil : **suivre ses projets** pour garder une vision du cloud native.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "nJsEJ3JouPE",
+        "title": "La CNCF et son écosystème (J. Landuré)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "google-container-tools",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Google Container Tools : développer efficacement dans un monde de conteneurs",
+      "speakers": [
+        "David Gageot — Google"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Constat : **les outils de développement pour Kubernetes sont compliqués** pour les développeurs.\n- Une boîte à outils open source à combiner selon ses problèmes, plutôt qu'un gros framework (speaker).\n- Images **distroless** : petites et plus sûres ; **Jib** construit une image Java depuis Maven, sans Dockerfile.\n- **Skaffold** reconstruit et redéploie à chaque changement, avec redirection des ports même sur un cluster distant.\n- Limites reconnues : boucle encore lente pour les langages interprétés ; synchronisation de fichiers en cours de réflexion.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "upTN-KCFo9w",
+        "title": "Google Container Tools (D. Gageot)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "suivre-les-avions-avec-un-raspberry-pi",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Suivre les avions avec un Raspberry Pi",
+      "speakers": [
+        "Guillaume Membré — Zenika"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Radio logicielle** à la portée de tous : une clé USB TNT détournée et un Raspberry Pi reçoivent les positions émises par les avions.\n- Cadre légal rappelé : la réception est libre en France, sous réserve du secret des correspondances ; l'émission est très réglementée.\n- Antenne maison en fil de cuivre ; l'orateur annonce environ 150 km de portée en terrain dégagé.\n- Alerte sécurité : des hackers ont montré (DEF CON) qu'émettre de **faux avions** est peu coûteux.\n- Les sites comme Flightradar24 agrègent les récepteurs de particuliers ; zones blanches sur les océans et une partie des continents.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "DbtWUFs2_XU",
+        "title": "Suivre les avions avec un Raspberry Pi (G. Membré)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "maroufle-ton-css-avec-flexbox-et-css-grid",
+      "day": "2018-09-14",
+      "type": "other",
+      "title": "Maroufle ton CSS avec Flexbox et CSS-grid !",
+      "speakers": [
+        "Amélie Benoit — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rappel des anciennes mises en page en tableaux, puis démos de centrage et d'alignement avec Flexbox.\n- CSS Grid : colonnes et lignes définies sur le conteneur, numérotation des lignes à partir de 1, zones nommées combinées aux media queries.\n- Conseil : **Flexbox pour une dimension** (composants), **Grid pour la mise en page générale**, et les combiner.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "uhO4phhNOfo",
+        "title": "Maroufle ton CSS avec Flexbox et CSS-Grid (A. Benoit)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "feature-flipping-avec-izanami",
+      "day": "2018-09-14",
+      "type": "other",
+      "title": "Feature flipping avec Izanami",
+      "speakers": [
+        "Alexandre Delègue"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Izanami** fait partie de la même boîte à outils MAIF qu'Otoroshi : feature flipping, A/B testing et configuration partagée.\n- Démo sur une application de séries télé : activer à chaud un bouton, choisir un fournisseur de données, s'abonner aux événements du serveur.\n- Les clés d'API ne doivent pas être exposées au navigateur.\n- A/B testing : campagne datée, part de trafic, variante gagnante conservée à l'échéance.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "_lgvPNwHIq4",
+        "title": "Feature Flipping avec Izanami (A. Delègue)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "gagner-en-stabilite-avec-skaffold-et-container-structure-test",
+      "day": "2018-09-14",
+      "type": "other",
+      "title": "Gagner en stabilité avec Skaffold & Container Structure Test",
+      "speakers": [
+        "Julien Landuré — Zenika"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Skaffold** surveille les sources et redéploie sur Kubernetes à chaque sauvegarde, y compris après un changement du Dockerfile.\n- **Container Structure Test** vérifie le contenu des fichiers, les variables d'environnement, les ports, la commande et le répertoire de travail d'une image.\n- Les deux se combinent pour tester les images à la volée, avant l'intégration continue ou la production.\n- Réserve : certains messages d'erreur manquent de clarté.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "CMVTEqLpOxY",
+        "title": "Gagner en stabilité avec Skaffold & Container Structure Test (J. Landuré)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "hexagonal-architecture-for-dummies",
+      "day": "2018-09-14",
+      "type": "other",
+      "title": "Hexagonal Architecture for dummies and classical Spring developer",
+      "speakers": [
+        "Youen Chené"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Motivation : les présentations DDD montrent le code tard et sans framework, ce qui paraît irréaliste aux développeurs Spring.\n- Démo : un **domaine isolé** portant les règles métier, des ports et des adaptateurs (contrôleur REST, dépôt MongoDB).\n- Bénéfice rapporté : logique métier plus stable, tests rapides et ciblés sur les cas limites (speaker).\n- Coûts assumés : DTO et mappings, formation des développeurs, absence de starter de référence.\n- Dernière consigne : **pas de framework dans le domaine**.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "gn5njkPRL_4",
+        "title": "Hexagonal architecture for dummies and classical spring developer (Y. Chené)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-progressive-web-apps",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Les Progressive Web App : quoi ? où ? comment ? pourquoi ?",
+      "speakers": [
+        "Fedy Salah — Serli",
+        "Guillaume Soldera — Serli"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Partir des usages : mobile majoritaire, connexion pas toujours disponible.\n- Le **service worker** intercepte les requêtes, gère le cache, les notifications push et la synchronisation au retour du réseau ; IndexedDB (via Dexie) stocke côté client.\n- Exemples cités de gains (Twitter, un site d'e-commerce nigérian) ; ajout à l'écran d'accueil grâce au manifeste.\n- Limites : support incomplet sur Safari à la date du talk, accès partiel au matériel, pas de validation ni de notes des stores.\n- Les PWA **ne remplacent pas toutes les applications natives** ; les intégrer progressivement.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "dtjQCcdQzas",
+        "title": "Les Progressive Web Apps (F. Salah et G. Soldera)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "du-legacy-minitel-au-web",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Du Legacy minitel au web",
+      "speakers": [
+        "Jérôme Benois"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience sur un ERP de pharmacie développé depuis 1984, utilisé selon l'orateur par environ un tiers des pharmacies françaises.\n- Interface en émulation de terminal, portée vers un canvas dans le navigateur (Electron), avec ajout possible de composants web modernes.\n- **Rust** sert à écrire le pilote d'accès aux données appelé par la machine virtuelle de l'ancien langage, grâce à la compatibilité binaire avec le C.\n- Méthode : petits pas, **iso-fonctionnel et « iso-bugs »**, sans modifier le programme d'origine.\n- Mises en garde : sécurité et consommation mémoire d'Electron ; le modèle de données d'environ 500 tables reste à refondre.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "h2f8-egolS4",
+        "title": "Du Legacy Minitel au Web (J. Benois)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "redux-saga-generateur-de-bonne-humeur",
+      "day": "2018-09-14",
+      "type": "other",
+      "title": "Redux Saga : générateur de bonne humeur",
+      "speakers": [
+        "Romain Durand Saint Omer — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rappel de Redux (source unique de vérité, actions), puis des **générateurs ES6**, base de la bibliothèque.\n- Les effets (call, fork, take, select) décrivent des intentions et orchestrent les traitements asynchrones.\n- Tests facilités, mais couplés à l'ordre du générateur ; une bibliothèque complémentaire de test réduit ce couplage.\n- Conseil : **se demander si on en a besoin** ; utile quand l'asynchrone part dans tous les sens, pas pour une application limitée.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "5KuyTdrKABM",
+        "title": "Redux Saga : Générateur de bonne humeur (R. Durand St Omer)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "graphql-et-neo4j",
+      "day": "2018-09-14",
+      "type": "talk",
+      "title": "Libérer la puissance des graphes avec GraphQL et Neo4j",
+      "speakers": [
+        "Benoît Simard — Neo4j"
+      ],
+      "feedbackFrom": [],
+      "summary": "- GraphQL : schéma typé et requêtes où le client choisit ses champs, là où REST impose plusieurs appels à croiser.\n- Revers : requêtes profondes qui dégénèrent en jointures coûteuses sur une base relationnelle ; **une traversée appelle une base graphe** (speaker, consultant Neo4j).\n- Les résolveurs sont répétitifs : le plugin Neo4j les génère à partir du schéma et produit une requête unique.\n- Stack **GRANDstack** (GraphQL, React, Apollo, base Neo4j) présentée avec un kit de démarrage.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "n7q8QzO3ncY",
+        "title": "Libérer la puissance des graphes et GraphQL et Neo4j (B. Simard)",
+        "publishedAt": "2018-10-02",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Lab : Kotlin, le back du futur (Adrien Pessu, Gautier de Saint Martin Lacaze)",
+    "Lab : Redécouvrir l'univers connu avec le dataset de la NASA (Horacio Gonzalez, Aurélien Hébert, Emmanuel Feller, Pierre Zemb)"
+  ],
+  "sources": [
+    {
+      "label": "Page officielle de la 9e édition",
+      "url": "https://www.jugsummercamp.org/edition/9"
+    },
+    {
+      "label": "Planning officiel",
+      "url": "https://www.jugsummercamp.org/edition/9/planning"
+    },
+    {
+      "label": "Playlist YouTube Jug Summer Camp 2018 (Poitou-Charentes JUG)",
+      "url": "https://www.youtube.com/playlist?list=PL4Z_Bm3ccVwf-TaEd-gXnLlqRNNlistJ0"
+    },
+    {
+      "label": "Aftermovie 2018 (paroles des sponsors Gold)",
+      "url": "https://www.youtube.com/watch?v=97eU4k5ZhVQ"
+    }
+  ]
 }
