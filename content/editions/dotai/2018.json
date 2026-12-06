@@ -7,6 +7,150 @@
   "city": "Paris",
   "url": "https://web.archive.org/web/20180901/https://www.dotai.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-06",
+  "revisit": "Un seul retour participant lu (blog Marmelab), programme archivé non consulté, slides non lues, 3 vidéos sans sous-titres.",
+  "corpus": "12 vidéos officielles dotconferences (descriptions de toutes, sous-titres automatiques anglais de 9), publiées en juin et juillet 2018, et un compte-rendu participant (Marmelab, 12 juillet 2018).",
+  "limits": "Le programme archivé n'a pas pu être consulté : la liste des sessions vient de la playlist YouTube et peut être incomplète. Un seul retour participant, des transcriptions automatiques avec des erreurs, et aucune slide lue.",
+  "tldr": "En 2018, dotAI montre une IA qui passe en production : les difficultés racontées sont **les données, la métrique, le passage à l'échelle, le service des modèles et la confiance**.",
+  "keyTakeaways": [
+    "Sur des classes déséquilibrées, lire la matrice de confusion et ne pas se fier à l'accuracy (Virginie Mathivet).",
+    "Pour une tâche de comportement, expliciter la fonction d'évaluation, ajouter de l'aléatoire en simulation et tester tôt sur un robot réel (Virginie Mathivet).",
+    "Demander au client un second lot de test, frais et volumineux, pour estimer la performance en production (Isabel Schwende).",
+    "Choisir une architecture selon les contraintes réelles de vitesse, de déploiement et de données, pas seulement selon les benchmarks (Isabel Schwende).",
+    "Pour entraîner plus vite, regarder d'abord le parallélisme de données, plus utile à la plupart que le parallélisme de modèle (Jim Dowling).",
+    "En production, découpler le modèle du serveur et suivre latences, erreurs et ressources (Hagay Lupesko).",
+    "Quand les variables sont bien plus nombreuses que les échantillons, contraindre le modèle avec la parcimonie et la structure connue (Chloé-Agathe Azencott).",
+    "Expliquer les prédictions, par exemple avec LIME, quand elles pèsent sur la vie des personnes (Peet Denny)."
+  ],
+  "sessions": [
+    {
+      "id": "all-ai-roads-lead-to-distribution",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "All AI Roads Lead to Distribution",
+      "speakers": ["Jim Dowling"],
+      "feedbackFrom": ["Blog Marmelab (Jonathan Petitcolas)"],
+      "summary": "- **Le calcul distribué devient le moteur des progrès** : le speaker cite une hausse d'un facteur 300 000 du calcul consacré à l'entraînement depuis AlexNet, avec un doublement tous les 3,5 mois.\n- Il distingue parallélisme de modèle et parallélisme de données, et juge le second plus utile à la plupart des auditeurs.\n- Le frein est aussi l'ergonomie : les data scientists n'aiment pas manipuler HDFS et les outils distribués.\n- Il présente **Hops**, plateforme open source développée à Stockholm, pour écrire tout le pipeline en Python (speaker).\n- Retour participant : malgré peu d'expérience des systèmes de fichiers distribués, le code montré paraît simple et donne envie d'essayer (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "g72SAF4KOH0", "title": "dotAI 2018 - Jim Dowling - All AI Roads Lead to Distribution", "publishedAt": "2018-07-19", "transcript": true }
+    },
+    {
+      "id": "machine-learning-on-source-code",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Machine Learning on Source Code",
+      "speakers": ["Vadim Markovtsev"],
+      "feedbackFrom": ["Blog Marmelab (Jonathan Petitcolas)"],
+      "summary": "- Point de départ : l'autocomplétion des éditeurs ne devine pas le nom de la méthode que l'on va écrire.\n- Le talk s'appuie sur la **« naturalité » du code** : les identifiants portent du sens, que des embeddings peuvent capturer.\n- Méthode : découper et normaliser les identifiants, construire une matrice de cooccurrence, puis entraîner avec **Swivel**, qui la traite par blocs en parallèle.\n- Résultats montrés : identifiants proches, analogies, détection de fautes de frappe, suggestion de noms.\n- Retour participant : talk jugé très intéressant ; les termes techniques peu expliqués donnent une liste de lectures (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "0CXmmJOZ5cE", "title": "dotAI 2018 - Vadim Markovtsev - Machine Learning on Source Code", "publishedAt": "2018-07-09", "transcript": true }
+    },
+    {
+      "id": "traps-to-avoid-when-working-with-ai",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Traps to avoid when working with AI",
+      "speakers": ["Virginie Mathivet"],
+      "feedbackFrom": ["Blog Marmelab (Jonathan Petitcolas)"],
+      "summary": "- **Paradoxe de l'accuracy** : sur une détection de défauts, le modèle affichait environ 99 % en classant toutes les pièces comme bonnes.\n- L'augmentation de données a d'abord trompé aussi : le réseau distinguait les images originales des images générées.\n- Une fonction d'évaluation mal définie produit des comportements absurdes (araignées virtuelles, robot évitant les murs).\n- Conseil : tout expliciter, **ajouter de l'aléatoire en simulation** et tester tôt sur le robot réel.\n- Retour participant : exemples concrets, explications claires et sans jargon (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "NBcFoZaIvf0", "title": "dotAI 2018 - Virginie Mathivet - Traps to avoid when working with AI", "publishedAt": "2018-07-04", "transcript": true }
+    },
+    {
+      "id": "crowdsourcing-artificial-intelligence-for-science",
+      "type": "talk",
+      "title": "Crowdsourcing Artificial Intelligence for Science: YOU can do a lot!",
+      "speakers": ["Sharada Mohanty — crowdAI"],
+      "feedbackFrom": ["Blog Marmelab (Jonathan Petitcolas)"],
+      "summary": "- Message : **les développeurs peuvent contribuer à la recherche en IA** sans bagage mathématique avancé.\n- Exemple : un challenge de la conférence NIPS pour apprendre à un squelette simulé à marcher, avec environ 500 participants et 2 000 soumissions.\n- La majorité des participants, y compris parmi les meilleurs, n'avaient pas d'expérience en apprentissage par renforcement (speaker).\n- La fonction de récompense doit être soignée : l'agent a d'abord appris à tricher.\n- Lecture critique : talk jugé promotionnel et peut-être mal ciblé, le public voulant déjà faire de l'IA ; un format lightning aurait mieux convenu (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "X4d8bavOJ8w", "title": "dotAI 2018 - Sharada Mohanty - Crowdsourcing Artificial Intelligence for Science: YOU can do a lot!", "publishedAt": "2018-06-25", "transcript": true }
+    },
+    {
+      "id": "building-trust-through-explainable-ai",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Building Trust through Explainable AI",
+      "speakers": ["Peet Denny"],
+      "feedbackFrom": ["Blog Marmelab (Jonathan Petitcolas)"],
+      "summary": "- Plus les décisions de l'IA pèsent sur nos vies, plus un « l'ordinateur dit non » sans explication devient problématique ; l'exemple vient du conseil financier.\n- **LIME** explique une prédiction de n'importe quel modèle : il perturbe les entrées puis ajuste localement un modèle simple.\n- Démonstration sur des images : les zones de pixels qui ont pesé dans la classification sont mises en évidence.\n- L'explicabilité sert les utilisateurs, les professionnels assistés, les régulateurs et les comités d'éthique.\n- Retour participant : l'auteur dit avoir décroché après l'introduction et retenu peu de choses (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "bX9I4BuqJnU", "title": "dotAI 2018 - Peet Denny - Building Trust through Explainable AI", "publishedAt": "2018-06-20", "transcript": true }
+    },
+    {
+      "id": "using-structure-to-select-features-in-high-dimension",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Using structure to select features in high dimension",
+      "speakers": ["Chloé-Agathe Azencott"],
+      "summary": "- En génomique, on a **des centaines de milliers de variables pour environ un millier de personnes** : ce n'est pas du big data, mais un problème statistique difficile.\n- Sur données simulées, tests univariés puis régression linéaire retrouvent mal les variables causales.\n- Le lasso (parcimonie) améliore le résultat ; ajouter la structure d'un réseau de gènes l'améliore encore.\n- La sélection régularisée par la pertinence retrouve les 10 variables simulées, et l'erreur de test annoncée descend à 0,10.\n- Les mêmes idées valent pour des structures en arbre ou en groupes.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "ktroVuYEYgs", "title": "dotAI 2018 - Chloé-Agathe Azencott - Using structure to select features in high dimension", "publishedAt": "2018-06-20", "transcript": true }
+    },
+    {
+      "id": "model-serving-for-deep-learning",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Model Serving for Deep Learning",
+      "speakers": ["Hagay Lupesko — Amazon AI"],
+      "summary": "- Mettre un modèle en production demande performance, disponibilité, interfaces réseau, sécurité et supervision.\n- Un bon serveur **découple le modèle de l'infrastructure**, quels que soient le framework et le matériel.\n- Démonstration de Model Server for Apache MXNet : une archive contient le réseau, ses paramètres, sa signature et le code de pré et post-traitement (speaker).\n- La démo en ligne de commande vaut pour le prototype ; en production, le speaker recommande les conteneurs fournis.\n- Les métriques opérationnelles sont intégrées, par modèle et par nœud.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "-Tb2Gqws_OA", "title": "dotAI 2018 - Hagay Lupesko - Model Serving for Deep Learning", "publishedAt": "2018-06-20", "transcript": true }
+    },
+    {
+      "id": "deep-learning-in-the-wild",
+      "day": "2018-05-31",
+      "type": "lightning",
+      "title": "Deep Learning in the Wild",
+      "speakers": ["Isabel Schwende"],
+      "summary": "- Passer de la recherche à des projets réels change plus de choses qu'attendu.\n- Les contraintes techniques (vitesse, cible de déploiement) doivent être connues tôt, pas après deux mois.\n- **Un modèle « état de l'art » peut mal se comporter** sur les données d'un client.\n- Au-delà du découpage entraînement/test, demander un nouveau lot de données pour estimer la performance en production.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "WG2b1cNlNvU", "title": "dotAI 2018 - Isabel Schwende - Deep Learning in the Wild", "publishedAt": "2018-07-03", "transcript": true }
+    },
+    {
+      "id": "software-2-0-a-babel-fish-for-deep-learning",
+      "day": "2018-05-31",
+      "type": "lightning",
+      "title": "Software 2.0, a Babel fish for deep learning?",
+      "speakers": ["Olivier Wulveryck"],
+      "summary": "- Partant de la notion de « Software 2.0 » (Andrej Karpathy), le talk sépare **le modèle mathématique, les poids appris et la machine d'exécution**.\n- Écrire du machine learning demande aujourd'hui des maths, de la programmation et de l'infrastructure.\n- Proposition : écrire les formules en Unicode et les transformer en graphe d'exécution.\n- Preuve de concept en Go avec l'équipe Gorgonia (speaker).",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "Gf-pmc7Mykc", "title": "dotAI 2018 - Olivier Wulveryck - Software 2.0, a Babel fish for deep learning?", "publishedAt": "2018-07-06", "transcript": true }
+    },
+    {
+      "id": "knowledge-graphs-and-deep-learning-at-youtube",
+      "day": "2018-05-31",
+      "type": "talk",
+      "title": "Knowledge Graphs & Deep Learning at YouTube",
+      "speakers": ["Aurélien Géron"],
+      "summary": "- D'après le descriptif officiel, **combiner graphes de connaissances et deep learning** améliore la recherche et la découverte.\n- Les signaux audiovisuels, le titre, la description et le contexte servent à identifier les sujets d'une vidéo.\n- Ces sujets alimentent recommandations, recherche, navigation et publicité.\n- Résumé fondé sur le seul descriptif : la vidéo n'a pas de sous-titres.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "ywfYMQD6yYk", "title": "dotAI 2018 - Aurelien Geron - Knowledge Graphs & Deep Learning at YouTube", "publishedAt": "2018-06-26", "transcript": false }
+    },
+    {
+      "id": "processing-100-million-images-per-month",
+      "day": "2018-05-31",
+      "type": "lightning",
+      "title": "Processing 100+ million images per month with deep learning",
+      "speakers": ["Eliot Andres"],
+      "summary": "- D'après le descriptif officiel, le talk porte sur l'usage de modèles de deep learning **en quasi temps réel sur de gros volumes**.\n- L'exemple est Linkfluence, qui traite plus de 100 millions d'images par mois.\n- Au menu : architecture générale, pièges à éviter et astuces.\n- Résumé fondé sur le seul descriptif : la vidéo n'a pas de sous-titres.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "zdm_u19MU50", "title": "dotAI 2018 - Eliot Andres - Processing 100+ million images per month with deep learning", "publishedAt": "2018-07-10", "transcript": false }
+    },
+    {
+      "id": "logistics-and-data-decision-support-tool",
+      "day": "2018-05-31",
+      "type": "lightning",
+      "title": "Logistics and data: towards a decision support tool",
+      "speakers": ["Charlotte Ledoux"],
+      "summary": "- D'après le descriptif officiel, la data science peut réduire les coûts logistiques tout en améliorant la satisfaction client.\n- Cas traité : le surstock de pièces de maintenance et la prévision de leur consommation.\n- Les règles métier restent essentielles pour les pièces non modélisables.\n- **L'adoption par le métier conditionne l'intégration du modèle**.\n- Résumé fondé sur le seul descriptif : la vidéo n'a pas de sous-titres.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "JrlLxljwupM", "title": "dotAI 2018 - Charlotte Ledoux - Logistics and data: towards a decision support tool", "publishedAt": "2018-07-09", "transcript": false }
+    }
+  ],
+  "sources": [
+    { "label": "Playlist YouTube dotAI 2018 (dotconferences)", "url": "https://www.youtube.com/playlist?list=PLMW8Xq7bXrG6M2Nabwt3LuBxZyHVHRZhf" },
+    { "label": "Marmelab, DotAI 2018: Machine Learning for Humans (Jonathan Petitcolas)", "url": "https://marmelab.com/blog/2018/07/12/humans-learning-machine-learning-at-dotai.html" }
+  ]
 }

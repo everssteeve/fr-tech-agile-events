@@ -8,7 +8,165 @@
   "city": "Paris",
   "venue": "Cité des Sciences et de l'Industrie",
   "url": "https://2018.lehack.org/",
+  "programUrl": "https://2018.lehack.org/en/planning.html",
   "note": "Dernière édition sous le nom Nuit du Hack, première à la Cité des Sciences.",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-06",
+  "revisit": "aucun retour participant lu ; 3 transcripts sur les vidéos des conférences (téléchargement arrêté sur une erreur 429)",
+  "corpus": "Programme officiel (planning, résumés, ateliers, challenges, règles du bug bounty), liste des vidéos de la chaîne officielle et transcripts automatiques de trois conférences (keynote, USB-HID, virtualisation Android), consultés en décembre 2026. Aucun compte-rendu de participant sur les conférences n'a été lu.",
+  "limits": "Les transcripts automatiques sont approximatifs et n'ont été lus que partiellement pour les deux conférences techniques (début et fin). Les autres sessions ne sont résumées que d'après le descriptif officiel, qui annonce l'intention et non ce qui a été dit.",
+  "tldr": "D'après les trois conférences écoutées, **la confiance implicite reste la faille** : dans des systèmes qu'on empile sans corriger leurs bases, dans tout ce qui se présente comme un clavier USB, et dans une application Android qui en héberge une autre.",
+  "keyTakeaways": [
+    "Ne pas brancher de périphérique ou de gadget USB d'origine inconnue : un objet qui se déclare comme clavier est cru par la machine (Jérôme Poggi).",
+    "Protéger l'accès physique aux postes et aux serveurs, car un port USB disponible suffit souvent (Jérôme Poggi).",
+    "Pour recharger sur une prise non fiable, utiliser un câble ou un adaptateur qui ne relie que l'alimentation (Jérôme Poggi).",
+    "Ne pas compter sur le seul HTTPS par défaut dans une application Android : lancée dans un virtualiseur malveillant, son trafic peut être intercepté (Julien Thomas, démonstration).",
+    "Se méfier des applications qui en exécutent d'autres : les détecter par signature, par permissions ou depuis l'application hébergée reste peu fiable (Julien Thomas).",
+    "Ne pas attendre une sécurité totale de la blockchain, de la preuve formelle ou de l'IA : chacune a ses angles morts (Gaël Delalleau, opinion personnelle assumée)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-gael-delalleau",
+      "day": "2018-06-30",
+      "type": "keynote",
+      "title": "Keynote : peut-on atteindre une sécurité à 100 % ?",
+      "speakers": ["Gaël Delalleau"],
+      "summary": "- Membre de l'équipe de la première Nuit du Hack (2003, une vingtaine de personnes dans un cybercafé), il demande ce qui a changé. Les protections se sont multipliées, mais **on empile des contournements sur des bases fragiles** et de nouveaux développeurs répètent d'anciennes erreurs.\n- Les smart contracts d'Ethereum piègent le développeur ordinaire, notamment par leur arithmétique qui reboucle.\n- La preuve formelle bute sur l'indécidabilité, l'explosion combinatoire, les spécifications et les interactions avec l'environnement.\n- L'IA peut repérer des anomalies, mais se laisse tromper par des exemples adverses. Le cerveau humain a lui aussi ses biais.\n- Conclusion : tout sécuriser figerait les systèmes. **Le rôle du hacker est d'explorer les interactions imprévues**, d'où naît aussi l'innovation.\n- En échange avec la salle, un intervenant défend l'éducation au hacking, devenu une expertise reconnue.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "zr_PQe0SZFA", "title": "[FR] Keynote, Gaël Delalleau", "publishedAt": "2018-11-25", "transcript": true }
+    },
+    {
+      "id": "usb-hid-red-team",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "USB-HID, l'ami de la Red Team",
+      "speakers": ["Jérôme Poggi"],
+      "summary": "- Principe : ce qui s'identifie comme un clavier est traité comme tel, et **l'ordinateur fait confiance au clavier** comme à son utilisateur.\n- Tour du matériel : Rubber Ducky programmable, clés USB reprogrammées, variantes pilotables en Wi-Fi, cartes à quelques euros, modules radio ou GSM, attaques sur souris et claviers sans fil.\n- Les implants se cachent dans des objets anodins (hub, gadget, chargeur). L'accès physique s'obtient souvent par ingénierie sociale.\n- Défenses évoquées : **ne rien brancher d'inconnu**, verrouiller les accès physiques, isoler les seuls fils d'alimentation pour recharger.\n- En questions, l'orateur juge qu'on ne peut pas distinguer un périphérique qui imite parfaitement un clavier ; désactiver l'USB dans le BIOS bloque, mais se pratique rarement.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "9xBs0cG0hjY", "title": "[FR] USB-HID friend of the “Red Team”, Jérôme Poggi", "transcript": true }
+    },
+    {
+      "id": "virtualisation-in-app-android",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Virtualisation in-app sous Android pour maîtriser l'exécution des applications",
+      "speakers": ["Julien Thomas"],
+      "summary": "- Une application « virtualiseur » charge une autre application dans son propre processus, sans accès root, avec le même identifiant utilisateur Linux. **L'isolation de base d'Android saute.**\n- L'hôte contrôle les fichiers privés de l'application hébergée et peut imposer un proxy ou un gestionnaire de certificats.\n- Démonstration avec un launcher modifié : HTTP et HTTPS sont interceptés. Seul le cas d'une bibliothèque réseau propre à l'application résistait encore.\n- La détection est difficile : signatures, permissions et activités se confondent avec celles d'applications honnêtes, et **l'hôte peut mentir aux détecteurs** qu'il héberge.\n- L'orateur compte plus de 25 virtualiseurs sur les stores, dont un au-delà de 100 millions de téléchargements (chiffres issus du transcript automatique). Il ne dit pas qu'ils sont malveillants, mais qu'ils auraient ce pouvoir.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "HhlhP6kuxoU", "title": "[FR] Virtualization InApp on Android to control the execution of applications, Julien Thomas", "transcript": true }
+    },
+    {
+      "id": "a-story-of-metadata",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "A story of metadata",
+      "speakers": ["Alexandre Pujol"],
+      "summary": "- D'après le programme : les métadonnées produites à chaque accès à un fichier sur un serveur (adresse, taille, date, identifiant du propriétaire).\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "CtR2nAX3QQM", "title": "[FR] A story of metadata, Alexandre Pujol", "transcript": false }
+    },
+    {
+      "id": "hacking-social",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Qu'est-ce que le hacking social ?",
+      "speakers": ["Gull", "Viciss"],
+      "summary": "- D'après le programme : introduction au hacking social comme état d'esprit et éthique qui questionnent les structures et les normes sociales.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "dARBw9u6PlA", "title": "[FR] What is social hacking? Gull and Viciss", "transcript": false }
+    },
+    {
+      "id": "breaking-privacy-in-software",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Breaking privacy in software",
+      "speakers": ["Maria Christofi", "Aline Gouget", "Ramtine Tofighi-Shirazi"],
+      "summary": "- D'après le programme : stocker toujours plus de données sur les téléphones et objets connectés expose les appareils des utilisateurs, et plus seulement les serveurs.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "4mcFLK4PTtQ", "title": "[FR] Breaking privacy in software, Maria Christofi", "transcript": false }
+    },
+    {
+      "id": "not-all-quiet-on-the-eastern-front",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "(Not) All Quiet on the Eastern Front",
+      "speakers": ["Rayna Stamboliyska (Maliciarogue)"],
+      "summary": "- D'après le programme : les groupes de hackers russes et les activités qui leur sont attribuées contre les États-Unis, la France et des systèmes financiers.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "zWvS93ehMBA", "title": "[FR] (Not) All Quiet on the Eastern Front, Maliciarogue", "transcript": false }
+    },
+    {
+      "id": "memory-dump-rootkit-detection",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "From corrupted memory dump to rootkit detection",
+      "speakers": ["Stéfan Le Berre"],
+      "summary": "- D'après le programme : analyser un dump mémoire, pourquoi une capture à chaud est rarement propre et comment l'exploiter malgré tout.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "e_wfjuZ0Xak", "title": "[FR] From corrupted memory dump to rootkit detection, Stéfan Le Berre", "transcript": false }
+    },
+    {
+      "id": "side-channel-quantum-key-distribution",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Side-channel attack on a Quantum Key Distribution system",
+      "speakers": ["Martina Bodini"],
+      "summary": "- D'après le programme : une attaque par canal auxiliaire sur la distribution quantique de clés, dont le principe est que mesurer un système le perturbe.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "kowIbR7bcpw", "title": "[EN] Side-channel Attack of a Quantum Key Distribution System, Martina Bodini", "transcript": false }
+    },
+    {
+      "id": "hardware-slashing-root-access",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Hardware slashing, smashing, deconstructing and reconstruction for root access",
+      "speakers": ["Deral Heiland"],
+      "summary": "- D'après le programme : méthodes destructives pour extraire les données d'appareils embarqués, par exemple en retirant la puce eMMC de la carte.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "ecagGXZqsoE", "title": "[EN] Hardware Slashing, Smashing, Deconstructing and Reconstruction for root access, Deral Heiland", "transcript": false }
+    },
+    {
+      "id": "smart-backdooring-2",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "Smart backdooring 2.0",
+      "speakers": ["Paul Daher"],
+      "summary": "- D'après le programme : les contrôles d'accès connectés, souvent pilotés par smartphone, remplacent les serrures mécaniques et rendraient le crochetage traditionnel obsolète.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "01pGz3zIP78", "title": "[FR] Smart backdooring 2.0, Paul Daher", "transcript": false }
+    },
+    {
+      "id": "borrow-a-car-60000-milliseconds",
+      "day": "2018-06-30",
+      "type": "talk",
+      "title": "How to borrow a car in 60,000 milliseconds",
+      "speakers": ["Robert Leale"],
+      "summary": "- D'après le programme : le contournement des antidémarrages, à partir de plus de sept ans de travail de l'orateur sur le sujet.\n- Contenu réel non vérifié : transcript non récupéré.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "5sc0_gfIjas", "title": "[EN] How to borrow a car in 60,000 millisecond, Robert Leale", "transcript": false }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "La surprise du chef (Team HZV)",
+    "Serrurerie forensique : techniques avancées (MrJack)",
+    "Ouverture du bug bounty",
+    "Atelier Breaking apps with Frida (Jahmel Harris)",
+    "Atelier Reverse engineering de Waze (Maliciarogue)",
+    "Atelier Bro Network Security Monitor (David Szili, Eva Szilagyi)",
+    "Atelier Nintendo Switch hackée en direct (XavBox)",
+    "Atelier Lockpicking (ACF)",
+    "Atelier Automate all the ZAPs (Zakaria Rachid, Daniel Wozniak)",
+    "Ateliers radio (Electrolab)",
+    "Atelier Reverse engineering d'un (M)MORPG (Antonin Beaujeant)",
+    "Atelier AWS Hardening (Deniz Parlak)",
+    "Atelier Car Hacking 101 (Robert Leale)"
+  ],
+  "sources": [
+    { "label": "Programme officiel (planning)", "url": "https://2018.lehack.org/en/planning.html" },
+    { "label": "Résumés des conférences", "url": "https://2018.lehack.org/en/planning/category_talk.html" },
+    { "label": "Ateliers", "url": "https://2018.lehack.org/en/planning/category_workshop.html" },
+    { "label": "Challenges", "url": "https://2018.lehack.org/en/2018-edition/challenges.html" },
+    { "label": "Règles du bug bounty", "url": "https://2018.lehack.org/en/2018-edition/bug-bounty-rulez.html" },
+    { "label": "Chaîne YouTube officielle", "url": "https://www.youtube.com/channel/UCSxk_CUfES4ly5Sspc0Vorw" }
+  ]
 }
