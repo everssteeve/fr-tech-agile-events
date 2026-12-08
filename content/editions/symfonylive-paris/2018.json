@@ -2,12 +2,516 @@
   "event": "symfonylive-paris",
   "year": 2018,
   "title": "SymfonyLive Paris 2018",
+  "edition": "10e édition parisienne",
   "start": "2018-03-29",
   "end": "2018-03-30",
   "city": "Paris",
+  "venue": "Cité internationale universitaire de Paris",
   "url": "https://live.symfony.com/2018-paris/",
+  "programUrl": "https://joind.in/event/symfonylive-paris-2018",
   "dateConfidence": "ok",
-  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu non retrouvé.",
-  "status": "pending",
-  "sessions": []
+  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu indiqué par joind.in et le Journal du Net.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-08",
+  "corpus": "Les 15 conférences filmées (sous-titres automatiques : keynote lue en entier, les autres par larges extraits), les commentaires de participants sur joind.in (29 mars au 10 avril 2018), un compte rendu du Journal du Net (SQLI), le dépôt officiel des supports et le billet « A Week of Symfony #587 ».",
+  "limits": "Les sous-titres automatiques déforment noms et termes techniques, et les diapositives n'ont pas été lues. Les commentaires joind.in sont souvent très brefs et viennent d'un petit groupe de contributeurs réguliers, dont plusieurs speakers. Aucun post LinkedIn ou Twitter n'a été lu ; les lightning talks ne sont pas résumés.",
+  "tldr": "Première édition parisienne de l'ère Symfony 4 : **Flex et la légèreté changent la façon de démarrer et de migrer**, Messenger fait envie, et les débats portent sur le coût réel des architectures découplées et de GraphQL.",
+  "keyTakeaways": [
+    "Passer à Symfony 4 se prépare en supprimant d'abord les dépréciations sous 3.4 (keynote de Fabien Potencier).",
+    "Migrer brique par brique avec une feuille de route, et prévoir les dépendances cachées : bundles transverses, outil de déploiement (Estelle Le Cam).",
+    "N'optimiser le code PHP que sur les chemins très sollicités, et mesurer avant de conclure (Nicolas Grekas).",
+    "Choisir GraphQL en connaissant ce qu'on perd : cache HTTP, logs lisibles, sécurité éprouvée (Kévin Dunglas).",
+    "Réserver Clean Architecture ou modularité aux projets longs, avec une équipe prête à investir (Romain Kuzniak, Marc Weistroff, Journal du Net).",
+    "Vérifier la qualité des tests par mutation avec Infection, en ciblant les fichiers modifiés (Théo Fidry).",
+    "Automatiser l'environnement de développement : fixtures, migrations, Makefile, Docker, CI (Romain Gautier).",
+    "Traiter Messenger comme expérimental et superviser ses workers (Samuel Roze, Sarah Khalil)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-symfony-4",
+      "day": "2018-03-29",
+      "type": "keynote",
+      "title": "Symfony 4",
+      "speakers": [
+        "Fabien Potencier"
+      ],
+      "feedbackFrom": [
+        "Mathieu Santostefano",
+        "Nicolas Boutin",
+        "Alexandre Jardin",
+        "Thomas Agé",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Symfony 4 est présenté comme **la plus grosse rupture depuis Symfony 2** : le projet ne dépend plus de `symfony/symfony`, on part du minimum et on ajoute les dépendances au besoin.\n- Flex, plugin Composer, applique des « recettes » qui activent, configurent et désinstallent les paquets. Un squelette neuf compte 21 dépendances, contre 88 pour la Standard Edition.\n- MakerBundle remplace le générateur de SensioLabs ; contrôleurs et commandes sont des services autoconfigurés.\n- Silex doit s'arrêter en juin 2018 faute de repreneur. Fabien Potencier enchaîne sur **le financement de l'open source** et lance security.symfony.com : alertes de vulnérabilités pendant 3 ans, en paiement unique (équivalent de 2 à 20 € par mois, le surplus finançant le projet).\n- Retour d'un participant : un bon résumé *« pour convaincre tout le monde d'y passer aussi vite que possible »* (Mathieu Santostefano, speaker de l'édition).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "GaFXOowocfk",
+        "title": "SymfonyLive Paris 2018 : Symfony 4",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "architecture-modulaire-symfony-open-source",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Architecture modulaire grâce à Symfony et l'écosystème open-source",
+      "speakers": [
+        "Marc Weistroff"
+      ],
+      "feedbackFrom": [
+        "Alan Poulain",
+        "Mathieu Santostefano",
+        "Thomas Agé",
+        "Alexandre Jardin",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Récit de la réécriture d'un SaaS marketing pour créateurs indépendants en **AudienceHero**, version open source (AGPL), centrée API et extensible par modules.\n- Briques citées : API Platform, React Admin, Enqueue pour les tâches de fond, autoconfiguration et Webpack Encore.\n- Mise en garde du speaker : la modularité n'est pas un réflexe. Elle se justifie sur un projet long, avec plusieurs équipes et assez de maturité pour créer des abstractions.\n- Un participant retient `composer-merge-plugin` et `registerForAutoconfiguration` (Alan Poulain). Plusieurs trouvent le rythme trop rapide.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "_9l6-ocqJAU",
+        "title": "SymfonyLive Paris 2018 : Architecture modulaire grâce à Symfony et l'écosystème open-source",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "traduire-efficacement-application-symfony",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Traduire efficacement une application Symfony",
+      "speakers": [
+        "Mathieu Santostefano — JoliCode"
+      ],
+      "feedbackFrom": [
+        "Olivier Mairet",
+        "Alexandre Jardin",
+        "Simon Terrien",
+        "Stéphane Bourse",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Rappel des bases : internationalisation, localisation, format XLIFF et domaines de traduction.\n- **php-translation** extrait les clés et les synchronise entre fichiers locaux et services en ligne ; trois interfaces d'édition servent les différents intervenants (profiler, web, édition dans la page).\n- Interface, contenu et URL sont trois problèmes distincts. Les traductions d'URL restent chez les développeurs, pour éviter de casser le site.\n- Un participant dit mettre en place un workflow similaire, mais bute sur une documentation du bundle encore en construction (Olivier Mairet).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "zP6vbkc-GJY",
+        "title": "SymfonyLive Paris 2018 : Traduire efficacement une application Symfony",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "migration-symfony-4-api-connexion-allocine",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Migration en Symfony 4 de l'API de connexion Allociné, dans un écosystème en 3.3/3.4",
+      "speakers": [
+        "Estelle Le Cam — Allociné"
+      ],
+      "feedbackFrom": [
+        "Nicolas Grekas",
+        "Tayeb Chikhi",
+        "Alexandre Jardin",
+        "Decima",
+        "Thomas Agé",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Contexte : sortir de .NET, et se servir de l'API de connexion (SSO) comme terrain d'essai de Symfony 4.\n- La première tentative, en suivant le changelog, a produit une pull request trop grosse (194 fichiers). L'équipe a recommencé avec **une feuille de route en dix points**.\n- La migration d'une brique a entraîné celle des bundles transverses (deux branches pour l'un d'eux) et surtout de l'outil de déploiement interne.\n- Regrets exprimés : s'être accrochée à `parameters.yml` et ne pas avoir assez utilisé les recettes.\n- Avis partagés : un retour qui rappelle la difficulté des migrations (Tayeb Chikhi), mais **pas assez d'exemples concrets** (Alexandre Jardin, Decima, Thomas Agé).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "hF6ivyditDI",
+        "title": "SymfonyLive Paris 2018 : Migration en Symfony 4 de l'API de connexion Allociné, dans un écosystème en 3.3/3.4",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "outils-vie-developpeurs-symfony",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Quels outils pour améliorer la vie des développeurs Symfony ?",
+      "speakers": [
+        "Romain Gautier — SensioLabs"
+      ],
+      "feedbackFrom": [
+        "Alan Poulain",
+        "Decima",
+        "Rémy Vuong",
+        "Kévin Dunglas",
+        "Thomas Agé",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Chaîne d'outillage : hooks Git, fixtures plutôt que dump de production, migrations de base, Makefile, Docker Compose, intégration et déploiement continus avec GitLab CI.\n- Le Makefile est à traiter comme **une documentation exécutable** du projet.\n- Les questions portent sur les limites des migrations sur de très grosses tables ; un participant cite gh-ost.\n- Très bien reçu (*« Tu m'as vendu l'intégration et de déploiement continu »*, Decima). Le Journal du Net juge l'inventaire utile mais sans grande nouveauté.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "_OEDoPMvNY4",
+        "title": "SymfonyLive Paris 2018 : Quels outils pour améliorer la vie des développeurs Symfony ?",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "clean-architecture-symfony-openclassrooms",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Zoom sur la « Clean Architecture » en Symfony chez OpenClassrooms",
+      "speakers": [
+        "Romain Kuzniak — OpenClassrooms"
+      ],
+      "feedbackFrom": [
+        "Martin Carpentier",
+        "Alexandre Jardin",
+        "Thomas Agé",
+        "Stéphane Bourse",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Un même cas (la clôture d'un sprint) sert à comparer MVC, couche de services, DDD et Clean Architecture sur un critère : la capacité à absorber le changement.\n- OpenClassrooms a retenu la Clean Architecture : un cas d'usage par intention, des échanges par abstractions. Exemple donné : passer d'Elasticsearch à Algolia en une demi-journée à une journée.\n- Le prix est assumé : beaucoup de classes et **3 à 6 mois d'apprentissage**, avec du pair programming.\n- C'est le débat de la session : *« semble très difficile à appliquer au quotidien »* (Alexandre Jardin), long à mettre en place (Thomas Agé). Des participants demandent plus de pratique et moins de survol des autres architectures.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "k-bb_DwRDwQ",
+        "title": "SymfonyLive Paris 2018 : Zoom sur la « Clean Architecture » en Symfony chez OpenClassrooms",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mutation-testing",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Testez vos tests en introduisant des bugs avec le Mutation Testing",
+      "speakers": [
+        "Théo Fidry"
+      ],
+      "feedbackFrom": [
+        "Kévin Dunglas",
+        "Alexandre Jardin",
+        "Simon Terrien",
+        "Thomas Agé",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Le principe : modifier le code (les « mutants ») et vérifier que la suite de tests le détecte.\n- Démonstration avec **Infection**, l'outil de référence en PHP, appliqué à son propre code.\n- Limites discutées en questions : lenteur si les tests sont lents, faux positifs qui reviennent d'une exécution à l'autre. Conseil : cibler les fichiers modifiés.\n- Plusieurs participants disent avoir envie d'essayer.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "CuY_FtDq0yQ",
+        "title": "SymfonyLive Paris 2018 : Testez vos tests en introduisant des bugs avec le Mutation Testing",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ne-soyez-plus-esclave-de-doctrine",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Ne soyez plus l'esclave de Doctrine",
+      "speakers": [
+        "Grégoire Paris",
+        "Maxime Veber"
+      ],
+      "feedbackFrom": [
+        "Kévin Dunglas",
+        "Wijdane Aoufi",
+        "Thomas Agé",
+        "Stéphane Bourse",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Critique du **modèle anémique** (propriétés, getters, setters) : concevoir d'abord le domaine, le tester, puis le faire persister par Doctrine.\n- Techniques abordées : embeddables et leur gestion du null, repositories redéfinis, relations vers des interfaces, SQL natif avec mapping de résultat.\n- Annonce pour Doctrine 3 : le mapping YAML est retiré.\n- *« Bon condensé d'astuces »* (Kévin Dunglas). Un participant a eu du mal à suivre en fin de journée ; la fin a été accélérée faute de temps.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "KJ3uCPqNdPE",
+        "title": "SymfonyLive Paris 2018 : Ne soyez plus l'esclave de Doctrine",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tirer-le-maximum-du-moteur-php-7",
+      "day": "2018-03-30",
+      "type": "keynote",
+      "title": "Tirer le maximum du moteur PHP 7 - l'exemple de Symfony",
+      "speakers": [
+        "Nicolas Grekas — SensioLabs"
+      ],
+      "feedbackFrom": [
+        "Alan Poulain",
+        "Alexandre Jardin",
+        "Stéphane Bourse",
+        "Thomas Agé",
+        "Julien Dehais",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Plongée dans le cycle d'exécution et OPcache, puis dans les optimisations appliquées à Symfony 4 : évaluation à la compilation, élimination du code mort, antislash devant certaines fonctions natives.\n- Le ramasse-miettes peut peser sur les scripts créant beaucoup d'objets ; une amélioration est attendue avec PHP 7.3.\n- Conclusion : n'optimiser ainsi que le code exécuté très souvent, et **toujours mesurer**. Un participant souligne ce point (Alan Poulain).\n- La session la plus saluée des commentaires lus, avec un reproche récurrent : 40 minutes, c'est trop court.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "9tigujApc4s",
+        "title": "SymfonyLive Paris 2018 : Tirer le maximum du moteur PHP 7 - l'exemple de Symfony",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "symfony-messenger-queues-workers",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Symfony Messenger : Queues, workers et bien plus encore !",
+      "speakers": [
+        "Samuel Roze"
+      ],
+      "feedbackFrom": [
+        "Alexandre Jardin",
+        "Romaric Drigon",
+        "Wijdane Aoufi",
+        "Julien Dehais",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Nouveau composant : un message (simple objet PHP) est envoyé sur un bus, traité par des handlers, en synchrone ou via des adaptateurs configurés par DSN (AMQP fourni).\n- Il arrive en **expérimental**, la promesse de rétrocompatibilité étant prévue à partir de Symfony 4.2.\n- En production, le worker doit être supervisé. La reprise sur erreur reste sommaire : la question est revenue une dizaine de fois en deux jours, selon le speaker.\n- Accueil enthousiaste : *« ça m'a vraiment donné envie d'essayer »* (Alexandre Jardin, habitué de RabbitMQ et SQS).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "xRx4GPzf4L0",
+        "title": "SymfonyLive Paris 2018 : Symfony Messenger : Queues, workers et bien plus encore !",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "httplug-bundle-environnement-de-test",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Utilisation de HTTPlug Bundle en environnement de test",
+      "speakers": [
+        "Gary Pegeot"
+      ],
+      "feedbackFrom": [
+        "Thomas Agé",
+        "Alexandre Jardin",
+        "Stéphane Bourse"
+      ],
+      "summary": "- HTTPlug découple le code métier du client HTTP choisi.\n- Le client simulé impose de connaître l'ordre des réponses. Solution maison : **un client qui lit des fichiers de réponse** identifiés par une signature de la requête.\n- Le même mécanisme permet de développer contre une API qui n'existe pas encore.\n- Jugé plein de bon sens (Thomas Agé) ; certaines diapositives étaient difficiles à lire de loin.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "HbCUDo7bz6Q",
+        "title": "SymfonyLive Paris 2018 : Utilisation de HTTPlug Bundle en environnement de test",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "rest-ou-graphql-api-platform",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "REST ou GraphQL ? Exemples illustrés avec Symfony et API Platform",
+      "speakers": [
+        "Kévin Dunglas — Les-Tilleuls.coop"
+      ],
+      "feedbackFrom": [
+        "Romaric Drigon",
+        "Grégoire Marchal",
+        "Julien Dehais",
+        "Clement Test",
+        "Tayeb Chikhi",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Démonstration : à partir de classes PHP, API Platform expose REST (JSON-LD, Hydra) et désormais GraphQL.\n- GraphQL est jugé élégant et adapté aux requêtes très dynamiques ou aux clients très variés.\n- Ses coûts : **cache HTTP, logs et reverse proxy** perdent leur utilité, et la sécurité (déni de service par requêtes complexes) demande de l'attention.\n- Argument éthique : REST et les formats hypermédia servent mieux un web décentralisé que GraphQL, conçu par Facebook.\n- Salué pour le fond, critiqué pour le débit de parole. Un participant lit la conclusion comme un frein à GraphQL (Julien Dehais).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "Tigo520LRgU",
+        "title": "SymfonyLive Paris 2018 : REST ou GraphQL ? Exemples illustrés avec Symfony et API Platform",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "frontend-reactjs-webpack-encore",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Développez votre frontend avec ReactJS et Symfony Webpack Encore",
+      "speakers": [
+        "Alain Hippolyte"
+      ],
+      "feedbackFrom": [
+        "Alexandre Jardin",
+        "Tayeb Chikhi",
+        "Jonathan Scheiber",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Guide pour développeurs back-end face à la « JavaScript fatigue » : ES2015, npm et Yarn, Babel, Webpack.\n- **Webpack Encore** réduit la configuration à quelques lignes.\n- Pour déployer, générer les fichiers dans l'intégration continue évite d'installer Node en production.\n- Utile pour comprendre Encore ; un participant aurait voulu plus de React (Jonathan Scheiber).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "tymGT2eJ59M",
+        "title": "SymfonyLive Paris 2018 : Développez votre frontend avec ReactJS et Symfony Webpack Encore",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "composant-workflow-graphement-bien",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Le composant workflow de Symfony, c'est graphement bien !",
+      "speakers": [
+        "Hamza Amrouche — Les-Tilleuls.coop"
+      ],
+      "feedbackFrom": [
+        "Clement Test",
+        "Cécile",
+        "Alexandre Jardin",
+        "Thomas Agé",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Détour par la théorie des graphes : le composant implémente un réseau de Petri (workflow net).\n- Cas réel : les statuts des projets de travaux chez **Quotatis**, pilotés avec API Platform et des événements.\n- Une interface permet désormais de brancher sa propre implémentation.\n- Première conférence du speaker (Clement Test). La théorie a appris des choses à certains ; d'autres notent un manque de rythme.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "0SthcLMf248",
+        "title": "SymfonyLive Paris 2018 : Le composant workflow de Symfony, c'est graphement bien !",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-annee-de-symfony",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Une année de Symfony",
+      "speakers": [
+        "Sarah Khalil"
+      ],
+      "feedbackFrom": [
+        "Benjamin Zaslavsky",
+        "Grégoire Marchal",
+        "Clement Test",
+        "Stéphane Bourse",
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Clôture et **dix ans du SymfonyLive** : adieux à symfony 1, Silex, l'installeur et la Standard Edition.\n- Nouveautés choisies : routeur plus rapide, explication des transitions bloquées dans Workflow, processeurs de variables d'environnement, dépréciation d'`AdvancedUserInterface`, Messenger.\n- Fin sur la Diversity Initiative, résumée par un mot : la bienveillance.\n- Ce passage est salué (Benjamin Zaslavsky, Grégoire Marchal) et jugé trop court par un autre (Stéphane Bourse).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "og30VxQMVLU",
+        "title": "SymfonyLive Paris 2018 : Une année de Symfony",
+        "publishedAt": "2018-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lightning-talks",
+      "type": "lightning",
+      "title": "Lightning talks",
+      "speakers": [
+        "Grégoire Hébert",
+        "Kévin Dunglas",
+        "Joel Wurtz",
+        "Lucas Courot",
+        "Nicolas Grekas",
+        "Yannick Gouez",
+        "Sylvain Lejeune",
+        "Kevin Verschaeve"
+      ],
+      "feedbackFrom": [
+        "Journal du Net (SQLI)"
+      ],
+      "summary": "- Chaque journée se terminait par environ 40 minutes de formats courts (Journal du Net).\n- Sujets listés par le dépôt des supports : **Panthère** (tests de bout en bout, Kévin Dunglas), Asynit (Joel Wurtz), Ports & Adapters avec Symfony 4 (Lucas Courot), contribuer au-delà de `composer update` (Nicolas Grekas).\n- Aussi : machine learning avec NEAT (Grégoire Hébert), environnement de développement Bloom (Yannick Gouez), design patterns (Sylvain Lejeune), astuces Zsh (Kevin Verschaeve), plateforme en microservices (intervenant non indiqué).\n- Contenu non résumé : seuls les titres et liens ont été consultés.",
+      "summarySources": [
+        "program",
+        "blog"
+      ]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Page officielle SymfonyLive Paris 2018",
+      "url": "https://live.symfony.com/2018-paris/"
+    },
+    {
+      "label": "Programme et commentaires joind.in",
+      "url": "https://joind.in/event/symfonylive-paris-2018/talk-comments"
+    },
+    {
+      "label": "Dépôt des supports et vidéos (SymfonyLive/paris-2018-talks)",
+      "url": "https://github.com/SymfonyLive/paris-2018-talks"
+    },
+    {
+      "label": "Journal du Net (Abdessamad Benali, SQLI) : Symfony 4 met le cap sur l'excellence",
+      "url": "https://www.journaldunet.com/solutions/dsi/1208584-symfonylive-2018-symfony-4-met-le-cap-sur-l-excellence/"
+    },
+    {
+      "label": "Blog Symfony : A Week of Symfony #587",
+      "url": "https://symfony.com/blog/a-week-of-symfony-587-26-march-1-april-2018"
+    },
+    {
+      "label": "Chaîne YouTube officielle Symfony (vidéos publiées le 5 octobre 2018)",
+      "url": "https://www.youtube.com/channel/UCLdVmxwj9dQqM8tJJp2LYGw"
+    }
+  ]
 }

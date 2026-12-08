@@ -3,12 +3,484 @@
   "year": 2018,
   "title": "JFTL 2018",
   "edition": "10e édition",
+  "theme": "Efficience des tests logiciels fonctionnels et non fonctionnels",
   "start": "2018-04-10",
   "city": "Montrouge",
   "venue": "Beffroi de Montrouge",
-  "url": "https://www.solutions-numeriques.com/?p=43051",
-  "dateConfidence": "sec",
-  "note": "Date d'après solutions-numeriques.com (10e édition le 10 avril au Beffroi) ; année déduite de la numérotation (9e en 2017, 11e en 2019).",
-  "status": "pending",
-  "sessions": []
+  "url": "https://cftl.fr/cf-tl/jftl-2018/",
+  "programUrl": "https://web.archive.org/web/20180405183411/http://www.cftl.fr/JFTL/accueil",
+  "dateConfidence": "ok",
+  "note": "Programme officiel archivé : conférences le mardi 10 avril 2018 au Beffroi de Montrouge, tutoriels le lundi 9 avril.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-08",
+  "revisit": "Aucun retour participant (post, blog, article d'après l'événement) ni vidéo trouvé ; synthèse fondée sur le programme et les supports du CFTL.",
+  "corpus": "Programme officiel archivé (Wayback, avril 2018), page d'archives du CFTL, 20 supports PDF (2 keynotes, 16 conférences, 2 interventions sponsors) et une annonce de Solutions Numériques. Aucun retour de participant.",
+  "limits": "Les résumés décrivent les slides, pas ce qui a été dit sur scène, et les supports visuels (certains lus en images) perdent le commentaire oral. Les chiffres de gains viennent des intervenants ou des sponsors, sans vérification indépendante.",
+  "tldr": "La 10e JFTL montre un test en pleine **industrialisation agile** (BDD, model-based testing, automatisation et déploiement continus), avec deux ouvertures : le chaos engineering en production et l'IA pour optimiser les tests.",
+  "keyTakeaways": [
+    "Avant d'adopter une pratique agile, vérifier qu'on n'en copie pas seulement les signes visibles ; fixer des critères de sortie non négociables (Amadeus, slides).",
+    "Limiter les tests de bout en bout aux scénarios critiques et compléter par de l'exploratoire (acpqualife, slides).",
+    "Industrialiser la non-régression et la réutiliser en supervision fonctionnelle de la production (La Redoute, slides).",
+    "Tester la performance en continu par composant, sans abandonner le bout en bout (Française des Jeux et Aerow, slides).",
+    "Préparer une expérience de chaos avant d'injecter : question, périmètre, mesure et communication (OUI.sncf, slides).",
+    "Faire valider la conception des tests par le métier avec des modèles visuels, puis générer les scénarios (Accenture et Sogeti, slides).",
+    "Partir de l'usage réel (analytics, avis des stores) pour tester la performance mobile (Open, slides).",
+    "Recruter des testeurs sur l'attitude et la capacité d'adaptation plus que sur le diplôme (BNP Paribas Cardif, slides)."
+  ],
+  "sessions": [
+    {
+      "id": "chaos-engineering-si-on-testait-en-production",
+      "day": "2018-04-10",
+      "type": "keynote",
+      "title": "Chaos Engineering : si on testait en production ?",
+      "speakers": [
+        "Christophe Rochefolle (OUI.sncf)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Point de départ : on teste à tous les étages (unitaires, API, bout en bout, charge, sécurité) et les indisponibilités surviennent quand même.\n- Le principe : **expérimenter en production sur un système stable**, pour apprendre jusqu'où il résiste (définition reprise de principlesofchaos.org).\n- Une expérience se conçoit en six temps : question, périmètre, mesure, communication, injection, analyse, puis automatisation pour la rejouer en continu.\n- Chez OUI.sncf, la démarche avance par étapes depuis 2016 : preuve de concept, communauté « Résilience et tests techniques », Chaos Monkey d'abord bridé puis lâché en production.\n- Les **Days of Chaos** transforment la panne en jeu : le 13 janvier 2017, 113 joueurs en 18 équipes, avec 87 % de détection, 73 % de diagnostic et 45 % de résolution.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "artificial-intelligence-in-software-testing",
+      "day": "2018-04-10",
+      "type": "keynote",
+      "title": "Artificial Intelligence in Software Testing: an overview",
+      "speakers": [
+        "Arnaud Gotlieb (Simula Research Laboratory, Norvège)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Terrain d'application : les robots industriels, dont la validation demande encore beaucoup de travail humain (travaux menés notamment avec ABB Robotics).\n- Quatre usages de l'IA dans l'intégration continue : générer les cas de test, **réduire les suites**, ordonnancer l'exécution, prioriser par apprentissage par renforcement.\n- Génération par programmation par contraintes chez ABB : 5 bugs critiques et des dizaines d'autres au déploiement initial, puis une découverte de bugs en baisse (la diversité des scénarios reste à travailler).\n- Ordonnancement (environ 10 000 cas de test, 25 robots) : en intégration continue, c'est l'algorithme glouton, jugé « good enough », qui était déployé ; le modèle avancé était en cours de déploiement.\n- La priorisation apprend à partir des seules métadonnées d'exécution (verdicts, durées), une méthode présentée comme légère.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "cargo-culte-validation-en-agile",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "CARGO Culte : retour d'expérience de la validation en méthodologie agile",
+      "speakers": [
+        "Frédéric Assante di Capillo (Amadeus)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Métaphore du culte du cargo : **copier les signes visibles** d'une méthode (post-it, Scrum Master, JIRA, démos) ne rend pas agile.\n- Quatre idées reçues sont passées au crible : forte automatisation, tests exploratoires, pyramide des tests, liberté d'organisation des équipes.\n- Automatisation : choisir le bon outil, communiquer en permanence, prévoir la maintenance. Exploratoire : ne pas le confondre avec le monkey testing, fixer des objectifs.\n- La validation de bout en bout reste obligatoire, les rôles QA doivent être définis et les critères de sortie sont « non négociables ».",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "mesurer-analyser-optimiser-performance-apps-mobiles",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Comment mesurer, analyser, optimiser la performance de ses applications mobiles",
+      "speakers": [
+        "Frédéric Deléon, Sébastien Trouvé, Yann Pinel (Open)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Cas d'une application d'achat d'un distributeur français : lenteurs signalées, mais tests « classiques » en laboratoire non concluants.\n- La méthode part de la **performance ressentie** : données d'usage, avis sur les stores, entretiens métier, traduits en scénarios reproductibles.\n- Trois axes mesurés : terminal, réseau (Wi-Fi, 4G, 3G) et back-end selon l'heure.\n- Résultats : pas d'écart significatif entre terminaux ni selon l'heure, mais une expérience dégradée en 3G, des échanges réseau volumineux et un écart iOS / Android.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "tester-une-voiture-connectee",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Tester une voiture connectée",
+      "speakers": [
+        "Christophe Barbery, Maxime Bardou (Sogeti)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Projet Mov'InBlue : réserver, ouvrir et fermer un véhicule depuis un smartphone ; testeurs à Bordeaux, développeurs à Paris et Rennes.\n- Il faut **tester en conditions réelles** : trois voitures en leasing garées près des testeurs, parkings souterrains, réseaux 2G à 4G, boîtier simulant le véhicule.\n- Le test d'installation de la clé virtuelle coûtait 20 minutes, téléphone réinitialisé à chaque fois.\n- Gains annoncés par les intervenants : +50 % de productivité d'exécution avec l'automatisation mobile, +45 % en conception avec le model-based testing.\n- Restaient à traiter : les tests de performance et les accès concurrents sur un parking virtuel.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "plateformes-de-test-docker",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Comment mettre en place des plateformes de test en un clic grâce à Docker ?",
+      "speakers": [
+        "Julien Van Quackebeke, Ouassim Bouzid (ALL4TEST)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Problème visé : des serveurs d'exécution statiques, maintenus à la main, inadaptés au DevOps et aux microservices.\n- Réponse : **Selenium Grid conteneurisé** avec Zalenium (extension dynamique, vidéos, tableau de bord) et débordement possible vers le cloud.\n- Mobile : Appium et émulateurs Android lancés par docker-compose ; pas d'image Docker pour Xcode, iOS impose un Mac.\n- Retour d'expérience Docapost IoT : exécutions parallèles nettement plus courtes et tests lançables sur le poste des développeurs.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "rendre-plus-lean-le-processus-de-test-en-agile",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Rendre plus « lean » le processus de test en agile",
+      "speakers": [
+        "François Hamon, Bruno Mailliez (Accenture)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Contexte : un centre de test externalisé à Nantes pour des équipes clientes à Paris, sur le système d'information d'une grande mairie.\n- Deux organisations possibles : testeurs intégrés à l'équipe agile (plus de partage) ou équipe de test distincte (**indépendance préservée**, connaissance fonctionnelle plus dure à partager).\n- La conception visuelle des tests (model-based testing) fait valider les scénarios par le métier, puis les publie en Gherkin pour l'automatisation.\n- Gains annoncés : 15 % sur la conception initiale et 40 % sur sa maintenance.\n- Limites reconnues : inadapté à certains tests (combinatoire) et exige une organisation rigoureuse des parcours.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "engagement-des-developpeurs-dans-la-qualite",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Améliorer l'engagement des développeurs dans la qualité logicielle",
+      "speakers": [
+        "Xavier Blanc (Université de Bordeaux, ProMyze)",
+        "Sébastien Pannetier (Sopra Steria)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Constat : les bonnes pratiques (clean code, tests) sont connues mais l'engagement manque.\n- Deux leviers outillés : un **retour personnalisé à chaque commit** (dette technique, couverture, test first) et une gamification « ouverte et positive » (niveaux, badges).\n- Étude auprès d'une trentaine de développeurs d'une grande ESN, sur plusieurs mois, avec entretiens qualitatifs.\n- Enseignements affichés : « less is more », la prise de conscience compte autant que la connaissance, « la gamification n'est pas un jeu ». Support très visuel, résultats détaillés absents.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "bot-conversationnel-strategie-et-outillage-de-test",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Bot conversationnel, stratégie et outillage de test",
+      "speakers": [
+        "Marie Wendy Mallejac, Julien Buret, Thierry Gantz (OUI.sncf)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Le bot couvre quatre canaux ; on teste séparément le moteur de langage naturel, l'interface sur le site et les dialogues vocaux.\n- Les **tests utilisateurs** pilotent la conception, avant, pendant et après (dont la technique du magicien d'Oz et des essais vocaux avec une personne malvoyante).\n- Un mode « test » dans le bot facilite l'automatisation ; en production, les conversations en erreur sont analysées et corrigent le modèle.\n- Leçons : les tests utilisateurs sont très chronophages, la non-régression est indispensable, le vocal diffère de l'écrit.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "tester-en-continu-plateforme-ecommerce-microservices",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Tester en continu une plateforme e-commerce en micro-services avec Postman et Serenity BDD",
+      "speakers": [
+        "Jorge Delgado, Jérémy Charpentier (b/acceptance)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Cas de la plateforme e-commerce mutualisée de Saint-Gobain Distribution Bâtiment France.\n- Les processus métier sont modélisés en amont, même en agile : 6 domaines, 100 modèles, 27 jours-homme.\n- Deux étages d'automatisation : **Postman pour les services**, Cucumber et Serenity BDD pour le bout en bout.\n- Contre les scripts fragiles : Page Objects, scénarios lisibles par les profils fonctionnels, données de test externalisées.\n- Site en production ; restaient la livraison continue, l'intégration de Xray et la surveillance en production.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "evolution-de-l-activite-performance",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "L'évolution de l'activité performance au sein de l'entreprise",
+      "speakers": [
+        "Rémi Poulin (LOTSYS, Française des Jeux)",
+        "Bruno Audoux (Aerow Performance)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Les architectures modulaires et les itérations courtes rendent insuffisant le seul test de charge de bout en bout avant la mise en production.\n- Réponse : **tests de performance en continu par composant**, complétés par des tests de bout en bout (pannes, supervision).\n- Le modèle d'usage doit suivre l'activité réelle de production, et des tableaux de bord communs servent à le tenir à jour.\n- Nouvelles difficultés : multiplication des environnements, cohérence des versions et des données, bouchons.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "testing-is-a-game",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Testing is a game",
+      "speakers": [
+        "Guillaume Kerrien (CGI)",
+        "Lisa Petitjean (CGI, cosignataire des slides)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Constat : le test est souvent perçu comme lourd et peu motivant, et reste un sujet à tension entre équipes.\n- Le jeu **coopératif** est recommandé, avec l'expert test en animateur puis en coach.\n- Un serious game sur une « smart city » couvre le niveau Fondation ISTQB en 2 jours (plus 1 jour agile), avec 70 % de pratique.\n- Mini-défis au lancement ou au bilan d'une phase de test : Lego, bataille navale pour la stratégie, recettes de pizza pour l'automatisation.\n- Nuance posée par le support : le jeu « n'est pas une solution miracle », tout dépend du contexte.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "gratter-dede-les-xdd-demystifies",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Gratter Dédé, ou les xDD démystifiés",
+      "speakers": [
+        "Laurent Bouhier, Cyril Tardieu (acpqualife)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Panorama de DDD, TDD, ATDD/BDD et des contrats pilotés par les consommateurs, replacés sur la pyramide des tests avec leurs intérêts et points de vigilance.\n- Le BDD est présenté comme une **documentation vivante**, automatisable au niveau du code, de l'API ou de l'interface.\n- Mise en garde : les outils doivent faciliter le processus, pas le piloter ; les contrats (Pact) ne vérifient que la syntaxe.\n- Haut de pyramide : le moins possible de bout en bout, des données dédiées, et du vrai test exploratoire en complément.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "better-safe-than-sorry",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Better SAFe than Sorry",
+      "speakers": [
+        "Mette Bruhn-Pedersen (Danish Testing Board)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Question posée : quelle place pour les testeurs dans SAFe, qui **ne prévoit pas de rôle de test manager** ?\n- Préalables : critères d'acceptation testables, test first, automatisation à tous les niveaux, tests exploratoires, test dans la même itération.\n- Proposition : contribuer au PI planning avec un couloir dédié aux activités de test complexes (recette de release par exemple) sur le program board.\n- Appel final : repenser l'identité du professionnel du test et enrichir les cadres comme SAFe.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "plateforme-integration-qualification-deploiement-continus",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Retour d'expérience sur la mise en place d'une plateforme d'intégration, de qualification et de déploiement continus",
+      "speakers": [
+        "Jean-Hervé Laveau (Engie Digital)",
+        "Maxime Herbelot (Henix)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Principes : tout est versionné, infrastructure as code, environnements immuables et identiques jusqu'à la production.\n- Chaîne outillée autour de Jira, GitHub, Jenkins, SonarQube, Artifactory, Squash TM et Terraform.\n- Bilan à décembre 2017 : **92 projets embarqués**, 14 applications en production, 555 utilisateurs, une équipe outillage de 5 personnes.\n- Limites : passage à l'échelle incomplet, évangélisation complexe, tension entre DevOps et sécurité, responsabilités difficiles à contractualiser.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "la-test-attitude",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "La test attitude pour faire la différence",
+      "speakers": [
+        "Sébastien Marcel (BNP Paribas Cardif)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Contexte : un centre de test de 70 personnes (Nanterre et Lisbonne), certifié TMMi niveau 3, 80 projets par an.\n- Thèse tirée des retours des collaborateurs et des projets : **l'attitude collaborative** est le premier facteur d'efficacité.\n- Cinq traits : transparent, communicant, réactif, curieux et rigoureux, positif. Diplôme et parcours ne sont pas des critères.\n- Au recrutement : vérifier l'intérêt pour le métier, le sens du partage et la capacité d'adaptation.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "la-redoute-5000-tests-de-non-regression",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "La Redoute déploie quotidiennement ses sites en production après l'exécution de 5 000 tests de non-régression automatiques",
+      "speakers": [
+        "Peggy Naze, Benoît Dumont (La Redoute)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Une plateforme web unique pour 10 pays ; passage d'une release toutes les 5 semaines à **4 releases par semaine**.\n- Plus de 5 300 tests exécutés en environ 70 minutes, deux fois par jour (180 au démarrage en août 2014).\n- Cycle réglé à l'heure : gel des tickets à 11 h, décision go / no go à 18 h, déploiement à 3 h.\n- En production, 150 tests servent de supervision fonctionnelle, toutes les 6 minutes en France.\n- Outil : Cerberus, né à La Redoute en 2011 et passé en open source en 2013 ; limites citées : versionnement et analyse d'impact manuels.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "acceptance-testing-when-business-meets-technology",
+      "day": "2018-04-10",
+      "type": "talk",
+      "title": "Acceptance testing: when business meets technology",
+      "speakers": [
+        "Karolina Zmitrowicz (Polish Testing Board)",
+        "Olivier Denoo (ps_testware)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Business analysts et testeurs participent tous deux à la recette, sans être formés au métier de l'autre.\n- Besoin d'un **langage commun** : BPMN pour les processus, DMN pour les règles métier, Gherkin pour les tests.\n- Chaîne proposée : exigences, critères d'acceptation, puis tests, en remontant la vérification le plus tôt possible.\n- Le support couvre aussi les exigences non fonctionnelles (UX, performance, sécurité) et les compétences relationnelles.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "sogeti-cognitive-qa",
+      "day": "2018-04-10",
+      "type": "other",
+      "title": "Cognitive QA (intervention sponsor)",
+      "speakers": [
+        "Rémi Caudwell (Sogeti)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Offre commerciale d'analyse prédictive qui exploite les données du cycle de vie (anomalies, journaux, couverture) pour **sélectionner et prioriser les tests**.\n- Cas client annoncé : un patrimoine de 22 289 tests, 8 773 retenus par une stratégie classique, 2 288 par l'outil.\n- Chiffres fournis par le vendeur, sans protocole de mesure dans le support.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "open-incubez-accelerez-testez-en-mode-lab",
+      "day": "2018-04-10",
+      "type": "other",
+      "title": "Incubez, accélérez et testez vos projets en mode Lab (intervention sponsor)",
+      "speakers": [
+        "Françoise Barbeau (Open)"
+      ],
+      "feedbackFrom": [
+        "slides de la session"
+      ],
+      "summary": "- Présentation d'une offre : le Fastlab d'Open, un lieu, une durée limitée et une équipe dédiée pour concevoir un MVP.\n- Les tests d'acceptation sont définis dès la **Definition of Ready** et leurs résultats suivis dans la Definition of Done.\n- Un volet « Lab testing » vise à faire monter en maturité la stratégie, l'outillage et l'automatisation.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Voitures assurées géolocalisées, le big data : difficultés et bénéfices (keynote, Marc Sordoni, UnipolRe)",
+    "Ouverture (Olivier Denoo, président du CFTL)",
+    "20 minutes pour convaincre (Neotys)",
+    "Tutoriel : Testing in SAFe (M. Bruhn-Pedersen)",
+    "Tutoriel : Conception agile et visuelle des tests (B. Legeard)",
+    "Tutoriel : Tester une application mobile de A à Z (C. Gautier)",
+    "Tutoriel : Soft skills et compétences des testeurs (O. Denoo)",
+    "Tutoriel : Mettre en œuvre DevOps (A. Sacquet)",
+    "Tutoriel : Quality of Requirements in agile (K. Zmitrowicz)",
+    "Tutoriel : Pilotage de l'automatisation des tests en projet agile (V. Théault)",
+    "Tutoriel : Analyse des causes racines (E. Riou du Cosquer)",
+    "Tutoriel : Risk-Based Testing, investir au bon endroit (A. Kramer)",
+    "Tutoriel : DevOps, mettre en place une usine à tests (A. Ribault)"
+  ],
+  "sources": [
+    {
+      "label": "Page d'archives JFTL 2018 (CFTL)",
+      "url": "https://cftl.fr/cf-tl/jftl-2018/"
+    },
+    {
+      "label": "Programme et tutoriels 2018 (archive Wayback du 5 avril 2018)",
+      "url": "https://web.archive.org/web/20180405183411/http://www.cftl.fr/JFTL/accueil"
+    },
+    {
+      "label": "Solutions Numériques : annonce de la 10e JFTL",
+      "url": "https://www.solutions-numeriques.com/?p=43051"
+    },
+    {
+      "label": "Slides : Chaos Engineering : si on testait en production ?",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Chaos-Engineering-Keynotes.pdf"
+    },
+    {
+      "label": "Slides : Artificial Intelligence in Software Testing: an overview",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/AI-in-Software-Testing-Industrial-Robotics-Keynote.pdf"
+    },
+    {
+      "label": "Slides : CARGO Culte : retour d'expérience de la validation en méthodologie agile",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/CARGO-Culte-Retour-dexperience-de-la-validation-en-methodologie-agile.pdf"
+    },
+    {
+      "label": "Slides : Comment mesurer, analyser, optimiser la performance de ses applications mobiles",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Comment-mesurer-analyser-optimiser-la-performance-de-ses-applications-mobiles.pdf"
+    },
+    {
+      "label": "Slides : Tester une voiture connectée",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Tester-Une-Voiture-Connectee.pdf"
+    },
+    {
+      "label": "Slides : Comment mettre en place des plateformes de test en un clic grâce à Docker ?",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Comment-mettre-en-place-des-plateformes-de-test-grace-a-Docker.pdf"
+    },
+    {
+      "label": "Slides : Rendre plus « lean » le processus de test en agile",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Rendre-plus-lean-le-processus-de-test-en-agile.pdf"
+    },
+    {
+      "label": "Slides : Améliorer l'engagement des développeurs dans la qualité logicielle",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Ameliorer-lengagement-des-developpeurs-dans-la-qualite-logicielle.pdf"
+    },
+    {
+      "label": "Slides : Bot conversationnel, stratégie et outillage de test",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Bot-conversationnel-strategie-et-outillage-de-test.pdf"
+    },
+    {
+      "label": "Slides : Tester en continu une plateforme e-commerce en micro-services avec Postman et Serenity BDD",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Tester-en-continu-une-plateforme-e-commerce-en-micro-services.pdf"
+    },
+    {
+      "label": "Slides : L'évolution de l'activité performance au sein de l'entreprise",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Levolution-de-lactivite-performance-au-sein-de-lentreprise.pdf"
+    },
+    {
+      "label": "Slides : Testing is a game",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Testing-is-a-game.pdf"
+    },
+    {
+      "label": "Slides : Gratter Dédé, ou les xDD démystifiés",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Gratter-Dede-ou-les-xDD-demystifies.pdf"
+    },
+    {
+      "label": "Slides : Better SAFe than Sorry",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Better-SAFe-than-Sorry.pdf"
+    },
+    {
+      "label": "Slides : Retour d'expérience sur la mise en place d'une plateforme d'intégration, de qualification et de déploiement continus",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Retour-dexperience-sur-la-mise-en-place-dune-plateforme-dintegration-qualification-et-deploiement-en-continu.pdf"
+    },
+    {
+      "label": "Slides : La test attitude pour faire la différence",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/La-test-attitude-pour-faire-la-difference-finale.pdf"
+    },
+    {
+      "label": "Slides : La Redoute déploie quotidiennement ses sites en production après l'exécution de 5 000 tests de non-régression automatiques",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/La-redoute-deploie-ses-sites-de-production.pdf"
+    },
+    {
+      "label": "Slides : Acceptance testing: when business meets technology",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Acceptance-testing-when-business-meets-technology.pdf"
+    },
+    {
+      "label": "Slides : Cognitive QA (intervention sponsor)",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Cognitive-QA-2018-04-10a-Sogeti-Prestige.pdf"
+    },
+    {
+      "label": "Slides : Incubez, accélérez et testez vos projets en mode Lab (intervention sponsor)",
+      "url": "https://cftl.fr/wp-content/uploads/2023/12/Open-20mn-Incubez-Accelerez-et-Testez-vos-projets.pdf"
+    }
+  ]
 }

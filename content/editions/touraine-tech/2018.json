@@ -7,7 +7,305 @@
   "city": "Tours",
   "venue": "École Polytechnique de l'Université de Tours",
   "url": "https://2018.touraine.tech",
+  "programUrl": "https://2018.touraine.tech/agenda.html",
+  "theme": "Le développement responsable",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-08",
+  "revisit": "Aucun retour de participant trouvé (recherche web), aucune vidéo 2018 repérée : la synthèse repose sur le programme officiel et les supports des speakers. Keynote non identifiée.",
+  "corpus": "Site officiel 2018 (accueil, actualités, agenda avec les descriptifs) et supports publiés par les speakers, liés depuis l'agenda et lus en tout ou partie pour une vingtaine de sessions. Aucun retour de participant ni vidéo.",
+  "limits": "Les supports disent ce que les speakers ont préparé, pas ce qui a été dit ni comment la salle l'a reçu. Certains decks sont des versions présentées ailleurs (Human Talks, Devoxx France, DevFest Toulouse) ; les slides d'une session demandent une connexion et n'ont pas été lues.",
+  "tldr": "Pour sa première édition, Touraine Tech réunit à Polytech Tours une journée **généraliste et très pratique** (18 conférences, 6 lightning talks, 4 ateliers), avec le développement responsable comme axe affiché et beaucoup de retours d'expérience sur la maîtrise de la complexité.",
+  "keyTakeaways": [
+    "Ne pas garder les réglages par défaut d'Elasticsearch : dimensionner les shards et mesurer la taille des requêtes bulk sur ses propres données (slides de David Pilato).",
+    "Pour la plupart des applications Java existantes, la modularisation Java 9 n'est probablement pas à engager ; elle se justifie pour les nouvelles (slides de Jean-François James).",
+    "En DDD, travailler le modèle métier avant la technique, démarrer avec une persistance en mémoire et impliquer le Product Owner (slides de Benoit Prioux).",
+    "Réduire l'usage de ssh en production par étapes : observer (logs, métriques), fiabiliser le déploiement, puis changer les habitudes (slides de Jerome Dassonville).",
+    "Dans un projet flou, attaquer tôt les choix risqués avec des tracer bullets et ritualiser la rétrospective technique et la gestion des risques (slides de Damien Beaufils et Julien Tellier).",
+    "Avant d'adopter Lagom, vérifier que l'équipe maîtrise CQRS, event sourcing, microservices et idempotence (slides de Fabrice Sznajderman).",
+    "Mesurer la consommation d'énergie du logiciel avant de le mettre en production (slides d'Olivier Philippot).",
+    "Considérer que chaque personne de l'équipe, développeur backend compris, participe au design du produit (slides de Sébastien Charrier)."
+  ],
+  "sessions": [
+    {
+      "id": "les-vendredis-noirs-meme-pas-peur",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Les Vendredis noirs : même pas peur !",
+      "speakers": ["David Pilato (Elastic)"],
+      "summary": "- Sujet : tenir la charge de la supervision avec la suite Elastic lors des pics de type Black Friday.\n- Méthode de dimensionnement illustrée : environ 7 To pour trois mois de logs, des shards d'environ 45 Go, soit 16 serveurs. Les slides précisent que cela dépend de nombreux facteurs.\n- Données temporelles : un index par période, avec templates et alias.\n- **Ne pas multiplier les shards** : l'exemple aboutit à environ 900 shards là où 4 suffisaient.\n- La taille des requêtes bulk se mesure ; répartir la charge entre les nœuds, allonger le refresh interval et, avec prudence, rendre le translog asynchrone.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "dont-be-afraid-of-jigsaw-java-9",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Don't be afraid of Jigsaw! What's new with Java 9?",
+      "speakers": ["Jean-François James (Worldline)"],
+      "summary": "- Tour de Java 9, sorti en septembre 2017 avec plus de 80 changements, centré sur le système de modules (JPMS).\n- Le support présente classpath, modulepath, modules automatiques et JLink pour construire un runtime sur mesure.\n- Il décrit la nouvelle stratégie d'Oracle : versions rapprochées et versions à support long.\n- Conseil : **ne probablement pas modulariser** la plupart des applications existantes, le faire pour les nouvelles.\n- Réserve du speaker : la modularité remet les bonnes pratiques au premier plan au prix d'une complexité supplémentaire.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "donner-du-sens-pages-web-schema-org",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "Donner du sens à vos pages web avec Schema.org",
+      "speakers": ["Audrey Garreau (Yumigo)"],
+      "summary": "- Décrire ses contenus avec des **données structurées** pour les moteurs de recherche (Knowledge Graph, rich snippets).\n- Trois syntaxes comparées : microdata, RDFa et JSON-LD.\n- Exemples : film, recette, événement, action de recherche, puis balisage des e-mails dans Gmail.\n- Le support mentionne les outils de test et les pratiques à éviter.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "10-conseils-premiers-pas-ddd",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "10 conseils pour réussir ses premiers pas en DDD",
+      "speakers": ["Benoit Prioux (Lectra)"],
+      "summary": "- Conseils tirés de l'expérience du speaker, illustrés avec un domaine Pokemon en Java.\n- **Le métier avant la technique** : vocabulaire partagé, agrégats, modèle indépendant de la persistance.\n- Architecture hexagonale, un cas d'utilisation par classe, et trois sortes de services à distinguer.\n- Documentation vivante, tests en BDD et implication du Product Owner.\n- Conclusion des slides : pas une solution miracle, mais une étape dans le parcours de développeur.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "http-2-en-pratique",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "HTTP/2 en pratique",
+      "speakers": ["Alexis Hassler"],
+      "summary": "- HTTP/2 est présenté comme un autre mode de transport de HTTP : binaire, multiplexé, avec compression des en-têtes et push.\n- Configuration des clients, serveurs et reverse proxies, avec ou sans TLS (h2, h2c).\n- **Le push serveur laisse le speaker réservé** : concurrence avec le cache client et support inégal (nginx ne le propose pas à cette date).\n- Impacts à anticiper : domain sharding et concaténation à revoir, consommation de ressources côté serveur.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "the-cutting-edge-web-is-coming",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "The Cutting Edge Web is coming",
+      "speakers": ["Jean-François Garreau (Lucca)"],
+      "summary": "- Panorama des API web émergentes, avec démonstrations.\n- CSS : custom properties, `::part` et `::theme`, Houdini, Paint API, Typed CSSOM.\n- Composants : template instantiation et modules HTML.\n- Plateforme : capteurs génériques, Picture in Picture, Web Bluetooth, WebAssembly, Web USB, Web NFC, Web Share, Web Payment.\n- Le speaker prévient avec humour, dans une fausse citation du public : *« J'ai appris plein de choses mais je vais rien pouvoir utiliser en prod. »*",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "documentation-as-code-explique-a-mon-pere",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Documentation as code (expliqué à mon père)",
+      "speakers": ["Hubert Sablonnière"],
+      "summary": "- D'après le programme : appliquer à la documentation les **pratiques du code** (rédaction, collaboration, publication).\n- Outils annoncés : AsciiDoc, Asciidoctor et leur écosystème, face à la bureautique traditionnelle.\n- Aucun support ni retour lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "french-monolith-worldwide-platform",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "From a french monolith to a worldwide platform: a human story",
+      "speakers": ["Stanislas Chollet (Dailymotion)"],
+      "summary": "- Migration d'un monolithe PHP mono-datacenter vers une architecture SOA géo-distribuée sous GraphQL, à partir de septembre 2016.\n- Un an plus tard, selon le programme : 4 clusters Kubernetes, plus de 1 500 conteneurs et plus de 1 000 requêtes par seconde.\n- Slides consultées par extraits : fondations posées par une équipe de deux personnes sur AWS, puis infrastructure hybride (Google Cloud et sur site).\n- Exploitation : traçage OpenTracing, spécification de logs par service, feature flipping et déploiement progressif.\n- Le titre et le programme annoncent aussi **l'impact sur l'organisation**.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "hexagonal-architecture-for-dummies",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Hexagonal Architecture for Dummies",
+      "speakers": ["Youen Chéné"],
+      "summary": "- D'après le programme : une initiation au DDD pour les développeurs Java qui veulent garder leur framework, ici Spring, avec des exemples en Kotlin.\n- Point de départ du speaker : dans les présentations sur le DDD, **le code arrive trop tard**.\n- Slides non lues (connexion demandée).",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "web-components-interoperability-challenge",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "The Web Components interoperability challenge",
+      "speakers": ["Horacio Gonzalez"],
+      "summary": "- Question posée : la promesse d'interopérabilité des Web Components tient-elle entre bibliothèques différentes ?\n- Un même compteur écrit en vanilla, Polymer, Slim.js, SkateJS et Stencil.\n- Schéma d'interopération : **des attributs pour les données entrantes, des événements pour les sorties**.\n- Stencil est présenté comme un compilateur qui produit des composants standard.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "tous-ux-designers",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "Tous UX designers !",
+      "speakers": ["Sébastien Charrier"],
+      "summary": "- L'expérience utilisateur n'est pas réservée aux designers, y compris pour une équipe qui construit une API.\n- Exemple : un message d'erreur de paiement amélioré étape par étape dans le code.\n- Pistes : culture du design partagée, participation aux tests utilisateurs, **tout le monde au support**.\n- Critique des systèmes de récompense (délais, conversion, coûts) qui ne portent pas sur le design.\n- Support lu : la version présentée aux Human Talks en 2017.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "jenkins-2-le-retour-experience",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "Jenkins 2 : Le retour (d'expérience)",
+      "speakers": ["Alexandre Touret (Harmonie Mutuelle)"],
+      "summary": "- Point de départ : trop de jobs pour plus de 240 projets et leurs branches.\n- Choix : un job par projet et **toute la logique dans une librairie Groovy** partagée, en scripted pipelines.\n- Difficultés : courbe d'apprentissage, cycle de développement peu fluide, documentation peu explicite.\n- Gains : un workflow de build identique pour toutes les applications, codé et testable.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "metier-de-designer-demain",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "A quoi ressemblera le métier de designer demain ?",
+      "speakers": ["Julien Hillion"],
+      "summary": "- D'après le programme : les défis, le rôle et les missions du designer de demain dans l'entreprise.\n- Double public annoncé : les designers, et celles et ceux qui travaillent avec eux, pour **mieux collaborer**.\n- Aucun support ni retour lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "philosophie-fonctionnelle",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Philosophie Fonctionnelle",
+      "speakers": ["Arnaud Lemaire (Arpinum)"],
+      "summary": "- Présenter la programmation fonctionnelle par sa **façon de penser** plutôt que par son outillage.\n- Fil conducteur : état, valeurs, fonctions et composition, face aux difficultés de l'état partagé mutable en concurrence.\n- Les slides citent Michael Feathers : l'objet encapsule les parties mobiles, le fonctionnel les réduit.\n- Pour le quotidien : immutabilité et réduction des parties mobiles, dans les langages habituels.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "mobx-state-tree",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "mobx-state-tree, ne vous mettez plus dans tous vos états !",
+      "speakers": ["Delphine Millet", "Fabien Juif"],
+      "summary": "- D'après le programme : les stratégies de store d'une application front à composants, puis mobx-state-tree.\n- Promesse : un store **mutable avec les avantages d'un store immutable** et rejouable.\n- Format annoncé : 20 % de théorie, 80 % de live coding.\n- Le dépôt de démonstration lié depuis l'agenda n'a pas été lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "developpeur-ethique-et-green",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Comment être un développeur ethique et green ? Dilemne entre la course technologique et mon impact sur la société",
+      "speakers": ["Olivier Philippot"],
+      "summary": "- Exclusion sociale, impact environnemental, obsolescence : les effets réels du logiciel, malgré les contraintes de planning et de clients.\n- Le support propose **une semaine d'actions** : repenser l'impact, tester en connexion lente, passer en low-tech, éprouver l'accessibilité par les sens.\n- Puis : mesurer la consommation d'énergie avant de mettre en production, diffuser la démarche, en être fier.\n- Support lu : la version préparée pour DevFest Toulouse, liée depuis l'agenda.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "guide-anti-frustration-projet-trouble",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Guide anti-frustration pour navigation en projet trouble",
+      "speakers": ["Damien Beaufils", "Julien Tellier"],
+      "summary": "- Retour d'expérience : refonte du site d'un grand tournoi sportif, une dizaine de prestataires, plus de dix partenaires à intégrer.\n- Au démarrage : cadrage technique en binôme et kick-off de l'équipe sans le client.\n- En route : **tracer bullets** sur les choix risqués, mob programming (qui peut être mal perçu et ne convient pas à tous les sujets), pauses.\n- Pilotage : rétrospective technique hebdomadaire, mur des standards, gestion des risques et journal des obstacles visibles du client.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "ce-que-j-aurais-aime-savoir-domotique",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Ce que j'aurais aimé savoir en me lançant dans la domotique",
+      "speakers": ["Michaël Bitard"],
+      "summary": "- Cas d'usage : mesurer la consommation, détecter les fuites, agir à distance, automatiser.\n- Obstacles : trop d'offres, grand écart entre clés en main et DIY, **vendor lock-in**.\n- Radio comparée : Z-Wave sûr mais cher, 433 MHz simple et bon marché mais sans sécurité ni acquittement.\n- Box fermées et solutions open source (Jeedom, Domoticz, Home Assistant) passées en revue.\n- Règles citées sur les slides : WAF, KISS, autonomie.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "lets-sketchnote",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "Let's Sketchnote : prise de notes visuelle",
+      "speakers": ["Ane Diaz de Tuesta (Lectra)", "Amélie Benoit (Lectra)"],
+      "summary": "- Définition du support, lui-même dessiné à la main : une représentation graphique d'idées mêlant **mots et éléments visuels**.\n- Intérêts avancés : relier les idées, rendre l'information visible, digérer un contenu dense, aller à l'essentiel.\n- Seules les premières pages du support ont été lues.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "byte-buddy-generation-de-bytecode",
+      "day": "2018-02-23",
+      "type": "lightning",
+      "title": "Byte Buddy, la génération de bytecode facile !",
+      "speakers": ["Nicolas Comet (Lectra)"],
+      "summary": "- Byte Buddy, bibliothèque open source utilisée par Mockito et Hibernate.\n- Atouts avancés face à ASM ou BCEL : **API lisible** de type builder et code utilisateur qui reste typé.\n- Usages : petits frameworks, séparation des préoccupations (logs, caches, sécurité), avec démonstration.\n- Support lu : la version de Devoxx France 2017.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "le-web-decentralise",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Le web décentralisé, comment ça marche ?",
+      "speakers": ["Antoine Cailly"],
+      "summary": "- Motivation : censure, suppression de données et centralisation créent un **point unique de panne et de contrôle**.\n- Les briques expliquées une à une : entrée dans le réseau, DHT (Kademlia), gossip, transports.\n- Intégrité par adressage du contenu et arbres de Merkle (Git, blockchain, BitTorrent, IPFS).\n- Résolution des conflits par les CRDT, avec des compromis de performance et de fonctionnalités.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "les-formes-narratives",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Les formes narratives : propriétés formelles des récits",
+      "speakers": ["Xavier Van de Woestyne"],
+      "summary": "- Origine : un jeu d'aventure textuel en F# riche en contenu généré, mais sans quêtes.\n- Détour par le structuralisme, en particulier la *Morphologie du conte* de Propp et ses fonctions narratives.\n- **Typer les séquences d'un récit** en OCaml (types algébriques, types fantômes) pour les valider et les combiner.\n- Travaux annoncés : publier le code et explorer Coq.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "lagom-framework-cqrs",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "Lagom : un framework CQRS, pour votre projet de lundi prochain, bonne idée ou pas ?",
+      "speakers": ["Fabrice Sznajderman (Lunatech)"],
+      "summary": "- Rappels CQRS et event sourcing, présentation du framework de Lightbend (Java et Scala) et live coding.\n- Points forts : intégration à l'environnement de développement, cadre standard, prise en main.\n- Ce qu'on ne dit pas : idempotence, design fonctionnel (DDD) très important, compréhension des microservices.\n- Bilan : framework **opiniâtre, pas une solution miracle** ; productif, mais avec beaucoup de concepts à assimiler.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "how-to-quit-ssh-in-90-days",
+      "day": "2018-02-23",
+      "type": "talk",
+      "title": "How to quit ssh in 90 days",
+      "speakers": ["Jerome Dassonville (Datadog)"],
+      "summary": "- Problème : ssh permet tout, n'oblige à définir aucun processus et ne passe pas à l'échelle.\n- 30 premiers jours : **connaître son système** avec logs centralisés et métriques.\n- 30 suivants : améliorer le déploiement, en mettant tout en conteneurs, avec pragmatisme sur l'orchestration.\n- 30 derniers : changer la culture, surveiller l'usage de ssh et en faire un privilège ; les utilisateurs résisteront.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "epic-legacy-code-challenge",
+      "day": "2018-02-23",
+      "type": "workshop",
+      "title": "Epic Legacy Code Challenge",
+      "speakers": ["Julien Jakubowski", "Clotilde Desquilbet"],
+      "summary": "- D'après le programme : un atelier en équipes et en compétition sur du code legacy sans tests.\n- But : **faire évoluer le logiciel** sous la pression des demandes, tout en continuant à « gagner de l'argent ».\n- Aucun support ni retour lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "real-world-evolutionary-design-python",
+      "day": "2018-02-23",
+      "type": "workshop",
+      "title": "Real world evolutionary design with python",
+      "speakers": ["Wassel Alazhar"],
+      "summary": "- D'après le programme : construire une application Python 3 qui dialogue avec AWS S3 et une API web.\n- Méthode : **TDD outside-in**, pour un design émergent centré sur la valeur à livrer.\n- Aucun support ni retour lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "kotlin-le-back-du-futur",
+      "day": "2018-02-23",
+      "type": "workshop",
+      "title": "Kotlin : Le back du futur - Le codelab",
+      "speakers": ["Gautier de Saint Martin Lacaze", "Adrien Pessu"],
+      "summary": "- D'après le programme : Kotlin n'est pas réservé au mobile, il sert aussi côté back sur la JVM.\n- Exercices : transformer du Java en Kotlin, puis **penser directement en Kotlin**.\n- Le codelab lié depuis l'agenda n'a pas été lu.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "kubernetes-sans-les-moufles",
+      "day": "2018-02-23",
+      "type": "workshop",
+      "title": "Kubernetes sans les moufles",
+      "speakers": ["Damien Gouyette"],
+      "summary": "- D'après le programme : une introduction pratique à Kubernetes.\n- Notions annoncées : pods, replication controllers, deployments, services, health checks et secrets.\n- Aucun support ni retour lu.",
+      "summarySources": ["program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Keynote d'ouverture (9h00, titre et speaker non indiqués sur l'agenda)"
+  ],
+  "sources": [
+    { "label": "Site officiel Touraine Tech 2018", "url": "https://2018.touraine.tech" },
+    { "label": "Agenda, descriptifs et liens vers les supports", "url": "https://2018.touraine.tech/agenda.html" },
+    { "label": "Actualités 2018 (sponsors)", "url": "https://2018.touraine.tech/news.html" },
+    { "label": "Slides : Les Vendredis noirs (D. Pilato)", "url": "https://speakerdeck.com/elastic/les-vendredis-noirs-meme-pas-peur-touraine-tech" },
+    { "label": "Slides : Java 9 (J.-F. James)", "url": "https://jefrajames.files.wordpress.com/2018/02/whatsnewinjava9-tnt-final.pdf" },
+    { "label": "Slides : Schema.org (A. Garreau)", "url": "https://speakerdeck.com/agarreau/donner-du-sens-a-vos-pages-web-avec-schema-dot-org" },
+    { "label": "Slides : premiers pas en DDD (B. Prioux)", "url": "https://binout.github.io/ten-tips-gs-ddd/" },
+    { "label": "Slides : HTTP/2 en pratique (A. Hassler)", "url": "http://prez.sewatech.fr/http2/" },
+    { "label": "Slides : The Cutting Edge Web (J.-F. Garreau)", "url": "https://jef.binomed.fr/binomed_docs/Prezs/CuttingEdgeWeb/index.html" },
+    { "label": "Slides : Dailymotion (S. Chollet)", "url": "https://fr.slideshare.net/tsunammis/how-we-scale-up-our-architecture-and-organization-at-dailymotion-90169370" },
+    { "label": "Slides : Web Components (H. Gonzalez)", "url": "https://drive.google.com/open?id=1F7nbbnEUsZDtfK52W8UVOlA4l3JIKOau" },
+    { "label": "Slides : Tous UX designers (S. Charrier)", "url": "https://speakerdeck.com/scharrier/tous-ux-designers" },
+    { "label": "Slides : Jenkins 2 (A. Touret)", "url": "https://www.slideshare.net/AlexandreTouret1/jenkins2-le-retour-dexprience-tourainetech-2018" },
+    { "label": "Slides : Philosophie fonctionnelle (A. Lemaire)", "url": "https://speakerdeck.com/lilobase/philosophie-fonctionnelle-touraine-tech-2018" },
+    { "label": "Slides : développeur éthique et green (O. Philippot)", "url": "https://www.slideshare.net/ophilippot/devfest-toulouse-comment-tre-une-dveloppeuse-un-dveloppeur-ethique-et-green" },
+    { "label": "Slides : projet en eaux troubles (D. Beaufils, J. Tellier)", "url": "https://speakerdeck.com/damienbeaufils/guide-anti-frustration-pour-navigation-en-projet-trouble-touraine-tech-2018" },
+    { "label": "Slides : domotique (M. Bitard)", "url": "https://drive.google.com/file/d/1FlaMp9l9eJ9QnKKzwsz-kWI4azyzRCcR/view" },
+    { "label": "Slides : Let's Sketchnote (A. Diaz de Tuesta, A. Benoit)", "url": "https://github.com/anediaz/lets-sketchnote/blob/master/Touraine%20Tech%202018/Lets%20Sketchnote.pdf" },
+    { "label": "Slides : Byte Buddy (N. Comet)", "url": "https://ncomet.github.io/devoxxfr2017-bytebuddy/bytebuddy.html" },
+    { "label": "Slides : web décentralisé (A. Cailly)", "url": "https://speakerdeck.com/acailly/le-web-decentralise-comment-ca-marche-touraine-tech-2018" },
+    { "label": "Slides : formes narratives (X. Van de Woestyne)", "url": "http://xvw.github.io/talks/tourainetech/slides.pdf" },
+    { "label": "Slides : Lagom (F. Sznajderman)", "url": "https://www.slideshare.net/fabszn/lagom-touraine-tech2018" },
+    { "label": "Slides : How to quit ssh in 90 days (J. Dassonville)", "url": "https://speakerdeck.com/jdassonvil/how-to-quit-ssh-in-90-days" }
+  ]
 }

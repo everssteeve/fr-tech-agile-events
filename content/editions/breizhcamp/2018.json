@@ -7,7 +7,581 @@
   "end": "2018-03-30",
   "city": "Rennes",
   "url": "https://2018.breizhcamp.org/",
+  "programUrl": "https://2018.breizhcamp.org/conference/programme/",
+  "theme": "Retour vers le futur (Breizh to the Camp)",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-08",
+  "revisit": "Aucun retour participant lu (recherches web sans compte rendu 2018, Wayback Machine hors ligne) ; synthèse fondée sur les transcripts et le programme officiel.",
+  "corpus": "Programme officiel (données JSON du site 2018), billets du blog de l'organisation et transcripts automatiques de 25 vidéos de la playlist officielle, lus par extraits ; slides du talk d'Arnaud Lemaire. Aucun compte rendu de participant trouvé.",
+  "limits": "Les résumés disent ce qui a été annoncé sur scène, pas la réception par le public. Les transcripts automatiques déforment noms et chiffres et n'ont pas été lus intégralement ; la sélection de 25 sessions privilégie les sessions filmées.",
+  "tldr": "Une édition complète sur le thème Retour vers le futur, où les retours de terrain tempèrent les modes : **microservices, event sourcing, conteneurs et serverless ont un coût** qu'il faut mesurer avant d'adopter.",
+  "keyTakeaways": [
+    "Commencer par un monolithe aux frontières explicites ; sous 25 à 30 développeurs, ne pas démarrer en microservices (Arnaud Lemaire).",
+    "Réserver event sourcing et CQRS aux contextes métier qui le justifient, et persister des événements, pas des commandes (Clément Héliou, Loïc Knuchel).",
+    "Garantir la compatibilité entre versions dans les deux sens pour déployer sans coupure (Mathieu Pousse).",
+    "En Java 8 et 9, vérifier mémoire et CPU vus par la JVM dans un conteneur (Yoan Rousseau).",
+    "Concevoir la vie privée dans le produit et séparer les consentements, à l'approche du RGPD (Matthias Dugué).",
+    "Compléter le pentest ponctuel par un bug bounty et un canal de divulgation des failles (Korben).",
+    "Poser l'attribut Secure et limiter l'attribut Domain des cookies (Hubert Sablonnière).",
+    "À distance, travailler en asynchrone par défaut (Matthias Dugué).",
+    "Contre les biais de décision, demander un avis extérieur (Thomas Fournaise)."
+  ],
+  "sessions": [
+    {
+      "id": "ouverture-jeudi-bug-bounty",
+      "day": "2018-03-29",
+      "type": "keynote",
+      "title": "Keynote d'ouverture du jeudi : le bug bounty",
+      "speakers": [
+        "Équipe BreizhCamp",
+        "Korben"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les organisateurs annoncent une édition **complète** (environ 700 badges et cartes postales préparés), des sponsors reconduits en quelques minutes et un retour à chaud par gommettes à la sortie des salles, repris du DevFest Toulouse.\n- Korben retrace le bug bounty : des primes versées pour des failles de sécurité, depuis les premiers programmes de navigateurs jusqu'à leur diffusion chez les grands du web après 2010.\n- Son argument : un audit ou un pentest dure une dizaine de jours, puis l'application évolue sans contrôle pendant un an ; **le bug bounty s'insère dans le cycle des mises à jour**.\n- Il invite à prévoir une divulgation coordonnée des vulnérabilités et rappelle que la loi pour une République numérique (2016) permet de signaler une faille à l'ANSSI sous conditions.\n- Il présente un service non commercial créé par son équipe (ZeroDisclo, nom mal restitué par la transcription) pour signaler une faille de façon chiffrée et anonyme à un CERT.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "0Wf4JagC0DA",
+        "title": "Keynote Jeudi matin",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ouverture-vendredi-reseau-associatif",
+      "day": "2018-03-30",
+      "type": "keynote",
+      "title": "Keynote d'ouverture du vendredi : fabriquer son propre accès à Internet",
+      "speakers": [
+        "Équipe BreizhCamp",
+        "Nicolas De Loof",
+        "Turblog"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La première partie raconte la vie de l'association : décisions au vote par un bureau, lien avec les meetups rennais, offre d'aide aux organisateurs (salles, captation).\n- Turblog rappelle que **2 500 opérateurs** sont déclarés auprès du régulateur, alors que le public en cite rarement plus d'une poignée.\n- Retour de terrain sur un réseau local monté avec des antennes 5 GHz (clocher de village, hameaux), puis des journées collectives de pose de gaines pour la fibre.\n- Limites évoquées : réseau d'abord sans redondance, fréquences libres de plus en plus encombrées, élus difficiles à convaincre.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "xuawCHkajNM",
+        "title": "Keynote vendredi matin",
+        "transcript": true
+      }
+    },
+    {
+      "id": "breizhcamp-1888-portes-logiques-pneumatiques",
+      "day": "2018-03-29",
+      "type": "keynote",
+      "title": "BreizhCamp 1888 : des portes logiques pneumatiques",
+      "speakers": [
+        "Nicolas De Loof",
+        "Fabien Tregan"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Sketch de voyage dans le temps (thème de l'année) puis démonstration d'un projet de **calcul par air comprimé** inspiré de l'orgue de Barbarie : vannes à membrane, portes logiques, parallèle avec le tube électronique.\n- L'orateur montre aussi les versions qui échouent et assume que la calculatrice ne fonctionne pas encore.\n- Conclusion : le but était d'essayer, d'apprendre et de s'amuser, pas de livrer quelque chose qui marche.\n- Le programme annonce cette session en « Tool in Action » à 18h05 ; la playlist contient aussi une vidéo « BreizhCamp 1888 » de durée quasi identique.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "VoLSmIaFiBg",
+        "title": "Keynote Jeudi soir",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cloture-retrospective-et-captation-video",
+      "day": "2018-03-30",
+      "type": "keynote",
+      "title": "Keynote de clôture : rétrospective à chaud et captation vidéo maison",
+      "speakers": [
+        "Nicolas De Loof",
+        "Yoann Dubreuil",
+        "Alexandre Thomazo"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rétrospective en salle par vote à main levée (ROTI) sur l'accueil, les repas, le café : la salle demande notamment **plus de café** et un meilleur accès au repas.\n- L'équipe détaille sa régie maison : PC, cartes d'acquisition, liaisons SDI et logiciel libre, après des difficultés avec la version de l'année précédente.\n- Ordre de grandeur donné : quelques centaines d'euros de matériel pour filmer un meetup, contre environ 5 000 euros HT pour une entrée de gamme professionnelle.\n- Deux salles ont été captées cette année ; scripts et configuration sont publiés sur le GitHub du BreizhCamp.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "DFpv2k35t4Y",
+        "title": "Keynote vendredi soir",
+        "transcript": true
+      }
+    },
+    {
+      "id": "un-monolithe-microservices-ready",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Un monolithe microservices ready",
+      "speakers": [
+        "Arnaud Lemaire"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La complexité se compose d'une part essentielle, d'une part obligatoire et d'une part accidentelle, **multipliée par le couplage**.\n- Les microservices amplifient la loi de Conway ; une base de données partagée mène à une « boule de boue » distribuée.\n- Recette : plusieurs applications autonomes dans une même JVM, reliées par des façades explicites, remplaçables plus tard par des appels réseau.\n- Seuls certains événements doivent sortir d'un contexte : les publier crée un contrat avec le reste du système.\n- Règle donnée en conclusion : sous **25 à 30 développeurs**, aucune raison de démarrer en microservices.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "F8C_iPGhHoI",
+        "title": "A microservices-ready monolith (Arnaud LEMAIRE)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "event-sourcing-par-l-exemple",
+      "day": "2018-03-28",
+      "type": "talk",
+      "title": "Event sourcing par l'exemple",
+      "speakers": [
+        "Loïc Knuchel (Criteo)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour sur une première application en event sourcing : un outil collaboratif de documentation des tables de données chez Criteo.\n- Les événements ne se modifient pas et doivent **porter toute l'information du moment** (par exemple le taux de TVA appliqué).\n- Implémentation montrée en Scala : commandes, gestionnaire qui renvoie erreurs ou événements, projections en lecture.\n- Snapshots et persistance des projections ajoutent de la complexité : s'en passer tant qu'ils ne sont pas nécessaires.\n- Pour un simple écran de gestion de droits, l'orateur estime que cela ne vaut pas le coup.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "l0c4oR4JPr4",
+        "title": "Event sourcing par l'exemple (Loïc Knuchel)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "neuf-pieges-event-sourcing-cqrs",
+      "day": "2018-03-28",
+      "type": "workshop",
+      "title": "9 pièges sur le chemin de l'event sourcing et de CQRS",
+      "speakers": [
+        "Clément Héliou (Xebia)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Premiers pièges : **s'en remettre à un framework** qui masque les compromis, persister les commandes au lieu des événements, appliquer le pattern partout.\n- En faire un sujet purement technique est le travers qu'il constate le plus : passer par le DDD et l'Event Storming pour choisir les contextes qui le justifient.\n- La cohérence à terme se traite aussi avec le métier (surbooking, places réservées un temps, remboursement) avant d'empiler les stratégies techniques.\n- Les contrats d'événements évoluent toujours : prévoir valeurs par défaut, alias et versions.\n- Conseil final : implémenter d'abord soi-même une version simple avant d'adopter Axon ou un équivalent.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "v1RdackDm60",
+        "title": "9 Pitfalls to Avoid on Your Event Sourcing/CQRS Journey (Clément HELIOU)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "plateforme-moderne-sipa-ouest-france",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Une plateforme moderne pour le groupe SIPA / Ouest-France",
+      "speakers": [
+        "François-Guillaume Ribreau (Ouest-France)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Deux principes servent de fil conducteur : **séparation des intérêts** et source de vérité unique.\n- Les CMS monolithiques et l'accumulation de plugins ou d'API sans contrat finissent en couplage fort et en refontes.\n- Réponse présentée : des « block providers » autonomes qui exposent séparément données et template, pour intégrer des partenaires sans faire de la DSI un goulot d'étranglement.\n- Des conventions vérifiées automatiquement (nommage des dépôts, linters) gardent la cohérence.\n- Question encore ouverte pour l'équipe : l'alimentation des applications mobiles natives, le format des données n'étant pas encore contractualisé.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "1pXgqd064-4",
+        "title": "#ChallengeAccepted Une plateforme moderne pour le groupe SIPA/Ouest-Fr…",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ha-et-performances",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "HA et performances",
+      "speakers": [
+        "Mathieu Pousse (Ouest-France)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Contexte : refonte d'un Drupal en services sur Docker, Kubernetes et AWS, pour environ **60 millions de pages par mois** (objectif 100 millions), disponible en continu.\n- Écueil vécu : une nouvelle valeur d'énumération a fait tomber l'ancienne version ; la compatibilité doit aussi être **ascendante** (ignorer ce qu'on ne connaît pas).\n- Autres surprises : configuration par défaut du client HTTP, rééquilibrage de zones par AWS qui supprime des nœuds sans prévenir Kubernetes, limites CPU qui ralentissent l'application (à surveiller).\n- L'autoscaling sur CPU et mémoire ne convient pas à des services qui attendent surtout des entrées-sorties.\n- Bilan positif : plateforme jugée plutôt stable, Varnish en mode « grace » protège l'utilisateur final.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "bHjsmxN4iPk",
+        "title": "HA et performances (Mathieu POUSSE)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "serverless-en-entreprise",
+      "day": "2018-03-28",
+      "type": "workshop",
+      "title": "#serverless : mettez-le en œuvre dans votre entreprise et arrivez à bon port",
+      "speakers": [
+        "Ludovic Piot",
+        "Adrien Blind",
+        "Laurent Grangeau"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Session de deux heures : définition, puis trois retours d'expérience (infogérance chez Oxalide, PaaS de Clever Cloud, FaaS).\n- La promesse mise en avant : **payer à l'usage** et ne plus gérer de serveurs ; en infogérance, la couverture réelle est plus étroite que la promesse.\n- Clever Cloud explique pourquoi il isole ses déploiements dans des VM plutôt que de partager un noyau entre conteneurs.\n- Istio, présenté en complément, est jugé prometteur mais **pas prêt pour la production** (version 0.6).\n- Ouverture sur l'exécution en périphérie (véhicules, objets) quand l'aller-retour au cloud est impossible.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "gdaxX3OqfFw",
+        "title": "#serverless - mettez-le en œuvre dans votre entre…",
+        "transcript": true
+      }
+    },
+    {
+      "id": "openfaas-serverless-docker-kubernetes",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "OpenFaaS : un framework serverless au-dessus de Docker et Kubernetes",
+      "speakers": [
+        "Laurent Grangeau (Sogeti)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rappel utile : **le serverless est plus large que le FaaS** ; il désigne tout service sans serveur à gérer.\n- Démonstration : création et déploiement de fonctions, petit blog en GraphQL, montée en charge pilotée par des métriques Prometheus (extensibles).\n- Limites du projet, alors âgé d'environ un an : déclenchement en HTTP seulement, simple proxy devant les fonctions.\n- En réponse à une question, l'orateur déconseille de redéployer toutes les fonctions d'un produit d'un bloc.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Hza3U8QA9w0",
+        "title": "OpenFaaS : un framework serverless au dessus de Docker et Kubernetes",
+        "transcript": true
+      }
+    },
+    {
+      "id": "reactif-vertx-kubernetes-kotlin",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Démystifier le réactif et l'orchestration de services avec Vert.x, Kubernetes et Kotlin",
+      "speakers": [
+        "Julien Ponge (INSA Lyon, Red Hat)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Session pour débutants : bases de Kotlin, puis systèmes réactifs (répondre même en difficulté, passage à l'échelle horizontal, **back-pressure**).\n- Démonstrations Vert.x : event bus, services HTTP asynchrones, capteurs de température agrégés et déployés sur Kubernetes, coroutines pour retrouver un code d'apparence synchrone.\n- Le passage à l'échelle se décide en pratique côté orchestrateur, à partir des métriques exposées.\n- Intégration avec un existant Java EE : passer par HTTP ou un broker de messages.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "cuU5sXcQQtM",
+        "title": "Démystifier le réactif et l'orchestration de services avec Vert.x, Kubernetes et Kot…",
+        "transcript": true
+      }
+    },
+    {
+      "id": "privacy-by-design",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Privacy by design",
+      "speakers": [
+        "Matthias Dugué (alwaysdata)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- À quelques semaines de l'application du RGPD, un concept présenté comme encore nébuleux (l'orateur précise ne pas être juriste).\n- Exemple Facebook : un quiz rempli par environ 2 millions de personnes a permis de collecter les données d'environ 50 millions.\n- La vie privée se conçoit **dans le produit dès l'origine**, avec la sécurité et non contre elle ; données supprimées quand elles ne servent plus.\n- Pratiques : séparer les consentements (données partagées, mesure d'usage), limiter les services externes et les partages vers les réseaux sociaux.\n- Pari de l'orateur : les clients finiront par réclamer ce respect, comme ils ont fini par réclamer l'agilité.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "H6bFjYwEi-g",
+        "title": "Privacy by design (Matthias Dugué)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "decider-sans-se-faire-biaiser",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Décider sans se faire biaiser",
+      "speakers": [
+        "Thomas Fournaise"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les heuristiques font gagner du temps face à l'excès d'information, au prix de biais : effet de halo, ancrage par un chiffre précis, effet de dotation, fausses séries.\n- Décider à plusieurs ne protège pas : le groupe **polarise** et renforce la décision initiale.\n- Parades : accepter d'être inconstant, oublier les décisions passées et demander un avis extérieur sans enjeu affectif.\n- Débat en salle sur la manipulation : connaître ces ressorts pour s'en prémunir, car les employer abîme la confiance.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "-I28nqjojdg",
+        "title": "Décider sans se faire biaiser (Thomas Fournaise)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "full-remote-guide-de-survie",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Full-remote : guide de survie en environnement distant",
+      "speakers": [
+        "Matthias Dugué (alwaysdata)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'environ six ans de travail à distance, et réponses aux objections (sécurité, surveillance, jour imposé sur site).\n- Le conseil à retenir selon lui : **tout est asynchrone** ; répondre deux heures plus tard est normal.\n- Dès qu'une personne est distante, raisonner comme si toute l'équipe l'était, et diffuser le savoir pour n'exclure personne.\n- Garder des sas de décompression et des moments informels.\n- Sur les outils : le bon est celui qui crée le moins de friction pour l'équipe.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "oOE36iJ7xFk",
+        "title": "Full-remote : guide de survie en environnement distant (Matthias Dugué)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "http2-en-pratique",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "HTTP/2 en pratique",
+      "speakers": [
+        "Alexis Hassler (indépendant)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- HTTP/2 est binaire, compresse les en-têtes, permet le server push et surtout le **multiplexage** : le gain vient de la latence évitée.\n- Les navigateurs ne le parlent qu'au-dessus de TLS.\n- Démonstrations serveur par serveur, avec un piège : Java 8 avec le TLS du JDK ne sait pas négocier le protocole (ALPN) et retombe en HTTP/1.1.\n- Conséquence discutée : des API plus fines deviennent envisageables, la multiplication des requêtes coûtant moins cher.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "E606Nxnxg14",
+        "title": "HTTP/2 en pratique (Alexis Hassler)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "retour-aux-sources-cookies-http",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "#RetourAuxSources : les cookies HTTP",
+      "speakers": [
+        "Hubert Sablonnière (Clever Cloud)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Enquête sur les cookies, nés chez Netscape en 1994 avec Lou Montulli : un jeton de vestiaire plus qu'un « fichier espion ».\n- L'attribut Domain élargit les pages qui reçoivent le cookie ; sans **Secure**, il part en clair sur un Wi-Fi public.\n- Démonstrations d'une requête intersite qui modifie une session et du traçage par une image tierce.\n- Réflexion finale : bloquer la publicité pose aussi la question du financement des sites.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "MKQ8gUGdKGs",
+        "title": "#BackToBasics: HTTP cookies (Hubert SABLONNIÈRE)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-vendredis-noirs-meme-pas-peur",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "Les vendredis noirs : même pas peur !",
+      "speakers": [
+        "David Pilato (Elastic)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Dimensionner la suite Elastic pour les pics : le nombre de shards se décide à l'avance, et la réponse « dépend » des données et des mesures.\n- **Ne pas garder le nombre de shards par défaut** ; l'API de rollover crée un nouvel index quand un seuil est dépassé.\n- Indexer en bulk, trouver la taille de lot par la mesure (environ 5 000 documents dans l'exemple) et répartir les requêtes entre les nœuds.\n- La synchronisation disque à chaque requête sécurise les écritures mais coûte ; elle reste réglable.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "qbJtfv2VNow",
+        "title": "Les Vendredis noirs : même pas peur ! (David Pilato)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "webassembly-performance-native-navigateur",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "WebAssembly : de .ASM à .WASM, la performance native dans nos navigateurs",
+      "speakers": [
+        "Antoine Viau (freelance)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Explication depuis le processeur : pourquoi la compilation à la volée de JavaScript coûte en CPU et en batterie.\n- WebAssembly est un **jeu d'instructions pour un processeur virtuel** : quatre types numériques, ni objets ni chaînes.\n- Démonstration préenregistrée : une bibliothèque C (JPEG) compilée avec Emscripten et appelée depuis JavaScript.\n- Chiffre rapporté par l'orateur, avec réserve : environ 1,2 fois la performance native. Threads et ramasse-miettes sont annoncés pour la suite.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "FO2YFmTB1Tw",
+        "title": "WebAssembly : de .ASM à .WASM, la performance native dans nos browsers (Antoine Viau)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "metrologie-alerting-prometheus-grafana",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Métrologie et alerting avec Prometheus et Grafana",
+      "speakers": [
+        "Yoan Rousseau (Zenika)",
+        "Pierre-Yves Aillet (Zenika)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Du monitoring d'infrastructure aux **métriques applicatives et métier**.\n- Architecture : serveur Prometheus, exporters, découverte de services, tableaux de bord Grafana ; démonstration sur la DeLorean présente à la conférence.\n- Retour d'usage : on démarre petit et vite, avec un seul fichier de déploiement.\n- Pour les alertes, préférence donnée à Alertmanager plutôt qu'à Grafana, point présenté comme débattu.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "0AtyQ-F6jrw",
+        "title": "Monitoring and Alerting with Prometheus and Grafana",
+        "transcript": true
+      }
+    },
+    {
+      "id": "swagger-2-est-mort-vive-openapi-3",
+      "day": "2018-03-28",
+      "type": "talk",
+      "title": "Swagger 2 est mort, vive OpenAPI 3",
+      "speakers": [
+        "Sébastien Lecacheur (Prosodie-Capgemini)",
+        "Grégory Bloquel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Approche **contract first** : spécifier, générer documentation et bouchons, itérer avec les utilisateurs avant de coder.\n- Nouveautés de la version 3 montrées : section de composants, sécurité dont OpenID Connect, contenus binaires, héritage de schémas.\n- Limite à l'époque : l'outillage, génération de code en tête, ne suit pas encore.\n- Sans tests automatisés, spécification et implémentation divergent.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "17yD6aQ3jAg",
+        "title": "Swagger 2 est mort, vive OpenAPI 3",
+        "transcript": true
+      }
+    },
+    {
+      "id": "angularjs-grunt-vers-vuejs-webpack",
+      "day": "2018-03-30",
+      "type": "talk",
+      "title": "D'AngularJS + Grunt à VueJS + Webpack : un lifting de votre stack à moindre coût",
+      "speakers": [
+        "Cédric Le Gallo (indépendant)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour sur la migration d'une application monopage née en 2012.\n- Première étape optionnelle mais fortement recommandée : se débarrasser de Bower, puis passer à Webpack.\n- Migration **progressive**, des composants feuilles vers la racine, avec cohabitation AngularJS et Vue (ngVue) puis bascule route par route.\n- Bénéfice mis en avant : redonner de la marge de conception et de la motivation aux développeurs.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "8zFPLClf-Qw",
+        "title": "D'AngularJS + Grunt à VueJS + Webpack : un lifting de votre stack à moindre coût",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jvm-et-conteneurisation",
+      "day": "2018-03-30",
+      "type": "lightning",
+      "title": "JVM et conteneurisation, que se passe-t-il vraiment ?",
+      "speakers": [
+        "Yoan Rousseau (Zenika)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Java 8 et 9 **ignorent par défaut les cgroups** : dans un conteneur limité à 128 Mo, la JVM calcule toujours son tas sur la mémoire de la machine, jusqu'à se faire tuer ou partir en swap.\n- Même problème côté CPU : les pools de threads sont dimensionnés sur tous les cœurs de l'hôte.\n- Contournements : JDK 8u131 minimum avec les options expérimentales liées aux cgroups, ou réglage manuel.\n- Le JDK 10, sorti la semaine précédente, se comporte correctement.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "DS0X1ia2NjY",
+        "title": "JVM & conteneurisation, que se passe -il vraiment? (Yoan Rousseau)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "machine-learning-for-dummies",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Machine learning for dummies",
+      "speakers": [
+        "Cérès Carton (Energiency)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction : apprentissage supervisé et non supervisé, arbres de décision (exemple du Titanic), boosting, réseaux de neurones.\n- Message central : un algorithme n'a rien d'intelligent, et **un modèle se trompe** ; demander les intervalles de confiance (exemple des sondages).\n- Hors des situations apprises, il répond n'importe quoi (cas vécu sur une machine de papeterie).\n- Pour débuter : Python ou R, et les jeux de données de Kaggle.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "zu3Am2AJsbc",
+        "title": "Machine learning for dummies (Cérès Carton)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "chatbot-en-interne",
+      "day": "2018-03-29",
+      "type": "talk",
+      "title": "Créer un chatbot en interne sans vendre son âme au diable",
+      "speakers": [
+        "Cécilia Bossard (CHU de Nantes)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une équipe de quatre développeurs, interrompue par des demandes répétitives, avec un budget serré et des données de patients qui ne doivent pas sortir.\n- Solution : un bot Hubot branché sur Mattermost, qui exécute scripts et requêtes à la demande des soignants.\n- **Des expressions régulières suffisent** à la plupart des besoins, sans traitement du langage naturel.\n- Le bot est une interface de productivité, pas un partenaire de conversation.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "KDUvYXauCuc",
+        "title": "Créer un chatBot en interne sans vendre son âme au diable ?",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Après Java 8, Java 9 et 10 (Jean-Michel Doudoux)",
+    "Docker, Kubernetes et Istio, c'est utile pour mon monolithe ? (David Gageot)",
+    "En finir avec les problèmes de gestion de dépendances (Cédric Champeau)",
+    "10 choses qu'il ne faut pas faire avec Jenkins (Adrien Lecharpentier, Damien Duportal), slides non lues",
+    "La sécurité dans l'IoT (Alexis Duque), slides non lues",
+    "DDD & Event Sourcing pour implémenter le RGPD ? (Guillaume Lours)",
+    "La crypto pour les devs (Matthias Dugué)",
+    "Vos applications sous stéroïde avec Otoroshi et Izanami (Alexandre Delègue, Mathieu Ancelin), vidéo non résumée",
+    "Les mains dans le cambouis de ma blockchain (Fabrice Depaulis, Frédéric Chantrel), vidéo non résumée",
+    "Kotlin : le back du futur (Gautier de Saint Martin Lacaze, Adrien Pessu), vidéo non résumée",
+    "L'Infrastructure as Code avec Terraform (Mathieu Herbert), vidéo non résumée",
+    "TICK-Tac, collecter et exploiter vos données temporelles (Nicolas Steinmetz), vidéo non résumée",
+    "Des tests JavaScript sans prise de tête avec Jest (Cédric Patchane), vidéo non résumée"
+  ],
+  "sources": [
+    {
+      "label": "Site officiel BreizhCamp 2018",
+      "url": "https://2018.breizhcamp.org/"
+    },
+    {
+      "label": "Programme officiel (données JSON)",
+      "url": "https://2018.breizhcamp.org/json/talks.json"
+    },
+    {
+      "label": "Playlist YouTube BreizhCamp 2018",
+      "url": "https://www.youtube.com/playlist?list=PLv7xGPH0RMUQVZ_sjYqTbyx7kxmINIUB3"
+    },
+    {
+      "label": "Blog BreizhCamp, Women in Tech (12 février 2018)",
+      "url": "https://2018.breizhcamp.org/blog/2018/02/12/2018-02-12-womenintech/"
+    },
+    {
+      "label": "Slides d'Arnaud Lemaire, Un monolithe microservices ready",
+      "url": "https://speakerdeck.com/lilobase/un-monolithe-microservices-ready-breizhcamp-2018"
+    }
+  ]
 }
