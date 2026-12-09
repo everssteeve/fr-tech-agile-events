@@ -7,8 +7,358 @@
   "city": "Paris",
   "venue": "Le Yoyo - Palais de Tokyo",
   "url": "https://web.archive.org/web/20180101213348/http://www.laduckconf.com/",
+  "programUrl": "https://web.archive.org/web/20180101213348/http://www.laduckconf.com/",
   "dateConfidence": "ok",
   "note": "Première édition (« Save the date 30/01/2018 Palais de Tokyo - Paris »), site officiel archivé. Replays : playlist YouTube « LaDuckConf 2018 » (https://www.youtube.com/playlist?list=PLXlbmbYadKH5iZXvcP8VcUH_l8jURU3et).",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-09",
+  "corpus": "Transcripts automatiques des 12 vidéos de la playlist officielle, 10 comptes-rendus du blog OCTO (février 2018, lus via la Wayback Machine) avec les commentaires affichés sur ces pages, programme officiel archivé et un article d'annonce de Solutions Numériques.",
+  "limits": "Aucun retour de participant extérieur trouvé (réseaux sociaux non lus) et comptes-rendus écrits par l'organisateur. Slides non lues, ordre des sessions non reconstitué, transcripts automatiques (noms et chiffres à vérifier sur la vidéo).",
+  "tldr": "Pour sa première édition, la conférence d'architecture d'OCTO défend un message de **sobriété** : partir du besoin métier, commencer petit et n'ajouter de la complexité (distribution, conteneurs, big data, réutilisation) que quand elle répond à un problème réel.",
+  "keyTakeaways": [
+    "Ne pas charger les équipes à 100 % ni renforcer un projet en retard : le lead time et le retard s'aggravent (Ludovic Cinquin).",
+    "Factoriser à la troisième duplication seulement, et accepter de défaire une réutilisation qui ne tient pas ses promesses (Safa Mabrouk, Julien Kirch).",
+    "Ne pas compter sur l'exactly-once : at-least-once avec idempotence ou déduplication (Augustin Grimprel).",
+    "Pour chaque système distribué, décider avec le métier du comportement en cas de partition et de la réconciliation (Borémi Toch, Stéphane Lundy).",
+    "Choisir un pattern de résilience par besoin précis, sans remplacer l'infrastructure qui suffit (Ludovic Chauvaux, François-Xavier Vende).",
+    "Livrer d'abord une architecture data réduite en production, puis ajouter les briques une à une (Meriem Berkane, Bastien Fiorentino).",
+    "Concevoir une API dédiée au mobile à partir des écrans, pas à partir du SI existant (Nicolas Laurent, Frédéric Millard).",
+    "Utiliser un progiciel SaaS comme un service découplé, pas comme un framework de développement (Vincent Hateau).",
+    "Sortir les données du mainframe vers une base ouverte plutôt que tenter un big bang (Désiré Atanga)."
+  ],
+  "sessions": [
+    {
+      "id": "pourquoi-nos-projets-informatiques-echouent",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Pourquoi nos projets informatiques échouent ?",
+      "speakers": [
+        "Ludovic Cinquin — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Thomas Le Naour)"
+      ],
+      "summary": "- Talk d'ouverture : neuf **idées reçues** que la littérature du génie logiciel contredit depuis longtemps. Il invite à ne pas le croire sur parole et à mesurer dans son propre contexte.\n- Ajouter des développeurs à un projet en retard le retarde (loi de Brooks) : d'après son expérience, une recrue ne fait progresser la vélocité qu'après 4 à 6 itérations de deux semaines.\n- Charger les équipes à 100 % fait exploser le lead time (théorie des files d'attente) : l'optimum se situe autour de **80 % d'occupation**. Multiplier les projets par personne et les centres d'expertise aggrave l'attente.\n- La maintenance pèse 40 à 80 % des coûts et un composant réutilisable est au moins trois fois plus complexe à construire (Robert Glass).\n- Les primes nuisent aux tâches créatives et collectives ; la distance, même perçue, dégrade la coopération ; les gros projets échouent bien plus souvent (chiffres du Standish Group, dont il juge lui-même la méthode discutable).\n- Le compte-rendu retient la conclusion pratique : commencer petit, avec des mises en production régulières (Thomas Le Naour).",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "Fs0o4D2hg28",
+        "title": "Pourquoi nos projets informatiques échouent ?",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mon-mainframe-fait-du-digital",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Mon mainframe fait du digital sans casser ma tirelire",
+      "speakers": [
+        "Désiré Atanga — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Can Liu)"
+      ],
+      "summary": "- Les usages mobiles (consulter ses comptes le soir, en plein traitement batch) rendent la consommation CPU du mainframe, **facturée à l'usage**, imprévisible et coûteuse.\n- Pas de big bang : le cœur métier reste sur le mainframe, mais ses données sont **répliquées vers une base ouverte** (capture des changements DB2, puis événements pour les autres stockages).\n- Le contrat de service passe des tables à des API ; la gouvernance des données répliquées se décide à l'avance, et la réplique n'est pas la source de vérité.\n- Découper le SI en production et distribution : un enjeu métier autant que technique, car la sémantique des services change (demander un virement n'est pas l'exécuter).\n- Point de débat : en commentaire du compte-rendu, un lecteur (Dupré) **conteste** que le mainframe soit incompatible avec le déploiement continu et juge MQ Series coûteux.",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "pEd3L_-cXEI",
+        "title": "Mon mainframe fait du digital sans casser ma tirelire",
+        "publishedAt": "2018-02-15",
+        "transcript": true
+      }
+    },
+    {
+      "id": "messages-pas-delivres-exactly-once",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Préparez-vous, les messages de ce talk ne vous seront pas délivrés exactly-once",
+      "speakers": [
+        "Augustin Grimprel — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Philippe Kernévez)"
+      ],
+      "summary": "- Un broker et ses clients forment un système distribué : après une panne, il faut choisir entre at-most-once (perdre) et at-least-once (rejouer).\n- **L'exactly-once à l'échelle d'un SI est impossible** dès qu'un traitement touche une base, une API ou un envoi de mail.\n- La garantie annoncée par Kafka ne vaut que si l'on lit et écrit uniquement dans Kafka.\n- La parade : at-least-once avec **idempotence ou déduplication** côté consommateur, ou une correction métier (batch de réconciliation).\n- Le compte-rendu insiste : lire les petits caractères de la documentation des brokers avant de choisir (Philippe Kernévez).",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "7UrRmZDBU9A",
+        "title": "Préparez-vous, les messages de ce talk ne vous seront pas délivrés exactly-once",
+        "publishedAt": "2018-02-15",
+        "transcript": true
+      }
+    },
+    {
+      "id": "comment-influencez-vous-votre-entreprise",
+      "day": "2018-01-30",
+      "type": "workshop",
+      "title": "World Café express : comment influencez-vous votre entreprise ?",
+      "speakers": [
+        "Christophe Thibaut — OCTO Technology"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Atelier collectif sur dix thèmes (décisions, veille, stratégie, standards, formation, organisation, processus, innovation, finances, communication) ; la vidéo montre surtout les restitutions des participants.\n- Le modèle de la **tour d'ivoire** est critiqué : plusieurs groupes préfèrent des architectes qui rejoignent les équipes et restent présents jusqu'au run.\n- Les standards doivent être versionnés, compris et évolutifs ; la question de leur compatibilité avec l'agilité reste posée.\n- Décisions : comité central (force d'application, légitimité discutée) contre équipes autonomes qui font émerger les standards par le bas. Pas de réponse tranchée, la culture d'entreprise pèse lourd.\n- Côté finances, un participant décrit des budgets de projets métier fixés avant toute étude d'architecture.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "7qCLIPjjk0k",
+        "title": "World Café express : comment influencez-vous votre entreprise ?",
+        "publishedAt": "2018-02-15",
+        "transcript": true
+      }
+    },
+    {
+      "id": "stop-a-la-resilience-a-la-papa",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Stop à la résilience à la papa",
+      "speakers": [
+        "Ludovic Chauvaux — OCTO Technology",
+        "François-Xavier Vende — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Adrien Besnard)"
+      ],
+      "summary": "- La résilience portée par l'infrastructure (SAN répliqué, virtualisation, bases en cluster) arrive à ses limites de coût et d'adaptation aux architectures dynamiques.\n- Catalogue de patterns applicatifs : réplication, découplage par messages, **bulkhead, circuit breaker**, destruction et redéploiement, service registry, monitoring réactif.\n- Règle proposée : un pattern pour un besoin métier précis ; la réponse de repli d'un circuit breaker se négocie avec le métier.\n- On ne remplace pas une infrastructure qui tient ses objectifs : l'application d'exemple ajoute les patterns autour de l'existant.\n- Ces patterns obligent dev, ops et métier à travailler ensemble ; le compte-rendu fait du **DevOps un prérequis** (Adrien Besnard).",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "796tkMDXtXM",
+        "title": "Stop à la résilience à la papa",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "reuse-vraie-ou-fausse-bonne-idee",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Reuse : vraie ou fausse bonne idée ?",
+      "speakers": [
+        "Safa Mabrouk — OCTO Technology",
+        "Julien Kirch — OCTO Technology"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Il n'y a pas un mais **plusieurs types de réutilisation** (code, copie entre projets, catalogue d'outils, framework maison, services, application mutualisée), chacun avec ses coûts. Réutiliser reste un pari sur l'avenir.\n- Ne factoriser qu'à la troisième duplication ; copier du code entre projets est sous-estimé, à condition de supprimer aussitôt le code mort.\n- Arrêter les frameworks maison « étoile noire » : préférer l'étagère, des briques composables et les services d'infrastructure.\n- Services partagés : **use before reuse**, d'abord pour son propre besoin, avec une gouvernance des versions.\n- Application commune à plusieurs métiers : risquée sans une vision produit unique côté métier.\n- Conclusion : oser défaire une réutilisation ratée ; apprendre à développer mieux réduit le besoin de réutiliser.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "GXZ6XWI7rQ0",
+        "title": "Reuse : vraie ou fausse bonne idée ?",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "au-secours-le-marketing-a-choisi-salesforce",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Au secours, le marketing a choisi Salesforce : SaaS ou le progiciel 2.0",
+      "speakers": [
+        "Vincent Hateau — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Maxence Modelin)"
+      ],
+      "summary": "- Retour d'une mission où la direction impose Salesforce, y compris comme plateforme de développement des nouvelles applications.\n- L'usine logicielle souffre : une instance par environnement et le rafraîchissement des données sont rarement offerts.\n- **Rester dans la configuration et l'intégration** : développer dans le progiciel (langage propriétaire, profils rares) contredit le choix d'acheter.\n- Utiliser la solution comme un service et non comme un framework, avec un découplage par contrat d'interface, par API ou fichiers et dans le temps (asynchrone).\n- Point de débat : un commentaire sous le compte-rendu (Praneel Pidikiti) rejette l'approche, jugée trop à charge.",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "Zdb0S7AK-x8",
+        "title": "Au secours, le marketing a choisi Salesforce : SaaS ou le progiciel 2.0",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-infrastructure-peut-en-cacher-une-autre",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Une infrastructure peut en cacher une autre !",
+      "speakers": [
+        "Frédéric Petit — OCTO Technology",
+        "Étienne Coutaud — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Daniel Sala)"
+      ],
+      "summary": "- L'histoire de Paul, entrepreneur parti d'un seul serveur : chaque exigence (HTTPS, sauvegarde, tolérance aux pannes, CI, monitoring, logs) ajoute des briques à opérer.\n- Les conteneurs et leur orchestrateur densifient les machines mais ajoutent une couche et laissent **un SI à deux vitesses** à côté de l'existant.\n- Les ops deviennent des devs et réciproquement : un projet d'infrastructure devient un **projet d'organisation** (recrutement, formation, externalisation).\n- Ne pas prendre une masse pour enfoncer un clou : commencer petit et ajouter la complexité quand le problème arrive.",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "UHDiejvpDmM",
+        "title": "Une infrastructure peut en cacher une autre !",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "big-data-guide-de-survie-des-architectes",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Big Data : guide de survie des architectes",
+      "speakers": [
+        "Meriem Berkane — OCTO Technology",
+        "Bastien Fiorentino — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Roxanne Ricci)"
+      ],
+      "summary": "- Cinq étapes : questionner la motivation, travailler le besoin, choisir en connaissance de cause, sécuriser la technique, se donner les moyens.\n- Trois écueils : plateforme **hors-sol** sans client, mimétisme (« faire comme Netflix ») et illusion sur la valeur des données.\n- Retour d'expérience chez BNP Paribas : vision client 360, puis catégorisation des transactions, puis détection de fraude, chaque étape livrant de la valeur.\n- Pour la fraude, une architecture réduite (sans Kafka ni archivage au départ, perte d'événements assumée) permet d'aller en production en deux mois.\n- Un audit externe du modèle Cassandra a évité de mettre à plat un cluster partagé ; l'équipe back-office, négligée au cadrage, a imposé des reprises.",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "OkJLgMUEpSs",
+        "title": "Big Data : guide de survie des architectes",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "how-to-make-your-mobile-api-happy",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "How to make your mobile (API) happy ?",
+      "speakers": [
+        "Nicolas Laurent — OCTO Technology",
+        "Frédéric Millard — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Thomas Weiss)"
+      ],
+      "summary": "- Utilisateurs impatients et stores saturés : chaque milliseconde compte.\n- **Concevoir l'API à partir de l'écran** : viser un seul appel bloquant par écran, avec des réponses réduites aux champs utiles et paginées.\n- Séparer les données stables des données volatiles pour profiter du cache HTTP.\n- REST/JSON plutôt que SOAP sur mobile, pour l'outillage et la taille des échanges.\n- Une **API dédiée au mobile** absorbe l'orchestration, évite de la dupliquer entre iOS et Android et découple les feuilles de route (les utilisateurs ne mettent pas tous leur application à jour).",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "YuehUWi2ZFI",
+        "title": "How to make your mobile (API) happy ?",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "la-vie-apres-le-theoreme-cap",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "La vie après le théorème CAP",
+      "speakers": [
+        "Borémi Toch — OCTO Technology",
+        "Stéphane Lundy — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Thomas Pepio)"
+      ],
+      "summary": "- Rappel du théorème (conjecture de Brewer, preuve de Gilbert et Lynch) et de son hypothèse de réseau asynchrone.\n- En pratique il ignore la latence, et cohérence comme disponibilité sont des **curseurs**, pas des propriétés binaires.\n- Trois questions à poser : que faire pendant une partition, comment réconcilier ensuite, et le risque vaut-il le coût d'ingénierie ?\n- **Les réponses appartiennent au métier** : stock en période de soldes, retrait au distributeur, ordre des événements d'un réseau social.\n- Sortir du débat « ma base est-elle CP ou AP ? » ; pistes citées : CRDT et Google Cloud Spanner.",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "3UTgE_9rwI8",
+        "title": "La vie après le théorème CAP",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "superbe-maison-d-architecte-avec-vue-sur-le-lac",
+      "day": "2018-01-30",
+      "type": "talk",
+      "title": "Superbe maison d'architecte avec vue sur le lac",
+      "speakers": [
+        "Thomas Vial — OCTO Technology"
+      ],
+      "feedbackFrom": [
+        "Blog OCTO (Pierre-Alain Jachiet)"
+      ],
+      "summary": "- Titre ironique : trop de data lakes finissent en petite application en semi-production, loin de l'ambition affichée.\n- L'enjeu est **l'adoption**, avec trois chantiers : une offre de services (dont un datalab), l'ingestion et la gouvernance.\n- Charger la donnée la plus brute possible, commencer par le batch, viser une nouvelle source intégrée en moins d'une semaine.\n- « Big data » n'est pas synonyme de Hadoop ; dimensionner l'exploitation et prévoir une préproduction fidèle.\n- Se donner des règles d'éligibilité et savoir refuser un projet (100 Go sur Hadoop, par exemple).",
+      "summarySources": [
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "X63hpJUc2wA",
+        "title": "Superbe maison d'architecte avec vue sur le lac",
+        "publishedAt": "2018-02-14",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel archivé (janvier 2018)",
+      "url": "https://web.archive.org/web/20180101213348/http://www.laduckconf.com/"
+    },
+    {
+      "label": "Playlist YouTube LaDuckConf 2018 (12 vidéos)",
+      "url": "https://www.youtube.com/playlist?list=PLXlbmbYadKH5iZXvcP8VcUH_l8jURU3et"
+    },
+    {
+      "label": "Blog OCTO : Pourquoi nos projets informatiques échouent",
+      "url": "https://web.archive.org/web/20180829112850/https://blog.octo.com/pourquoi-nos-projets-informatiques-echouent-compte-rendu-du-talk-de-ludovic-cinquin-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : mainframe et digital",
+      "url": "https://web.archive.org/web/20190820093405/https://blog.octo.com/mon-mainframe-fait-du-digital-sans-casser-ma-tirelire-compte-rendu-du-talk-de-desire-atanga-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : exactly-once",
+      "url": "https://web.archive.org/web/20190820093234/https://blog.octo.com/preparez-vous-les-messages-de-ce-talk-ne-vous-seront-pas-delivres-exactly-once-compte-rendu-du-talk-de-augustin-grimprel-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : résilience",
+      "url": "https://web.archive.org/web/20201203113607/https://blog.octo.com/stop-a-la-resilience-a-la-papa-compte-rendu-du-talk-de-ludovic-chauvaux-francois-xavier-vende-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : Salesforce et le progiciel SaaS",
+      "url": "https://web.archive.org/web/20191018232050/https://blog.octo.com/au-secours-le-marketing-a-choisi-salesforce-saas-ou-le-progiciel-2-0-compte-rendu-du-talk-de-vincent-hateau-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : infrastructure",
+      "url": "https://web.archive.org/web/20201204021244/https://blog.octo.com/une-infrastructure-peut-en-cacher-une-autre-compte-rendu-du-talk-de-frederic-petit-et-etienne-coutaud-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : Big Data, guide de survie",
+      "url": "https://web.archive.org/web/20190820103923/https://blog.octo.com/big-data-guide-de-survie-des-architectes-compte-rendu-du-talk-de-meriem-berkane-bastien-fiorentino-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : API mobile",
+      "url": "https://web.archive.org/web/20190723090455/https://blog.octo.com/how-to-make-your-mobile-api-happy-compte-rendu-du-talk-de-nicolas-laurent-frederic-millard-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : théorème CAP",
+      "url": "https://web.archive.org/web/20190716030423/https://blog.octo.com/la-vie-apres-le-theoreme-cap-compte-rendu-du-talk-de-boremi-toch-stephane-lundy-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Blog OCTO : data lake",
+      "url": "https://web.archive.org/web/20190323194334/https://blog.octo.com/superbe-maison-darchitecte-avec-vue-sur-le-lac-compte-rendu-du-talk-de-thomas-vial-a-la-duck-conf-2018/"
+    },
+    {
+      "label": "Solutions Numériques : annonce de la première Duck Conf (25 janvier 2018)",
+      "url": "https://www.solutions-numeriques.com/?p=43430"
+    }
+  ]
 }

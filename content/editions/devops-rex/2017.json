@@ -3,11 +3,224 @@
   "year": 2017,
   "title": "devops REX 2017",
   "edition": "2e édition",
-  "start": "2017",
+  "theme": "Retours d'expérience DevOps, en français et sans placement de produit",
+  "start": "2017-10-02",
+  "end": "2017-10-02",
   "city": "Paris",
-  "url": "https://www.youtube.com/playlist?list=PL7l-zOgt89E71U_mhBxLasu-fWItcasvM",
-  "dateConfidence": "est",
-  "note": "Dates non retrouvées (vidéos des talks publiées à partir du 17 novembre 2017).",
-  "status": "pending",
-  "sessions": []
+  "venue": "Le Grand Rex",
+  "url": "https://web.archive.org/web/20181215195522/http://www.devopsrex.fr/revivez-devops-rex-2017/",
+  "programUrl": "https://web.archive.org/web/20170914214230/http://www.devopsrex.fr/programme",
+  "dateConfidence": "ok",
+  "note": "Date et lieu confirmés par LinuxFr.org (annonce du programme du 2 octobre 2017) et par un intervenant sur scène (La Poste). Les vidéos des talks ont été mises en ligne à partir du 17 novembre 2017.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-09",
+  "corpus": "Les transcripts automatiques des dix talks et de la vidéo récapitulative de la playlist officielle, le programme et la page « Revivez devops REX 2017 » du site officiel (Wayback Machine) et l'annonce de LinuxFr.org avec ses commentaires. Aucun compte-rendu de participant n'a été trouvé.",
+  "limits": "Les résumés restituent le propos des intervenants sur leur propre organisation (chiffres non vérifiés), à partir de sous-titres automatiques parfois approximatifs. Les seuls avis de participants sont ceux sélectionnés par les organisateurs ; les slides publiées sur SlideShare n'ont pas été lues.",
+  "revisit": "Aucun retour de participant indépendant trouvé et slides SlideShare non lues.",
+  "tldr": "Au Grand Rex, la deuxième édition de **devops REX** a surtout dit une chose : **l'outillage ne suffit pas**, et ce qui débloque Dev et Ops, c'est la proximité, des objectifs partagés et le temps pris pour convaincre.",
+  "keyTakeaways": [
+    "Réorganiser avant d'outiller : chez AXA France, un outil de release automation confié aux Ops en 2014 sans changer l'organisation n'a pas eu l'effet attendu ; les feature teams sont devenues le prérequis (Laurent Nyffels).",
+    "Installer les Ops et les Devs au même endroit et dans les mêmes cérémonies : la proximité compte plus que les process (Tarkett, Photobox).",
+    "Réserver des points de sprint à la résolution des bugs de production pour que les développeurs puissent aider l'Ops sans sacrifier leur engagement (Tarkett).",
+    "Traiter un outil interne comme un produit (documentation, interface, idempotence) et partir du besoin réel de ses utilisateurs, pas du sien (Algolia).",
+    "Faire pratiquer la panne par le jeu, en pré-production et sur la base du volontariat, en demandant aux exploitants de concevoir les scénarios (Voyages-sncf.com).",
+    "Mettre les demandes de toutes les équipes sur la table en même temps : la « foire » hebdomadaire de Radio France rend la priorisation visible et mieux acceptée.",
+    "Choisir la méthode selon la nature du travail : Scrum mal adapté au support, Kanban sans vision à moyen terme, d'où une organisation sur mesure pour l'équipe plateforme (ContentSquare).",
+    "Prouver en interne plutôt qu'avec des slides : une réussite dans le bureau d'à côté, avec les mêmes contraintes, convainc davantage qu'un exemple extérieur (PMU).",
+    "Associer les indicateurs de vitesse (lead time, fréquence de déploiement) à des garde-fous : déploiements en échec, stock d'anomalies, dette technique (AXA France)."
+  ],
+  "sessions": [
+    {
+      "id": "devops-dsi-axa-france",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Comment une DSI de la taille d'AXA France peut-elle tirer avantages de DevOps ?",
+      "speakers": ["Laurent Nyffels — AXA France"],
+      "summary": "- Point de départ : l'agilité, adoptée à partir de 2011 dans un web center, a réduit le time to market, mais la mise en production restait trop lente. Un outil de release automation donné aux Ops en 2014, **sans toucher à l'organisation**, a déçu.\n- Réponse : des **feature teams** réunissant devs, testeurs et Ops, organisées en tribus et guildes (15 déployées sur environ 18 au moment du talk). Objectif fixé par le DSI : des livraisons en production qui deviennent des non-événements.\n- Expérimentation de six mois sur quatre axes (agilité, craftsmanship, tests, release automation et infrastructure as code), avec une matrice de maturité. La pratique des « trois amigos » a été jugée particulièrement efficace.\n- Bilan franc : **aucune des quatre tribus pilotes n'a atteint le niveau visé** (deux s'en sont approchées). Des gains concrets tout de même : livraison en recette passée de plusieurs heures à cinq minutes, axa.fr livré en journée grâce au blue-green, une campagne de tests ramenée d'environ quinze jours à un jour et demi.\n- Ajustement : un « contrat de tribu » où chaque tribu choisit les axes à travailler selon ses contraintes de delivery. Le périmètre testé était surtout le web ; back-end et mainframe restaient à traiter.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "QzG6RvYOK7o",
+        "title": "devops REX 2017 - Comment une DSI de la taille d'AXA France peut-elle tirer avantages de DevOps ?",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "dev-rencontre-ops-un-an-apres-tarkett",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Dev rencontre Ops, un an après",
+      "speakers": [
+        "Aurore Malherbes — Theodo",
+        "Pauline Bourjot — D2SI",
+        "Richard Burbaud — Tarkett"
+      ],
+      "summary": "- Refonte d'une plateforme web professionnelle avec onze développeurs en Scrum, une Ops dédiée en Kanban, et un outillage complet (AWS, Terraform, Packer, blue-green). Pourtant, au début, **ça ne s'est pas si bien passé**.\n- Des produits affichés en double : un script de rafraîchissement tournait à la fois sur les piles bleue et verte, sur une base unique. Leçon : les devs doivent comprendre les impacts de l'infra, les Ops les fonctionnalités qu'on leur confie.\n- Un paramètre de configuration qui prenait plus de 24 heures à changer : les fichiers ont été confiés aux développeurs (stockage S3 par environnement), ce qui a supprimé une dépendance et des interruptions.\n- Après une dispute Dev/Ops rejouée sur scène : **temps réservé dans le sprint pour les bugs de production** et tests de bout en bout, négociés avec les product owners.\n- Trois leçons finales : la proximité compte plus que les process, oser rater et apprendre, célébrer ensemble les succès.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "DJMqQwfFuhU",
+        "title": "devops REX 2017 - Dev rencontre Ops, un an après - Aurore Malherbes/Pauline Bourjot/Richard Burbaud",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "oser-ralentir-pour-aller-plus-vite-la-poste",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Oser ralentir pour aller plus vite, histoire d'une révolution culturelle non violente",
+      "speakers": [
+        "Michel Lejeune — La Poste",
+        "Jean-François Menou — La Poste"
+      ],
+      "summary": "- Contexte (branche services-courrier-colis) : environ 350 applications, sept sites, des silos Ops fonctionnant en « guichets », et un courrier en baisse qui impose d'inventer de nouveaux services.\n- Un cloud privé avait automatisé le provisioning, mais **l'outillage ne traitait ni la culture ni la collaboration**.\n- Un « DevOps Tour » sur les sept sites (150 personnes), avec des ambassadeurs de l'autre bord, un jeu de mise en situation avec des planchettes Kapla et des « cartes postales du futur ».\n- Les managers venant peu, le jeu a été porté au comité de direction des Ops : certains ont apprécié, d'autres l'ont trouvé caricatural.\n- Ensuite : bootcamps, charte DevOps avec critères d'éligibilité des projets, référents Ops de proximité et projets apprenants.\n- Lecture sans fard : **la transformation avance lentement**. Les Ops sont happés par le run, des product owners rechignent à consacrer de la vélocité à l'exploitabilité, et les silos doivent encore passer au libre-service.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "o3f18dBNIzQ",
+        "title": "devops REX 2017 - Oser ralentir pour aller + vite, histoire d’une révolution culturelle non violente",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "l-humain-d-abord-radio-france",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "L'humain d'abord !",
+      "speakers": [
+        "Maziar Dowlatabadi — Radio France",
+        "Pierre-Gilles Mialon — architecte, Radio France"
+      ],
+      "summary": "- Déclencheur : des sites qui tombent sous les pics d'audience et un jeu de renvoi de responsabilité avec l'hébergeur externe, à coups de tickets.\n- Devs et Ops repartent d'une feuille blanche ; l'hébergeur décline, Radio France opère alors elle-même, **chez plusieurs fournisseurs** pour ne pas être de nouveau captive.\n- L'Ops rejoint le daily de France Bleu ; le nouveau site ouvre en septembre 2015 et tient, au point que personne n'ose l'annoncer pendant trois jours.\n- Avec la croissance des équipes, les tensions reviennent en 2016. Réponses : backlog et rituels pour l'équipe Ops, séances hebdomadaires de transmission (le « bocal »), **« foire » du jeudi** où chaque équipe défend ses demandes devant les autres, et « conclave » restreint pour les choix structurants, à l'unanimité.\n- Valeur revendiquée : être très sérieux sans jamais se prendre au sérieux.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "7k4RYAyD63M",
+        "title": "devops REX 2017 - L'humain d'abord ! - Maziar Dowlatabadi/Pierre-Gilles Mialon",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "operations-clients-heureux-commerciaux-algolia",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Comment les opérations ont rendu nos clients heureux et nos commerciaux plus efficaces ?",
+      "speakers": ["Rémy-Christophe Schermesser — Algolia"],
+      "summary": "- Choix des machines physiques pour la rapidité, et de la redondance entre datacenters et fournisseurs pour la fiabilité : une quinzaine d'hébergeurs à piloter.\n- Un outil en ligne de commande développé **comme un produit** : documentation d'usage, vocabulaire des Ops et idempotence (relancer une commande reprend à l'étape en échec).\n- Chiffres annoncés : d'une personne à temps plein pour environ 200 machines à un cinquième de poste pour 1 200 ; la création d'un cluster passe de 8 heures à 10 minutes.\n- La première interface pour les commerciaux a été **un échec complet** : elle réglait le problème des Ops (ne plus être sollicités), pas le leur.\n- La version 2, conçue avec eux et les équipes UX et produit, est en production. Mot de la fin : l'humilité.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "lRH_27FNMMs",
+        "title": "devops REX 2017 - Comment les ops ont rendu nos clients heureux et nos commerciaux plus efficaces ?",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "unconferences-evangelisation-devops-cisco",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Les unconférences au cœur de l'évangélisation DevOps chez Cisco",
+      "speakers": ["Jérémie Garnier — Cisco"],
+      "summary": "- Contexte : passer du matériel réseau au logiciel implique toute l'entreprise, pas seulement les Devs et les Ops.\n- Après une communauté lancée en 2013, une **unconférence interne annuelle de deux jours** : keynote externe, lightning talks, open space avec la loi des deux pieds, restitution écrite, moment convivial, parfois formations et hackathon.\n- Au départ très majoritairement des devs et testeurs, puis des managers, des directeurs, le juridique et l'IT ; plus de 150 collaborateurs impliqués, et des liens créés avec la sécurité et le juridique.\n- Le talk finit sur un projet big data open source et sa chaîne d'intégration, de déploiement et de documentation.\n- Point faible reconnu en questions : l'élan est difficile à maintenir, et la valeur (apprentissage, collaboration) dure à mesurer. Conclusion : la culture avant les outils.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "SSJJcdvbbs8",
+        "title": "devops REX 2017 - Les unconférences au cœur de l'évangélisation DevOps chez Cisco - Jérémie Garnier",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "days-of-chaos-voyages-sncf",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Days of Chaos : le développement de la culture DevOps chez Voyages-sncf.com par la gamification",
+      "speakers": [
+        "Christophe Rochefolle — Voyages-sncf.com",
+        "Benjamin Gakic — Voyages-sncf.com"
+      ],
+      "summary": "- Avec 233 mises en production en 2016, l'enjeu devient la stabilité : passer de la qualité de service mesurée côté datacenter à l'**expérience utilisateur**, et de l'exploitabilité à la sûreté de fonctionnement.\n- Le jeu sert à diffuser la culture : des pannes injectées en pré-production par les exploitants, que les équipes doivent détecter, diagnostiquer et résoudre contre des points, sur la base du volontariat.\n- Première édition le vendredi 13 janvier 2017 : une campagne d'affichage soignée, 18 équipes et environ trois fois plus de joueurs que les 40 visés ; vidéos explicatives après chaque panne.\n- Deuxième édition en juillet : 135 joueurs, 20 équipes, et une simulation de gestion de crise à laquelle le comité de direction a participé.\n- Retours d'organisation : préparer les pannes plus tôt, mieux les tester, mobiliser plus d'exploitants. La récompense des vainqueurs (visite du datacenter, escape game avec les exploitants) prolongeait le rapprochement.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "Z4mRJm3OVvI",
+        "title": "devops REX 2017 - Days of Chaos : dév. de la culture DevOps @Voyages-SNCF.com par la gamification",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "devops-startup-hyper-croissance-contentsquare",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Comment intégrer une démarche DevOps au sein d'une start-up en hyper-croissance ?",
+      "speakers": ["Bastien Semene — ContentSquare"],
+      "summary": "- En 2016, une équipe plateforme née de la scission du back-end travaille en Scrum, inadapté au support, puis en Kanban, qui fait perdre toute vision de roadmap. Fin 2016, **l'équipe passe de six à deux personnes**, dont un stagiaire.\n- Reconstruction en 2017 (sept personnes) en se positionnant comme **fournisseur de services** pour la R&D : cycles courts, deux groupes tournants (projets d'un côté, support et dette technique de l'autre).\n- Communication : une roadmap écrite en termes d'impact pour les clients internes, sans détails techniques, et des design docs relus par l'équipe.\n- Pour que les projets se terminent, un contrat tripartite (plateforme, représentant de la R&D, management) fixe besoins et durée.\n- Trois critères proposés : l'impact, le plaisir, la communication. L'orateur admet que la mesure d'impact reste très subjective faute de données.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "imzwowhJHJM",
+        "title": "devops REX 2017 - Comment intégrer une démarche DevOps au sein d'une sart-up en hyper-croissance ?",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "un-ops-parmi-les-devs-photobox",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Un Ops parmi les Devs : retour des deux côtés",
+      "speakers": [
+        "Anna Dao — Photobox",
+        "Alexis « Horgix » Chotard — Xebia"
+      ],
+      "summary": "- Une équipe machine learning et back-end gérait elle-même son infra AWS ; la multiplication des services l'a poussée à faire venir un Ops en prestation pour automatiser.\n- Placé d'abord dans l'équipe Ops, il a rejoint le bureau des développeurs au bout d'environ deux semaines, puis leurs cérémonies agiles : discussions captées au bon moment, conseils plutôt qu'injonctions.\n- Résultat annoncé : le déploiement d'un environnement passe d'**une demi-journée à cinq minutes**.\n- Message : déplacer un bureau ne suffit pas, l'Ops doit devenir **un membre à part entière** ; il faut de la curiosité et des compromis des deux côtés.\n- En questions : le risque d'isolement et de dépendance au prestataire, auquel il répond par les échanges avec les autres Ops.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "6KnKYHUjIjg",
+        "title": "devops REX 2017 - Un Ops parmi les Devs : retour des deux côtés - Anna Dao/Alexis \"Horgix\" Chotard",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "demarche-devops-outillee-pmu",
+      "day": "2017-10-02",
+      "type": "talk",
+      "title": "Une démarche DevOps outillée pour accompagner la transformation du SI PMU",
+      "speakers": ["Jonathan Fontana — PMU"],
+      "summary": "- Contraintes : un SI ouvert 24 h/24, jusqu'à 2 000 transactions par seconde en pointe. Une plateforme d'intégration et de déploiement continus est portée par un petit centre de compétences (quatre personnes).\n- Quatre leviers : capitaliser sur les gros projets de transformation, évangéliser **par le bas et par le haut** (sponsoring du management), saisir les occasions d'aider sur-le-champ, et prouver par des réussites internes mesurées.\n- Résultats annoncés : après la sortie du mainframe, d'une mise en production trimestrielle à une mensuelle ; premières actions automatisées sur un système critique de prise de paris ; une application déployée sur cloud public en trois semaines.\n- Effet moins confortable : **turnover en hausse** à la production et fort renouvellement des prestataires, la compréhension de l'intégration continue devenant un critère d'entretien.\n- Suite envisagée : tests automatisés jusque chez les développeurs, cloud, conteneurs, et peut-être un Chaos Monkey.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "5zYMWx7iyBs",
+        "title": "devops REX 2017 - Une démarche DevOps outillée pour accompagner la transformation du SI PMU",
+        "publishedAt": "2017-11-17",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Le DevOps comme moteur de la transformation, la forge logicielle comme carburant (Claire Mayaux et Daniel Wozniak, MNT) : annoncé au programme, mais absent de la playlist et du récapitulatif officiel",
+    "Pitchs sponsors (Atlassian, Aneo, Alter Way, RUDDER, Automic, IBM, Pivotal) : présents dans la playlist, non résumés"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel (Wayback Machine, septembre 2017)",
+      "url": "https://web.archive.org/web/20170914214230/http://www.devopsrex.fr/programme"
+    },
+    {
+      "label": "Revivez devops REX 2017, récapitulatif officiel (Wayback Machine)",
+      "url": "https://web.archive.org/web/20181215195522/http://www.devopsrex.fr/revivez-devops-rex-2017/"
+    },
+    {
+      "label": "Publication du programme du 2 octobre 2017 et commentaires (LinuxFr.org)",
+      "url": "https://linuxfr.org/news/devops-rex-publication-du-programme-du-2-octobre-2017"
+    },
+    {
+      "label": "Playlist YouTube devops REX 2017 (transcripts automatiques)",
+      "url": "https://www.youtube.com/playlist?list=PL7l-zOgt89E71U_mhBxLasu-fWItcasvM"
+    },
+    {
+      "label": "Slides sur SlideShare (non lues)",
+      "url": "https://www.slideshare.net/devopsrex"
+    }
+  ]
 }

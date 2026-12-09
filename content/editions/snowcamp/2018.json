@@ -7,7 +7,123 @@
   "end": "2018-01-27",
   "city": "Grenoble",
   "url": "https://snowcamp2018.sched.com/",
+  "theme": "Découverte, Web et Cloud, Sécurité, IoT",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-09",
+  "revisit": "Peu de matière : programme complet non lu (Sched en 403, copie Wayback lue protégée par mot de passe), seulement deux billets d'intervenants et deux decks, aucun retour de participant non intervenant.",
+  "corpus": "Peu de matière : un compte rendu Red Hat (Clement Escoffier, 6 février 2018), un billet Infinispan (Katia Aresti, 29 janvier 2018), deux decks Speaker Deck, le README d'une démo et les données du site officiel (thèmes, sponsors).",
+  "limits": "Les sessions décrites viennent presque toutes d'intervenants Red Hat, qui parlent de leur propre entreprise, plus un talk IoT documenté par son seul deck. Aucune vidéo 2018 sur la chaîne officielle et programme complet inaccessible.",
+  "tldr": "Pour sa 3e édition, Snowcamp réunit à Grenoble **environ 400 personnes pour 70 sessions** (chiffres Red Hat), et les contenus retrouvés tournent surtout autour des **conteneurs, de Kubernetes et des systèmes distribués**, avec un volet sécurité de l'IoT.",
+  "keyTakeaways": [
+    "Un verrou distribué n'est pas un verrou JDK : celui d'Infinispan 9.2 est non réentrant, non bloquant et attribué à un nœud, pas à un thread (Katia Aresti, speaker).",
+    "En microservices, les transactions ACID complètes posent problème : les actions compensatoires (Long Running Actions) sont une piste (démo de Tom Jenkinson, speaker).",
+    "Le choix d'un modèle transactionnel a un impact sur tout le système, à décider comme un choix d'architecture (Tom Jenkinson, speaker).",
+    "Dans l'IoT, penser la sécurité dès la conception et ne pas partager de clés entre appareils (Alexis Duque, speaker).",
+    "Ne pas considérer le Bluetooth Low Energy comme protégé par défaut : le mode d'appairage Just Works n'offre pas de réelle protection (Alexis Duque, speaker).",
+    "Adopter une nouvelle technologie avec recul, en questionnant les mythes sur le changement d'outils (Steven Pousty, speaker)."
+  ],
+  "sessions": [
+    {
+      "id": "securite-iot-difficultes-failles-contre-mesures",
+      "type": "talk",
+      "title": "La sécurité dans l'IoT : difficultés, failles et contre-mesures",
+      "speakers": ["Alexis Duque — Rtone"],
+      "feedbackFrom": [],
+      "summary": "D'après le deck (66 slides, daté du 26 janvier 2018) :\n\n- Les objets connectés cumulent des contraintes propres : **exposition physique**, hétérogénéité, faible puissance de calcul qui limite la cryptographie.\n- Incidents passés en revue : botnet Mirai (identifiants par défaut), failles BlueBorne, dispositifs cardiaques St. Jude Medical.\n- Le Top 10 IoT de l'OWASP sert de grille, avec les mises à jour de firmware comme faiblesse récurrente.\n- En Bluetooth Low Energy, l'orateur indique qu'environ 80 % des appareils testés n'activaient pas le chiffrement ; une démo d'attaque de l'homme du milieu est prévue.\n- Réponses proposées : **sécurité dès la conception**, cryptographie standard, secure boot et mises à jour signées.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "when-a-lock-needs-to-be-distributed",
+      "type": "talk",
+      "title": "When a Lock Needs to be Distributed",
+      "speakers": ["Katia Aresti — Red Hat"],
+      "feedbackFrom": ["Katia Aresti (speaker)", "Clement Escoffier (Red Hat)"],
+      "summary": "- Présente l'API ClusteredLock d'Infinispan 9.2, pour synchroniser du code entre les nœuds d'un cluster, avec un exemple Vert.x.\n- Le verrou est **non réentrant et non bloquant**, libéré automatiquement en cas de panne, et sa propriété est suivie par nœud (deck).\n- Il est construit sur des fonctions existantes d'Infinispan ; le gestionnaire de cluster Vert.x doit être son premier utilisateur (billet de l'oratrice).\n- Message du deck : la concurrence n'est pas simple ; les caches distribués servent à plus que du cache.\n- L'oratrice dit y avoir donné son premier talk en live coding (speaker).",
+      "summarySources": ["slides", "blog"]
+    },
+    {
+      "id": "the-reactive-cuisine",
+      "type": "talk",
+      "title": "The Reactive Cuisine",
+      "speakers": ["Clement Escoffier — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (speaker)"],
+      "summary": "- Utiliser Eclipse Vert.x pour **façonner un système selon ses besoins**.\n- Deux démos en live coding : une API de microservices et une plateforme IoT (speaker).\n- Code publié sur GitHub (cescoffier/various-vertx-demos).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "transactions-for-microservices",
+      "type": "talk",
+      "title": "Transactions for Microservices",
+      "speakers": ["Tom Jenkinson — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Comment choisir un modèle transactionnel dans une architecture microservices, et son **impact sur l'ensemble du système** (compte rendu Red Hat).\n- La démo publiée (jbosstm/conferences) oppose les limites des transactions ACID complètes aux actions compensatoires (Long Running Actions).\n- Elle illustre la confirmation et l'annulation d'une réservation de voyage, et la reprise après une panne simulée du coordinateur.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "container-patterns",
+      "type": "talk",
+      "title": "Container Patterns",
+      "speakers": ["Mario Loriedo — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Catalogue de **14 patterns de conteneurs**.\n- Ils sont rangés en trois familles : développement, exécution et livraison (compte rendu Red Hat).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "mixology-of-technology-in-your-applications",
+      "type": "talk",
+      "title": "Mixology of Technology in your Applications",
+      "speakers": ["Steven Pousty — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Démonte des mythes sur le changement technologique et l'outillage.\n- Propose une **approche plus saine de l'adoption** de nouvelles technologies (compte rendu Red Hat).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "converging-geodata-big-data-and-web-applications",
+      "type": "talk",
+      "title": "Converging GeoData, Big Data, and Web Applications",
+      "speakers": ["Steven Pousty — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Combiner Spark, Node.js et Python **sur Kubernetes** autour de données géographiques (compte rendu Red Hat).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "openshift-the-power-of-kubernetes-for-engineers",
+      "type": "talk",
+      "title": "OpenShift, The Power of Kubernetes for Engineers",
+      "speakers": ["Marek Jelen — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- OpenShift et Kubernetes vus **du point de vue de l'ingénieur** (compte rendu Red Hat).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "prometheus-and-friends",
+      "type": "workshop",
+      "title": "Prometheus & Friends",
+      "speakers": ["Simon Pasquier — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Université d'introduction à Prometheus : **collecte, stockage et alerting** sur les métriques.\n- Installation, instrumentation, puis haute disponibilité et fédération.\n- Code de l'atelier publié (simonpasquier/prometheus_workshop).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "docker-kubernetes-and-openshift-for-java-developers",
+      "type": "workshop",
+      "title": "Docker, Kubernetes and OpenShift for Java Developers",
+      "speakers": ["Marek Jelen — Red Hat"],
+      "feedbackFrom": ["Clement Escoffier (Red Hat)"],
+      "summary": "- Université pratique sur les conteneurs, Kubernetes et OpenShift **côté développeur Java**.\n- Instructions du lab publiées en gist (compte rendu Red Hat).",
+      "summarySources": ["blog"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Programme Sched Snowcamp 2018 (non consultable : accès refusé)", "url": "https://snowcamp2018.sched.com/" },
+    { "label": "Copie Wayback de la page Sched (2019) : seules les catégories sont visibles, programme protégé par mot de passe", "url": "https://web.archive.org/web/20190723014142/https://snowcamp2018.sched.com/" },
+    { "label": "Red Hat Developer : SnowCamp 2018, compte rendu de Clement Escoffier", "url": "https://developers.redhat.com/blog/2018/02/06/snowcamp-2018" },
+    { "label": "Infinispan : Back from Snowcamp 2018 (Katia Aresti)", "url": "https://infinispan.org/blog/2018/01/29/back-from-snowcamp-2018" },
+    { "label": "Slides : Creating and using a distributed lock (Katia Aresti)", "url": "https://speakerdeck.com/karesti/creating-and-using-a-distributed-lock" },
+    { "label": "Slides : La sécurité dans l'IoT (Alexis Duque)", "url": "https://speakerdeck.com/alexisduque/la-securite-dans-liot-difficultes-failles-et-contre-mesures-at-snowcamp2018" },
+    { "label": "Démo Transactions for Microservices (jbosstm)", "url": "https://github.com/jbosstm/conferences/tree/master/201801-transactions-microservices" },
+    { "label": "Site officiel, données de l'édition 2018 (thèmes, sponsors, photos)", "url": "https://github.com/snowcamp/snowcamp-2018/blob/HEAD/data/previous_editions_2018.yml" }
+  ]
 }
