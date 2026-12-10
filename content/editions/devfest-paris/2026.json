@@ -13,11 +13,11 @@
   "dateConfidence": "ok",
   "note": "8e édition, vendredi 27 novembre 2026, à La Fabrique de la Connaissance (campus Arboretum COMET, Nanterre Université), organisée par les bénévoles du GDG Paris. Cinq salles annoncées (Main Hall, Salles 1 à 4), trois formats (conférence de 45 min, lunch talk de 20 min, atelier de 1h30). Billet « Late Bird » à 79 € (Billetweb).",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-09",
-  "revisit": "Contrôle du 09/12 (J+12) : treize vidéos de la playlist officielle sont résumées sur transcript ; la playlist signale encore 6 vidéos indisponibles. 19 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
-  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Treize transcripts (sous-titres automatiques) de vidéos GDG France publiées du 01 au 08/12/2026, issues de la playlist DevFest Paris 2026. Les recherches web menées jusqu'au 09/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
-  "limits": "Édition à J+12 : treize sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
-  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les treize sessions documentées à ce stade vont des **agents IA en production** et de la **dette cognitive** du code généré au **mutation testing**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
+  "synthesisUpdatedAt": "2026-12-10",
+  "revisit": "Contrôle du 10/12 (J+13) : quinze vidéos (playlist officielle et chaîne DevFest) sont résumées sur transcript ; la playlist signalait encore 6 vidéos indisponibles le 09/12. 17 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
+  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Quinze transcripts (sous-titres automatiques) de vidéos publiées du 01 au 09/12/2026 (GDG France, et la chaîne DevFest pour les deux dernières, partagées avec d'autres DevFest). Les recherches web menées jusqu'au 10/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
+  "limits": "Édition à J+13 : quinze sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
+  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les quinze sessions documentées à ce stade vont des **agents IA en production** (dont un **agent qui interroge BigQuery en langage naturel**) et de la **dette cognitive** du code généré au **mutation testing**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à **HATEOAS côté Angular**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
   "keyTakeaways": [
     "Ne pas confondre couverture et robustesse : lancer une première analyse de mutation testing sur le code métier critique et renforcer les assertions vagues (Victoire de Lacharrière, transcript).",
     "Avant de paralléliser des agents, commencer petit, borner leurs droits et transformer tout ce qui peut l'être en règles déterministes : lint, types stricts, tests, CI (Étienne Idoux et Mickaël Alves, transcript).",
@@ -26,9 +26,9 @@
     "Un Tech Radar peut être traité comme du code : fichier JSON versionné, merge requests ouvertes à tous, CI anti-doublons et revue tous les 3 mois (Yann Mougenel, transcript).",
     "Avant de comparer deux architectures RAG, étalonner le LLM juge sur une copie de test de questions déjà jugées, avec une marge d'erreur calculée (Mehdi Elketroussi, transcript).",
     "Modéliser l'architecture une seule fois (C4, LikeC4), en dériver les vues selon le public et la relire en pull request, plutôt que redessiner à chaque évolution (Alexis Scolan, transcript).",
-    "Pour alléger un bundle : préférer les dépendances ESM, se méfier des barrel files et des imports dynamiques trop ouverts, et vérifier le résultat avec un bundle analyzer (Étienne Idoux et Mickaël Alves, transcript).",
-    "IA embarquée sur Android : prometteuse pour la confidentialité et le hors ligne, mais à réserver aux POC tant que les API et la compatibilité restent limitées (Julien Salvi, transcript).",
-    "En GitOps, versionner les manifestes rendus plutôt que laisser l'opérateur interpréter les charts Helm, et garder un dépôt unique et simple (Kevin Davin, transcript)."
+    "En GitOps, versionner les manifestes rendus plutôt que laisser l'opérateur interpréter les charts Helm, et garder un dépôt unique et simple (Kevin Davin, transcript).",
+    "Ne pas brancher un agent « talk to my data » sur la donnée brute : l'exposer sur des couches calculées avec glossaire métier, dry run de coût, droits par utilisateur et golden dataset en CI (Mazlum Tosun, transcript).",
+    "Avec une API HATEOAS, laisser le back décider des liens et des droits : le front affiche un bouton seulement si le lien existe, sans recoder les règles (Benjamin Legrand, transcript)."
   ],
   "sessions": [
     {
@@ -295,6 +295,48 @@
         "publishedAt": "2026-12-08",
         "transcript": true
       }
+    },
+    {
+      "id": "hateoas-et-spa-a-love-oas-story",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "HATEOAS et SPA, a LOVE(OAS) story",
+      "speakers": [
+        "Benjamin Legrand (Onepoint)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le point de départ** : une mission début 2026 chez un grand compte où HATEOAS était généralisé et bien utilisé, alors que le sujet est peu connu. Le speaker, tech lead front et Angular chez Onepoint Défense et Souveraineté, prend Angular et Spring Boot pour exemples (Benjamin Legrand, transcript).\n- **Rappel sur REST** : style d'architecture décrit par Roy Fielding dans sa thèse (client-serveur, sans état, cache, couches, interface uniforme), pas une norme. Le modèle de maturité de Richardson place HATEOAS au niveau 3. **Si le front connaît les 47 URL de l'API, c'est du RPC sur HTTP, pas du REST**, selon la citation qu'il rapporte.\n- **Le principe** : le client ne connaît qu'une URL d'entrée et suit des liens, comme sur le web. Le speaker s'appuie sur la spécification HAL (`_links`, `_embedded`) et HAL Forms pour les templates, avec Spring HATEOAS côté back.\n- **Découvrabilité** : une URL racine liste les ressources, le front ne connaît que les noms de relation et le back reste maître des URL. Un changement d'URL ne casse plus le front, et la liste peut dépendre des droits de l'utilisateur. Un menu Angular peut se construire à partir de cette racine (HTTP resource, signaux).\n- **Pagination, permissions, règles de gestion** : les liens première, suivante et dernière page viennent du back, au lieu d'un calcul côté front. Le bouton « annuler » n'apparaît que si le lien existe : le passage d'un délai d'annulation de 24 à 48 heures ne touche que le back, via des policies Spring partagées entre l'assembleur et Spring Security. *« Ne faites jamais confiance à vos clients. »*\n- **Formulaires génériques** : avec HAL Forms, les annotations de validation Java (champ obligatoire, motif) sont exposées dans les templates et le front génère le formulaire (démonstration avec l'API Signal Forms d'Angular 22). Une seule source de vérité, moins de duplication.\n- **Limites annoncées** : intérêt réel à l'échelle d'un SI avec beaucoup de ressources et de CRUD, moins pour une petite application ; types TypeScript générés peu précis ; risque de réinventer GraphQL ou d'alourdir les réponses avec `_embedded` (problème N+1) ; allers-retours supplémentaires, mal adaptés au public, au temps réel, à l'UI optimiste et à l'offline ; un écran sur mesure coûte cher, ce qui demande une culture partagée avec le métier.\n- **Argument ajouté** : le style date de plus de dix ans et figure dans les données d'entraînement des LLM, qui le connaissent sans skill dédié. Les démos prévues n'ont pas été jouées faute de temps ; le speaker partage ses slides sur GitHub.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "hFif9B-1eqQ",
+        "title": "HATEOAS et SPA, a LOVE(OAS) story",
+        "publishedAt": "2026-12-09",
+        "transcript": true
+      }
+    },
+    {
+      "id": "qui-a-marque-le-plus-de-buts-agent-ia-donnees-en-langage-naturel",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "Qui a marqué le plus de buts ? Construire un agent IA qui interroge des données en langage naturel",
+      "speakers": [
+        "Mazlum Tosun (GroupBees, Google Developer Expert)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **La promesse** : interroger les données en langage naturel pour raccourcir le circuit habituel (tickets, SQL, pipelines, dashboards) et démocratiser l'accès à la donnée. Le speaker prévient que ce n'est pas magique : une mauvaise réponse fait perdre la confiance des utilisateurs métier (Mazlum Tosun, transcript).\n- **Architecture de la démo** : application web en Copilot Kit, agent développé avec ADK (Agent Development Kit, open source), serveur MCP natif de BigQuery, modèle Gemini via la plateforme d'agents de Google, données de la Coupe du monde 2026. L'agent est déployé soit dans Agent Platform (versions, sessions, traces OpenTelemetry), soit en conteneur sur Cloud Run, et un protocole ouvert de génération d'interface fait afficher des graphiques à la demande.\n- **Prompts modulaires** : les instructions système sont séparées par responsabilité dans des fichiers Markdown (rôle, schéma des tables, workflow de requête en lecture seule, règles métier comme `goal contributions`, consignes graphiques), plus lisibles et éditables par des non-techniciens.\n- **Démo** : le meilleur buteur (Mbappé), une comparaison radar Mbappé et Dembélé, puis PSG contre OM (16 buts contre 1). Le dernier graphique a différé de celui de la veille, un « effet démo » reconnu par le speaker.\n- **Fiabiliser** : **ne pas brancher l'agent sur la donnée brute** mais sur des couches calculées, avec bons noms de colonnes, KPI et glossaire métier (notion de data product). Garde-fous cités : validation de la syntaxe SQL, estimation de coût avec le dry run BigQuery, accès limité au périmètre de chaque utilisateur, interdiction des delete et update par IAM puis par consigne, et golden datasets lancés en CI pour détecter les régressions.\n- **Variantes** : Conversational Analytics de Google (data agent défini as code avec descriptions, synonymes, glossaire et requêtes vérifiées, graphiques en Vega-Lite) branché dans ADK ; un modèle Gemma 4 local via Docker Model Runner pour développer sans consommer de tokens ; MCP suffit ici, un RAG devient utile pour une base documentaire (Confluence, PDF).\n- **Lecture critique** : démonstration centrée sur l'écosystème Google Cloud, le speaker dit l'architecture réplicable ailleurs sans l'avoir montré. En réponse à une question de la salle, il pense que la protection contre les prompt injections n'est pas native dans Conversational Analytics.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "qCLrLxoDac4",
+        "title": "Qui a marqué le plus de buts ? construire un agent IA qui interroge des données en langage naturel",
+        "publishedAt": "2026-12-09",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
@@ -303,7 +345,6 @@
     "3 mois au lieu de 8 : comment l'IA structurée amplifie le développement (Nicolas Frizzarin)",
     "Build the DevFest Concierge avec Google CX Agent Studio, atelier (Jules Mermet-Husson)",
     "Tactical DDD, atelier (Adriana Nava Aguilar, Dorra Bartaguiz)",
-    "Construire un agent IA qui interroge des données en langage naturel (Mazlum Tosun)",
     "Chaque token compte : de l'assistant IA à la pipeline (Alexandre Azouri)",
     "À l'abordage du score Lighthouse (Florian Leux)",
     "Sécurisez vos prototypes avec OAuth2-Proxy, Anubis (David Aparicio)",
@@ -313,7 +354,6 @@
     "Industrialiser l'IA en équipe avec des skills (Guillaume Leroy, Mazlum Tosun)",
     "OpenFeature et les feature flags, atelier (Alexandre Touret)",
     "Build Multi Agent Systems with A2A, atelier (Luiz Carneiro)",
-    "HATEOAS et SPA, a LOVE(OAS) story (Benjamin Legrand)",
     "SQL Showdown, atelier (Wouter Van Schandevijl)",
     "Antigravity : de l'idée à l'app, atelier (Benjamin Bourgeois, Jean-Philippe Baconnais)",
     "Kube-green : éviter le gaspillage de ressources dans Kubernetes (Vivien Ramahandry)"
@@ -390,6 +430,14 @@
     {
       "label": "Vidéo GDG France : l'aventure agentique de Carrefour (Guillaume Blaquière)",
       "url": "https://www.youtube.com/watch?v=YFIbqhzdNdM"
+    },
+    {
+      "label": "Vidéo DevFest : HATEOAS et SPA, a LOVE(OAS) story (Benjamin Legrand)",
+      "url": "https://www.youtube.com/watch?v=hFif9B-1eqQ"
+    },
+    {
+      "label": "Vidéo DevFest : Qui a marqué le plus de buts ? (Mazlum Tosun)",
+      "url": "https://www.youtube.com/watch?v=qCLrLxoDac4"
     }
   ]
 }

@@ -10,9 +10,9 @@
   "theme": "Rencontre de codeuses & codeurs à Rouen (la conférence IT en Normandie)",
   "dateConfidence": "ok",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-09",
-  "corpus": "Programme officiel de la journée (titres, speakers, formats, horaires), page d'infos de l'édition, page Meetup de la communauté, et les transcripts de huit vidéos : keynotes de Houleymatou Baldé (publiée le 2026-12-07) et de Maxime Fournes (2026-11-26), conférences de Nicolas Frizzarin (2026-11-30), d'Olivier Doucet (2026-12-01), de Guillaume Lours (2026-12-02) quickie de François Eoche (2026-12-03) REX de Xavier Gorse (2026-12-04) et quickie de Youen Chéné (2026-12-08). Aucun retour participant public, article de blog ni slide trouvé à J+14.",
-  "limits": "Synthèse faite à J+14 : les retours participants n'existent toujours pas dans les sources accessibles. Hors les huit sessions avec transcript, les résumés se limitent à ce que disent les titres du programme. Les propos des speakers n'ont pas été vérifiés ici : Maxime Fournes milite pour une pause de l'IA, Guillaume Lours présente un produit de son employeur (Docker), et le témoignage d'Olivier Doucet est personnel et non mesuré.",
+  "synthesisUpdatedAt": "2026-12-10",
+  "corpus": "Programme officiel de la journée (titres, speakers, formats, horaires), page d'infos de l'édition, page Meetup de la communauté, et les transcripts de huit vidéos : keynotes de Houleymatou Baldé (publiée le 2026-12-07) et de Maxime Fournes (2026-11-26), conférences de Nicolas Frizzarin (2026-11-30), d'Olivier Doucet (2026-12-01), de Guillaume Lours (2026-12-02) quickie de François Eoche (2026-12-03) REX de Xavier Gorse (2026-12-04) quickie de Youen Chéné (2026-12-08) et conférence de Loïc Magnette (2026-12-09). Aucun retour participant public, article de blog ni slide trouvé à J+14.",
+  "limits": "Synthèse faite à J+14 : les retours participants n'existent toujours pas dans les sources accessibles. Hors les neuf sessions avec transcript, les résumés se limitent à ce que disent les titres du programme. Les propos des speakers n'ont pas été vérifiés ici : Maxime Fournes milite pour une pause de l'IA, Guillaume Lours présente un produit de son employeur (Docker), et le témoignage d'Olivier Doucet est personnel et non mesuré.",
   "revisit": "Aucun post LinkedIn, blog ni retour de participant trouvé à J+1, J+3, J+5, J+8, J+13 ni J+14 (recherches web des 2026-11-24, 2026-11-25, 2026-11-27, 2026-12-02 et 2026-12-03 : seulement des annonces ; vidéos publiées à ce jour : Maxime Fournes, Heroes (sans transcript), Nicolas Frizzarin, Olivier Doucet, Guillaume Lours) : à reprendre quand retours et autres replays seront publiés.",
   "tldr": "Journée gratuite d'une trentaine de sessions au Kindarena de Rouen, **dominée par l'IA appliquée au développement** (agents de code, sécurité des LLM, REX), avec des contre-points sur la diversité, la qualité du code et l'accessibilité.",
   "keyTakeaways": [
@@ -193,11 +193,21 @@
         "publishedAt": "2026-12-08",
         "transcript": true
       }
+    },
+    {
+      "id": "javascript-pas-celui-auquel-vous-pensez",
+      "day": "2026-11-19",
+      "type": "talk",
+      "title": "JavaScript : Pas celui auquel vous pensez",
+      "speakers": ["Loïc Magnette"],
+      "feedbackFrom": [],
+      "summary": "- Ce qui suit vient du transcript de la vidéo (propos du speaker, développeur senior d'une société de conseil belge et coordinateur du Java User Group de Belgique), pas de retours de participants. Le titre est un jeu de mots : le sujet est le **scripting en Java**, pas JavaScript.\n- **Point de départ** : développeur Java, il n'arrive pas à retenir la syntaxe de Bash, Python ou JavaScript pour ses petits scripts, et veut éviter le changement de langage. Fil rouge des démos : une commande `dog`, version « en mieux » de `cat`.\n- **Java nu** : un fichier `.java` s'exécute sans compilation ni Maven depuis Java 11 (peu de gens le savent, selon lui), avec des imports de fichiers voisins. Depuis Java 25 (préversions entre 21 et 25), plus besoin de classe ni de `public static void main`, et une classe `IO` simplifie l'affichage et la lecture au clavier. Un **shebang** est possible si le fichier est nommé sans `.java`, mais il ne marche pas avec plusieurs fichiers.\n- **JBang** : dépendances déclarées en commentaire (`//DEPS`) sans Maven ni Gradle, installation du bon JDK au besoin, exécution d'un JAR depuis une URL, export en image native GraalVM (long à compiler, avec un fichier de métadonnées pour la réflexion). Démo avec LangChain4j et un Ollama local ; *« on peut même le faire mieux que Python »*.\n- **CLI et TUI** : Picocli génère l'aide et la version et convertit les arguments en types ; il présente aussi une alternative sans réflexion, plus rapide au démarrage mais plus interactive (nom mal transcrit), et Quarkus utilisé comme simple dépendance avec rechargement à chaud. Pour les interfaces en terminal, une bibliothèque de TUI Java (« Tambouille » dans la transcription) ; son petit jeu s'exécute pendant qu'un assistant IA travaille.\n- **Vitesse** : avec Crema, projet de GraalVM que le speaker dit non prêt pour la production, un `ls` passe de 325 à 89 millisecondes ; *« la prochaine fois que quelqu'un vous dit que Java est lent »*, c'est qu'il l'utilise mal. Il charge aussi en direct un modèle GGUF de 5 Go depuis un script Java (35 secondes, dont environ 20 de chargement).\n- **Avec l'IA** : un script Java peut servir de *skill* d'un assistant de code, pour éviter qu'il se rabatte sur Python. Il conclut qu'on peut être fier de faire du Java, un langage devenu plus concis (records, value types à venir).\n- **Questions** : les value types sont décrits comme un intermédiaire entre record et classe, avec des effets sur la mémoire (il renvoie à un talk de Rémi Forax à Devoxx France) ; un dépôt Maven d'entreprise se configure dans les options de JBang ; un JAR produit par un vrai projet Maven se lance avec JBang.\n- Lecture critique : démonstration d'un seul speaker, sans mesure indépendante des performances annoncées ; plusieurs noms d'outils sont déformés par la transcription automatique.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "l-2P5nEDtzQ", "title": "JavaScript : Pas celui auquel vous pensez - Loïc Magnette", "publishedAt": "2026-12-09", "transcript": true }
     }
   ],
   "sessionsWithoutFeedback": [
     "Des MP3 d'eMule au web décentralisé (Grangeau)",
-    "JavaScript : Pas celui auquel vous pensez (Magnette)",
     "Lovable at first sight, atelier (Khin)",
     "Stop au code parano (Saint Etienne)",
     "Pourquoi vos code reviews passent à côté de l'essentiel (Elmaizi)",
@@ -220,6 +230,7 @@
     { "label": "Fiche Sessionize de Julien Wittouck (talk Let's play Factorio)", "url": "https://sessionize.com/s/julien-wittouck/lets-play-factorio/125471" },
     {"label": "Vidéo : REX Gen AI et développement logiciel - Xavier Gorse", "url": "https://www.youtube.com/watch?v=DCNv9WLYRa4"},
     { "label": "Vidéo : Pourquoi les meilleures équipes tech misent sur la diversité des points de vue ? - Houleymatou Baldé", "url": "https://www.youtube.com/watch?v=Kj9bvLmEJ4k" },
-    {"label": "Vidéo : OpenCode, il n'y a pas que Claude dans la vie - Youen Chéné", "url": "https://www.youtube.com/watch?v=BAqikAjFkmo"}
+    {"label": "Vidéo : OpenCode, il n'y a pas que Claude dans la vie - Youen Chéné", "url": "https://www.youtube.com/watch?v=BAqikAjFkmo"},
+    {"label": "Vidéo : JavaScript : Pas celui auquel vous pensez - Loïc Magnette", "url": "https://www.youtube.com/watch?v=l-2P5nEDtzQ"}
   ]
 }
