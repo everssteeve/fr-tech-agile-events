@@ -13,11 +13,11 @@
   "dateConfidence": "ok",
   "note": "8e édition, vendredi 27 novembre 2026, à La Fabrique de la Connaissance (campus Arboretum COMET, Nanterre Université), organisée par les bénévoles du GDG Paris. Cinq salles annoncées (Main Hall, Salles 1 à 4), trois formats (conférence de 45 min, lunch talk de 20 min, atelier de 1h30). Billet « Late Bird » à 79 € (Billetweb).",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-10",
-  "revisit": "Contrôle du 10/12 (J+13) : quinze vidéos (playlist officielle et chaîne DevFest) sont résumées sur transcript ; la playlist signalait encore 6 vidéos indisponibles le 09/12. 17 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
-  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Quinze transcripts (sous-titres automatiques) de vidéos publiées du 01 au 09/12/2026 (GDG France, et la chaîne DevFest pour les deux dernières, partagées avec d'autres DevFest). Les recherches web menées jusqu'au 10/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
-  "limits": "Édition à J+13 : quinze sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
-  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les quinze sessions documentées à ce stade vont des **agents IA en production** (dont un **agent qui interroge BigQuery en langage naturel**) et de la **dette cognitive** du code généré au **mutation testing**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à **HATEOAS côté Angular**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
+  "synthesisUpdatedAt": "2026-12-11",
+  "revisit": "Contrôle du 11/12 (J+14) : dix-sept vidéos (playlist officielle et chaîne DevFest) sont résumées sur transcript ; la playlist signalait encore 6 vidéos indisponibles le 09/12. 15 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
+  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Dix-sept transcripts (sous-titres automatiques) de vidéos publiées du 01 au 10/12/2026 (GDG France, et la chaîne DevFest pour les quatre dernières, partagée avec d'autres DevFest ; les deux du 10/12 sont aussi rattachées à d'autres DevFest dans notre suivi, mais correspondent à des sessions du programme de Paris). Les recherches web menées jusqu'au 10/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
+  "limits": "Édition à J+14 : dix-sept sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
+  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les dix-sept sessions documentées à ce stade vont des **agents IA en production** (dont un **agent qui interroge BigQuery en langage naturel**) et de la **dette cognitive** du code généré au **mutation testing**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à **HATEOAS côté Angular**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
   "keyTakeaways": [
     "Ne pas confondre couverture et robustesse : lancer une première analyse de mutation testing sur le code métier critique et renforcer les assertions vagues (Victoire de Lacharrière, transcript).",
     "Avant de paralléliser des agents, commencer petit, borner leurs droits et transformer tout ce qui peut l'être en règles déterministes : lint, types stricts, tests, CI (Étienne Idoux et Mickaël Alves, transcript).",
@@ -337,6 +337,47 @@
         "publishedAt": "2026-12-09",
         "transcript": true
       }
+    },
+    {
+      "id": "industrialiser-lia-en-equipe-des-skills-qui-encodent-vos-conventions",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "Industrialiser l'IA en équipe : des skills qui encodent vos conventions",
+      "speakers": [
+        "Guillaume Francis Leroy (GroupBees)",
+        "Mazlum Tosun (GroupBees)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le contexte** : une plateforme d'API augmentée par des agents IA (génération d'OpenAPI, produits d'API par domaine), avec des back ends Python en architecture hexagonale, du Terraform et une CI/CD automatisée. L'équipe compte huit personnes (un senior, des juniors, un chercheur) ; l'IA aide à s'approprier l'architecture hexagonale (Mazlum Tosun et Guillaume Francis Leroy, transcript).\n- **Le point de départ** : chacun utilisait Claude Code avec son propre `CLAUDE.md`, d'où des conventions divergentes (architecture, tests unitaires). Partager un seul fichier ne suffit pas : **il grossit, est chargé à chaque session (donc des tokens consommés), finit par contenir des règles contradictoires et plus personne ne veut le maintenir**.\n- **Le choix des skills** : élaguer le `CLAUDE.md` et passer à un skill par convention, chargé seulement quand la demande correspond à sa description. Ils s'appuient sur le standard Agent Skills, lisible par Claude Code, Copilot, Cursor ou Codex. Les speakers signalent qu'à l'époque Claude Code ne lisait pas le dossier `.agents` (ils y font donc pointer `.claude`) ni `AGENTS.md`, d'où un `CLAUDE.md` qui renvoie vers lui.\n- **Les pièges notés** : un budget de contexte réservé aux descriptions de skills (environ 1 % selon eux) peut en écarter sans prévenir, et l'augmenter coûte du contexte. Ils rangent les skills en sous-dossiers (Docker, Python, Git) et valident en CI avec la bibliothèque Skill Validator (limites citées : 15 000 tokens par skill, 1 024 pour l'en-tête).\n- **Pollen, leur outil open source** (écrit en Rust, installable avec Brew ou Pip) : un fichier `pollen.yaml` à la manière de pre-commit déclare des dépôts de skills publics ou privés (SSH ou HTTPS), épinglés sur une révision, avec inclusions et exclusions ; `pollen update` les installe par projet et non en global, pour éviter que les skills de plusieurs clients se mélangent sur la machine. Ce n'est pas un gestionnaire de dépendances.\n- **Sécurité** : un tag Git peut être déplacé par un attaquant ; ils épinglent donc le commit SHA (commande de gel) et `pollen validate` refuse tags et branches. Ils s'inspirent d'APM (Microsoft) pour détecter les caractères Unicode invisibles, annoncé pour la prochaine version. Ils n'ont pas retenu `npx skills` (Vercel) car il impose Node.js et un `package.json` à des équipes Python et Terraform, et reconnaissent avoir mal cherché l'existant.\n- **Démo en direct** : le même prompt (service Python hexagonal avec endpoint, tests, CI) lancé avec et sans skills. Sans skills : pas de couche application voulue, tests hors convention given/when/then, Dockerfile basique ; avec skills : conventions respectées, Dockerfile multi-stage. Comparaison à l'oeil sur un seul essai.\n- **Gouverner comme du code** : revue humaine des skills, référents transverses pour Docker ou la qualité, product owners pour les skills métier, séparation du durable (architecture) et du volatil (versions). Les évals (mesurer avec et sans skill) sont une étape suivante, freinée par le coût en tokens. Ils citent Google, où les skills seraient traités en produit avec évals obligatoires et un responsable par skill.\n- **Lecture critique** : retour d'expérience d'une petite équipe sur un outil que les speakers ont créé eux-mêmes ; aucun résultat chiffré, les gains ne sont pas mesurés. Les sous-titres automatiques déforment plusieurs noms (le nom de l'entreprise, des outils).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "tCi0Nw5bEJg",
+        "title": "Industrialiser l'IA en équipe : des skills qui encodent vos conventions",
+        "publishedAt": "2026-12-10",
+        "transcript": true
+      }
+    },
+    {
+      "id": "kube-green-eviter-le-gaspillage-de-ressources-dans-kubernetes",
+      "day": "2026-11-27",
+      "type": "talk",
+      "title": "Kube-green : éviter le gaspillage inutile de ressources dans Kubernetes",
+      "speakers": [
+        "Vivien Ramahandry (Jump)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le contexte** : chez Jump (portage salarial), seul SRE depuis juin 2025, avec un cluster Kubernetes sur AWS pour les API back et la data platform, et trois environnements (dev, staging, production). La facture AWS a augmenté de 17 % en 4 mois, et le CTO et le CFO lui ont fait remarquer qu'il coûtait plus cher qu'avant (Vivien Ramahandry, transcript).\n- **L'idée** : les workloads de dev tournent la nuit et le week-end alors que personne ne s'en sert. **Kube-green**, projet open source de 2021 de la landscape CNCF, est un contrôleur qui les éteint et les rallume selon un horaire.\n- **Le fonctionnement** : une ressource `SleepInfo` par namespace définit jours (1 à 5), heures d'extinction et de réveil, et fuseau horaire. Par défaut il met à zéro les déploiements et StatefulSets ; les CronJobs sont suspendus seulement si on le demande. Des `excludeRef` ou `includeRef` avec label filtrent les ressources.\n- **L'état est gardé dans un secret** : à l'extinction, Kube-green y enregistre l'état d'origine (nombre de réplicas) et s'en sert au réveil pour tout remettre comme avant. Il peut aussi patcher une custom resource (exemple cité : Kafka), à condition d'élargir le ClusterRole. En production, il demande cert-manager pour son webhook.\n- **Démo en direct** : un cluster Kind avec déploiements, StatefulSet et CronJob, un horaire réglé quelques minutes plus tard ; l'extinction puis le réveil ont fonctionné, avec un dépôt de démo fourni.\n- **Résultats annoncés** : environ 4 Go de mémoire restent allumés (des webhooks backend à garder). Avec l'autoscaling de nœuds Karpenter, les nœuds vides disparaissent. Pour la plateforme de dev, il cite 21 dollars par jour en moyenne de juin à octobre, puis un coût des workloads de dev d'environ 7 dollars par jour (le transcript dit « 7 et 3 dollars »), et une baisse de 70 % sur le graphe mensuel. Ces chiffres sont ceux du speaker.\n- **Précautions** : avec un GitOps comme Argo CD, Kube-green entre en concurrence (régler la fenêtre d'auto-heal ou mettre Argo en pause en dev) ; bien choisir les namespaces (il a déjà éteint Kube-green lui-même) ; prévoir un mécanisme manuel (CI/CD ou script) pour tout relancer si le réveil du lundi échoue. Piste à étudier : KEDA HTTP, qui met le trafic en attente pendant le redémarrage des pods.\n- **Lecture critique** : un seul retour d'expérience, sur un environnement de dev ; l'économie dépend de ce qui reste allumé et ne vaut pas pour la production.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "iTqDO1hy2tE",
+        "title": "Kube-green: éviter le gaspillage inutile de ressources dans Kubernetes",
+        "publishedAt": "2026-12-10",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
@@ -351,12 +392,10 @@
     "Le procès d'un container malveillant dans Kubernetes (Paul-Alexandre Chrétien)",
     "MLOps : machine learning models decay in production (Simon Poulet)",
     "gcloud run compose up, ce que la doc ne dit pas encore (Brice Fotzo)",
-    "Industrialiser l'IA en équipe avec des skills (Guillaume Leroy, Mazlum Tosun)",
     "OpenFeature et les feature flags, atelier (Alexandre Touret)",
     "Build Multi Agent Systems with A2A, atelier (Luiz Carneiro)",
     "SQL Showdown, atelier (Wouter Van Schandevijl)",
-    "Antigravity : de l'idée à l'app, atelier (Benjamin Bourgeois, Jean-Philippe Baconnais)",
-    "Kube-green : éviter le gaspillage de ressources dans Kubernetes (Vivien Ramahandry)"
+    "Antigravity : de l'idée à l'app, atelier (Benjamin Bourgeois, Jean-Philippe Baconnais)"
   ],
   "sources": [
     {
@@ -438,6 +477,14 @@
     {
       "label": "Vidéo DevFest : Qui a marqué le plus de buts ? (Mazlum Tosun)",
       "url": "https://www.youtube.com/watch?v=qCLrLxoDac4"
+    },
+    {
+      "label": "Vidéo DevFest : Industrialiser l'IA en équipe, des skills qui encodent vos conventions (Guillaume Francis Leroy, Mazlum Tosun)",
+      "url": "https://www.youtube.com/watch?v=tCi0Nw5bEJg"
+    },
+    {
+      "label": "Vidéo DevFest : Kube-green (Vivien Ramahandry)",
+      "url": "https://www.youtube.com/watch?v=iTqDO1hy2tE"
     }
   ]
 }

@@ -13,7 +13,7 @@
   "dateConfidence": "ok",
   "note": "14ᵉ édition, 22–24 avril 2026, Palais des Congrès de Paris — 4 980 participants (chiffre des organisateurs), 307 speakers, 259 talks dont 65 sur l'IA et les agents (décompte OVHcloud). Replays publiés en bloc le 12 mai 2026 sur la chaîne YouTube Devoxx France.",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-05",
+  "synthesisUpdatedAt": "2026-12-11",
   "corpus": "15 comptes-rendus publics lus (blogs d'entreprises : OVHcloud, Ippon, OCTO, Lunatech, Onepoint/dev.to, MARGO, Darkwood, Criteo/Medium, Néosoft, Takima ×2 ; blogs personnels : Denis Germain/zwindler (3 récaps quotidiens), Julien Wittouck, David Micheneau, Estéban Soubiran), publiés entre le 22 avril et le 16 juin 2026, plus un post LinkedIn d'entreprise (Crédit Agricole Technologies et Services), la description de la vidéo récap officielle et **9 transcripts** (les 6 keynotes, Éloge de la simplicité, L'Agentic Coding chez Doctolib, GitHub Actions et supply chain). S'y ajoutent des interviews Studio Devoxx de speakers, transcrites et signalées comme hors session (Paul Pinault, Albane Fagot-Veyron en deux parties, Sylvain Wallez, Théo Gianella), publiées entre septembre et novembre 2026.",
   "limits": "Aucun post LinkedIn individuel n'a pu être lu (la recherche web ne remonte que les posts officiels ou d'entreprises) : le corpus est un corpus de **blogs**, plus détaillé mais biaisé vers les entreprises sponsors/speakers (OVHcloud, Ippon, Takima, Criteo…) et vers l'IA. Sur 259 sessions, une cinquantaine seulement ont un retour, souvent d'une seule source ; le blog Darkwood, aux résumés proches des descriptifs officiels, n'est utilisé qu'en complément.",
   "tldr": "**L'IA a colonisé le programme (65 talks sur 259) mais l'édition marque son passage de la démo à l'ingénierie : agents, protocoles, évaluation, sécurité et plateforme. Les keynotes et les talks les plus appréciés rappellent pourtant que le vrai sujet reste humain et organisationnel.**",
@@ -1043,6 +1043,27 @@
       }
     },
     {
+      "id": "mcp-le-far-west-des-specs-ia-vu-par-un-mainteneur-du-sdk-java",
+      "type": "other",
+      "title": "MCP : le Far West des specs IA, vu par un mainteneur du SDK Java",
+      "speakers": [
+        "Daniel Garnier-Moiroux — Broadcom (équipe Spring)"
+      ],
+      "feedbackFrom": [
+        "Daniel Garnier-Moiroux (speaker, interview Studio Devoxx)"
+      ],
+      "summary": "- Contenu connu par l'**interview de Daniel Garnier-Moiroux** (speaker, mainteneur du SDK Java de MCP et contributeur Spring Security et Spring AI), publiée le 10/12/2026 ; le transcript ne nomme pas l'intervieweur et ne rattache pas l'échange à une session précise de l'édition. Pas de retours de participants.\n- **À quoi sert MCP** : *« l'API des LLM »*. Un LLM ne fait que produire des tokens ; pour agir (réserver un train, sortir des données de paye), il lui faut des API. MCP standardise la façon dont l'application IA (Claude Desktop, Cursor) découvre et appelle des outils, ressources et prompts, là où le **function calling** différait d'un fournisseur de LLM à l'autre. Précision du speaker : le LLM n'appelle jamais lui-même les outils, c'est l'application qui le fait.\n- **Pourquoi pas un serveur générique devant les API REST** : chaque service a son authentification et ses permissions, et exposer trop d'outils fait exploser la fenêtre de contexte ; on choisit les serveurs selon le contexte.\n- **« Un peu le Far West »** : la spec vient du monde des startups (SDK TypeScript et Python maintenus en interne, avec de la spec « vibe codée » selon lui), avec **quatre versions en un an**, là où Spring a une culture de la spécification lente et de la stabilité. Les implémentations sont hétérogènes : beaucoup de serveurs utilisent des **API keys, hors spec**, alors qu'il faut OAuth avec des access tokens.\n- **OAuth dans MCP** : d'abord des process locaux sans enjeu de sécurité, puis du remote avec OAuth 2.1 ; un premier modèle où chaque serveur MCP était aussi serveur d'autorisation a été rejeté par la communauté, au profit d'un serveur d'autorisation séparé. Autre difficulté propre à MCP : le client (Claude Desktop) ne connaît pas à l'avance les serveurs, donc l'auto-enregistrement ouvert, que tous les fournisseurs n'acceptent pas et qui expose au DDoS, a tenu cinq mois avant d'être remplacé par un mécanisme où le client déclare son identité. La compatibilité ascendante est prévue par la spec mais, selon lui, *« en pratique, c'est un peu pété »*.\n- **Rythme et gouvernance** : dernière version en novembre, suivante attendue en juin, avec un ralentissement perçu ; le projet a été confié à l'Agentic AI Foundation (Linux Foundation). Il estime que **95 à 98 % des usages sont des outils**, alors que la spec empile tâches, élicitation, sampling ou HTML embarqué, avec des recoupements avec A2A (qui a pensé le cycle de vie d'une tâche) ; selon lui, le projet est encore en phase d'essais, pas de réduction au cœur.\n- **Le SDK Java** : né dans Spring AI par intérêt de l'écosystème, puis donné et débarrassé de ce qui est propre à Spring (utilisable avec Micronaut ou sans framework). Point de tension : le cœur repose sur **Reactor**, faute d'abstractions de streaming bloquant pour les virtual threads dans le JDK. Version 2.0 annoncée, puis une 3.0 à plus long terme pour découpler le cœur de Reactor. Autre choix : ne pas réimplémenter OAuth dans le SDK mais fournir des points d'extension (Spring Security), pour ne pas répéter les failles découvertes peu à peu en Python et TypeScript.\n- **Conseil final** : viser le cœur à plus forte valeur plutôt que toutes les features et penser à la **composabilité**, car les LLM composeront ces serveurs entre eux.\n- Lecture critique : avis d'un acteur de l'écosystème Java et Spring sur les choix de l'équipe MCP ; certains faits (versions de la spec, calendrier) sont rapportés tels que dits et non vérifiés ici.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "7rU0lx3zF5o",
+        "title": "MCP : le Far West des specs IA, vu par un mainteneur du SDK Java | Daniel Garnier-Moiroux",
+        "publishedAt": "2026-12-10",
+        "transcript": true
+      }
+    },
+    {
       "id": "github-actions-une-bombe-a-retardement",
       "type": "talk",
       "title": "GitHub Actions : une bombe à retardement pour la supply chain security",
@@ -1106,6 +1127,10 @@
     {
       "label": "Interview Studio Devoxx : « Le compilateur Rust : d'abord mon ennemi, puis mon professeur », Sylvain Wallez (19/10/2026, transcript Kx4_k4EhSKY)",
       "url": "https://www.youtube.com/watch?v=Kx4_k4EhSKY"
+    },
+    {
+      "label": "Interview Studio Devoxx : « MCP : le Far West des specs IA, vu par un mainteneur du SDK Java », Daniel Garnier-Moiroux (10/12/2026, transcript 7rU0lx3zF5o)",
+      "url": "https://www.youtube.com/watch?v=7rU0lx3zF5o"
     },
     {
       "label": "Chaîne YouTube Devoxx France — playlist 2026",
