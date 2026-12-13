@@ -13,11 +13,11 @@
   "dateConfidence": "ok",
   "note": "8e édition, vendredi 27 novembre 2026, à La Fabrique de la Connaissance (campus Arboretum COMET, Nanterre Université), organisée par les bénévoles du GDG Paris. Cinq salles annoncées (Main Hall, Salles 1 à 4), trois formats (conférence de 45 min, lunch talk de 20 min, atelier de 1h30). Billet « Late Bird » à 79 € (Billetweb).",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-11",
-  "revisit": "Contrôle du 11/12 (J+14) : dix-sept vidéos (playlist officielle et chaîne DevFest) sont résumées sur transcript ; la playlist signalait encore 6 vidéos indisponibles le 09/12. 15 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
-  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Dix-sept transcripts (sous-titres automatiques) de vidéos publiées du 01 au 10/12/2026 (GDG France, et la chaîne DevFest pour les quatre dernières, partagée avec d'autres DevFest ; les deux du 10/12 sont aussi rattachées à d'autres DevFest dans notre suivi, mais correspondent à des sessions du programme de Paris). Les recherches web menées jusqu'au 10/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
-  "limits": "Édition à J+14 : dix-sept sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
-  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les dix-sept sessions documentées à ce stade vont des **agents IA en production** (dont un **agent qui interroge BigQuery en langage naturel**) et de la **dette cognitive** du code généré au **mutation testing**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à **HATEOAS côté Angular**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
+  "synthesisUpdatedAt": "2026-12-13",
+  "revisit": "Mise à jour du 13/12 (J+16) : dix-huit vidéos (playlist officielle, chaîne GDG France et chaîne DevFest) sont résumées sur transcript ; la playlist signalait encore 6 vidéos indisponibles le 09/12. 14 créneaux du programme restent sans contenu et aucun retour participant n'a été trouvé (la page OpenFeedback ne livre rien à la lecture automatisée). À reprendre quand d'autres vidéos et des comptes-rendus seront disponibles.",
+  "corpus": "Page d'accueil officielle, programme publié par le site (js/agenda.js, lu le 09/12/2026) et page Conference Hall. Dix-huit transcripts (sous-titres automatiques, traduits en français pour celui du talk de Simon Poulet) de vidéos publiées du 01 au 12/12/2026 (GDG France, et la chaîne DevFest pour les quatre des 09 et 10/12, partagée avec d'autres DevFest ; les deux du 10/12 sont aussi rattachées à d'autres DevFest dans notre suivi, mais correspondent à des sessions du programme de Paris). Les recherches web menées jusqu'au 10/12 n'ont remonté aucun post, article ni slide de participant sur l'édition.",
+  "limits": "Édition à J+16 : dix-huit sessions sont documentées, uniquement par leur transcript, la description YouTube et le programme, sans retour de participant. Les résumés reflètent ce que disent les speakers, et les sous-titres automatiques déforment certains noms et termes. Les chiffres du site (30+ speakers, 5 tracks) sont ceux de l'organisation, non vérifiés après l'événement.",
+  "tldr": "Pour sa **8e édition**, le DevFest Paris change de lieu (**Nanterre**) ; les dix-huit sessions documentées à ce stade vont des **agents IA en production** (dont un **agent qui interroge BigQuery en langage naturel**) et de la **dette cognitive** du code généré au **mutation testing**, à la **dérive des modèles de machine learning en production**, à l'**IA embarquée ou auto-hébergée**, au **GitOps**, à **HATEOAS côté Angular**, à l'**architecture as code** et à un **side project au service des tortues marines**.",
   "keyTakeaways": [
     "Ne pas confondre couverture et robustesse : lancer une première analyse de mutation testing sur le code métier critique et renforcer les assertions vagues (Victoire de Lacharrière, transcript).",
     "Avant de paralléliser des agents, commencer petit, borner leurs droits et transformer tout ce qui peut l'être en règles déterministes : lint, types stricts, tests, CI (Étienne Idoux et Mickaël Alves, transcript).",
@@ -378,6 +378,27 @@
         "publishedAt": "2026-12-10",
         "transcript": true
       }
+    },
+    {
+      "id": "mlops-understand-and-mitigate-models-decay-in-production",
+      "day": "2026-11-27",
+      "type": "lightning",
+      "title": "MLOps - Understand and mitigate machine learning models decay in production",
+      "speakers": [
+        "Simon Poulet (AWS)"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Le cadre** : quick talk d'une vingtaine de minutes, annoncé en anglais. Simon Poulet, ingénieur IA et machine learning dans les services professionnels d'AWS, rappelle les bases (entraînement puis inférence) et définit le **MLOps** comme l'équivalent du DevOps pour le cycle de vie des modèles : versions, comparaison, réentraînement (Simon Poulet, transcript).\n- **Le fil rouge** : Streamflix, un service de streaming qui recommande des films. Le modèle apprend sur les données d'un moment donné, puis le catalogue et les usages changent (il cite le binge-watching de la période Covid). Il faut détecter la baisse avant qu'elle touche le métier (engagement en recul, désabonnements). Sa courbe précision contre utilisateurs actifs est **fictive**, générée par ses soins.\n- **Dérive des données** : la distribution des entrées en production s'écarte de celle de l'entraînement, par exemple quand l'âge de la base d'utilisateurs change. On la détecte en comparant les deux distributions avec des tests statistiques.\n- **Dérive de concept** : la relation entre entrée et sortie change (dans son exemple inventé, les préférences de durée des contenus s'inversent entre jeunes et plus âgés). On la suit avec les métriques du modèle (précision, score F1), qui demandent des **labels réels**, pas toujours disponibles en production ; il propose de s'appuyer sur les retours des utilisateurs.\n- **Atténuer** : surveiller en temps réel ou par lots, selon le métier, avec des alarmes (des outils open source existent). Puis réentraîner sur les nouvelles données, seules ou mêlées aux anciennes, voire repartir d'un nouveau modèle, et le déployer progressivement (tests, A/B).\n- **À retenir** : des données d'entraînement aussi représentatives que possible (contre-exemple : prévoir des ventes de jouets en n'apprenant que sur Noël). La dérive arrivera, donc surveillance, correction et **leur coût se prévoient dès la conception** ; l'entraînement et le déploiement ne sont que la moitié du travail.\n- **Lecture critique** : une introduction, avec des exemples illustratifs, sans retour d'expérience client ni outil nommé dans la transcription. Celle-ci, traduite automatiquement en français, est de qualité moyenne.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Z3DYb02C8ic",
+        "title": "MLOps - Understand and mitigate machine learning models decay in production",
+        "publishedAt": "2026-12-12",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
@@ -390,7 +411,6 @@
     "À l'abordage du score Lighthouse (Florian Leux)",
     "Sécurisez vos prototypes avec OAuth2-Proxy, Anubis (David Aparicio)",
     "Le procès d'un container malveillant dans Kubernetes (Paul-Alexandre Chrétien)",
-    "MLOps : machine learning models decay in production (Simon Poulet)",
     "gcloud run compose up, ce que la doc ne dit pas encore (Brice Fotzo)",
     "OpenFeature et les feature flags, atelier (Alexandre Touret)",
     "Build Multi Agent Systems with A2A, atelier (Luiz Carneiro)",
@@ -485,6 +505,10 @@
     {
       "label": "Vidéo DevFest : Kube-green (Vivien Ramahandry)",
       "url": "https://www.youtube.com/watch?v=iTqDO1hy2tE"
+    },
+    {
+      "label": "Vidéo GDG France : MLOps, models decay in production (Simon Poulet)",
+      "url": "https://www.youtube.com/watch?v=Z3DYb02C8ic"
     }
   ]
 }

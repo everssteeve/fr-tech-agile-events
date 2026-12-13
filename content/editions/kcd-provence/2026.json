@@ -9,20 +9,21 @@
   "url": "https://cloudnative-provence.fr",
   "dateConfidence": "ok",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-12",
+  "synthesisUpdatedAt": "2026-12-13",
   "edition": "1re édition",
   "theme": "Communauté, partage de connaissances et technologies cloud native open source",
   "programUrl": "https://cloudnative-provence.fr/fr/programme",
-  "corpus": "Programme officiel lu en entier (33 sessions, 27 intervenants, 3 salles) et page d'accueil du site. Aucun retour de participant, post LinkedIn, article ni vidéo trouvé : l'édition a eu lieu la veille (J+1) et la recherche web (5 requêtes) n'a rien indexé.",
-  "limits": "Synthèse bâtie sur le seul descriptif officiel : elle dit ce qui était annoncé, pas ce qui a été dit sur scène ni ce que le public en a retenu. Les chiffres cités (3 semaines à 3 heures, 20 jours, 1759 CVEs) viennent des résumés du programme et n'ont pas été vérifiés. Aucune vidéo publiée à ce jour.",
-  "revisit": "Aucun retour participant lu (J+1, nouvelle recherche web du 2026-12-12 sans résultat) : reprendre dans les semaines suivantes pour chercher posts LinkedIn, articles, slides et vidéos.",
+  "corpus": "Programme officiel lu en entier (33 sessions, 27 intervenants, 3 salles), page d'accueil du site et un retour de participant : la Matinale Tech de DoNow du 11 décembre (Tanguy Charon), description et transcription automatique. Aucun post LinkedIn, article de compte rendu ni captation officielle trouvé à J+3.",
+  "limits": "Un seul retour, qui porte sur deux talks (agentgateway, etcd) et vient d'une société sponsor de l'événement ; la transcription automatique est approximative. Le reste repose sur le descriptif officiel, chiffres compris (3 semaines à 3 heures, 20 jours, 1759 CVEs), non vérifiés. La chaîne Cloud Native Provence ne publie aucune captation à ce jour.",
+  "revisit": "Un seul retour participant lu (J+3, 2026-12-13) : chercher d'autres posts, articles, slides et les captations officielles dans les semaines suivantes.",
   "tldr": "Première édition du **KCD Provence** à Aix : une journée centrée sur **la plateforme, l'observabilité, la sécurité de la supply chain, les passerelles réseau (Envoy Gateway) et l'IA appliquée au cloud native**, ouverte par une keynote sur le lock-in et la souveraineté.",
   "keyTakeaways": [
     "Plusieurs équipes migrent d'Ingress NGINX vers Envoy Gateway ou la Gateway API (Giant Swarm, NumSpot), avec des mesures de charge annoncées.",
     "Le coût et la sobriété de l'observabilité sont un fil rouge : tracing économe (VictoriaMetrics), OpenTelemetry maîtrisé (Dynatrace), observabilité comme produit (Dash0).",
     "La supply chain est abordée sous plusieurs angles : images minimales et SBOM (Chainguard), détection à l'exécution (HoppR), élévation de privilèges via GitOps (Kraftr).",
     "La plateforme en self-service est présentée comme levier de vitesse (Doctolib, SNCF).",
-    "L'IA entre dans l'outillage : agents de code en bac à sable (Pulumi), passerelle LLM avec quotas (France Travail), plateforme montée avec une IA en binôme (SNCF)."
+    "L'IA entre dans l'outillage : agents de code en bac à sable (Pulumi), passerelle LLM avec quotas (France Travail), plateforme montée avec une IA en binôme (SNCF).",
+    "Un participant sponsor (DoNow) retient surtout l'IA, avec en coup de cœur France Travail qui sert ses propres modèles sur ses GPU derrière agentgateway."
   ],
   "sessions": [
     {
@@ -71,9 +72,9 @@
       "type": "talk",
       "title": "Load balancing, failover et quotas LLM : comment unifier son trafic IA avec agentgateway",
       "speakers": ["Maxime Fournioux (France Travail)"],
-      "feedbackFrom": [],
-      "summary": "- Usage d'**agentgateway** pour le trafic LLM : répartition Power of Two Choices, bascule automatique, quotas de tokens par équipe.\n- Retour d'expérience de déploiement sur Kubernetes annoncé.\n- Résumé tiré du programme uniquement.",
-      "summarySources": ["program"]
+      "feedbackFrom": ["Tanguy Charon (DoNow, sponsor)"],
+      "summary": "- Annonce du programme : **agentgateway** pour le trafic LLM, répartition Power of Two Choices, bascule automatique, quotas de tokens par équipe.\n- Retenu par le participant : France Travail fait tourner **ses propres modèles sur des GPU internes** et commence à répondre à une partie des questions d'usagers.\n- La passerelle note les requêtes et **bascule vers un autre modèle** quand le premier est saturé ou trop lent.\n- Difficulté rapportée : faute de pouvoir monter en charge à la demande, des tests de charge sont nécessaires avant la mise en production. **k6**, pensé d'abord pour HTTP, a dû être complété pour mesurer les tokens par seconde et la latence des tokens.\n- Son avis : conférence « hyper intéressante » et son coup de cœur de la journée.",
+      "summarySources": ["program", "feedback"]
     },
     {
       "id": "no-more-glue-code-event-driven-sveltos",
@@ -201,9 +202,9 @@
       "type": "talk",
       "title": "Houston, on a un problème avec ETCD",
       "speakers": ["Alexandre Burgoni (Clever Cloud)"],
-      "feedbackFrom": [],
-      "summary": "- Réécriture par Clever Cloud du **protocole etcd en couche sans état** au-dessus de FoundationDB.\n- Résumé tiré du programme uniquement.",
-      "summarySources": ["program"]
+      "feedbackFrom": ["Tanguy Charon (DoNow, sponsor)"],
+      "summary": "- Annonce du programme : réécriture par Clever Cloud du **protocole etcd en couche sans état** au-dessus de FoundationDB.\n- Retenu par le participant : la conférence explique pourquoi **etcd, la base clé-valeur de Kubernetes, pose des problèmes**, et la demande de pouvoir la remplacer se heurte à l'opposition du projet.\n- Son avis : il a « adoré » cette conférence, qu'il juge très technique.",
+      "summarySources": ["program", "feedback"]
     }
   ],
   "sessionsWithoutFeedback": [
@@ -213,6 +214,7 @@
     "Welcome, sessions sponsors et closing"
   ],
   "sources": [
+    { "label": "DoNow, Matinale Tech du 11 décembre : débrief du KCD Provence (retour de participant, à partir de 13 min)", "url": "https://www.youtube.com/watch?v=s6gxCbbq52o" },
     { "label": "Site officiel KCD Provence", "url": "https://cloudnative-provence.fr/fr" },
     { "label": "Programme officiel", "url": "https://cloudnative-provence.fr/fr/programme" },
     { "label": "Intervenants", "url": "https://cloudnative-provence.fr/fr/intervenants" },

@@ -7,7 +7,658 @@
   "city": "Paris",
   "venue": "Marriott Rive Gauche",
   "url": "https://event.afup.org/forumphp2017/",
+  "programUrl": "https://event.afup.org/forumphp2017/programme/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-13",
+  "revisit": "aucun retour participant lu (deux articles Medium non accessibles, pistes non confirmées) ; transcriptions lues par extraits",
+  "corpus": "Programme officiel, page des conférences de l'AFUP, playlist YouTube (32 vidéos, toutes sous-titrées) lue par extraits, une interview de Xavier Leune avant l'événement (JDN). Aucun retour de participant.",
+  "limits": "La synthèse reflète ce qui a été dit sur scène, pas sa réception. Les sous-titres automatiques sont approximatifs (noms, chiffres), seuls des extraits ont été lus et les slides n'ont pas été consultées.",
+  "tldr": "Le Forum PHP 2017 est une édition de **retours d'expérience sur la transformation de l'existant** : on fait évoluer par étapes, avec des tests et des règles de qualité, pendant que PHP 7.2 et Symfony 4 arrivent.",
+  "keyTakeaways": [
+    "Réécrire progressivement, module par module, plutôt que tout recommencer (Anna Filina, Marc Hugon).",
+    "Avant les micro-services, essayer de découper le monolithe en modules hexagonaux (Benoît Merlet).",
+    "Écrire les tests comme une documentation des règles métier, avec des cas nommés (Charles Desneuf).",
+    "Nommer classes et méthodes avec les mots du métier, là où le métier est complexe (Julien Janvier).",
+    "Choisir très peu de critères de qualité et laisser le style de code aux outils automatiques (Jean-François Lépine).",
+    "Instituer une courte séance régulière de refactoring collectif, sans changer le comportement (Frédéric Bouchery).",
+    "Ajouter aux logs un contexte normalisé et un identifiant de requête (Kévin Gomez).",
+    "Avant une bascule HTTPS, traquer les contenus mixtes, puis surveiller redirections, erreurs et crawl (Sébastien Rogier).",
+    "Ne pas inventer son propre chiffrement (Chris Riley)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-ouverture",
+      "day": "2017-10-26",
+      "type": "keynote",
+      "title": "Keynote d'ouverture",
+      "speakers": [
+        "Xavier Leune — AFUP"
+      ],
+      "summary": "- Nouveau lieu : le **Marriott Rive Gauche** remplace le Beffroi de Montrouge (transcription approximative sur le nom de l'ancien lieu).\n- Deux jours annoncés avec 33 conférenciers et conférencières, des conférences et trois ateliers.\n- Nouveauté : une conférence « alien », hors PHP, sur la différence dans l'IT.\n- Au programme aussi : présentations éclair des speakers, apéro communautaire, lightning talks, slideshow karaoké et peluche éléphant AFUP.\n- Les badges affichent le logo de l'antenne AFUP la plus proche de chaque participant.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Wxr7WzdvQOA",
+        "title": "Keynote d'ouverture - Xavier Leune - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "php-7-2",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "PHP 7.2",
+      "speakers": [
+        "Remi Collet — Red Hat"
+      ],
+      "summary": "- Présentation par l'un des deux release managers de PHP 7.2 : nouveautés, dépréciations et suppressions.\n- Une version **orientée sécurité** : sessions durcies, retrait de mcrypt, protocoles TLS revus.\n- `count()` sur une valeur non dénombrable devient un avertissement, utile pour révéler des bugs.\n- Maintenir quatre branches en parallèle est très lourd : il faut migrer, ou s'appuyer sur une distribution entreprise à support long.\n- Performances : après le saut de PHP 5 à 7 (environ 50 %), 4 à 5 % gagnés à chaque version mineure selon ses mesures.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "gJi2TKiPLKM",
+        "title": "PHP 7.2 - Remi Collet - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cocktail-temps-reel-pour-l-olympia",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Cocktail Temps-Réel pour l'Olympia",
+      "speakers": [
+        "Amélie Duvernet — Digitick"
+      ],
+      "summary": "- Besoin : suivre en direct, sur le plan de salle, les billets scannés à l'entrée et les zones encore vides.\n- Plutôt qu'attendre la technologie idéale, l'équipe **combine des briques déjà maîtrisées** : Redis, RabbitMQ, les applications de contrôle existantes, puis Node.js, les websockets et AngularJS.\n- Jetons de sécurité pour ouvrir la connexion temps réel et repli en Ajax si elle tombe.\n- Démonstration : jauges, notifications et sièges mis à jour à chaque compostage.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "pX6udnTBeiY",
+        "title": "Cocktail Temps-Réel pour l'Olympia - Amélie Duvernet - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ab-testing-chez-m6-web",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "L'AB testing chez M6 Web",
+      "speakers": [
+        "Nastasia Saby — M6 Web",
+        "Fabien de Saint Pern — M6 Web"
+      ],
+      "summary": "- Méthode appliquée à 6play : comparer des populations pour valider une idée, y compris hors interface (exemple des newsletters).\n- Un résultat sans différence reste un enseignement ; la lecture demande de la prudence statistique.\n- La configuration des tests passe par un micro-service interrogé au lancement des applications.\n- Les données de comportement priment sur les données déclaratives pour segmenter.\n- Au-delà de la technique, **l'A/B testing change les mentalités** : une idée doit prouver qu'elle marche.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "VvPYkbCEnn8",
+        "title": "L’AB testing chez M6 Web - Nastasia Saby, Fabien de Saint pern - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "generation-de-dates-en-php",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "La génération de dates en PHP",
+      "speakers": [
+        "Kevin Nadin"
+      ],
+      "summary": "- Tour des outils : `date()`, timestamps, `mktime()`, formats relatifs et objets DateTime.\n- **Les formats relatifs cachent des pièges** : certaines expressions renvoient des résultats contre-intuitifs.\n- Un décalage horaire seul (+02:00) ne permet pas de retrouver le fuseau : il faut transmettre l'objet ou le format adapté.\n- Questions de la salle : les formats relatifs conservent l'heure courante, à préciser explicitement pour une date fixe.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "jlvVuSrcDhs",
+        "title": "La génération de dates en PHP - Kevin Nadin - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "software-management-lessons-from-the-1960s",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Software Management Lessons from the 1960s",
+      "speakers": [
+        "Larry Garfield — Platform.sh"
+      ],
+      "summary": "- Relecture du *Mythical Man-Month* de Fred Brooks, tiré du projet IBM System/360 : ses leçons **restent valables en 2017**.\n- Ajouter des personnes ne raccourcit pas mécaniquement un projet ; tester ne coûte pas trois fois plus, ce sont les bugs à corriger qui coûtent.\n- Itérer, oui, mais sur une structure pensée d'en haut : une architecture de base mal choisie coûte très cher à changer (critique assumée d'un agile « pur »).\n- Il faut un architecte clairement habilité à décider, et des bibliothèques découplées du framework, partageables et testables.\n- *« Software construction is a creative process »*, plus proche d'une pratique artistique que de l'ingénierie classique.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "4ZgmT65GMAQ",
+        "title": "Software Management Lessons from the 1960s - Larry Garfield - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ecrire-des-tests-pour-le-long-terme",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Écrire des tests pour le long terme",
+      "speakers": [
+        "Charles Desneuf — Evaneos"
+      ],
+      "summary": "- Fil rouge culinaire : faire du test une **documentation vivante** des règles métier.\n- Structurer en Arrange, Act, Assert, à rapprocher du Given, When, Then de Gherkin.\n- Les mocks de dépendances que l'on ne possède pas (Doctrine par exemple) deviennent vite pénibles et fragiles.\n- Utiliser des data providers avec des clés parlantes, pour savoir quel exemple métier a échoué.\n- Astuce : dire à voix haute ce que fait réellement le test et comparer à ce que l'on voulait tester.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Bjw6N7bjzf4",
+        "title": "Écrire des tests pour le long terme - Charles Desneuf - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "art-subtil-du-nommage",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "L'art subtil du nommage",
+      "speakers": [
+        "Julien Janvier"
+      ],
+      "summary": "- Exemple volontairement naïf (compter des petits pois) renommé pas à pas.\n- **Nommer l'intention métier avec les mots du métier**, plutôt que le jargon technique (les « manager » et consorts).\n- Surtout utile sur la couche métier d'applications complexes ; ce n'est pas une recette à appliquer partout.\n- Le speaker conclut qu'il n'y a rien de « subtil » ni d'« artistique » : le titre relève surtout du marketing.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "5uZAWkhYiHY",
+        "title": "L’art subtil du nommage - Julien Janvier - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "signaux-process-id-et-php",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Signaux, process id et PHP",
+      "speakers": [
+        "Alexandre Balmes"
+      ],
+      "summary": "- Extensions `pcntl` et `posix` (pas sous Windows), avec des exemples autour du composant Console.\n- Fichiers de PID pour identifier les processus d'une application en ligne de commande.\n- Intercepter les signaux pour **arrêter proprement** un traitement long : finir le travail en cours, nettoyer, journaliser.\n- Certains signaux d'arrêt ne s'interceptent pas : aucun repli possible.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "6QaBUCMlfsw",
+        "title": "Signaux, process id et PHP - Alexandre Balmes - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "streaming-d-api",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Le Streaming d'API : pourquoi ? comment ?",
+      "speakers": [
+        "Audrey Neveu"
+      ],
+      "summary": "- Le temps réel répond à une attente d'usage, mais le polling répété pèse sur les serveurs et les quotas.\n- Comparaison des webhooks, des WebSockets (bidirectionnels) et des **Server-Sent Events** (serveur vers client, sur HTTP simple).\n- Les WebSockets obligent à reconfigurer proxys et load balancers.\n- Choisir selon le besoin : si le client envoie peu, SSE et des requêtes POST classiques suffisent.\n- Bonus : JSON Patch pour ne transmettre que les modifications.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "IrIczHuDy0g",
+        "title": "Le Streaming d'API : pourquoi ? comment ? - Audrey Neveu - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "maisons-du-monde-architecture-orientee-services",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Maisons du Monde et l'architecture orientée services",
+      "speakers": [
+        "Marc Hugon — Maisons du Monde"
+      ],
+      "summary": "- Contexte : forte croissance (environ 7 millions de visiteurs par mois annoncés) et un existant PHP hétérogène devenu difficile à faire évoluer.\n- **Migration progressive vers des services** plutôt qu'une réécriture annoncée pour dans six mois.\n- Passage à un monorepo, avec des dépôts proxy pour que les outils existants continuent de fonctionner ; déploiement et intégration continue à revoir.\n- Point de vigilance : les appels en cascade entre services.\n- Bilan jugé positif : logique métier redéveloppée sans geler les fonctionnalités, et productivité des développeurs améliorée.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "pbYxBxK2srg",
+        "title": "Maisons du Monde et l'architecture orientée services - Marc Hugon  - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "climbing-the-abstract-syntax-tree",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Climbing the Abstract Syntax Tree",
+      "speakers": [
+        "James Titcumb"
+      ],
+      "summary": "- Parcours du moteur : lexer, parser, puis **arbre syntaxique (AST)** introduit avec PHP 7, avant les opcodes.\n- Démonstration d'écriture d'un petit lexer à base d'expressions régulières.\n- Côté utilisateur, PHP-Parser et BetterReflection ouvrent la voie à l'analyse statique (PHPStan et Exakat sont cités).\n- La réécriture de code à la volée est possible, mais à ne pas faire en production.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "MWITYIWyowk",
+        "title": "Climbing the Abstract Syntax Tree - James Titcumb - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "migration-full-https",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "On a migré nos sites en full HTTPS !",
+      "speakers": [
+        "Sébastien Rogier — Decitre"
+      ],
+      "summary": "- Retour d'expérience sur decitre.fr (Magento), où seul le tunnel client était chiffré auparavant.\n- Le plus laborieux : les **contenus mixtes** (scripts externes, images en dur saisies par les équipes éditoriales, corrigées par expression régulière).\n- Surveiller les codes HTTP après la bascule (redirections 301, 404).\n- Effet marquant : le crawl de Google, d'environ 100 000 pages par jour avant, a très fortement augmenté dans les mois suivants.\n- Pistes restantes : HSTS et abandon des optimisations propres à HTTP/1 pour profiter de HTTP/2.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "81ZJrH_ndrA",
+        "title": "On a migré nos sites en full HTTPS ! - Sébastien Rogier - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "developper-plus-rapidement-avec-symfony-4",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Développer plus rapidement avec Symfony 4",
+      "speakers": [
+        "Kévin Dunglas"
+      ],
+      "summary": "- Démonstration à partir d'un site monté en un week-end avec Symfony 4, alors pas encore sorti.\n- Un micro-framework par défaut, qui peut grandir jusqu'à un projet complet.\n- **Symfony Flex**, présenté comme la plus grosse nouveauté : installation et configuration automatiques des bibliothèques par recettes.\n- Autowiring, contrôleurs invocables avec injection par le constructeur, interface d'administration avec EasyAdmin en une commande.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "ILxBSYoREPM",
+        "title": "Développer plus rapidement avec Symfony 4 - Kévin Dunglas - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "developpeur-et-protection-de-la-vie-privee",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "Développeur et protection de la vie privée",
+      "speakers": [
+        "Erwan Richard"
+      ],
+      "summary": "- Question posée : que peut faire un développeur pour protéger des internautes qui n'ont pas son bagage technique ?\n- Outils alternatifs et **collecte raisonnée** des données.\n- À sept mois du RGPD, rappel des sanctions : jusqu'à 4 % du chiffre d'affaires mondial ou 20 millions d'euros.\n- Récit d'un développeur dont le code avait orienté des adolescentes vers un médicament dangereux : *« nous en tant que développeur on est souvent la dernière ligne de défense »* (transcription automatique).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "LAkjuD3-iSE",
+        "title": "Développeur et protection de la vie privée - Erwan Richard - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "etre-different-dans-l-it",
+      "day": "2017-10-26",
+      "type": "talk",
+      "title": "C'est quoi être différent dans l'IT ?",
+      "speakers": [
+        "Haikel Guemar"
+      ],
+      "summary": "- Définir la discrimination : traiter une personne différemment, le plus souvent à son détriment.\n- Handicap, origine, apparence, marqueurs sociaux : des biais visibles à l'embauche et au travail.\n- Exemples de dispositifs qui « amorcent la pompe » (bourses, préparations à des concours anonymes).\n- **La diversité comme enjeu d'innovation**, de responsabilité sociale et de conformité légale.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "tNrwTKUbSqs",
+        "title": "C'est quoi être différent dans l'IT ? - Haikel Guemar - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lightning-talks",
+      "day": "2017-10-26",
+      "type": "lightning",
+      "title": "Lightning talks",
+      "speakers": [],
+      "summary": "- Devoxx4Kids : initier les enfants à la programmation, avec plus de 300 événements et 6 500 enfants annoncés depuis 2012.\n- Gestion des secrets en variables d'environnement : les déclarer à chaque niveau et surveiller ce que met en cache le déploiement.\n- Curiosités du langage autour de `empty`, `isset` et des retours de fonctions.\n- Composant Symfony Workflow : remplacer les cascades de conditions sur un statut par une machine à états.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "CkL0YZ1lPNM",
+        "title": "Lightning-talks - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "process-qualite-symfony",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Les process qualité - le cas de Symfony",
+      "speakers": [
+        "Nicolas Grekas"
+      ],
+      "summary": "- Thèse : « code de qualité » dit peu de chose ; **ce qui compte, c'est la capacité du code à évoluer**.\n- Promesse de rétrocompatibilité dans une même version majeure, dépréciations puis retrait à la majeure suivante ; les éléments marqués internes ne sont pas couverts.\n- Rythme prévisible : correctifs chaque mois, version mineure tous les six mois.\n- La core team relit les pull requests sous l'angle de la compatibilité et du chemin de migration.\n- Monorepo découpé automatiquement en paquets ; les process sont là pour aider, sans eux ce serait plus compliqué.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "9QtvhR93zJI",
+        "title": "Les process qualité - le cas de Symfony - Nicolas Grekas - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "hexagones-de-la-ruche-qui-dit-oui",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Les hexagones de la Ruche qui dit Oui !",
+      "speakers": [
+        "Benoît Merlet — La Ruche qui dit Oui"
+      ],
+      "summary": "- Parti d'un monolithe, l'équipe extrait un premier service (les images) et constate que la voie ne convient pas bien à sa taille.\n- Elle **modularise le monolithe en petits hexagones** (ports et adaptateurs), avec un code métier isolé et facile à tester.\n- Selon le speaker : une partie des avantages des micro-services sans leurs inconvénients.\n- La dette se résorbe au fil des évolutions, chaque fonctionnalité touchée sortant du « tas de boue ».\n- Il renvoie aux écrits de Martin Fowler pour évaluer la maturité d'une équipe avant les micro-services.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "nR4Ssp4d1gE",
+        "title": "Les hexagones de la Ruche qui dit Oui ! - Benoît Merlet - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "19-millions-de-recherches-par-jour-meetic",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "19 millions de recherches par jour @ Meetic",
+      "speakers": [
+        "Sébastien Le Gall — Meetic"
+      ],
+      "summary": "- D'un gros monolithe PHP adossé à Oracle à des **micro-services reliés par un bus d'événements** (Kafka), avec Elasticsearch pour la recherche.\n- Les requêtes Elasticsearch sont des gabarits Twig centralisés dans un dépôt, partagés avec les équipes data.\n- Les scripts de scoring Groovy sont difficiles à tester et ont causé de grosses pertes de performance.\n- Pratique avouée : déployer un script non appelé en production puis le bombarder soi-même pour mesurer la tenue à la charge.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "pv2VYTHF9SM",
+        "title": "19 millions de recherches par jour @ Meetic - Sébastien Le Gall - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "teletravail-et-voyage",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Télétravail et voyage, entre mythe et réalité",
+      "speakers": [
+        "Stéphane Hulard — indépendant"
+      ],
+      "summary": "- Témoignage d'un indépendant qui travaille en voyageant en famille depuis 2015, avec environ 20 % de temps pour l'open source.\n- La connectivité est le vrai point dur : prévoir des cartes 4G et ne pas compter sur le wifi annoncé.\n- **Automatiser** déploiements, installations de serveurs et sauvegardes pour les clients.\n- Redonder les sauvegardes techniques et administratives (en ligne et en pair à pair).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "1WUlD6miGHo",
+        "title": "Télétravail et voyage, entre mythe et réalité - Stéphane Hulard - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "reecriture-de-code-vieux-de-17-ans",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Réécriture de code vieux de 17 ans",
+      "speakers": [
+        "Anna Filina"
+      ],
+      "summary": "- Code hérité de la fin des années 1990, avec ses contraintes d'époque.\n- **Préférer la réécriture progressive** : module par module, voire requête par requête, à côté de l'ancienne application.\n- La réécriture complète échoue dans plus de 90 % des cas selon la speaker (estimation orale, sans source citée) ; elle gèle le produit et double la maintenance.\n- Des vues SQL permettent de présenter un schéma plus propre sans tout migrer.\n- Surveiller la dette en continu et ne pas abuser des tests de navigateur, sensibles aux changements.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "AlkdqUNX4Rw",
+        "title": "Réécriture de code vieux de 17 ans - Anna Filina - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "secrets-of-cryptography",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "The secrets of Cryptography",
+      "speakers": [
+        "Chris Riley"
+      ],
+      "summary": "- Des chiffrements historiques (dont Enigma) aux algorithmes modernes à flot et par blocs, avec le fonctionnement d'AES.\n- Enigma a surtout cédé à cause d'**erreurs d'utilisation** des opérateurs.\n- Règle rappelée (Bruce Schneier) : n'importe qui peut concevoir un chiffrement qu'il ne sait pas casser ; n'inventez pas le vôtre.\n- Renvoi vers des implémentations pédagogiques en PHP et vers des cours en ligne.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "dTrAfGbNuqk",
+        "title": "The secrets of Cryptography - Chris Riley - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "log-me-now",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Log me now",
+      "speakers": [
+        "Kévin Gomez"
+      ],
+      "summary": "- Les logs sont précieux mais émis sans règle commune d'une personne à l'autre.\n- Décider quels événements métier comptent, pourquoi et pour qui.\n- **Ajouter du contexte normalisé** : dates sans ambiguïté, niveaux de criticité syslog définis par une RFC.\n- Un identifiant unique par requête (processeur Monolog) pour suivre un traitement, y compris entre services.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "dIRDgKTTeGo",
+        "title": "Log me now - Kévin Gomez - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "interfaces-adn-de-votre-application",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Les interfaces, l'ADN de votre application",
+      "speakers": [
+        "Sébastien Lavenant"
+      ],
+      "summary": "- Retour aux bases, avec l'analogie de l'adaptateur cassette pour lecteur MP3.\n- Une interface permet d'injecter une implémentation en mémoire dans les tests (le speaker renvoie à la conférence de Charles Desneuf).\n- Collections typées, `Countable` et `IteratorAggregate`.\n- **Un contrat contraignant qui garantit un comportement** à celui qui consomme l'implémentation.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "bOSPXRG38PU",
+        "title": "Les interfaces, l’ADN de votre application - Sébastien Lavenant - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "graphql-avenir-du-rest",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "GraphQL, l'avenir du REST ?",
+      "speakers": [
+        "François Zaninotto"
+      ],
+      "summary": "- REST expose une route par ressource ; GraphQL une seule, où **le client décrit la forme exacte de la réponse**.\n- Le serveur enchaîne des résolveurs en parcourant la requête comme un graphe.\n- Une spécification déjà outillée (Apollo, Relay) et utilisée en production, notamment chez Facebook.\n- Limites à maîtriser : nombre de requêtes en base, permissions, sécurité, gestion des erreurs, tests.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "uo_C42I-psY",
+        "title": "GraphQL, l'avenir du REST ? - François Zaninotto - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "refacthon",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Refacthon",
+      "speakers": [
+        "Frédéric Bouchery — CCM Benchmark"
+      ],
+      "summary": "- Rituel d'équipe : **30 minutes chrono de refactoring collectif** sur un code projeté, fini ou non.\n- Le but est le partage de pratiques et la montée en compétence, plus que le code produit.\n- Règles : rester iso-fonctionnel et « iso-bug », sans toucher à la conception.\n- Démonstration en direct avec des volontaires : nommage, conventions et extraction de méthodes déclenchent les débats.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "RupiNmeOOJE",
+        "title": "Refacthon - Frédéric Bouchery - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "faut-il-faire-du-travail-de-qualite",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Faut-il faire du travail de qualité ?",
+      "speakers": [
+        "Jean-François Lépine"
+      ],
+      "summary": "- La démarche qualité ne se confond pas avec la stack technique.\n- **Choisir peu de critères** : d'après son expérience, une équipe n'en tient vraiment que deux (réponse à une question).\n- Se concentrer sur la valeur et utiliser des outils comme les générateurs d'admin.\n- Revues de code indispensables, mais sans débattre des accolades : un correcteur automatique s'en charge.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "zVNj9axaUGc",
+        "title": "Faut-il faire du travail de qualité ? - Jean-François Lépine - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "paradoxes-and-theorems",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Paradoxes and theorems every developer should know",
+      "speakers": [
+        "Joshua Thijssen"
+      ],
+      "summary": "- Problème des chars allemands : estimer une quantité totale à partir de numéros observés.\n- **Biais de confirmation** : on cherche à valider plutôt qu'à réfuter, d'où l'intérêt du TDD, écrit avant de connaître le code.\n- Détour par le déterminisme et la physique quantique.\n- Filtrage bayésien pour la modération : puissant, mais un mauvais apprentissage se défait mal (exemple des recommandations Netflix).",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "5pGmFcPbMlI",
+        "title": "Paradoxes and theorems every developer should know - Joshua Thijssen - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "langage-objet-passe-present-futur",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "Le langage objet passé, présent futur",
+      "speakers": [
+        "Sophie Beaupuis"
+      ],
+      "summary": "- Histoire de l'objet depuis les précurseurs des années 1950 jusqu'à Smalltalk, où tout est objet.\n- Des méthodes qui renvoient l'objet ou rien : un secret mieux gardé et un code plus simple à tester.\n- Exemple en PHP d'objets qui se délèguent les décisions (réservation d'une chambre d'hôtel).\n- Conclusion : retrouver le **message** essentiel de l'objet, perdu avec les frameworks ; *« une révolution dans la façon de penser »*.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "UlWkhGRVQoU",
+        "title": "Le langage objet passé, présent futur - Beaupuis Sophie - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "git-vers-l-infini-et-au-dela",
+      "day": "2017-10-27",
+      "type": "talk",
+      "title": "git, vers l'infini et au-delà!",
+      "speakers": [
+        "Jonathan Van Belle"
+      ],
+      "summary": "- Au-delà des bases : alias et **extensions git maison**.\n- Un alias reste statique ; une extension s'écrit dans le langage de son choix, lit la configuration git et se distribue facilement.\n- Mise en garde : git n'est pas un lanceur de tâches, les extensions doivent rester cohérentes avec son rôle.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "o_sQ9ll5nFE",
+        "title": "git, vers l’infini et au-delà! - Jonathan Van Belle - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    },
+    {
+      "id": "keynote-cloture",
+      "day": "2017-10-27",
+      "type": "keynote",
+      "title": "Keynote de clôture",
+      "speakers": [
+        "Xavier Leune — AFUP",
+        "Geoffrey Bachelet — AFUP"
+      ],
+      "summary": "- Bilan annoncé : **650 visiteurs**, 13 bénévoles sur les deux jours, 28 sponsors, 33 conférenciers et conférencières.\n- Lancement de la nouvelle campagne du baromètre des salaires PHP, avec Human Coders selon la transcription.\n- Appel à rejoindre ou créer des antennes locales ; assemblée générale en février à Paris.\n- Rendez-vous au **PHP Tour Montpellier**, les 17 et 18 mai 2018 ; appel à conférenciers ouvert jusqu'au 10 décembre.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "TZ3pjqpD61M",
+        "title": "Keynote de clôture - Xavier Leune - Forum PHP 2017",
+        "publishedAt": "2017-11-13",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Atelier : un framework basé sur les middlewares (Matthieu Napoli)",
+    "Atelier : des Lego, des bonnes pratiques et du fun (Antoine Lelaisant, Pierre Plazanet)",
+    "Atelier : principes et patterns du DDD (Alexandre Balmes)",
+    "Démo Platform.sh « Deploy Fridays » (Larry Garfield)",
+    "Slideshow Karaoke (Loïck Piera, Jacques Bodin-Hullin)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel Forum PHP 2017",
+      "url": "https://event.afup.org/forumphp2017/programme/"
+    },
+    {
+      "label": "AFUP, conférences et slides du Forum PHP 2017",
+      "url": "https://afup.org/talks/evenements/forumphp2017"
+    },
+    {
+      "label": "Playlist YouTube AFUP, Forum PHP 2017",
+      "url": "https://www.youtube.com/playlist?list=PL9zDdgiGjkIfe_TCEUzaYv-cNLA5tB79B"
+    },
+    {
+      "label": "Journal du Net, interview de Xavier Leune avant l'événement",
+      "url": "https://www.journaldunet.com/developpeur/1197434-le-forum-php-2017-fera-la-part-belle-aux-retours-d-experience/"
+    }
+  ]
 }
