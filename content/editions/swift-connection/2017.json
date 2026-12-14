@@ -9,7 +9,237 @@
   "venue": "Pan Piper",
   "url": "https://www.youtube.com/playlist?list=PL-Wbj9VN8zDRKHzd7yCAflbdLOAk6mhGL",
   "dateConfidence": "ok",
-  "note": "Ancien nom de Swift Connection. Dates et lieu (Pan Piper, 2 impasse Lamier, Paris 11e) issus du site frenchkit.fr archivé (Wayback Machine, août-septembre 2017). Vidéos publiées fin septembre 2017.",
-  "status": "pending",
-  "sessions": []
+  "note": "Ancien nom de Swift Connection. Dates et lieu (Pan Piper, 2 impasse Lamier, Paris 11e) issus du site frenchkit.fr archivé (Wayback Machine, août-septembre 2017). Vidéos publiées entre fin septembre et fin octobre 2017.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-14",
+  "theme": "Développement iOS et macOS : Swift, outillage, performance et pratiques d'équipe",
+  "corpus": "Extraits des sous-titres automatiques des 19 vidéos de la playlist officielle (début, milieu, fin et quelques passages ciblés), les notes d'un participant (blog Spinach, 27 septembre 2017), un jeu de slides (Adrien Humilière) et la page d'accueil archivée de frenchkit.fr.",
+  "limits": "Les transcripts n'ont pas été lus en entier et les sous-titres automatiques déforment noms et termes techniques. Un seul retour de participant a été lu : le compte-rendu iAdvize a répondu 403, aucun post LinkedIn n'a été lu et les ateliers (classrooms) ne sont pas documentés.",
+  "tldr": "FrenchKit 2017 parle moins de nouveautés que de **travail d'équipe et d'outillage** : revues de code, mocks et code générés, temps de build, performance mesurée, et un Swift qui s'aventure vers le serveur et Linux.",
+  "keyTakeaways": [
+    "Construire la couche d'affichage dans des Playgrounds et isoler les effets de bord pour itérer sans lancer toute l'app (Brandon Williams).",
+    "Avant d'optimiser le GPU, régler transparences et pixels mal alignés ; n'aplatir la hiérarchie de vues que si le défilement reste saccadé, et mesurer sur un appareil réel (Janina Kutyn).",
+    "Générer les mocks avec Sourcery plutôt que les écrire à la main, et tester d'abord ce dont la panne coûterait cher (Bruno Virlet).",
+    "Soumettre de petites pull requests, automatiser les vérifications avec linters et Danger, et formuler les remarques sans agressivité (Egor Tolstoy).",
+    "Avant d'ajouter une extension, vérifier qu'elle rend le code plus expressif, moins bruyant, et qu'elle a sa place sur toutes les instances du type (Soroush Khanlou).",
+    "Mesurer le temps de compilation par fonction et afficher les métriques d'équipe pour repérer les dérives tôt (Yusei Nishiyama).",
+    "Pour sauvegarder et annuler dans un gros modèle, des copies immuables en arbre sont plus prévisibles que les opérations inverses de NSUndoManager (Pieter Omvlee).",
+    "Ne pas envoyer une notification sans raison, choisir le bon moment pour demander la permission (Adrien Humilière).",
+    "En open source, soigner les messages d'erreur et empêcher les issues de stagner (Felix Krause)."
+  ],
+  "sessions": [
+    {
+      "id": "lets-get-started",
+      "day": "2017-09-22",
+      "type": "other",
+      "title": "Let's get started",
+      "speakers": ["Organisateurs de FrenchKit"],
+      "summary": "- Ouverture par un sketch sur la création de l'app de la conférence, sur fond de querelles d'outils.\n- FrenchKit est présentée comme faite **par la communauté pour la communauté**, organisée par CocoaHeads et Xebia, avec une équipe de cinq personnes.\n- Longues pauses pour échanger, ateliers l'après-midi, soirée dans un bar.\n- Les restes des repas sont donnés gratuitement à des personnes dans le besoin.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "rw57R_dpDPQ", "title": "FrenchKit 2017 - Let's get started", "publishedAt": "2017-09-29", "transcript": true }
+    },
+    {
+      "id": "playground-driven-development",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "Playground Driven Development",
+      "speakers": ["Brandon Williams"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Retour d'expérience de Kickstarter, dont le code est open source : **toute la couche d'affichage** se construit dans des Playgrounds, sans storyboard.\n- On y fait varier appareil, orientation, taille de texte et langue sans naviguer dans l'app.\n- Condition : isoler les effets de bord (réseau, base, analytics), ce qui donne selon lui un meilleur code.\n- Prolongement conseillé : des tests par capture d'écran sur les vues ainsi isolées.\n- Limite admise en questions : les Playgrounds plantent souvent, moins quand le code vit dans un framework.\n- Notes Spinach : gain de vitesse réel, mais outil parfois bogué.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "DrdxSNG-_DE", "title": "FrenchKit 2017 - Playground Driven Development - Brandon Williams", "publishedAt": "2017-10-06", "transcript": true }
+    },
+    {
+      "id": "table-and-collection-views-optimization",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "Table and Collection Views Optimization",
+      "speakers": ["Janina Kutyn — Adyen"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- D'abord les bases : API de UIKit, fonds opaques, pixels alignés, effets décoratifs en moins.\n- Ensuite seulement, **soulager le GPU** en dessinant la cellule en une seule vue avec Core Graphics.\n- Peu d'écart sur iPhone 7 ; sur iPad 2, à 12 000 éléments, environ 27 images par seconde en approche classique contre 45 en version aplatie.\n- L'oratrice juge l'approche lourde et souvent excessive : il s'agit d'équilibrer CPU et GPU.\n- En questions : impact probable sur l'accessibilité, non testé.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "3F-ZhcWmsrA", "title": "FrenchKit - Table and Collection Views Optimization - Janina Kutyn", "publishedAt": "2017-10-06", "transcript": true }
+    },
+    {
+      "id": "what-would-tomster-do",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "What Would Tomster Do?",
+      "speakers": ["Julien Palmas"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Un détour par le web : comment Ember.js traite des problèmes communs avec les apps natives.\n- Propriétés calculées qui déclarent leurs dépendances et mettent l'interface à jour sans code de liaison.\n- Rechargement à chaud et interface testable **avant que l'API existe**.\n- Ember impose des conventions : confortable tant qu'on les suit, pénible dès qu'on s'en écarte.\n- Question laissée ouverte par les notes Spinach : Swift devrait-il être aussi directif ?",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "-ZKYdDJruss", "title": "FrenchKit 2017 - What Would Tomster Do? - Julien Palmas", "publishedAt": "2017-10-04", "transcript": true }
+    },
+    {
+      "id": "mocking-with-swift",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "Mocking with Swift",
+      "speakers": ["Bruno Virlet — The Grizzly Labs"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Contexte : l'app Genius Scan, migrée progressivement d'Objective-C vers Swift.\n- Swift se prête mal au mocking dynamique : un mock écrit à la main dépasse vite le code testé.\n- Solution proposée : **générer les mocks avec Sourcery** à partir de protocoles annotés.\n- Priorité aux parties critiques, comme la synchronisation où un bug ferait perdre des documents.\n- En questions : sans intégration continue, les tests cassent sans qu'on le voie.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "mRrjNzP6RAU", "title": "FrenchKit 2017 - Mocking with Swift - Bruno Virlet", "publishedAt": "2017-10-04", "transcript": true }
+    },
+    {
+      "id": "how-apps-are-actually-built",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "How Apps Are Actually Built",
+      "speakers": ["Romain Pouclet — Buddybuild"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Chiffres tirés d'environ **1 000 apps iOS actives** utilisant Buddybuild : un échantillon de clients d'un éditeur, pas du marché.\n- 25 % des équipes n'écrivent plus que du Swift.\n- CocoaPods dans 70 % des projets, Carthage dans 7 %.\n- Plus de la moitié des équipes n'ont aucun test ; les notes Spinach retiennent que 16 % seulement les exécutent.\n- Le Podfile.lock doit être versionné, surtout en intégration continue.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "nwYxwqhp6p4", "title": "FrenchKit 2017 - How Apps Are Actually Built - Romain Pouclet", "publishedAt": "2017-10-04", "transcript": true }
+    },
+    {
+      "id": "serverless-swift",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "Server(less) Swift",
+      "speakers": ["Chris Bailey — IBM"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Arguments pour Swift côté serveur : rapidité et mémoire réduite, donc coûts cloud plus bas (chiffres comparatifs avancés par l'orateur).\n- Démonstrations avec le framework Kitura, puis le modèle serverless avec OpenWhisk : des événements déclenchent des actions.\n- Intérêt pour les entreprises : **une même équipe** écrit l'app iOS et son backend.\n- Notes Spinach : un mélange de serveur classique et de serverless peut être le meilleur choix.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "4kQsuOiI6Ug", "title": "FrenchKit 2017 - Server(less) Swift - Chris Bailey", "publishedAt": "2017-10-04", "transcript": true }
+    },
+    {
+      "id": "may-the-code-review-be-with-you",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "May the Code Review Be with You",
+      "speakers": ["Egor Tolstoy"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Trois étapes : fixer les objectifs de la revue selon le métier, organiser l'équipe et ses pratiques, entretenir un climat sain.\n- **Petites pull requests** : moins il y a de code, plus les relecteurs commentent.\n- Automatiser les règles avec linters et Danger.\n- Bénéfice principal selon lui : la propriété collective du code.\n- Les désaccords se règlent à l'oral et dans l'équipe, sans arbitrage systématique du lead.\n- En questions : il y consacre environ une heure chaque matin.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "e9NI5XnEqHA", "title": "FrenchKit 2017 - May the Code Review Be with You - Egor Tolstoy", "publishedAt": "2017-10-06", "transcript": true }
+    },
+    {
+      "id": "safety-critical-development-adacore",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "Safety-Critical Development",
+      "speakers": ["Clément Bourgeois — AdaCore"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Regard extérieur : ce qu'un langage doit offrir quand un défaut peut coûter des vies (lisibilité, analyse statique, prévisibilité).\n- Ada et SPARK : types bornés par des intervalles, types déclarés explicitement, **contrats** avec pré et post-conditions vérifiables par preuve.\n- L'argument vaut aussi sur iOS : un bug trouvé tôt évite d'attendre une nouvelle validation de l'App Store.\n- Le compromis assumé : compilation plus longue contre code plus sûr.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "xbv-Q3ddOg4", "title": "FrenchKit 2017 - Safety-Critical Development, AdaCore - Clément Bourgeois", "publishedAt": "2017-10-06", "transcript": true }
+    },
+    {
+      "id": "you-deserve-nice-things",
+      "day": "2017-09-22",
+      "type": "talk",
+      "title": "You Deserve Nice Things",
+      "speakers": ["Soroush Khanlou"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Plaidoyer pour **ajouter ses propres extensions** aux bibliothèques standard, contre l'idée qu'éviter quelques lignes répétées n'est pas une abstraction utile.\n- Quatre questions : le code devient-il plus expressif, moins bruyant, peut-on cacher une optimisation, la méthode a-t-elle sa place sur toutes les instances du type ?\n- Exemple : une vue inversée d'un tableau évite de le recopier.\n- En questions : la revue de code et l'autocomplétion aident l'équipe à découvrir ces helpers.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "3ia3ngqM2mM", "title": "FrenchKit 2017 - You Deserve Nice Things - Soroush Khanlou", "publishedAt": "2017-10-06", "transcript": true }
+    },
+    {
+      "id": "core-data-custom-store",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Core Data Custom Store",
+      "speakers": ["Rew Islam — Dashlane"],
+      "summary": "- Pourquoi écrire son propre store : **chiffrer les données** (cas de Dashlane), piloter un format de fichier, brancher une autre base ou des données distantes.\n- NSAtomicStore, simple, pour les petits volumes ; NSIncrementalStore, plus complexe, pour charger et sauver par morceaux.\n- Conseil : commencer simple et ajouter prédicats, tris et limites ensuite.\n- Le store standard reste le bon choix pour la plupart des besoins.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "dYWE2d4_IPY", "title": "FrenchKit 2017 - Core Data Custom Store - Rew Islam", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "pushing-forward-ios-notifications",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Pushing Forward iOS Notifications",
+      "speakers": ["Adrien Humilière — Trainline"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Se demander d'abord **s'il faut vraiment notifier**, et si le moment est bon.\n- Ne pas demander la permission au premier lancement, au milieu des autres demandes.\n- Extensions Service (enrichir avant affichage) et Content (interface personnalisée, actions).\n- Penser à la confidentialité sur l'écran verrouillé.\n- Notes Spinach : éviter le spam et donner assez de contexte dans le titre.",
+      "summarySources": ["transcript", "slides", "feedback"],
+      "video": { "youtubeId": "Vs9f3QBnYTo", "title": "FrenchKit 2017 - Pushing Forward iOS Notifications - Adrien Humilière", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "rewriting-your-model-undo-and-threading",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Rewriting Your Model, Undo and Threading One Step at a Time",
+      "speakers": ["Pieter Omvlee — Sketch"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Le modèle de Sketch, pensé en 2007 pour quelques centaines de calques, s'est effondré avec des arbres de plus de 100 000 objets.\n- Refonte par étapes : des **copies immuables** réutilisées tant que rien ne change, ce qui permet de sauvegarder et de dessiner en arrière-plan sans verrou.\n- L'annulation devient une pile d'instantanés, à la place d'un NSUndoManager jugé fragile et opaque.\n- Regret exprimé en questions : avoir tenté un raccourci au lieu de passer tout de suite à la génération de code.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "LuYA8HCcWps", "title": "FrenchKit 2017 - Rewriting Your Model, Undo and Threading One Step at a Time - Peter Omvlee", "publishedAt": "2017-10-23", "transcript": true }
+    },
+    {
+      "id": "profiling-swift-performance-on-linux",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Profiling Swift Performance on Linux",
+      "speakers": ["JP Simard"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Du Swift porté sur Linux peut être **plus lent** : allocateurs différents, Foundation réimplémenté, pas d'optimisations Objective-C.\n- Sans Instruments, il faut passer par les outils Linux : perf et flame graphs, avec SwiftLint comme cas d'étude.\n- Conseils : mesurer sur machine physique plutôt que virtualisée ; si possible reproduire sur macOS pour profiter d'Instruments.\n- Vérifier par la mesure que l'optimisation accélère bien avant de la livrer.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "TWeLLTFjqXg", "title": "FrenchKit 2017 - Profiling Swift Performance on Linux - JP Simard", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "whats-up-with-swift-5",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "What's up with Swift 5",
+      "speakers": ["Bas Broek — XING"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Objectif principal annoncé : la **stabilité de l'ABI**, pour ne plus embarquer les bibliothèques Swift dans chaque app.\n- Autres sujets : ergonomie des chaînes, bibliothèque standard, Foundation, début de travail sur la concurrence (manifeste de Chris Lattner).\n- Les changements cassants devront être mieux justifiés et accompagnés d'une migration automatisée.\n- Invitation à participer à Swift Evolution, sans obligation de tout suivre.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "XXqZaKodLfA", "title": "FrenchKit 2017 - What's up with Swift 5 - Bas Broek", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "save-time-with-ci-and-build-time-reduction",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "How to Save Time with CI and Build Time Reduction",
+      "speakers": ["Yusei Nishiyama — Cookpad"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Cookpad : 10 développeurs iOS répartis entre plusieurs pays ; tout ce qu'une machine peut faire (tests, pinaillage, distribution) doit être automatisé.\n- Projet de 40 000 lignes de Swift : archive et tests passés de 48 minutes à **moins de 20** grâce au mode whole module sans optimisation, puis encore réduits avec Carthage (environ 85 % au total).\n- Repérer les fonctions lentes à compiler et les signaler dans les pull requests avec Danger.\n- Suivre temps de build et durée de vie des pull requests dans Grafana.",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "XLFQ40EqG64", "title": "FrenchKit 2017 - How to Save Time with Ci and Build Time Reduction - Yusei Nishiyama", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "dont-worry-be-lazy",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Don't Worry, Be Lazy",
+      "speakers": ["Olivier Halligon"],
+      "feedbackFrom": ["Notes du blog Spinach"],
+      "summary": "- Les noms de polices et les clés de traduction écrits à la main provoquent des erreurs à l'exécution.\n- **Générer des constantes typées** avec SwiftGen déplace ces erreurs à la compilation.\n- Sourcery pour le code répétitif, Gyro pour générer les modèles Realm à partir d'un modèle dessiné dans Xcode, en Swift, Objective-C ou Java.\n- En questions : choisir comment figer la version de ces outils (CocoaPods, Homebrew, binaire dans le dépôt).",
+      "summarySources": ["transcript", "feedback"],
+      "video": { "youtubeId": "3i1k6H2jzVQ", "title": "FrenchKit 2017 - Don’t Worry, Be Lazy - Olivier Halligon", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "scaling-open-source-communities",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Scaling Open Source Communities",
+      "speakers": ["Felix Krause — Google (fastlane)"],
+      "summary": "- fastlane, projet d'étudiant devenu outil de Google : 600 contributeurs externes selon l'orateur.\n- Des **messages d'erreur lisibles**, avec liens vers la documentation, réduisent la charge de support.\n- Un bot relance les issues inactives, les ferme puis les verrouille.\n- Danger prévient les contributeurs quand les tests de leur pull request échouent.\n- Limite reconnue : des milliers de tests ne détectent pas les changements venus d'Xcode, il faut les signalements des utilisateurs.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "WM6WECv4B2E", "title": "FrenchKit 2017 - Scaling Open Source Communities - Felix Krause", "publishedAt": "2017-10-16", "transcript": true }
+    },
+    {
+      "id": "update-your-reality-with-vision-and-arkit",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Update Your Reality with Vision and ARKit",
+      "speakers": ["Julien Datour — Xebia"],
+      "summary": "- Démonstration : filmer une carte d'un jeu FrenchKit et afficher en 3D ses statistiques à jour.\n- Vision détecte le rectangle et lit le QR code, ARKit détecte les plans et ancre le contenu, SceneKit l'affiche.\n- API jugées accessibles, mais Vision est coûteux : **ne lancer qu'une requête à la fois** pour éviter que l'iPhone ne sature.\n- Pas de Core ML ici : Vision suffisait.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "J2Hyhh9fN2U", "title": "FrenchKit 2017 - Update Your Reality with Vision and ARKit - Julien Datour", "publishedAt": "2017-10-16", "transcript": true }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Playlist YouTube FrenchKit 2017 (19 vidéos, sous-titres automatiques)", "url": "https://www.youtube.com/playlist?list=PL-Wbj9VN8zDRKHzd7yCAflbdLOAk6mhGL" },
+    { "label": "Site frenchkit.fr 2017 archivé (Wayback Machine)", "url": "https://web.archive.org/web/20170914211229/http://frenchkit.fr/" },
+    { "label": "Blog Spinach : FrenchKit quick notes (27 septembre 2017)", "url": "https://spinach.github.io/2017/09/27/frenchkit-quick-notes" },
+    { "label": "Slides : Pushing Forward iOS Notifications (Adrien Humilière)", "url": "https://speakerdeck.com/adhumi/pushing-forward-ios-notifications" }
+  ],
+  "revisit": "Un seul retour de participant lu (notes Spinach) et transcripts lus par extraits. À compléter avec le compte-rendu iAdvize (accès refusé, 403), d'éventuels autres articles et slides, et le contenu des ateliers."
 }

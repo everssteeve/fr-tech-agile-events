@@ -5,8 +5,491 @@
   "edition": "8e édition",
   "start": "2017-09-15",
   "city": "La Rochelle",
+  "venue": "Espace Encan",
   "url": "https://www.jugsummercamp.org/edition/8",
+  "programUrl": "https://www.jugsummercamp.org/edition/8/planning",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-14",
+  "revisit": "Aucun retour de participant ni compte-rendu trouvé : synthèse fondée sur le programme et les transcripts automatiques, lus par extraits.",
+  "corpus": "Programme officiel (planning et descriptifs des 23 sessions) et transcripts automatiques des 21 sessions publiées sur la chaîne du Poitou-Charentes JUG (mises en ligne du 4 au 18 octobre 2017). Aucun post ou article de participant n'a été trouvé.",
+  "limits": "Les transcripts automatiques sont très bruités et ont été lus par extraits : des arguments peuvent manquer. Les résumés reflètent le propos des orateurs, sans regard extérieur ; les deux labs n'ont pas de vidéo, et celle de Quentin Adam (trois heures) semble mal montée.",
+  "tldr": "Une journée à La Rochelle dominée par **le réactif et les microservices**, avec un même conseil : rester pragmatique, car découper, distribuer ou changer d'outil a un coût.",
+  "keyTakeaways": [
+    "Ne découper en microservices que si chaque service rend un service à lui seul et a un sens métier (Adam, Teychené).",
+    "Automatiser le déploiement avant de multiplier les services (Quentin Adam).",
+    "Borner le parallélisme des appels asynchrones et isoler les appels bloquants dans un pool dédié (Alexandre Delègue).",
+    "Mettre la logique métier dans les objets et commencer avec une persistance en mémoire (Benoit Prioux).",
+    "Comparer le prix d'un SaaS au coût de développement et de maintenance (Danthu, Desola).",
+    "Négocier sur les intérêts, avec des critères objectifs et une solution de repli (Olivier Truong).",
+    "Présenter à son manager des envies structurées et illustrées pour faire évoluer son poste (Pierre Tibulle).",
+    "Choisir l'outil dans lequel on se sent bien sans en faire une guerre de religion (Guillaume Laforge)."
+  ],
+  "sessions": [
+    {
+      "id": "it-holy-wars",
+      "day": "2017-09-15",
+      "type": "keynote",
+      "title": "IT Holy Wars",
+      "speakers": [
+        "Guillaume Laforge — Google"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une keynote annoncée comme légère sur **la polarisation des développeurs**, rangée par axes : vocabulaire, langages, outils, plateformes, style.\n- Typage statique contre dynamique : les deux ont leurs avantages, et beaucoup de projets combinent Java côté serveur et JavaScript côté front.\n- Fonctionnel, objet ou impératif : les langages mélangent désormais ces styles (les streams de Java 8, les closures de Groovy).\n- Accolades, indentation, casse, thème clair ou sombre, Vi ou Emacs : souvent des habitudes, à aligner sur les conventions du projet (le bug « goto fail » d'Apple sert d'exemple).\n- Conclusion : **on peut accepter d'être en désaccord**, choisir l'outil dans lequel on se sent bien et continuer d'apprendre.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "gBRn53w0Loo",
+        "title": "IT HOLY WARS - Guillaume Laforge - Keynote du Jug Summer Camp 2017",
+        "publishedAt": "2017-10-04",
+        "transcript": true
+      }
+    },
+    {
+      "id": "problemes-microservices-configuration-authentification",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Les problèmes que l'on rencontre en microservice : configuration, authentification et autres joyeusetés",
+      "speakers": [
+        "Quentin Adam — Clever Cloud"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Intérêt des microservices : **ne faire scaler que les parties qui en ont besoin** et faire évoluer chacune séparément.\n- Un service doit rendre un service à lui seul ; le découpage excessif crée des problèmes pires, et un microservice peut très bien être gros.\n- Ce n'est pas une solution pour répartir du calcul : des outils dédiés existent pour cela.\n- L'authentification répartie reste difficile : chez Clever Cloud, une brique centrale vérifie la signature de la requête et fournit au service les informations d'identité (speaker).\n- Sans déploiement automatisé et rapide, un projet de microservices va dans le mur.\n- Critère final : **le bonheur des développeurs**, plutôt que le dogme.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "4-GnVsGdguQ",
+        "title": "Les problèmes que l’on rencontre en microservice - Quentin Adam",
+        "publishedAt": "2017-10-18",
+        "transcript": true
+      }
+    },
+    {
+      "id": "decouvrons-et-experimentons-rxjava2",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Découvrons et expérimentons RxJava2 ensemble",
+      "speakers": [
+        "Laurent Huet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Initiation en live coding par un orateur qui dit ne pas être spécialiste, parti du manque de tutoriels sur RxJava 2.\n- Création manuelle puis générée de flux observables, avec les trois signaux à connaître : valeur, erreur, fin.\n- Par défaut tout s'exécute sur le thread principal : il faut demander explicitement à changer de thread.\n- La **backpressure** est illustrée par un producteur plus rapide que son consommateur, qui finit par abandonner des valeurs.\n- Lecture conseillée : « Learning RxJava », présenté comme le seul livre connu de l'orateur sur la version 2.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "EEU7O-0sAhM",
+        "title": "Découvrons et expérimentons RxJava2 ensemble - Laurent Huet",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "patterns-utiles-pour-akka-streams",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Patterns utiles pour akka streams",
+      "speakers": [
+        "Alexandre Delègue — SERLI"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Rappel sur le réactif : le manifeste pour l'architecture, les entrées-sorties non bloquantes au niveau d'un serveur.\n- `mapAsync` sert à paralléliser des appels asynchrones en bornant leur nombre (envois groupés vers Elasticsearch, quatre à la fois dans l'exemple).\n- **Isoler les appels bloquants** (JDBC) dans un pool de threads dédié, dimensionné comme le pool de connexions.\n- Les flux et sources écrits une fois se réutilisent à l'échelle de l'application.\n- Bilan de l'orateur : une bibliothèque stable et fidèle à sa documentation, mais contraignante (parallélisme et erreurs à gérer explicitement), ce qui oblige à réfléchir.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "SkkZCGifIfU",
+        "title": "Patterns utiles pour akka streams - Alexandre Delègue - Jug Summer Camp 2017",
+        "publishedAt": "2017-10-04",
+        "transcript": true
+      }
+    },
+    {
+      "id": "du-peer-to-peer-pour-vos-applications",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Du peer to peer pour vos applications",
+      "speakers": [
+        "Jérôme Creignou"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le pair-à-pair ne sert pas qu'au partage illégal de fichiers : la décentralisation est présentée comme **un moyen de protéger sa vie privée**.\n- Le plus dur n'est pas de découvrir des pairs mais de persister et répliquer les données, avec une cohérence à terme (structures CRDT).\n- Démonstration d'une connexion directe entre deux navigateurs ; un serveur tiers reste en général nécessaire pour échanger les offres de connexion.\n- Exemples cités : WebTorrent, des sites dont on remonte l'historique, et un service d'hébergement qui garde les données disponibles quand leur producteur est hors ligne.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "r9XOoc4R8i8",
+        "title": "Du peer to peer pour vos applications - Jérôme Creignou",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lets-sketchnote-prise-de-notes-visuelle",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "Let's Sketchnote : prise de notes visuelle",
+      "speakers": [
+        "Ane Diaz De Tuesta — Lectra",
+        "Amélie Benoit — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La sketchnote combine mots courts, pictogrammes, contenants et flèches pour mieux **se concentrer, comprendre et mémoriser**.\n- Les oratrices détaillent les éléments de base un par un, avec des exemples tirés de leurs réunions et ateliers chez Lectra.\n- Le partage d'une sketchnote aide aussi le lecteur, qui retient plus facilement un dessin qu'une suite de mots.\n- Message : **ne pas se censurer** avec « je ne sais pas dessiner », cela vient avec la pratique.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "EGSwp_bC3kA",
+        "title": "Let’s Sketchnote : prise de notes visuelle - Ane Diaz De Tuesta, Amélie Benoit",
+        "publishedAt": "2017-10-04",
+        "transcript": true
+      }
+    },
+    {
+      "id": "byte-buddy-la-generation-de-bytecode-facile",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "Byte Buddy : la génération de bytecode facile !",
+      "speakers": [
+        "Nicolas Comet — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Byte Buddy, découvert à Devoxx France 2015 par la présentation de son auteur, Rafael Winterhalter.\n- Démo : redéfinir par héritage une méthode et rediriger ses appels vers un intercepteur.\n- Deuxième exemple : une annotation maison pour verrouiller l'accès à un compte bancaire fictif, sans framework de sécurité.\n- Usage visé : **les besoins transverses** (logs, cache, métriques), sans avoir à connaître le bytecode.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "OkwoLkvzEUo",
+        "title": "Byte Buddy : la génération de bytecode facile ! - Nicolas Comet",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "vuejs-meme-un-dev-java-peut-en-faire",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "Vue.js, même un dev Java peut en faire !",
+      "speakers": [
+        "Bruno Bonnin — Saagie"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction à Vue.js, un framework orienté composants centré sur la vue.\n- Notions montrées : propriétés calculées mises en cache, méthodes, hooks du cycle de vie, routeur.\n- Un template de projet génère l'arborescence, et la démo trace des graphiques à partir d'un fichier CSV.\n- Avis tranché de l'orateur : communauté en pleine explosion même sans géant derrière, **simple et rapide à prendre en main**.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "7Jqf1wozfYY",
+        "title": "Vue.js, même un dev Java peut en faire ! - Bruno Bonnin",
+        "publishedAt": "2017-10-04",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jai-repare-ma-voiture-avec-une-imprimante-3d",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "J'ai réparé ma voiture avec une imprimante 3D !",
+      "speakers": [
+        "Yann Danthu — freelance"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience sur un boîtier papillon défectueux, dont les engrenages étaient en cause.\n- Le **choix du matériau** est le point délicat ; l'orateur a eu accès à une imprimante en entreprise et cite les fab labs et les écoles.\n- Il n'a rien modélisé : le modèle de la pièce existait déjà en ligne.\n- Arbitrage discuté : une pièce trop solide reporte la prochaine casse sur le moteur, plus cher qu'un engrenage.\n- Coût avancé : environ 30 euros d'engrenages, contre environ 200 euros la pièce et 600 euros en garage (speaker).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "4fmvVFVHqMk",
+        "title": "J’ai réparé ma voiture avec une imprimante 3D !",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pagesjaunes-fr-toolbox-java",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "PagesJaunes.fr ToolBox Java",
+      "speakers": [
+        "David De Carvalho — PagesJaunes"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Astuces issues du centre de développement de PagesJaunes, à Rennes, par un tech leader présent depuis sept ans.\n- Qualité de code : des règles PMD dont les plus graves apparaissent comme des erreurs de compilation, corrigées immédiatement.\n- Trois bibliothèques adoptées récemment : remplissage de beans avec des valeurs aléatoires pour les tests, **Lombok**, et un outil de conversion entre objets.\n- Effet rapporté : nettement moins de code à maintenir et une couverture de tests plus représentative (speaker).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "NXxkieOXpDs",
+        "title": "PagesJaunes.fr ToolBox Java - David De Carvalho",
+        "publishedAt": "2017-10-04",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-joies-de-la-negociation",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "Les joies de la négociation",
+      "speakers": [
+        "Olivier Truong — freelance"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Méthode tirée de « Getting to Yes » (en français aux éditions du Seuil), appliquée au salaire, au freelancing et aux choix techniques.\n- Quatre principes : séparer la personne du problème, **viser les intérêts et non les positions**, chercher des options à gain mutuel, exiger des critères objectifs.\n- Demander sur quoi repose un chiffre ou une « best practice » plutôt que l'accepter ou s'en vexer.\n- Ne jamais négocier sans solution de repli (BATNA) : savoir ce qu'on fait si l'accord échoue.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "xZkJs9R1Yh0",
+        "title": "Les joies de la négociation - Olivier Truong",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "10-conseils-pour-reussir-ses-premiers-pas-en-ddd",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "10 conseils pour réussir ses premiers pas en DDD",
+      "speakers": [
+        "Benoit Prioux — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ (Eric Evans, 2003) : les projets échouent souvent parce qu'on s'attaque à la complexité technique avant le problème métier.\n- **Mettre les méthodes métier dans les objets** plutôt que de simples accesseurs, ce qui les rend faciles à tester.\n- Commencer avec une persistance en mémoire pour ne pas modéliser en fonction de la base.\n- Distinguer services applicatifs, services du domaine et services d'infrastructure.\n- Impliquer tôt le métier : vocabulaire commun et tests BDD lus, voire écrits, avec le product owner.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "E-z3PwAVRHs",
+        "title": "10 conseils pour réussir ses premiers pas en DDD - Benoit Prioux",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "job-crafting-en-esn-make-your-job-great-again",
+      "day": "2017-09-15",
+      "type": "lightning",
+      "title": "Job Crafting en ESN : Make Your Job Great Again",
+      "speakers": [
+        "Pierre Tibulle"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Parcours personnel : chef de projet décisionnel malheureux, un bilan de compétences l'a ramené vers le développement mobile.\n- Le **job crafting** consiste à rapprocher petit à petit son poste de son job idéal.\n- Il a notamment obtenu de revenir au code, puis un rôle de practice leader mobile dans son agence.\n- Parler à son manager, qui ne devine pas les envies, avec une demande structurée et des exemples concrets.\n- Écrire, présenter en interne et profiter de l'intercontrat pour rendre ces envies visibles.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "pcE-i8b0v3c",
+        "title": "Job Crafting en ESN : Make Your Job Great Again - Pierre Tibulle",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "scala-moins-d-1-heure-pour-comprendre-apprendre-et-aimer",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Scala, moins d'1 heure pour comprendre, apprendre et aimer",
+      "speakers": [
+        "Philippe Charrière"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Talk né d'un pari, par quelqu'un qui dit ne pas faire de Scala tous les jours.\n- Porte d'entrée proposée : **le voir comme un JavaScript moderne sans points-virgules**, puis approfondir avec les experts.\n- Notions parcourues en live : traits composables, `map` et `flatMap`, pattern matching.\n- Ce qu'il en retire surtout : un confort d'écriture et de relecture, avec presque plus de `if` ; il renvoie aux praticiens pour l'immutabilité et le fonctionnel.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "BBaCrlYx-wg",
+        "title": "Scala, moins d’1 heure pour comprendre, apprendre et aimer 💖 - Philippe Charriere",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "laravel-et-vue-une-stack-simple-et-efficace",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Laravel et Vue : une stack simple et efficace pour le WEB",
+      "speakers": [
+        "Benjamin Cavy",
+        "Yvonnick Frin"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Démonstration en live coding d'une petite application de recherche de GIF.\n- Laravel, créé par Taylor Otwell, est présenté comme peu novateur techniquement mais **centré sur l'expérience développeur**.\n- Vue est le framework front par défaut de Laravel ; les deux sont jugés simples à prendre en main, avec des briques officielles pour les besoins courants.\n- Côté Vue : surveillance de propriétés, anti-rebond des requêtes HTTP, événements entre composants.\n- Conclusion : de quoi produire de la valeur immédiatement ; listes « awesome » et Laracasts pour démarrer.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ZuQshVLH-ys",
+        "title": "Laravel et Vue : une stack simple et efficace pour le WEB - Benjamin Cavy et Yvonnick Frin",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "opun-devenir-une-plateforme-de-service",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Ōpun : devenir une plateforme de service",
+      "speakers": [
+        "Alexandre Delègue",
+        "Mathieu Ancelin",
+        "François Desmier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Contexte : une mutuelle d'assurance (la MAIF) qui veut s'ouvrir à des partenaires face aux GAFA, aux voitures autonomes et aux maisons connectées.\n- Principes : produits autonomes, **technologie libre** mais échanges standard (API REST, messagerie), pragmatisme sans dogme, recours large aux services SaaS.\n- Brique centrale : le reverse proxy **Otoroshi** (répartition de charge, circuit breaker, nouvelles tentatives, filtrage, métriques).\n- Autres briques : configuration modifiable à chaud, feature flipping et A/B testing, démontré sur la couleur d'un bouton.\n- Bilan annoncé : des produits en production au bout de trois mois sur une plateforme vécue depuis six mois (speakers).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "WKJZgHqV0ig",
+        "title": "Ōpun : Devenir une plateforme de service - Mathieu Ancelin, Alexandre Delegue, François Desmier",
+        "publishedAt": "2017-10-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-application-qui-voit-entend-et-repond",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Une application qui voit, entend et répond",
+      "speakers": [
+        "Christophe Jollivet",
+        "Mickael Débonnaire"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un jeu « Qui est-ce ? » joué à la voix avec les photos des speakers, pour **ajouter de l'IA sans faire de machine learning**.\n- Reconnaissance vocale du navigateur : HTTPS et autorisation requis, écoute qui s'arrête seule, et un bot qui finit par s'entendre répondre.\n- Bot conversationnel structuré en intentions, contextes et webhook vers le serveur.\n- Limite assumée : **la détection des visages se trompe beaucoup** et la maturité varie d'un service à l'autre ; seuls des services gratuits ont été testés.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "OFRW7B1wkwg",
+        "title": "Une application qui voit, entend et répond - Christophe Jollivet et Mickael Debonnaire",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "eclipse-vertx-for-dj-fun-and-for-profit",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Eclipse Vert.x for Dj fun and for profit!",
+      "speakers": [
+        "Julien Ponge"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le réactif introduit par le tableur, puis Vert.x, une boîte à outils asynchrone pour la JVM (**un toolkit, pas un framework**).\n- Des composants déployables en plusieurs exemplaires, qui peuvent écouter le même port et se répartir les connexions.\n- Avec RxJava, fusion de trois appels de services pour retenir la meilleure réponse.\n- Démonstration finale de mix musical collaboratif avec la salle.\n- L'orateur renvoie à son guide, pensé pour les développeurs Java qui découvrent l'asynchrone.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "9GJwxudfnoI",
+        "title": "Eclipse Vert.x for Dj fun and for profit! - Julien Ponge",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "stream-processing-avec-apache-flink",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Stream Processing avec Apache Flink",
+      "speakers": [
+        "Tugdual Grall"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Flink, né à Berlin et porté par data Artisans, traite **batch et temps réel avec un même moteur**.\n- Notions montrées : fenêtres d'agrégation et gestion d'état.\n- Traitement d'événements complexes : déclencher une alerte si une commande n'est pas expédiée dans l'heure.\n- Face à akka streams : un modèle de programmation proche, mais Flink vise les agrégations distribuées et de longue durée.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "1iAaMI1NBq0",
+        "title": "Stream Processing avec Apache Flink - Tugdual Grall",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "cloud-le-couteau-saas-du-developpeur",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Cloud : le couteau SaaS du développeur (et de la startup) !",
+      "speakers": [
+        "Yann Danthu",
+        "Adrien Desola"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience sur une application bâtie sur plus de quinze services SaaS (programme).\n- Exemple de calcul : un service à moins de 10 euros par mois évite environ deux jours de développement puis la maintenance.\n- Services cités : Clever Cloud pour le déploiement et son support, Amazon S3 pour le stockage, imgix pour les images.\n- Inconvénients reconnus : dépendance aux fournisseurs et aléas qu'on ne maîtrise pas.\n- Recommandation nette : **se concentrer sur son métier**, changer de fournisseur coûtant peu à l'échelle de la vie d'un produit (speakers).",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "E8R2GdEjvBM",
+        "title": "Cloud : le couteau SaaS du développeur (et de la startup) ! - Yann Danthu et Adrien Desola",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    },
+    {
+      "id": "architecture-migroservices",
+      "day": "2017-09-15",
+      "type": "talk",
+      "title": "Architecture Migroservices",
+      "speakers": [
+        "François Teychené"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Constat de départ : **le microservice, c'est cher** (distribution, sécurité, supervision, communication, configuration, automatisation).\n- Un service doit avoir un sens métier ; extraire un bloc technique du code existant ne suffit pas.\n- Savoir qui est responsable de chaque service devient critique quand les équipes grandissent.\n- Rester simple : HTTP synchrone documenté (Swagger), gestion des erreurs d'appel, configuration par variables d'environnement.\n- Le « migroservice » est l'étape intermédiaire pour **migrer progressivement** un système d'information.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "AU-zbXPh8u0",
+        "title": "Architecture Migroservices - François Teychene",
+        "publishedAt": "2017-10-05",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "CTF - Sortez le Mr Robot qui est en vous ! (Mickael Jeanroy, Houssem Belhadj Ahmed)",
+    "La programmation fonctionnelle expliquée à ma grand mère (Charlotte Cavalier)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel JUG SummerCamp 2017",
+      "url": "https://www.jugsummercamp.org/edition/8/planning"
+    },
+    {
+      "label": "Descriptifs des sessions 2017",
+      "url": "https://www.jugsummercamp.org/edition/8/presentations"
+    },
+    {
+      "label": "Chaîne YouTube du Poitou-Charentes JUG (vidéos 2017)",
+      "url": "https://www.youtube.com/@poitoujug/videos"
+    }
+  ]
 }

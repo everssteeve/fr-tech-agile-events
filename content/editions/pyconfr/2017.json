@@ -5,8 +5,955 @@
   "start": "2017-09-21",
   "end": "2017-09-24",
   "city": "Toulouse",
+  "venue": "INP-ENSEEIHT",
   "url": "https://www.pycon.fr/2017/",
+  "programUrl": "https://www.pycon.fr/2017/programme.html",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-14",
+  "revisit": "Un seul compte-rendu de participant trouvé (journal LinuxFr) et ses commentaires ; 28 talks résumés d'après leur seul descriptif et ateliers sans contenu.",
+  "corpus": "45 vidéos référencées sur PyVideo avec leur descriptif, extraits des transcripts automatiques de 15 talks, slides de 2 talks, un journal LinuxFr de participant et ses commentaires, l'annonce du programme sur LinuxFr et un billet d'orateur, tous de 2017 pour les retours.",
+  "limits": "Les transcripts sont automatiques et lus par extraits (début, deux passages, fin). Presque aucun retour participant : les résumés reflètent surtout ce que disent les orateurs, et les ateliers et sprints ne sont pas documentés.",
+  "tldr": "À Toulouse, PyConFR 2017 montre un Python **déjà en production partout** (réseau, voitures en libre-service, studios d'animation), dont les vrais sujets sont les tests, le packaging, asyncio et la communauté qui le porte.",
+  "keyTakeaways": [
+    "Structurer ses paquets : `setup.cfg`, versions PEP 440, envoi avec `twine`, essai sur le dépôt de test de PyPI, wheels manylinux (Joachim Jablon et Stéphane Angel, retenu par serge_sans_paille).",
+    "Tester les performances sur une machine dédiée et stabilisée, avec un historique suivi par asv (Boris Feld et Pierre-Yves David).",
+    "Tester aussi son infrastructure avec testinfra, et aligner les versions d'outils entre poste local et production (Philippe Pepiot).",
+    "Avant une migration Django, soigner les tests, traiter les dépréciations à chaque version et mettre à jour les dépendances en continu (Jean-Michel Armand).",
+    "Choisir selon le problème : asyncio pour le réseau, threads pour le code bloquant, plusieurs processus pour les cœurs (Ludovic Gasc).",
+    "Dans un système distribué, réessayer avec un délai croissant plutôt que marteler un service tombé (Julien Danjou).",
+    "Remplacer les `print()` par pdb, et gdb pour un processus en cours (Stéphane Wirtel).",
+    "S'investir à l'AFPy par de petites tâches : un talk, un article, un coup de main aux serveurs (Arthur Vuillard)."
+  ],
+  "sessions": [
+    {
+      "id": "les-aventuriers-du-packaging-perdu",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Les Aventuriers du Packaging Perdu",
+      "speakers": [
+        "Joachim Jablon",
+        "Stéphane Angel"
+      ],
+      "feedbackFrom": [
+        "Journal LinuxFr de serge_sans_paille",
+        "commentaires LinuxFr (jihele)",
+        "Stéphane Angel, dit Twidi (speaker)"
+      ],
+      "summary": "- **Un paquet propre est à la portée de tout script** : le talk vise tous les niveaux (résumé officiel).\n- Sur scène : numérotation des versions selon la PEP 440 (suffixe `dev` entre deux publications), génération des fichiers compilés intégrée au `setup.py` pour ne pas l'oublier, wheels et manylinux pour éviter la compilation à l'installation.\n- En questions : pbr a inspiré la configuration par `setup.cfg`, mais les orateurs préfèrent rester sur les outils standards (pbr a trop de magie à leur goût). Ils recommandent de publier aussi les sources.\n- Retenu par un participant, d'abord sceptique : `setup.cfg`, PEP 440, **`twine` plutôt que `setup.py upload`**, le dépôt de test de PyPI, manylinux (serge_sans_paille).\n- En commentaire, un lecteur souligne l'intérêt du répertoire `src/` pour que tox teste le paquet installé, et signale que fusionner la couverture de plusieurs versions de Python peut masquer des trous (jihele).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "Y5xMQYw9lls",
+        "title": "Les Aventuriers du Packaging Perdu",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tester-les-performances-pourquoi-et-comment",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Tester les performances, pourquoi et comment ?",
+      "speakers": [
+        "Boris Feld",
+        "Pierre-Yves David"
+      ],
+      "feedbackFrom": [
+        "Journal LinuxFr de serge_sans_paille"
+      ],
+      "summary": "- **La performance est une fonctionnalité** et mérite ses propres tests : retour d'expérience du projet Mercurial.\n- Pour des mesures reproductibles : une machine physique dédiée, hyperthreading et overclocking désactivés, des cœurs réservés aux benchmarks au niveau du noyau.\n- Outil retenu : **asv** (airspeed velocity), qui collecte les résultats, trace les courbes et détecte les régressions ; les benchmarks s'écrivent comme des tests.\n- Limite assumée : écrire et faire tourner les benchmarks prend beaucoup de temps.\n- En questions : sur une infrastructure de CI partagée, comparer le commit et son parent dans la même exécution, ou multiplier les points de mesure.\n- Retenu : la difficulté tient à la reproductibilité et au besoin d'historique (serge_sans_paille).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "e0RUsPvoC7A",
+        "title": "Tester les performances, pourquoi et comment ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "l-interpreteur-python-quel-sale-type",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "L'interpréteur Python, quel sale type",
+      "speakers": [
+        "Serge Guelton"
+      ],
+      "feedbackFrom": [
+        "Journal LinuxFr de serge_sans_paille (speaker)"
+      ],
+      "summary": "- Talk annoncé comme un **« troll » de 25 minutes** sur les limites du typage statique de Python, à partir de mypy.\n- Exemples : typage structurel à l'exécution contre typage nominal dans les annotations, protocoles vérifiés sur le nom de méthode, fonctions natives difficiles à inspecter.\n- Cas NumPy : quand le type de retour dépend de la valeur d'un argument, les annotations n'y arrivent plus.\n- Conclusion de l'orateur : Python est d'abord un **langage de glu** très dynamique, sur lequel un système de types statique se greffe mal.\n- À nuancer : son propre journal note l'utilité des annotations pour la documentation et la vérification de plugins, et laisse ouverte la question du type d'une classe définie dans une fonction (serge_sans_paille, speaker).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "CGm8_OKG9Vo",
+        "title": "L'interpréteur Python, quel sale type",
+        "transcript": true
+      }
+    },
+    {
+      "id": "asyncio-dans-un-systeme-embarque-bonne-idee",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "asyncio dans un système embarqué: bonne idée ?",
+      "speakers": [
+        "Rémi Cardona"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le système embarqué des voitures Autolib (localisation, batterie, portes) est écrit **exclusivement en Python 3 et asyncio**.\n- Verdict : **oui, c'était un bon choix** ; la partie métier devient très lisible avec `async`/`await`.\n- Le coût : des connecteurs (files de messages POSIX par exemple) vite complexes dès qu'on gère les erreurs et le nettoyage.\n- Adopter asyncio avant sa stabilisation a obligé à suivre ses changements ; recruter et former sur l'asynchrone prend du temps.\n- L'équipe cherche à remplacer les files POSIX, héritées d'un choix ancien.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "8kG54Z9h1FU",
+        "title": "asyncio dans un système embarqué: bonne idée ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tester-et-simuler-toute-ma-prod-sur-mon-pc",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Tester et simuler toute ma prod sur mon PC",
+      "speakers": [
+        "Victor Perron"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Contexte Autolib : un monolithe Django découpé en services, où les tests unitaires ne suffisent plus.\n- L'équipe consacre **près de 30 % de son temps à l'outillage** interne (dit sur scène).\n- Solution : toute la production dans une VM, et la possibilité de **rediriger une seule application vers le poste du développeur** (proxy nginx) pour la coder en direct.\n- Un environnement d'intégration à base de conteneurs était en cours de mise en place au moment du talk.\n- Problème resté ouvert : des jeux de données (factory boy) qui se multiplient et s'organisent mal.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "NQ9b-bFBbuE",
+        "title": "Tester et simuler toute ma prod sur mon PC",
+        "transcript": true
+      }
+    },
+    {
+      "id": "scalable-and-distributed-applications-in-python",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Scalable and distributed applications in Python",
+      "speakers": [
+        "Julien Danjou"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Passer à l'échelle veut dire utiliser **plusieurs processeurs puis plusieurs machines** ; Python le permet, à condition de choisir les bons mécanismes.\n- `multiprocessing` convient aux démons de longue durée, avec des files partagées entre producteurs et consommateurs.\n- **Réessayer avec un délai croissant** (bibliothèque tenacity) évite que des workers martèlent un service tombé.\n- Appartenance à un groupe et hachage cohérent pour répartir le travail entre nœuds, avec une distribution imparfaite quand il y a peu de nœuds.\n- Architecture en grande partie inspirée de Gnocchi, base de séries temporelles sur laquelle l'orateur travaillait (et qu'il faisait sprinter sur place, selon son blog).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "p7VZXaKB9L0",
+        "title": "Scalable and distributed applications in Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "c-est-quoi-etre-different-dans-l-it",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "C'est quoi être différent dans l'IT?",
+      "speakers": [
+        "Haïkel Guémar"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Se mettre à la place d'une femme, d'une personne LGBT, handicapée, racisée ou d'un autre milieu social dans un secteur à la culture très homogène.\n- Talk né de débats au sein de l'AFPy, notamment sur les **ateliers non mixtes** que beaucoup ne comprenaient pas.\n- Témoignage personnel sur les discriminations, dont l'élitisme du diplôme dans le recrutement en France.\n- Pistes : **reconnaître ses propres biais**, mesurer les écarts de salaire et d'avancement, admettre que certains propos n'ont pas leur place au travail, s'excuser quand on blesse.\n- Débat en salle : la place de l'humour et le risque de se poser en victime ; l'orateur distingue rire de tout le monde et viser toujours les mêmes.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "xYPokaODvnQ",
+        "title": "C'est quoi être différent dans l'IT?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "faire-passer-de-django-1-8-a-django-1-10-un-projet-de-plus-d",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Faire passer de Django 1.8 à Django 1.10 un projet de plus de 150K ligne !",
+      "speakers": [
+        "Jean-Michel Armand"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Migration de Django 1.8 à 1.10 d'un projet de plus de 150 000 lignes, racontée en enquête policière.\n- **Les dépendances ont été le plus gros problème**, par exemple une bibliothèque dont le comportement de base avait changé.\n- **La qualité des tests a sauvé la migration** : le code de test doit être aussi propre que le reste.\n- Conseils : traiter les dépréciations à chaque version, mettre à jour les dépendances en continu, envisager un déploiement canari.\n- Organisation : une partie de l'équipe migre pendant que l'autre continue les fonctionnalités, au prix de revues de code plus lourdes.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "iAJ9A8_Ilq0",
+        "title": "Faire passer de Django 1.8 à Django 1.10 un projet de plus de 150K ligne !",
+        "transcript": true
+      }
+    },
+    {
+      "id": "django-d-un-cauchemar-a-un-reve-avec-de-bonnes-pratiques",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Django, d'un cauchemar à un rêve avec de bonnes pratiques",
+      "speakers": [
+        "Stéphane Wirtel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Remettre d'aplomb un code Django hérité et illisible, avec **TDD et bonnes pratiques**.\n- Recommandations : configuration par fichier d'environnement, Python 3, pytest et mesure de couverture.\n- Surveiller les requêtes SQL produites par l'ORM avec la debug toolbar et le profilage : exemple d'un écran de recherche à environ 1 200 requêtes.\n- Invitation à partager et corriger ses pratiques, l'orateur disant vouloir apprendre aussi.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "qvc5Xou12Iw",
+        "title": "Django, d'un cauchemar à un rêve avec de bonnes pratiques.",
+        "transcript": true
+      }
+    },
+    {
+      "id": "plone-15-ans-d-experience-feront-toujours-la-difference",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Plone, 15 ans d'expérience feront toujours la différence",
+      "speakers": [
+        "Eric Bréhault"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plone, seul CMS Python d'envergure selon l'orateur, mise sur sa **sécurité très fine**, jusqu'aux droits par champ, sans base SQL.\n- Virage front : offrir Plone comme une API, avec deux interfaces en cours, **React et Angular**, portées par deux équipes motivées.\n- Aveu : gérer du JavaScript à l'intérieur d'un outil Python est pénible.\n- La compatibilité reste une priorité : migrer d'un ancien Plone 2 vers la version 5 est possible, pas forcément sans douleur.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "FFIK3neBhMI",
+        "title": "Plone, 15 ans d'expérience feront toujours la différence",
+        "transcript": true
+      }
+    },
+    {
+      "id": "techniques-de-test-avancees-en-python",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Techniques de test avancées en Python",
+      "speakers": [
+        "Ronan Amicel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Techniques pour développeurs qui écrivent déjà des tests : tox et pyenv, `unittest.mock`, freezegun, responses, tests paramétrés, Hypothesis.\n- Slides : piloter pytest avec `-k`, `--lf`, `--ff`, `-x`, `-l` et `--pdb`, à fixer dans `pytest.ini`.\n- Passer à l'échelle avec `pytest-xdist` et mesurer avec `pytest-cov`.\n- Exemples publiés sur GitHub (`ronnix/pyconfr2017`).",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "TOXHjwo7QfE",
+        "title": "Techniques de test avancées en Python",
+        "transcript": false
+      }
+    },
+    {
+      "id": "va-debugger-ton-python",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Va debugger ton Python!",
+      "speakers": [
+        "Stéphane Wirtel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Arrêter de déboguer avec `print()`** : le code doit être modifié et les traces finissent parfois en production.\n- pdb en détail : points d'arrêt, analyse post-mortem, alias dans `.pdbrc`.\n- Alternatives : ipdb, pudb, pdbpp, débogage distant (rdb, wdb).\n- Pour un processus qui tourne : gdb et ses commandes Python (`py-bt`, `py-list`, `py-locals`).",
+      "summarySources": [
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "XaneuGgjq2o",
+        "title": "Va debugger ton Python!",
+        "transcript": false
+      }
+    },
+    {
+      "id": "as-tu-deja-pense-a-contribuer-a-cpython",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "As-tu déja pensé a contribuer a CPython",
+      "speakers": [
+        "Stéphane Wirtel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Suite d'un talk de 2016 : **CPython cherche des développeurs**.\n- Ce qui a changé depuis le passage à GitHub : devguide, core-workflow, outils.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "iEDFRCNDZNE",
+        "title": "As-tu déja pensé a contribuer a CPython",
+        "transcript": false
+      }
+    },
+    {
+      "id": "comment-debuter-avec-micropython",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Comment débuter avec MicroPython",
+      "speakers": [
+        "Hugo Herter"
+      ],
+      "feedbackFrom": [],
+      "summary": "- MicroPython, un interpréteur pour microcontrôleurs bon marché.\n- Quelle carte choisir, comment y accéder, par quels composants commencer.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "FFW-OK047XI",
+        "title": "Comment débuter avec MicroPython",
+        "transcript": false
+      }
+    },
+    {
+      "id": "enseigner-est-apprendre-devenez-une-meilleure-dev-en-partage",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Enseigner est apprendre : devenez un·e meilleur·e dev en partageant vos connaissances",
+      "speakers": [
+        "Céline Martinet Sanchez"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Écrire un cours améliore ses propres compétences** : expliquer oblige à sortir des automatismes.\n- Inutile d'attendre d'être expert pour publier un tutoriel.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "6DR31EBAE_A",
+        "title": "Enseigner est apprendre : devenez un·e meilleur·e dev en partageant vos connaissances",
+        "transcript": false
+      }
+    },
+    {
+      "id": "formulaires-et-macros-jinja",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Formulaires et macros Jinja",
+      "speakers": [
+        "Nicolas Dubois — PeopleDoc"
+      ],
+      "feedbackFrom": [],
+      "summary": "- PeopleDoc a construit un framework UI interne.\n- Les **macros Jinja** servent à rendre les formulaires Django, avec des tests de qualité associés.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "XX87K0afyjo",
+        "title": "Formulaires et macros Jinja",
+        "transcript": false
+      }
+    },
+    {
+      "id": "generer-ses-scenarios-de-test",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Générer ses scénarios de test",
+      "speakers": [
+        "Vincent Maillol"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les scénarios d'erreur sont souvent négligés parce qu'ils répètent beaucoup de code.\n- **Cricri** pour factoriser les scénarios et tester une API REST à haut niveau.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "VkM93Jbe8Ew",
+        "title": "Générer ses scénarios de test",
+        "transcript": false
+      }
+    },
+    {
+      "id": "hooks-de-pre-commit-pour-git",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Hooks de pre-commit pour git",
+      "speakers": [
+        "Lucas Cimon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Fonctionnement des hooks git de pre-commit et leur intérêt.\n- Le gestionnaire **pre-commit** publié par Yelp et plusieurs hooks utiles.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "uWQlw1t8ZmM",
+        "title": "Hooks de pre-commit pour git",
+        "transcript": false
+      }
+    },
+    {
+      "id": "la-philosophie-de-l-iteration",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "La philosophie de l'itération",
+      "speakers": [
+        "Kevin Samuel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ce qui relie `sorted`, `itertools.repeat` et l'unpacking.\n- **Comprendre la philosophie de l'itération** change la façon de coder.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "CF8cBj41OEI",
+        "title": "La philosophie de l'itération",
+        "transcript": false
+      }
+    },
+    {
+      "id": "les-secrets-d-un-code-pythonique",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Les secrets d'un code pythonique",
+      "speakers": [
+        "Antoine Rozo"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ce qui rend un code « pythonique » : Zen of Python, règles de style, bibliothèque standard.\n- Objectif : un code idiomatique, compréhensible par tout développeur Python.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "qafVmsdUyjs",
+        "title": "Les secrets d'un code pythonique",
+        "transcript": false
+      }
+    },
+    {
+      "id": "postgresql-et-python-un-beau-mariage",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "PostgreSQL et Python, un beau mariage",
+      "speakers": [
+        "Stéphane Wirtel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- PostgreSQL avec SQLAlchemy, Peewee et les migrations Alembic.\n- **PL/Python** pour étendre la base en Python.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "5AuHxpOwo7Q",
+        "title": "PostgreSQL et Python, un beau mariage",
+        "transcript": false
+      }
+    },
+    {
+      "id": "pyroute2-configurer-votre-reseau-sous-linux-avec-python",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "pyroute2: configurer votre réseau sous Linux avec Python",
+      "speakers": [
+        "Florent Fourcot"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **pyroute2** parle au noyau Linux par netlink plutôt que d'analyser la sortie des commandes `ip` et `tc`.\n- Permet de configurer le réseau et d'écouter les événements.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "_jMryRsi3GM",
+        "title": "pyroute2: configurer votre réseau sous Linux avec Python",
+        "transcript": false
+      }
+    },
+    {
+      "id": "une-carte-pour-les-amener-tous-et-dans-la-connaissance-les-l",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "Une carte pour les amener tous, Et dans la connaissance les lier",
+      "speakers": [
+        "Thierry Chantier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La carte **BBC micro:bit** pour initier enfants et adultes à la programmation.\n- Du visuel à Python, à partir d'expériences avec MixTeen.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "PS5AFozjCbA",
+        "title": "Une carte pour les amener tous, Et dans la connaissance les lier.",
+        "transcript": false
+      }
+    },
+    {
+      "id": "zodb-ecosystem",
+      "day": "2017-09-23",
+      "type": "talk",
+      "title": "ZODB Ecosystem",
+      "speakers": [
+        "Christopher Lozinski"
+      ],
+      "feedbackFrom": [],
+      "summary": "- ZODB, base objet écrite en Python et optimisée en C.\n- Concepts principaux et outils disponibles.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "eZynCkvjjhE",
+        "title": "ZODB Ecosystem",
+        "transcript": false
+      }
+    },
+    {
+      "id": "construire-et-gerer-un-operateur-internet-en-python",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Construire et gérer un opérateur Internet en Python",
+      "speakers": [
+        "Florian Vichot — Wifirst"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Wifirst, opérateur Internet (résidences étudiantes, hôtels, campings, bornes Autolib), code **ses outils métier en Python** sur Debian, avec environ 10 000 box déployées (chiffre donné sur scène).\n- Tour d'horizon : détection de la topologie réseau via LLDP, répartition de charge entre plusieurs lignes ADSL, métriques et graphes collectés en interne.\n- **Ansible souffre à cette échelle** : des mises à jour peuvent prendre plusieurs heures sur des milliers d'équipements.\n- Autres douleurs annoncées au programme : le chaos des bibliothèques SNMP et les fuites mémoire avec requests.\n- En questions : chaque utilisateur est affecté à une ligne et y reste, car beaucoup de sites supportent mal un changement d'IP en cours de session.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "0uasvz2DYos",
+        "title": "Construire et gérer un opérateur Internet en Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pourquoi-mais-pourquoi-async-et-await-ont-ete-inclu-dans-pyt",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Pourquoi, mais pourquoi, async et await ont été inclu dans Python 3.5 ?",
+      "speakers": [
+        "Ludovic Gasc"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le réseau est devenu le goulot (micro-services, mobile, WebSocket) : **on attend bien plus qu'on ne calcule**.\n- asyncio, threads et multi-processus sont **complémentaires** : asyncio pour le réseau, threads pour une bibliothèque bloquante, plusieurs workers pour occuper les cœurs.\n- `async`/`await` dans le cœur du langage est défendu comme un bon choix technique et politique.\n- Conseil pour débuter : partir d'un projet concret.\n- Écosystème déjà foisonnant, au point d'avoir créé un classificateur asyncio sur PyPI.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "n5x-BKKXhbA",
+        "title": "Pourquoi, mais pourquoi, async et await ont été inclu dans Python 3.5 ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "le-python-dans-le-film-d-animation",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Le Python dans le film d'animation",
+      "speakers": [
+        "Frank Rousseau"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Dans le film d'animation, **Python est à tous les étages** : scripts dans les logiciels 3D, interfaces Qt, gestion de production, fermes de rendu.\n- Les studios ont peu à peu **standardisé leurs outils propriétaires autour de Python**, et des graphistes sont devenus développeurs.\n- Infrastructure gérée avec Ansible ou SaltStack (résumé officiel).\n- L'orateur présente sa société, CGWire, qui publie des logiciels libres de gestion de production.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Y-qfnXxAsWM",
+        "title": "Le Python dans le film d'animation",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pourquoi-et-comment-devenir-une-membre-actif-de-l-afpy",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Pourquoi et comment devenir un·e membre actif de l'AFPy",
+      "speakers": [
+        "Arthur Vuillard"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **L'AFPy manque de bras** : peu de personnes s'investissent au regard de la taille de la communauté.\n- Contribuer sans y passer ses soirées : proposer un talk, administrer les serveurs, coder les outils de gestion, écrire sur le site, relayer l'information.\n- La communication reste trop interne (liste de diffusion), ce qui donne une image peu vivante.\n- À deux, on tient mieux la durée ; l'orateur dit aussi devoir une partie de son activité professionnelle à la communauté.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Kbcwxvi15p0",
+        "title": "Pourquoi et comment devenir un·e membre actif de l'AFPy",
+        "transcript": true
+      }
+    },
+    {
+      "id": "test-d-infrastructures-avec-testinfra",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Test d'infrastructures avec testinfra",
+      "speakers": [
+        "Philippe Pepiot"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Testinfra écrit des **tests d'infrastructure en Python**, au-dessus de pytest, réutilisables pour la supervision.\n- Origine : une **production plantée** parce que la version d'Ansible testée en local différait de celle utilisée en production.\n- Démonstration : tests sur plusieurs machines à la fois, comparaison de serveurs, conteneurs Docker éphémères, intégration avec Test Kitchen, Vagrant et Molecule.\n- Alternatives citées : Serverspec et Goss.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "GQIf0Zmfxbo",
+        "title": "Test d'infrastructures avec testinfra",
+        "transcript": true
+      }
+    },
+    {
+      "id": "10-bonnes-raisons-de-passer-a-python3",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "10 bonnes raisons de passer à python3",
+      "speakers": [
+        "Pierre Fersing"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Python 3 a près de dix ans mais **Python 2 reste très répandu**.\n- Dix raisons de migrer sans attendre.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "775WmFcSlpw",
+        "title": "10 bonnes raisons de passer à python3",
+        "transcript": false
+      }
+    },
+    {
+      "id": "building-international-teams",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Building International Teams",
+      "speakers": [
+        "Alexandre Figura"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les équipes internationales sont difficiles à construire, mais **leur diversité culturelle est leur force**.\n- Détour par l'histoire des civilisations pour comprendre les mentalités.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "rr86pCH9hGU",
+        "title": "Building International Teams",
+        "transcript": false
+      }
+    },
+    {
+      "id": "frets-on-fire-x-et-son-ecosysteme-apres-11-ans",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Frets On Fire (X) et son écosystème après 11 ans",
+      "speakers": [
+        "François Magimel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Frets On Fire, clone libre de Guitar Hero écrit en Python, fête ses 11 ans.\n- Visite de son écosystème et de ses technologies.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "fb1qSo9Act4",
+        "title": "Frets On Fire (X) et son écosystème après 11 ans",
+        "transcript": false
+      }
+    },
+    {
+      "id": "kubernetes-and-python-from-monolithic-to-micro-services",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Kubernetes and Python: from monolithic to micro-services",
+      "speakers": [
+        "Mathieu Tortuyaux"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Découper un monolithe Python en micro-services.\n- Organisation des dépôts, communication entre services et déploiement avec Docker et Kubernetes (GKE).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "UBBv4JE1Ros",
+        "title": "Kubernetes and Python: from monolithic to micro-services",
+        "transcript": false
+      }
+    },
+    {
+      "id": "la-puissance-du-scraping-web-avec-weboob",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "La puissance du scraping web avec Weboob",
+      "speakers": [
+        "Laurent Bachelier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Weboob comme framework de **scraping massif**.\n- Comparaison avec Scrapy.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Mn9lTjVIUBM",
+        "title": "La puissance du scraping web avec Weboob",
+        "transcript": false
+      }
+    },
+    {
+      "id": "weboob-le-navigatueur",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Weboob, le navigatueur",
+      "speakers": [
+        "Laurent Bachelier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Weboob (Web Outside Of Browsers) pour **reprendre le contrôle** sur des services enfermés dans le navigateur.\n- Genèse, usages, programmation et évolutions prévues.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "suzuXS1tf-w",
+        "title": "Weboob, le navigatueur",
+        "transcript": false
+      }
+    },
+    {
+      "id": "l-integration-continue-avec-python-retour-d-experience",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "L'intégration continue avec Python: retour d'expérience",
+      "speakers": [
+        "Alexandre Galode — ITLINK",
+        "Olivier Munier — ITLINK"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les outils d'intégration continue connus proposent peu pour les projets Python.\n- Retour d'expérience d'ITLINK : configuration, choix d'outils, restitution des résultats.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "N4FchLVWhbA",
+        "title": "L'intégration continue avec Python: retour d'expérience",
+        "transcript": false
+      }
+    },
+    {
+      "id": "metaprogramming-for-fun-and-profit-python-3-6",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Metaprogramming for fun and profit (Python 3.6)",
+      "speakers": [
+        "Pierre-Alexandre Schembri"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction à la métaprogrammation et aux métaclasses en Python 3.6.\n- Retours d'expérience en production.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "rxHlMXMfs5Q",
+        "title": "Metaprogramming for fun and profit (Python 3.6)",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mindmap-web-controlee-par-sms-avec-python-twilio",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Mindmap web contrôlée par sms avec Python & Twilio",
+      "speakers": [
+        "Lucas Cimon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Projet personnel : envoyer des notes par SMS depuis un téléphone basique.\n- Stockage dans un dépôt git et affichage en carte mentale, avec Twilio.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "J0fFy9x6wII",
+        "title": "Mindmap web contrôlée par sms avec Python & Twilio",
+        "transcript": false
+      }
+    },
+    {
+      "id": "nuka-liberez-le-vilain-devops-qui-est-en-vous",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "nuka: libérez le vilain devops qui est en vous",
+      "speakers": [
+        "Gael Pasgrimaud"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **nuka**, bibliothèque « devops » fondée sur SSH et l'asynchrone de Python 3.\n- Pourquoi une nouvelle bibliothèque et comment elle fonctionne.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "B_ozrNX4rD8",
+        "title": "nuka: libérez le vilain devops qui est en vous",
+        "transcript": false
+      }
+    },
+    {
+      "id": "plongez-dans-le-visual-novel-avec-ren-py",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Plongez dans le visual novel avec Ren'Py",
+      "speakers": [
+        "Jean-Michel Armand"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ren'Py, moteur libre de visual novels.\n- Créer un premier jeu avec son langage de script ou directement en Python.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "kla0HSEUjTE",
+        "title": "Plongez dans le visual novel avec Ren'Py",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ponyconf",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "PonyConf",
+      "speakers": [
+        "Élie Bouttier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **PonyConf** gère appels à participation, notation des propositions et programme.\n- Utilisé pour le Capitole du Libre 2016 et 2017 et pour cette PyConFR.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "_S3JyTfAkkA",
+        "title": "PonyConf",
+        "transcript": false
+      }
+    },
+    {
+      "id": "pyrser-selector-language",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Pyrser Selector Language",
+      "speakers": [
+        "Lionel Auroux"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un équivalent des expressions régulières pour les structures d'objets Python.\n- PSL, module de la boîte à outils Pyrser, utile pour transformer des arbres syntaxiques.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "POk5X6QGRRU",
+        "title": "Pyrser Selector Language",
+        "transcript": false
+      }
+    },
+    {
+      "id": "python-and-poland-directories",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Python and Poland Directories",
+      "speakers": [
+        "Christopher Lozinski"
+      ],
+      "feedbackFrom": [],
+      "summary": "- PythonLinks, annuaire de logiciels et d'entreprises Python classées par pays et ville.\n- Un annuaire voisin sur les affaires avec la Pologne.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "p52oN0XOkyI",
+        "title": "Python and Poland Directories.",
+        "transcript": false
+      }
+    },
+    {
+      "id": "unicode-and-bytes-demystifies",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Unicode and bytes démystifiés",
+      "speakers": [
+        "Boris Feld"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Unicode et bytes sont la difficulté classique du passage à Python 3.\n- Clarifier les deux notions pour **une migration sereine**.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "NJJt8Hebyt4",
+        "title": "Unicode and bytes démystifiés",
+        "transcript": false
+      }
+    },
+    {
+      "id": "unicode-les-encodages-et-les-etres-humains",
+      "day": "2017-09-24",
+      "type": "talk",
+      "title": "Unicode, les encodages et les êtres humains",
+      "speakers": [
+        "Guillaume Ayoub"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Histoire et logique des encodages face à la diversité des alphabets.\n- De quoi **éradiquer les `UnicodeDecodeError`**.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "90u-EZH8isI",
+        "title": "Unicode, les encodages et les êtres humains",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Atelier : API REST/JSON et websockets avec asyncio et aiohttp.web",
+    "Atelier : introduction à Weboob",
+    "Atelier : première application one page avec Django REST Framework et Vue.js",
+    "Atelier : introduction à Ansible",
+    "Atelier : tester et déployer automatiquement un projet Python avec GitLab",
+    "Sprints : AnyBlok, modules Ansible, Modoboa, traduction de docs.python.org, Gnocchi, Ideascube, tracim, algorithme LEM2, site de l'AFPy, frontend Plone, DACE"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel (sprints)",
+      "url": "https://www.pycon.fr/2017/programme.html"
+    },
+    {
+      "label": "Annonce du programme sur LinuxFr",
+      "url": "https://linuxfr.org/news/programme-de-la-pyconfr-2017"
+    },
+    {
+      "label": "Vidéos et descriptifs sur PyVideo",
+      "url": "https://pyvideo.org/events/pycon-fr-2017.html"
+    },
+    {
+      "label": "Journal LinuxFr « PyConFr 2017, boudu » (serge_sans_paille) et commentaires",
+      "url": "https://linuxfr.org/users/serge_ss_paille/journaux/pyconfr2017-boudu"
+    },
+    {
+      "label": "Billet d'annonce de Julien Danjou (orateur)",
+      "url": "https://julien.danjou.info/blog/pyconfr-announce/"
+    },
+    {
+      "label": "Slides : Techniques de test avancées (Ronan Amicel)",
+      "url": "https://speakerdeck.com/ronnix/techniques-de-test-avancees-en-python"
+    },
+    {
+      "label": "Slides : Va debugger ton Python (Stéphane Wirtel)",
+      "url": "https://speakerdeck.com/player/cdf70ccd581443ff97a0c420b425afd9"
+    },
+    {
+      "label": "Dépôt du talk sur le packaging",
+      "url": "https://github.com/twidi/python-packaging-talk"
+    }
+  ]
 }
