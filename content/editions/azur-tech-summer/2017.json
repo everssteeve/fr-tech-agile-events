@@ -2,12 +2,177 @@
   "event": "azur-tech-summer",
   "year": 2017,
   "title": "SophiaConf 2017",
+  "edition": "8e édition de SophiaConf",
   "start": "2017-07-03",
   "end": "2017-07-06",
   "city": "Sophia Antipolis",
+  "venue": "Campus de l'Université Nice Sophia Antipolis",
   "url": "https://www.telecom-valley.fr/communique-de-presse-sophiaconf-2017-3-6-juillet-web-api-iot-intelligence-artificielle-open-source/",
+  "programUrl": "https://www.telecom-valley.fr/sophiaconf2017-iot-frameworks-web-api-intelligence-artificielle-machine-learning/",
+  "theme": "Frameworks web et API, Internet des objets, intelligence artificielle, ateliers open source",
   "dateConfidence": "ok",
   "note": "Édition tenue sous l'ancien nom SophiaConf (Telecom Valley).",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-15",
+  "revisit": "Aucun retour de participant trouvé (blogs, réseaux) et les six ateliers du 6 juillet ne sont documentés que par le programme.",
+  "corpus": "Transcriptions automatiques des vidéos officielles de Telecom Valley (les 12 conférences, l'ouverture et le début de la finale du trophée, mises en ligne le 12 juillet 2017), programme archivé sur la Wayback Machine et deux communiqués de presse de juillet 2017. Aucun retour de participant.",
+  "limits": "Les transcriptions automatiques déforment noms propres et termes techniques ; les leçons retenues viennent des intervenants, pas du public. Les ateliers du 6 juillet n'ont ni vidéo ni compte-rendu, et le bilan de l'événement est celui de l'organisateur.",
+  "tldr": "SophiaConf 2017 a surtout livré des **retours de terrain d'équipes locales**, y compris leurs ratés : une plateforme React jugée lourde, la sortie progressive du monolithe, et une IA souvent freinée par les données et la robustesse.",
+  "keyTakeaways": [
+    "Préparer la sortie d'un monolithe par le connecteur : écrire l'interface du futur micro-service et la brancher d'abord sur le code existant (Tristan Moreno, Orange).",
+    "Une plateforme clé en main ne remplace pas la maîtrise de React et Redux : prévoir formation et temps d'apprentissage avant la réécriture (Maxime Briziarelli, Ricardo).",
+    "Appliquer le moindre privilège entre micro-services, journaliser les appels et intégrer les scanners de vulnérabilités au build (Frédéric Donnat, SecludIT).",
+    "Avec Angular, se former, adopter TypeScript et le CLI, mettre à jour les dépendances souvent et mesurer les performances dès le début (Marc Laval, Amadeus).",
+    "Ouvrir des API à des développeurs externes demande un libre-service (documentation, essai en ligne, contrat et paiement) et une gouvernance commune des API (Atos et Amadeus).",
+    "Sur des textes très courts, la détection de langue classique échoue : entraîner sur des données qui ressemblent à la production, sélectionner les variables et se méfier du surapprentissage (Mathieu Lacage, Alcméon).",
+    "Un système qui apprend en continu doit aussi oublier, sinon il perd sa vigilance (Jean Demartini, Sensivic).",
+    "Les réseaux de neurones restent vulnérables aux exemples adversaires, et une défense peut tomber en quelques mois : à prendre en compte avant de les utiliser pour la sécurité (Guillaume Debard, I3S)."
+  ],
+  "sessions": [
+    {
+      "id": "electrode-en-production-e-commerce",
+      "day": "2017-07-03",
+      "type": "talk",
+      "title": "Electrode en production : retour d'expérience dans le e-commerce",
+      "speakers": ["Maxime Briziarelli — Ricardo"],
+      "summary": "- Contexte : Ricardo, site suisse de vente entre particuliers développé à Sophia, réécrit un legacy .NET / VB.NET en « montagne de lasagnes » vers Node.js, Go, micro-services et Docker.\n- Choix d'**Electrode**, plateforme open source React / Node de Walmart Labs : archétypes préconfigurés, rendu côté serveur, même code client et serveur, outils de mesure du rendu.\n- Premier périmètre : les pages derrière le login (gestion du compte), moins risquées pour le SEO. Elles sont passées en production.\n- Mais l'équipe s'est fait « littéralement éreinter » : **la plateforme n'apprend pas React et Redux** à ceux qui ne les maîtrisent pas, les images Docker étaient lourdes, les compilations longues et l'outil pas encore fini.\n- Autre leçon : passer à une application monopage demande une culture d'entreprise qui laisse le temps de concevoir. Un groupe interne continue à s'y former.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "P1Xl2XiUWJE", "title": "SophiaConf 201 M. BRIZIARELLI (Ricardo.ch) Electrode", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "securite-microservices-frameworks-web",
+      "day": "2017-07-03",
+      "type": "talk",
+      "title": "Sécurité microservices et frameworks web",
+      "speakers": ["Frédéric Donnat — SecludIT"],
+      "summary": "- Découper en micro-services multiplie les flux à sécuriser : isolation réseau, authentification et autorisations entre services, **moindre privilège** jusqu'à l'accès aux bases.\n- Des logs partout pour savoir qui a appelé quoi et quand.\n- Durcir conteneurs et orchestrateurs avec les guides du Center for Internet Security.\n- La version candidate de l'OWASP Top 10 de 2017 ajoute un point sur les **API non protégées** : valider côté serveur, pas seulement côté front.\n- Intégrer des scanners (dont OWASP ZAP) à la chaîne de build et envoyer les problèmes dans le bug tracker des développeurs. Les pare-feu applicatifs ne suffisent pas.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "wb7cB_BOqDs", "title": "SophiaConf 2017 F. DONNAT (SecludIT) - Sécurité Microservices et frameworks web", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "angular-at-amadeus",
+      "day": "2017-07-03",
+      "type": "talk",
+      "title": "Angular @ Amadeus",
+      "speakers": ["Marc Laval — Amadeus"],
+      "summary": "- Amadeus passe de la création de ses propres frameworks à un rôle d'expert interne sur Angular (formations, support), avec des contributions au framework depuis son annonce fin 2014.\n- Points forts : des développeurs motivés par une techno répandue, **TypeScript** très apprécié sur les gros projets, l'outillage et la communauté.\n- Points faibles : **la complexité**, la taille et les performances face à des bibliothèques comme Inferno ou Preact.\n- Beaucoup de développeurs n'ont pas encore les réflexes des grosses applications dans le navigateur ; une formation interne sur la performance web est envisagée.\n- Conseils : prendre le temps d'apprendre, utiliser le CLI, mettre à jour les dépendances, tester, mesurer les performances dès le départ.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "wEBxM6wbFEw", "title": "SophiaConf 2017 M. LAVAL (Amadeus) - Angular @ Amadeus", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "open-api-amadeus-developpeurs",
+      "day": "2017-07-03",
+      "type": "talk",
+      "title": "Open API chez Amadeus : pourquoi et comment s'ouvrir aux développeurs",
+      "speakers": ["David Denjean — Atos", "Nicolas de Toffoli — Amadeus"],
+      "summary": "- L'accès aux API Amadeus passe pour les clients historiques par un processus contractuel pouvant aller jusqu'à neuf mois, impraticable pour une start-up.\n- Le programme **Amadeus for Developers** vise le libre-service : catalogue, documentation, essais en ligne, contrat et paiement sur le portail, suivi de consommation.\n- Démarche agile : un produit minimal annoncé pour septembre 2017, puis une nouvelle API par mois.\n- Technique : portail Angular JS, **Drupal 8 utilisé en « headless »** pour le contenu, Swagger (OpenAPI) plutôt que RAML, API gateway en cours de contractualisation après une présélection de quatre éditeurs.\n- La gouvernance (instance transverse, bonnes pratiques, modèle de données, analyse d'impact) est présentée comme l'autre bénéfice du programme.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "_-8a9mmokRo", "title": "SophiaConf 2017 D. DENJEAN (Atos)/N. DE TOFFOLI (Amadeus) Open API @ Amadeus", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "transition-micro-services-grand-groupe",
+      "day": "2017-07-03",
+      "type": "talk",
+      "title": "Organiser la transition vers les micro-services dans un grand groupe : pourquoi et comment ?",
+      "speakers": ["Tristan Moreno — Orange"],
+      "summary": "- Le monolithe naît d'un choix d'uniformisation, du prestige des gros projets et des patchs accumulés.\n- Extraction progressive : d'abord le service le plus simple (les images), puis la publicité, réinternalisée d'un partenaire avec des noms d'objets identiques de la base au front.\n- Astuce clé : quand le marketing ne peut pas attendre, **écrire le connecteur du micro-service « rêvé »** et le brancher sur les fonctions existantes.\n- Outillage : tests JMeter générés à partir des paramètres (plus de 500 sur certaines API), fonction « status » d'autodiagnostic, logs dans Elasticsearch et Kibana, détection d'écarts de tendance par une équipe interne.\n- Honnêteté sur l'état atteint : le service n'est **pas encore élastique** et la résilience reste partielle.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "XGT3_6GpZLs", "title": "SophiaConf 2017 T. MORENO (Orange) - Transition vers les micro services dans un grand groupe", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "hop-framework-javascript-distribue-iot",
+      "day": "2017-07-04",
+      "type": "talk",
+      "title": "HOP : un framework JavaScript distribué pour l'IoT",
+      "speakers": ["Vincent Prunet — Hop.js"],
+      "summary": "- Une application IoT mêle microcontrôleurs, passerelles, cloud et interfaces : trop d'environnements hétérogènes pour des équipes dont ce n'est pas le métier.\n- **JavaScript sur microcontrôleur existe** : Espruino, JerryScript (Samsung), IoT.js, les déclinaisons d'ARM Mbed et de Zephyr.\n- Hop.js, issu de l'Inria, propose un seul modèle d'exécution du microcontrôleur au navigateur : programmation multi-tiers, serveur HTTP intégré, compatibilité avec les API Node.js.\n- Cas cités : déambulateur robotisé, robot compagnon, suivi d'activité de patients.\n- Disponible sous GPLv2 et licence commerciale ; la start-up annonce qu'elle recrute.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "1mvCHUKi3kw", "title": "SophiaConf 2017 V. PRUNET (HOP.JS) HOP: un framework javascript distribué pour l'IoT", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "blockchain-iot-architecture-cas-usages",
+      "day": "2017-07-04",
+      "type": "talk",
+      "title": "Blockchain et l'IoT : architecture et cas d'usages",
+      "speakers": ["Joël Viale — IBM"],
+      "summary": "- Prototype du centre IBM de Nice : un opérateur télécom propose à un exploitant de distributeurs automatiques de vendre des objets connectés (un traceur de bagages avec eSIM).\n- Une **blockchain privée à permission** enregistre stock et ventes ; un smart contract répartit le montant entre fournisseur, opérateur et exploitant, puis déclenche l'activation de la carte.\n- Briques : Node.js, Node-RED, MQTT, API ouvertes du TM Forum, Hyperledger.\n- Démonstration en partie remplacée par une vidéo à cause de problèmes de connexion.\n- Aux questions, l'orateur précise que le « temps réel » désigne la visibilité métier (ne pas attendre la facture), et que la performance de la blockchain n'est pas traitée.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "k7BNXlu7pFM", "title": "SophiaConf 2017 J. VIALE (IBM) - Blockchain et l'IoT: architecture et cas d'usages", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "finale-trophee-objets-connectes-services",
+      "day": "2017-07-04",
+      "type": "other",
+      "title": "Finale du Trophée Objets Connectés & Services 2017",
+      "speakers": ["Cédric Ulmer — Telecom Valley", "Franck Lavagna — Orange"],
+      "summary": "- Deuxième édition du concours de SoFAB, le FabLab de Telecom Valley : **12 semaines** pour créer un objet connecté et son service ; 15 équipes engagées, 6 en finale (communiqué du 7 juillet).\n- Orange met en avant son réseau LoRa, désormais déployé dans les grandes villes et utilisable par les équipes (Franck Lavagna).\n- Grand prix du trophée : **Civilis** (identification biométrique pour accéder à des données médicales).\n- Skavenji (production et consommation d'énergie) remporte le prix du public SophiaConf ; NomadEV (borne nomade pour véhicules électriques) et CiKiu (alerte de proximité) sont aussi primés.\n- La vidéo ne couvre que l'introduction, pas les pitchs.",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "nZp49OQoOsQ", "title": "SophiaConf 2017 - Finale du Trophée Objets Connectés & Services 2017", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "detection-anomalies-amadeus-deep-learning",
+      "day": "2017-07-05",
+      "type": "talk",
+      "title": "Détection d'anomalies chez Amadeus : utilisation du deep learning",
+      "speakers": ["Asmaa Fillatre — Amadeus"],
+      "summary": "- Les plannings de vols servent à l'analyse de marché et aux décisions d'ouverture de lignes : une distance aberrante ou un saut de capacité faussent tout.\n- Sans données étiquetées, approche par **autoencodeurs** : on reconstruit la donnée et on seuille le résidu (3 écarts-types).\n- Différence avec une ACP : la non-linéarité et la profondeur.\n- Essai sur United Airlines (2010 à 2016) ; **normaliser par région** évite que les gros volumes écrasent les petits.\n- Limites reconnues : travail en cours, pas de vérité terrain, retour d'experts nécessaire, hyperparamètres difficiles à régler.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "0i5ikDXF-FY", "title": "SophiaConf 2017 A. FILLATRE (Amadeus) Détection d'anomalies @ Amadeus utilisation du deep learning", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "machine-learning-systemes-dynamiques-complexes",
+      "day": "2017-07-05",
+      "type": "talk",
+      "title": "Machine Learning appliqué aux systèmes dynamiques complexes",
+      "speakers": ["Jean Demartini — Sensivic"],
+      "summary": "- Cas concret : des « oreilles » qui repèrent les **bruits anormaux** en ville pour orienter les caméras de vidéoprotection (chocs, coups de feu, cris, outils).\n- Modèle tiré d'une description du paysage sonore : fond sonore, marqueurs habituels, anomalie. L'alerte réagit à la surprise, avant toute reconnaissance.\n- Contraintes fortes : processeur Cortex M4, 1 Mo de flash, apprentissage **embarqué et permanent**, sans jeu de test ni télémaintenance.\n- Il faut apprendre et aussi oublier ; un seul réglage, le degré de vigilance, arbitre entre fausses alarmes et alarmes manquées.\n- La difficulté principale a été de bien poser le problème, plus que le choix des algorithmes.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "PBrBwIqYvW0", "title": "SophiaConf 2017 J. DEMARTINI (SENSIVIC) - Machine Learning appliqué aux systèmes [...]", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "detection-de-langue-sms-speak",
+      "day": "2017-07-05",
+      "type": "talk",
+      "title": "Détection de langue et sms-speak",
+      "speakers": ["Mathieu Lacage — Alcméon"],
+      "summary": "- La détection de langue est réputée résolue, mais les bibliothèques à n-grammes échouent sur des messages de **moins de 10 à 15 mots** mal écrits.\n- Recette partageable avec scikit-learn : tweets déjà étiquetés par Twitter, n-grammes, sélection par chi2, Naive Bayes, code mis en ligne.\n- Sélectionner les variables (environ 300 000 n-grammes pour 20 000 tweets) pour limiter le **surapprentissage** : un score trop bon est suspect.\n- Aligner la répartition des langues des données d'entraînement sur celle de la production.\n- La solution réellement utilisée par Alcméon dépend de données clients et n'est pas publiée.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "E91ChMulydc", "title": "SophiaConf 2017 M. LACAGE (Alcméon) - Détection de langue & sms speak C", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "generative-adversarial-networks",
+      "day": "2017-07-05",
+      "type": "talk",
+      "title": "Generative adversarial networks",
+      "speakers": ["Greg Heinrich — Nvidia"],
+      "summary": "- Explication sans mathématiques, par un jeu avec la salle : un **générateur** fabrique des images, un **discriminateur** tente de les distinguer des vraies.\n- Les vecteurs latents permettent de l'arithmétique sur les visages et de générer des personnes qui n'existent pas.\n- Avec un encodeur, on édite une photo réelle (lunettes, moustache, sourire) ou on en extrait des attributs.\n- Les erreurs sont montrées, et un **biais du jeu de données** apparaît : rendre un visage « plus attirant » le féminise.",
+      "summarySources": ["transcript"],
+      "video": { "youtubeId": "Z2JUsXa0NyM", "title": "SophiaConf 2017 G. HEINRICH (Nvidia) Generative adversarial networks", "publishedAt": "2017-07-12", "transcript": true }
+    },
+    {
+      "id": "fooling-deep-networks-adversarial-attacks",
+      "day": "2017-07-05",
+      "type": "talk",
+      "title": "Fooling Deep Networks: Generation, Explanation and Detection of Adversarial Attacks",
+      "speakers": ["Guillaume Debard — Laboratoire I3S"],
+      "summary": "- Le programme annonçait Mélanie Ducoffe ; la vidéo montre Guillaume Debard, qui a travaillé avec elle.\n- Un bruit invisible suffit à tromper un réseau avec une forte confiance (un panda classé « gibbon » à plus de 99 %), et l'exemple se **transfère** souvent d'un modèle à l'autre.\n- Explication avancée : des modèles très linéaires en grande dimension, et des frontières de décision proches d'un réseau à l'autre.\n- La défense par distillation a été cassée par les attaques de Carlini et Wagner (2017) : **un jeu attaque-défense** sans solution stable.\n- Enjeux cités : voiture autonome, antimalware, recommandation. Piste du laboratoire : des comités de réseaux.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "1wyXPY0VxTc", "title": "SophiaConf 2017 G. DEBARD (UNICE I3S) - Fooling Deep Networks Generation, Explanation and [..]", "publishedAt": "2017-07-12", "transcript": true }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Atelier Deep Learning avec NVIDIA DIGITS (Greg Heinrich, Nvidia)",
+    "Atelier load-balancing avec HAProxy (Sébastien Lefeuvre et Lahbibe Saadi, TAS France)",
+    "Atelier usine d'intégration et de déploiement continus (Emeric Chardiny, ECY Conseil)",
+    "Atelier Nginx (Richard Dumais, Astek)",
+    "Atelier Blockchain et smart contracts sur Hyperledger (Benjamin Fuentes, IBM)",
+    "Atelier design thinking, coolhunting et agilité (Thibaut Szymusiak, Thales)"
+  ],
+  "sources": [
+    { "label": "Programme SophiaConf 2017 (archive Wayback du 29 juin 2017)", "url": "https://web.archive.org/web/20170629032642/http://www.telecom-valley.fr/sophiaconf2017-iot-frameworks-web-api-intelligence-artificielle-machine-learning/" },
+    { "label": "Communiqué bilan du 13 juillet 2017 (Telecom Valley)", "url": "https://www.telecom-valley.fr/wp-content/uploads/2017/07/CP-SophiaConf-2017-Retours-dexp%C3%A9rience-et-ateliers-le-mix-gagnant.pdf" },
+    { "label": "Communiqué des lauréats du Trophée Objets Connectés & Services (7 juillet 2017)", "url": "https://www.telecom-valley.fr/wp-content/uploads/2017/07/CP-4-objets-connect%C3%A9s-prim%C3%A9s.pdf" },
+    { "label": "Vidéo d'ouverture par Cédric Ulmer (Telecom Valley)", "url": "https://www.youtube.com/watch?v=5VhnCZLvEE0" },
+    { "label": "Chaîne YouTube Telecom Valley", "url": "https://www.youtube.com/user/TelecomValley1" }
+  ]
 }

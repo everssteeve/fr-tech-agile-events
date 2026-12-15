@@ -7,7 +7,692 @@
   "city": "Rennes",
   "venue": "Faculté de droit de Rennes",
   "url": "https://www.sstic.org/2017/",
+  "programUrl": "https://www.sstic.org/2017/programme/",
+  "edition": "15e édition",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-15",
+  "corpus": "Programme officiel, quelques pages de présentation de sstic.org, les trois billets quotidiens de Xavier Mertens (rootshell.be), les trois comptes rendus d'Intrinsec et le bilan de Portcullis Labs (juin 2017).",
+  "limits": "Synthèse rédigée en 2026 à partir de comptes rendus de blogs, lus sous forme d'extraits condensés. Articles des actes, diapositives et vidéos non exploités.",
+  "tldr": "SSTIC 2017 invite surtout à **cloisonner** (domaines Windows, services Linux, analyseurs de fichiers), et le retour sur l'attaque de TV5Monde montre ce que coûte un réseau à plat.",
+  "keyTakeaways": [
+    "Administrer un domaine Windows par niveaux cloisonnés et protéger les comptes d'administration (Bordes ; retour TV5Monde).",
+    "Traiter les serveurs WSUS comme des ressources critiques et activer TLS (Coltel, Le Provost).",
+    "Réduire les droits des services Linux avec les options de systemd : seccomp, capacités, espaces de montage (Ravier).",
+    "Confier l'analyse des données non fiables à du code à mémoire sûre et bien isolé (Couprie, Chifflier).",
+    "Encadrer les accès des prestataires, bannir les mots de passe par défaut ou notés dans un wiki et segmenter le réseau (retour TV5Monde).",
+    "Dans un IDS, ne pas supposer que la source d'un flux est l'attaquant (Leblond).",
+    "Examiner la sécurité des objets connectés, de leur application et de leurs serveurs avant usage (Apvrille)."
+  ],
+  "sessions": [
+    {
+      "id": "ouverture-octave-klaba",
+      "day": "2017-06-07",
+      "type": "keynote",
+      "title": "Conférence d'ouverture",
+      "speakers": [
+        "Octave Klaba — OVH"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Le dirigeant d'OVH détaille la **défense contre les attaques par déni de service** de l'hébergeur, avec son système de filtrage VAC placé en amont du réseau.\n- Ordre de grandeur cité : environ 1 200 attaques par jour (rootshell.be), 1 200 à 1 500 selon Intrinsec.\n- La vitesse de détection compte : les attaquants raccourcissent leurs rafales pour passer sous le délai de réaction (rootshell.be).\n- Mertens salue la profondeur technique d'une intervention portée par un chef d'entreprise.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "administration-en-silo",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "L'administration en silo",
+      "speakers": [
+        "Aurélien Bordes — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- **Cloisonner un domaine Windows en trois niveaux** : administration (rouge), métier (jaune), postes (vert), pour limiter les déplacements latéraux.\n- Leviers cités : protection Kerberos (FAST), politiques et silos d'authentification, désactivation de NTLM, pas de délégation Kerberos pour les administrateurs.\n- Ces fonctions exigent au moins Windows 8 ou Server 2012, ce qui freine leur adoption (Intrinsec) ; elles restent peu connues (Portcullis).\n- Réserve de Mertens : ces mesures ajoutent de la complexité à un Kerberos déjà difficile à bien exploiter.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "wsus-pendu",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "WSUS pendu",
+      "speakers": [
+        "Romain Coltel — Alsid",
+        "Yves Le Provost — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- Un **serveur de mises à jour WSUS compromis** peut servir à distribuer de fausses mises à jour, y compris vers un réseau qui n'est relié que par WSUS.\n- Les auteurs présentent l'outil WSUSpendu.\n- Parades retenues : activer TLS et traiter les serveurs WSUS comme des ressources critiques, dans la zone de confiance.\n- Portcullis juge l'outil utile pour les tests d'intrusion internes ; Mertens trouve l'exposé très intéressant.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "durcissement-systemd",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "Durcissement système à l'aide de systemd",
+      "speakers": [
+        "Timothée Ravier — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- systemd permet de **réduire les droits d'un service** : filtrage d'appels système (seccomp-bpf), retrait de capacités Linux, espaces de montage.\n- Ne pas faire tourner un démon en root quand ce n'est pas nécessaire.\n- Mertens trouve ces réglages faciles à adopter, tout en jugeant systemd complexe et controversé.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "landlock",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "Landlock : cloisonnement programmable non privilégié",
+      "speakers": [
+        "Mickaël Salaün — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Module Linux qui permet à un **processus sans privilège de se restreindre lui-même**, sans modifier la politique de sécurité du système.\n- Cas d'usage montré : un lecteur multimédia, dont les analyseurs de fichiers sont des cibles fréquentes.\n- Le bac à sable complète un code écrit prudemment, il ne le remplace pas (rootshell.be).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "static-analysis-runtime-assertion-checking",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "Static Analysis and Runtime-Assertion Checking: Contribution to Security Counter-Measures",
+      "speakers": [
+        "Dillon Pariente — Dassault Aviation",
+        "Julien Signoles — CEA"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Démarche appuyée sur Frama-C pour analyser du code C (CURSOR).\n- Elle combine l'analyse de valeurs et des annotations ACSL pour **repérer les comportements dangereux**, comme les débordements de tampon, et générer du code défensif (Intrinsec).\n- Mertens juge le bloc d'analyse de code très orienté recherche et trop spécialisé pour lui.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "bincat",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "BinCAT: purrfecting binary static analysis",
+      "speakers": [
+        "Philippe Biondi — Airbus",
+        "Raphaël Rigo — Airbus",
+        "Sarah Zennou — Airbus",
+        "Xavier Mehrenberger — Airbus"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- Nouvel **analyseur statique libre de binaires x86**, sans exécution du code.\n- Il reconstruit le flot de contrôle, analyse les valeurs, suit la teinte au niveau du bit et reconstruit des types (descriptif officiel).\n- Intégration complète à IDA ; l'analyse peut aller vers l'avant ou vers l'arrière.\n- Outil publié, utilisable aussi dans Docker (rootshell.be).",
+      "summarySources": [
+        "program",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "desobfuscation-fonctions-virtualisees",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "Désobfuscation binaire : reconstruction de fonctions virtualisées",
+      "speakers": [
+        "Jonathan Salwan",
+        "Marie-Laure Potet",
+        "Sébastien Bardin"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Reconstruire des fonctions protégées par virtualisation, c'est-à-dire traduites en un bytecode propre et émulé.\n- La méthode combine Triton, la résolution SMT et LLVM.\n- Elle vient à bout des défis Tigress, au prix de **besoins très élevés en stockage et en mémoire** (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "writing-parsers-like-it-is-2017",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "Writing parsers like it is 2017",
+      "speakers": [
+        "Geoffroy Couprie — Clever Cloud",
+        "Pierre Chifflier — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Les analyseurs de formats écrits à la main sont difficiles à tester et leurs bugs pèsent lourd (Cloudbleed cité).\n- Proposition : **les remplacer progressivement par du Rust** avec la bibliothèque nom, compatible avec le C et sans ramasse-miettes.\n- Essais présentés sur VLC et sur l'IDS Suricata.\n- Principes : séparer analyse et interprétation, éviter le code unsafe (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "caradoc",
+      "day": "2017-06-07",
+      "type": "talk",
+      "title": "caradoc : une boîte à outils pour décortiquer et analyser sereinement les fichiers PDF",
+      "speakers": [
+        "Guillaume Endignoux — EPFL",
+        "Olivier Levillain — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Outil en OCaml pour disséquer les PDF et les analyser de façon robuste.\n- **Un même PDF peut s'afficher différemment selon le lecteur**, ce qui peut tromper un utilisateur ou un analyste (démonstration rapportée par Mertens).\n- Le but est d'éviter les erreurs de lecture plus que d'analyser des logiciels malveillants (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-07_P10.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "crashos",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "CrashOS : recherche de vulnérabilités système dans les hyperviseurs",
+      "speakers": [
+        "Anaïs Gantet — Airbus"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Petit système d'exploitation écrit en C et assembleur pour **tester l'isolation des hyperviseurs** avec des scénarios scriptés.\n- Ramooflax, VMware et Xen ont été testés.\n- Des anomalies sont rapportées sur VMware et sur Xen (rootshell.be).\n- Code publié par airbus-seclab.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "protip",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "ProTIP: You Should Know What To Expect From Your Peripherals",
+      "speakers": [
+        "Marion Daubignard — ANSSI",
+        "Yves-Alexis Perez — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Outil en Prolog qui calcule **qui peut réellement communiquer avec qui sur un bus PCI Express**.\n- Il produit des traces des échanges possibles et aide à évaluer ce qu'un périphérique pourrait atteindre.\n- Code publié sur le dépôt GitHub de l'ANSSI.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "hitag-2-rke",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "From Academia to Real World: a Practical Guide to Hitag-2 RKE System Analysis",
+      "speakers": [
+        "Chaouki Kasmi",
+        "José Lopes Esteves",
+        "Mathieu Renard",
+        "Ryad Benadjila"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Étude pratique du chiffrement Hitag-2 utilisé par des **télécommandes d'ouverture de voitures**, à la suite de travaux académiques.\n- L'algorithme est propriétaire, ancien et mis en oeuvre différemment selon les constructeurs ; les systèmes étudiés sont vulnérables (Intrinsec).\n- Les orateurs déplorent l'absence d'obligation de maintenir la sécurité de ces systèmes (Intrinsec).\n- Mertens dit avoir eu du mal à suivre.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "attaques-microarchitecture-navigateur",
+      "day": "2017-06-08",
+      "type": "keynote",
+      "title": "De bas en haut : attaques sur la microarchitecture depuis un navigateur web",
+      "speakers": [
+        "Clémentine Maurice"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Conférence invitée : des effets matériels (canaux auxiliaires, fautes) créent des **vulnérabilités exploitables depuis le logiciel**, y compris depuis une page web.\n- Accent sur le tampon de lignes de la mémoire DRAM, qui peut par exemple trahir des frappes au clavier.\n- Les navigateurs ont retiré des minuteurs précis, mais les chercheurs en reconstruisent.\n- Les contre-mesures sont difficiles sans dégrader les performances ou les fonctions de JavaScript (Intrinsec).",
+      "summarySources": [
+        "program",
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "binacle",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "Binacle : indexation « full-bin » de fichiers binaires",
+      "speakers": [
+        "Guillaume Jeanne — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- Outil en Rust qui **indexe le contenu intégral de binaires** pour chercher des chaînes ou des suites d'octets.\n- Il retrouve des fichiers partageant du code et restreint les candidats avant une recherche YARA, plus lente.\n- Il peut aider à écrire des règles YARA.\n- Code publié sur le dépôt GitHub de l'ANSSI.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "yaco",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "YaCo : rétro-ingénierie collaborative",
+      "speakers": [
+        "Benoît Amiaux",
+        "Frédéric Grelot",
+        "Jérémy Bouétard",
+        "Martin Tourneboeuf",
+        "Valérian Comiti"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Extension d'IDA pour **travailler à plusieurs sur une même analyse**.\n- Elle s'appuie sur Git pour propager renommages et commentaires, avec gestion des conflits.\n- Publié par la DGA-MI.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "sibyl",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "Sibyl : function divination",
+      "speakers": [
+        "Camille Mougey — CEA"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Outil fondé sur Miasm2 qui **reconnaît des fonctions de bibliothèque d'après leur comportement** plutôt que par signature.\n- La fonction candidate est exécutée en bac à sable avec des entrées connues, puis ses sorties sont comparées.\n- Utile pour analyser plus vite des logiciels malveillants.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "samsung-galaxy-secure-boot",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "Breaking Samsung Galaxy Secure Boot through Download mode",
+      "speakers": [
+        "Frédéric Basse"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- Un **défaut du mode Download** permet de contourner le démarrage sécurisé sur les appareils Galaxy étudiés.\n- La mémoire de l'appareil devient lisible sans que l'indicateur de garantie Knox change, ce qui rend l'intervention difficile à détecter (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "election-piratee",
+      "day": "2017-06-08",
+      "type": "talk",
+      "title": "Oups, votre élection a été piratée… (Ou pas)",
+      "speakers": [
+        "Martin Untersinger — Le Monde"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Regard de journaliste sur le piratage des élections, dont l'affaire des « Macron Leaks ».\n- **Attribuer une attaque est aussi une décision politique** ; le contexte pèse plus que la seule technique.\n- Questions posées à la presse : publier des documents volés, vérifier leur authenticité, éviter d'amplifier une désinformation.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-08_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "rumps-jeudi",
+      "day": "2017-06-08",
+      "type": "lightning",
+      "title": "Rumps",
+      "speakers": [],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)"
+      ],
+      "summary": "- Session de présentations courtes : 21 propositions (rootshell.be).\n- Sujets cités : articles soumis et générés par apprentissage automatique, analyse des mots de passe LinkedIn divulgués, recherche sur les véhicules connectés.\n- La journée s'achève par la soirée sociale en centre-ville.",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "packetweaver",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "Réutilisez vos scripts d'audit avec PacketWeaver",
+      "speakers": [
+        "Florian Maury — ANSSI",
+        "Sébastien Mainand — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Outil en Python pour **capitaliser les scripts d'audit réseau** au lieu de les réécrire à chaque mission.\n- Des modules classés par couche réseau s'enchaînent dans une console inspirée de Metasploit.\n- Mertens y voit un gain pour les démonstrations, avec des chaînages qui peuvent devenir complexes.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cpu-rec",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "cpu_rec.py, un outil statistique pour la reconnaissance d'architectures binaires exotiques",
+      "speakers": [
+        "Louis Granboulan — Airbus"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Reconnaît **l'architecture processeur d'un fichier inconnu** (firmware, image mémoire) par similarité statistique avec un corpus.\n- 72 architectures reconnues au moment de l'exposé.\n- Utilisable comme module binwalk (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "machine-learning-detection",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "Le Machine Learning confronté aux contraintes opérationnelles des systèmes de détection",
+      "speakers": [
+        "Anaël Bonneton — ANSSI",
+        "Antoine Husson"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- L'apprentissage supervisé en complément des signatures écrites par des experts, qui peuvent devenir obsolètes.\n- Exemple sur des PDF malveillants : **arbitrage entre faux positifs et faux négatifs**, risque de surapprentissage.\n- L'outil SecuML, fondé sur scikit-learn, expose le poids des caractéristiques pour comprendre les décisions.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "nids-mechant-perdu",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "NIDS : à la recherche du méchant perdu",
+      "speakers": [
+        "Eric Leblond — Stamus Networks"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Dans une alerte d'IDS, **la source du flux n'est pas toujours l'attaquant** : une réponse d'erreur d'un serveur web inverse les rôles.\n- Proposition : un mot-clé « target » dans Suricata pour désigner la cible et la source dans les alertes.\n- Les règles existantes restent à adapter.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "deploying-tls-1-3",
+      "day": "2017-06-09",
+      "type": "keynote",
+      "title": "Deploying TLS 1.3: the great, the good and the bad",
+      "speakers": [
+        "Filippo Valsorda — Cloudflare"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Conférence invitée, en anglais : TLS 1.3 est **un saut important** par rapport aux versions 1.0 à 1.2 (rootshell.be).\n- Poignée de main en un seul aller-retour et retrait des algorithmes faibles.\n- Point de vigilance : la reprise 0-RTT est exposée au rejeu ; Cloudflare la limite aux requêtes GET sans paramètres.\n- Certains proxys cessent de fonctionner avec le nouveau protocole (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "geolocalisation-volte",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "Subscribers remote geolocation and tracking using 4G VoLTE enabled Android phone",
+      "speakers": [
+        "Olivier Le Moal — P1 Security",
+        "Patrick Ventuzelo — P1 Security",
+        "Thomas Coudray — P1 Security"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- La voix sur 4G (VoLTE) reprend des protocoles de voix sur IP comme SIP.\n- Des messages de signalisation peuvent **divulguer des informations permettant de localiser un abonné** à distance.\n- L'usurpation de l'identité de l'appelant est aussi signalée (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "dronejack",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "DroneJack: Kiss your drones goodbye !",
+      "speakers": [
+        "Guillaume Fournier",
+        "Pascal Cotret",
+        "Paul Audren De Kerdrel",
+        "Valérie Viet Triem Tong"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Détection et neutralisation de drones pilotés en Wi-Fi à partir de plusieurs points d'accès.\n- La salle a interrogé **l'efficacité, les dommages collatéraux et la légalité** ; cette dernière question est restée sans réponse (Intrinsec).\n- Mertens juge l'exposé amusant, sans nouveauté technique.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "brosse-a-dents-connectee",
+      "day": "2017-06-09",
+      "type": "talk",
+      "title": "Ingénierie inverse d'une brosse à dents connectée",
+      "speakers": [
+        "Axelle Apvrille — Fortinet"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec"
+      ],
+      "summary": "- Étude d'une brosse à dents Bluetooth fournie par un assureur santé américain.\n- **Ni authentification ni chiffrement** sur la liaison, et une adresse fixe qui permet le pistage.\n- Des failles côté serveur exposaient des données privées, dont des photos d'enfants.\n- Le signalement s'est mal passé : ses comptes ont été fermés.\n- Mertens juge la présentation excellente et la réaction de l'entreprise désastreuse.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cloture-incident-tv5monde",
+      "day": "2017-06-09",
+      "type": "keynote",
+      "title": "Retour technique de l'incident de TV5Monde",
+      "speakers": [
+        "ANSSI"
+      ],
+      "feedbackFrom": [
+        "Xavier Mertens (rootshell.be)",
+        "Blog Intrinsec",
+        "Blog Portcullis Labs"
+      ],
+      "summary": "- Retour sur l'attaque de 2015, qui a perturbé la diffusion pendant plusieurs jours (attribuée à APT28 par Portcullis).\n- Faiblesses citées : **accès d'un prestataire**, réseau à plat, mots de passe faibles ou par défaut, mots de passe dans un wiki, bureau à distance exposé sur Internet.\n- L'attaque a été destructive : équipements réseau rendus inutilisables, machines virtuelles supprimées.\n- La reconstruction s'appuie sur un Active Directory cloisonné en niveaux ; le niveau initial était faible mais courant (Intrinsec).\n- Les trois comptes rendus saluent cette intervention ou son partage ; Intrinsec recommande la vidéo.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2017/SSTIC_2017-06-09_P09.mp4",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Résultats et solution du challenge (aucun retour détaillé lu)",
+    "Rumps du mercredi (non filmées)"
+  ],
+  "sources": [
+    {
+      "label": "Programme SSTIC 2017 et pages des présentations",
+      "url": "https://www.sstic.org/2017/programme/"
+    },
+    {
+      "label": "Xavier Mertens, SSTIC 2017, jour 1",
+      "url": "https://blog.rootshell.be/2017/06/08/sstic-2017-wrap-day-1/"
+    },
+    {
+      "label": "Xavier Mertens, SSTIC 2017, jour 2",
+      "url": "https://blog.rootshell.be/2017/06/09/sstic-2017-wrap-day-2/"
+    },
+    {
+      "label": "Xavier Mertens, SSTIC 2017, jour 3",
+      "url": "https://blog.rootshell.be/2017/06/09/sstic-2017-wrap-day-3/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2017, jour 1",
+      "url": "https://www.intrinsec.com/en/sstic-2017-premiere-journee/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2017, jour 2",
+      "url": "https://www.intrinsec.com/en/sstic-2017-deuxieme-journee/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2017, jour 3",
+      "url": "https://www.intrinsec.com/en/sstic-2017-troisieme-journee/"
+    },
+    {
+      "label": "Portcullis Labs, bilan SSTIC 2017",
+      "url": "https://labs.portcullis.co.uk/tag/sstic/feed/"
+    }
+  ]
 }
