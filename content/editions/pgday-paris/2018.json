@@ -7,7 +7,208 @@
   "city": "Paris",
   "venue": "199bis rue Saint-Martin",
   "url": "https://2018.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2018/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "revisit": "un seul retour participant lu (billet de Paul Bonaud), aucun transcript (vidéos refusées à l'extraction automatique le 2026-12-16) et pas de post LinkedIn.",
+  "corpus": "Programme officiel, liste des dix vidéos de PostgreSQL Europe (titres seulement) et un compte rendu détaillé d'un participant, Paul Bonaud, publié le 15 mars 2018.",
+  "limits": "Les résumés reposent presque entièrement sur les notes d'un seul participant : ce qui a été dit sur scène n'a pas été vérifié sur les vidéos ni sur les supports. Aucun post LinkedIn lu, et le billet ne critique pas l'organisation.",
+  "tldr": "Une journée à piste unique qui invite à **tirer davantage parti de PostgreSQL** (contraintes, EXPLAIN, triggers, capture des changements) et à **contribuer au projet**, en commençant par la relecture de patches.",
+  "keyTakeaways": [
+    "Entrer dans la contribution par la relecture et le test de patches (Lætitia Avrot, Magnus Hagander).",
+    "Bloquer les mauvaises données à l'écriture avec des contraintes, et n'optimiser qu'ensuite (Will Leinweber).",
+    "Repérer les requêtes lentes avec les logs et pg_stat_statements, puis les analyser avec EXPLAIN ANALYZE dans une transaction (Louise Grandjonc).",
+    "Vérifier les requêtes générées par l'ORM, notamment les boucles qui en déclenchent une par objet (Louise Grandjonc).",
+    "Tester les triggers avec des données réalistes, les documenter et limiter les droits accordés sur les tables (Charles Clavadetscher).",
+    "Mesurer le coût d'une capture des changements par triggers, qui double les écritures, face au décodage logique (Hannu Valtonen).",
+    "Avant d'adopter une réplication multi-maître, anticiper les conflits, les verrous DDL et la sauvegarde (Saâd Dif)."
+  ],
+  "sessions": [
+    {
+      "id": "demystifying-contributing-to-postgresql",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "De-mystifying contributing to PostgreSQL",
+      "speakers": ["Lætitia Avrot — Loxodata"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Présentation de l'organisation du projet : core team, committers, développeurs, relecteurs, traducteurs, avec une version majeure par an et des Commit Fests en ligne.\n- Idée centrale : personne ne possède PostgreSQL, et **chacun peut proposer un patch**.\n- La speaker raconte son premier patch, une correction de documentation.\n- Porte d'entrée conseillée : **la relecture de patches**, avec du mentorat disponible.\n- Paul Bonaud en retient que la contribution paraît accessible, et qu'utiliser PostgreSQL ou venir à la conférence, c'est déjà participer.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "uSwd-VPV9u8",
+        "title": "Demystifying Contributing to PostgreSQL - Lætitia Avrot",
+        "transcript": false
+      }
+    },
+    {
+      "id": "constraints-developers-secret-weapon",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "Constraints: a Developer's Secret Weapon",
+      "speakers": ["Will Leinweber — Citus Data"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Les contraintes sont la **dernière ligne de défense** de la qualité des données : mieux vaut ne jamais écrire une donnée fausse.\n- Panorama : `NOT NULL`, index uniques et partiels, types (ENUM, ranges), clés étrangères, `CHECK`, contraintes d'exclusion avec index GiST.\n- Limites signalées : JSONB ne vérifie pas le type des champs internes, et les clés étrangères compliquent les tests.\n- Sur la performance, position assumée en questions : *« Correct first, fast later. »*",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "hWh8QoV8z8k",
+        "title": "Constraints: a Developer's Secret Weapon - Will Leinweber",
+        "transcript": false
+      }
+    },
+    {
+      "id": "better-developer-with-explain",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "Being a better developer with EXPLAIN",
+      "speakers": ["Louise Grandjonc — Ulule"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Comment PostgreSQL analyse, planifie et exécute une requête : types de parcours, de jointures et de tris.\n- Méthode : activer les logs en local, utiliser `pg_stat_statements`, puis lancer `EXPLAIN (ANALYZE)` dans une transaction.\n- Côté Django, une boucle déclenchait une requête par objet : `select_related` la corrige.\n- Exemple sur une requête complexe : d'après les notes du participant, **de 48 secondes en SQL à 7 ms** avec un index multicolonne, puis 0,4 ms avec un filtre sur la date.\n- Les ORM peuvent générer des requêtes lentes, sans que cela doive tourner à la guerre avec les DBA.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "IwahVdNboc8",
+        "title": "Being a Better Developer With EXPLAIN - Louise Grandjonc",
+        "transcript": false
+      }
+    },
+    {
+      "id": "triggers-friends-to-handle-with-care",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "Triggers: Friends To Handle With Care",
+      "speakers": ["Charles Clavadetscher — ETH Zurich"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Tour des mécanismes : `BEFORE`, `AFTER`, `INSTEAD OF`, niveau ligne ou instruction, tables de transition de PostgreSQL 10, exécution dans l'ordre alphabétique des noms.\n- Usages : historique d'audit, création d'enregistrements liés, protection des données.\n- Cas vécu : dans un calcul d'indicateurs économiques, un filtre année et mois oublié a modifié des données historiques, d'où l'ajout d'un trigger de protection.\n- Selon le speaker, **le problème vient surtout du code des fonctions**, pas des triggers eux-mêmes.\n- Précautions : droits mesurés (le droit `TRIGGER` compte), données de test réalistes, sauvegardes, messages d'erreur clairs et `COMMENT ON TRIGGER`.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "gV5W4AhWBzo",
+        "title": "Triggers: Friends to Handle With Care - Charles Clavadetscher",
+        "transcript": false
+      }
+    },
+    {
+      "id": "change-data-capture-brave-new-world",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "Change Data Capture for a brave new world",
+      "speakers": ["Hannu Valtonen — Aiven"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Histoire de la capture des changements : exports nocturnes, comparaisons par horodatage, puis triggers (Slony, Londiste).\n- Les triggers **doublent les écritures** et gèrent mal le DDL.\n- Voie présentée ensuite : le décodage logique (wal2json, `pg_recvlogical`), Kafka avec Debezium, et la réplication logique intégrée depuis PostgreSQL 10.\n- Verdict nuancé : prometteur mais encore anguleux, et la réplication intégrée exige les droits superuser.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "0cZ4elFNAQQ",
+        "title": "Change Data Capture for a Brand New World - Hannu Valtonen",
+        "transcript": false
+      }
+    },
+    {
+      "id": "herd-of-containers",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "Herd of containers",
+      "speakers": ["Saâd Dif — BlaBlaCar"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Trajectoire chez BlaBlaCar : de Chef sur des serveurs hébergés en propre à des conteneurs `rkt` avec CoreOS et `fleet`, Kubernetes étant envisagé.\n- PostgreSQL sert surtout aux données géographiques (PostGIS).\n- Passage de la réplication en streaming à **BDR, en multi-maître**, avec des clusters jusqu'à 5 nœuds.\n- Contreparties : retard de réplication, résolution des conflits (la dernière écriture gagne par défaut), verrous sur le DDL, sauvegardes à organiser soi-même par `pg_dump`.\n- Bilan annoncé : satisfaction sur la disponibilité, sans panne depuis plus d'un an, mais la solution ne convient pas à tous.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "gAjZRrEQ7M0",
+        "title": "Herd of Containers - Saâd Dif",
+        "transcript": false
+      }
+    },
+    {
+      "id": "elephants-trunk-postgresql-11",
+      "day": "2018-03-15",
+      "type": "talk",
+      "title": "A look at the Elephant's Trunk: PostgreSQL 11",
+      "speakers": ["Magnus Hagander — Redpill Linpro"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Aperçu d'une version alors non publiée, attendue en septembre 2018, au contenu encore incertain.\n- Performance : hash joins parallèles, création parallèle d'index B-tree, et nombreux progrès du partitionnement (partition par défaut, hash, déplacement de lignes, index partitionnés).\n- SQL : procédures stockées avec contrôle des transactions, fonctions SHA-2, améliorations du fenêtrage.\n- Exploitation : channel binding pour SCRAM, taille des segments WAL configurable, `pg_prewarm` amélioré.\n- Appel à la salle : des centaines de patches attendent, **il faut plus de relecteurs et de testeurs**.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "SqcEEs61q9M",
+        "title": "A Look at the Elephant's Trunk: PostgreSQL 11 - Magnus Hagander",
+        "transcript": false
+      }
+    },
+    {
+      "id": "distributed-geospatial-time-series-database",
+      "day": "2018-03-15",
+      "type": "lightning",
+      "title": "A Distributed Geospatial Time Series Database",
+      "speakers": ["Marco Slot — Citus Data"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Combinaison de PostgreSQL 10, PostGIS, pg_partman et Citus pour une base géospatiale **shardée et partitionnée par le temps**.\n- Débit annoncé en lecture : 30 millions de lignes parcourues par seconde.\n- L'intérêt mis en avant est la possibilité de combiner les extensions.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "_OT9l5N3lXs",
+        "title": "A Distributed Geospatial Time Series Database - Marco Slot",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dba-appreciation-day",
+      "day": "2018-03-15",
+      "type": "lightning",
+      "title": "DBA Appreciation Day",
+      "speakers": ["Stéphane Schildknecht — Loxodata"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Annonce d'une **journée de reconnaissance des DBA**, le 6 juillet 2018 (dbaday.org).\n- Motif avancé : le travail du DBA est mal perçu par les autres.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "9TZIb-CXhYg",
+        "title": "DBA Appreciation Day - Stéphane Schildknecht",
+        "transcript": false
+      }
+    },
+    {
+      "id": "postgres-women",
+      "day": "2018-03-15",
+      "type": "lightning",
+      "title": "Postgres Women",
+      "speakers": ["Lætitia Avrot — Loxodata", "Louise Grandjonc — Ulule"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Lancement annoncé de **Postgres Women**, pour promouvoir les femmes dans la communauté PostgreSQL.\n- Outils prévus ou ouverts : compte Twitter, liste de diffusion, wiki.\n- Constat cité : environ 5 % de femmes à la précédente conférence PostgreSQL européenne.",
+      "summarySources": ["blog"],
+      "video": {
+        "youtubeId": "UJPlYire4GE",
+        "title": "Postgres Women - Lætitia Avrot & Louise Grandjonc",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel",
+      "url": "https://www.postgresql.eu/events/pgdayparis2018/schedule/"
+    },
+    {
+      "label": "Paul Bonaud : pgDay Paris 2018",
+      "url": "https://paulrbr.gitlab.io/2018/03/pgday-paris-2018.html"
+    },
+    {
+      "label": "Playlist pgDay Paris 2018 (PostgreSQL Europe)",
+      "url": "https://www.youtube.com/playlist?list=PLF36ND7b_WU6b7m63aGJmRggkqbNVn3zp"
+    },
+    {
+      "label": "Slides : Contributing to PostgreSQL",
+      "url": "https://www.slideshare.net/LtitiaAvrot/demystifying-contributing-to-postgresql"
+    },
+    {
+      "label": "Slides : Constraints",
+      "url": "https://www.postgresql.eu/events/pgdayparis2018/sessions/session/1835/slides/70/2018-03-15%20constraints%20a%20developers%20secret%20weapon%20pgday%20paris.pdf"
+    },
+    {
+      "label": "Slides : EXPLAIN",
+      "url": "https://fr.slideshare.net/LouiseGrandjonc/becoming-a-better-developer-with-explain"
+    },
+    {
+      "label": "Slides : Triggers",
+      "url": "http://www.artesano.ch/documents/04-publications/triggers_pdfa.pdf"
+    },
+    {
+      "label": "Slides : PostgreSQL 11",
+      "url": "https://www.hagander.net/talks/PostgreSQL_11.pdf"
+    }
+  ]
 }

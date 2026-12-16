@@ -7,7 +7,232 @@
   "city": "Paris",
   "venue": "Espace Saint-Martin",
   "url": "https://2025.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2025/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "corpus": "Programme officiel, transcripts automatiques des vidéos de PostgreSQL Europe (6 talks, la série de lightning talks et le teaser, mises en ligne le 7 mai 2025), un compte rendu participant (Aiven, 28 mars 2025), un article ultérieur d'un speaker (EDB) et des extraits de recherche d'un article de speaker (CYBERTEC, mars 2025).",
+  "limits": "Très peu de retours participants : un seul compte rendu lu en entier, écrit par un sponsor ; le blog CYBERTEC refuse l'accès automatisé et aucun post LinkedIn n'a été lu. Aucune vidéo pour les sessions sponsors ni pour le talk de Bertrand Drouvot ; les transcripts automatiques en anglais peuvent déformer noms et chiffres.",
+  "tldr": "Une journée PostgreSQL à taille humaine où l'on retient que **la communauté est un sujet technique comme un autre**, et que Postgres couvre déjà la recherche, la supervision et la capture de changements avec des briques open source.",
+  "keyTakeaways": [
+    "Lancer un user group avec un partenaire local qui apporte salle et audience, puis partager supports et enregistrements après chaque rencontre (Ellyne Phneah).",
+    "Remettre les statistiques à zéro, laisser tourner la charge réelle un jour ou deux (voire une semaine), puis seulement analyser (Pavlo Golub).",
+    "Essayer la recherche plein texte de Postgres avant d'ajouter un moteur dédié, et la combiner à pgvector quand le sens compte (Matt Cornillon).",
+    "Tester la restauration des sauvegardes et les externaliser hors de la machine (lightning talk sur les sauvegardes).",
+    "Ne pas prendre le chiffrement transparent (TDE) pour une protection complète : chiffrer les flux, contrôler les accès, tracer les accès privilégiés (lightning talk sur le TDE).",
+    "Pour la capture de changements avec Debezium, passer wal_level à logical, prévoir une clé primaire ou une replica identity, et ne pas y voir un substitut à la réplication (Dirk Krautschick).",
+    "Exiger les plans EXPLAIN avant et après dans les merge requests qui touchent la base, comme le fait GitLab (Hana Litavská).",
+    "Garder les traitements lourds et la logique métier sur un vrai backend, et utiliser Next.js comme backend for frontend (Viktoriia Hrechukha)."
+  ],
+  "sessions": [
+    {
+      "id": "tuning-community-parameters",
+      "day": "2025-03-20",
+      "type": "keynote",
+      "title": "Tuning community parameters: Hosting PostgreSQL events that perform",
+      "speakers": [
+        "Ellyne Phneah — DBtune"
+      ],
+      "feedbackFrom": [
+        "Tibs (blog Aiven)"
+      ],
+      "summary": "- **La force de Postgres tient à ses contributeurs** autant qu'à la technologie : collaboration, transparence et apprentissage partagé.\n- Retour d'expérience du groupe de Malmö, lancé en novembre 2024 : plus de 90 membres en quatre mois et plus de 45 participants au premier meetup.\n- La recette : des co-organisateurs, un **partenaire local** pour le lieu et la diffusion, des sujets accessibles, des formats variés, un suivi après l'événement.\n- Cas vécu : un speaker malade dix minutes avant le début, remplacé par une discussion improvisée avec la salle.\n- Contre les absences, un organisateur berlinois place les habitués du désistement en fin de liste d'attente (présence passée de 30 % à 70 %, rapporté par la speaker).\n- Dans le public, on propose d'alterner un talk pour DBA et un talk pour développeurs ; Tibs retient que Postgres est d'abord une communauté.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "6MF4JaGvtFw",
+        "title": "Ellyne Phneah - Tuning community parameters: Hosting Postgres events that perform - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "professional-postgresql-monitoring-made-easy",
+      "day": "2025-03-20",
+      "type": "talk",
+      "title": "Professional PostgreSQL monitoring made easy",
+      "speakers": [
+        "Pavlo Golub — CYBERTEC"
+      ],
+      "feedbackFrom": [
+        "Viktoriia Hrechukha (blog CYBERTEC, extrait)"
+      ],
+      "summary": "- **Trois niveaux de supervision** : disponibilité du service, système d'exploitation, puis métriques propres à PostgreSQL.\n- Commencer par les logs (pgBadger), puis les vues statistiques et les extensions comme pg_stat_statements.\n- Tour d'horizon des outils temps réel (pg_activity, pg_top, pgAdmin) et continus.\n- Présentation de **pgwatch**, dont il est mainteneur : un binaire Go, des métriques écrites en SQL, des tableaux de bord Grafana à adapter, le simple rôle de supervision suffit.\n- En questions : les points d'injection de PostgreSQL 17 permettraient d'observer plus finement, mais demandent des droits que beaucoup d'environnements, notamment cloud, n'accordent pas.\n- Lecture critique : une partie du talk est une démonstration d'un outil porté par l'entreprise du speaker.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "9kismSUZ4-8",
+        "title": "Pavlo Golub - Professional PostgreSQL monitoring made easy - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "full-text-search-french-food",
+      "day": "2025-03-20",
+      "type": "talk",
+      "title": "Full-Text-Search Explained from A to Z with French Food",
+      "speakers": [
+        "Matt Cornillon — Google"
+      ],
+      "feedbackFrom": [
+        "Tibs (blog Aiven)",
+        "Viktoriia Hrechukha (blog CYBERTEC, extrait)"
+      ],
+      "summary": "- Un LIKE avec joker initial force un parcours complet et ignore classement, synonymes et fautes de frappe.\n- La recherche plein texte (tsvector, tsquery, ts_rank, index GIN) répond à l'essentiel : *« You don't need Elasticsearch for everything »* (Matt Cornillon).\n- Pour aller plus loin : dictionnaires de synonymes, pg_trgm, fuzzystrmatch, pondération du titre face à la description.\n- La recherche sémantique avec pgvector comprend le contexte, mais **rate les mots précis**, dépend de la formulation et peut coûter cher.\n- La réponse proposée est hybride : fusionner les deux classements par Reciprocal Rank Fusion.\n- Tibs (Aiven) en fait son talk préféré de la journée.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ypBM3rvAAiM",
+        "title": "Matt Cornillon - Full-Text-Search Explained from A to Z with French Food - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lightning-talks",
+      "day": "2025-03-20",
+      "type": "lightning",
+      "title": "Lightning Talks!",
+      "speakers": [
+        "Floor Drees",
+        "Boriss Mejías — EDB",
+        "Xavier Fischer — EDB",
+        "Pavlo Golub — CYBERTEC"
+      ],
+      "feedbackFrom": [
+        "Tibs (blog Aiven)",
+        "Xavier Fischer (blog EDB, speaker)"
+      ],
+      "summary": "- TDE : utile contre le vol de disques et pour les sauvegardes, **sans effet sur les données en transit ni sur les administrateurs**.\n- Histoires de support sur les sauvegardes : externalisez-les et testez la restauration.\n- Floor Drees et Boriss Mejías cherchent la prochaine chanson de karaoké dans un jeu de données Spotify, et racontent les surprises de la recherche vectorielle.\n- Xavier Fischer montre un outil qui transforme des captures Wireshark du protocole Postgres en schémas LaTeX ; il a ensuite raconté que ce format court de cinq minutes lui semblait peu intimidant pour débuter.\n- Pavlo Golub code un Wordle en SQL pur et le joue en direct avec la salle.\n- Le compte rendu d'Aiven cite aussi un sujet sur les RPM PostgreSQL, absent du transcript de la vidéo.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "s5YuwyNaa4M",
+        "title": "Lightning talks! - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "kafka-and-debezium",
+      "day": "2025-03-20",
+      "type": "talk",
+      "title": "Why PostgreSQL people should really care about Kafka and Debezium?",
+      "speakers": [
+        "Dirk Krautschick — Aiven"
+      ],
+      "feedbackFrom": [
+        "Tibs (blog Aiven)"
+      ],
+      "summary": "- Le métier de DBA ne s'arrête plus à sa base : **pipelines, temps réel et multiplication des systèmes** imposent de découpler.\n- Démo en direct : installer Kafka, produire et consommer des messages, puis brancher Debezium sur Postgres via Kafka Connect.\n- Prérequis : wal_level à logical, clé primaire ou replica identity.\n- Cas d'usage : migrations (souvent depuis Oracle) et alimentation d'une base analytique.\n- Limite assumée : *« it's not a replication alternative »* (Dirk Krautschick) ; les contraintes de la réplication logique restent.\n- Code et supports sur GitHub (dkrautschick/pg_kafka_cdc). Le speaker travaille chez Aiven, qui vend ces services.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "0UxOIYS-Te0",
+        "title": "Dirk Krautschick - Why PostgreSQL people should care about Kafka and Debezium? - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "postgresql-nodejs-backend-for-frontend",
+      "day": "2025-03-20",
+      "type": "talk",
+      "title": "PostgreSQL and NodeJs as a Core Feature of Backend for Frontend",
+      "speakers": [
+        "Viktoriia Hrechukha — Umka Software"
+      ],
+      "feedbackFrom": [
+        "Viktoriia Hrechukha (blog CYBERTEC, speaker, extrait)"
+      ],
+      "summary": "- Du rendu serveur classique au rendu hybride de Next.js (SSR, génération statique, régénération incrémentale).\n- Next.js peut interroger Postgres directement pour agréger et préparer les données de l'interface.\n- **La logique lourde reste sur un backend séparé** (NestJS par exemple), qui monte en charge indépendamment.\n- Côté base : cache, index, pool de connexions (module pg) et méfiance envers les requêtes parfois étranges des ORM.\n- Premier talk en conférence pour la speaker : les questions ont porté sur le pooling, les jointures en temps réel et les modèles Prisma (extrait de son article).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "vN6aWSyySq8",
+        "title": "Viktoriia Hrechukha - PostgreSQL & NodeJs as Core Feature of Backend for Frontend - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    },
+    {
+      "id": "postgresql-in-gitlab-ecosystem",
+      "day": "2025-03-20",
+      "type": "talk",
+      "title": "Explore the role of PostgreSQL in GitLab ecosystem",
+      "speakers": [
+        "Hana Litavská — Czech Technical University in Prague"
+      ],
+      "feedbackFrom": [
+        "Tibs (blog Aiven)"
+      ],
+      "summary": "- Rétro-ingénierie de GitLab 16.6 à partir du code et des sources ouvertes, issue de son mémoire de master.\n- **Deux bases** (principale et CI) : clés étrangères remplacées par des « loose foreign keys » traitées en tâche de fond, tables miroirs pour les jointures.\n- Constats : tables « god object » (projets, utilisateurs), dénormalisation, très nombreux index (2 790 dans le schéma public).\n- Bonnes pratiques relevées : plans EXPLAIN avant et après, détection des requêtes N+1, plafond de 100 requêtes par requête web, trois stratégies de comptage.\n- Limite assumée : analyse sur instance locale, sans données de production.\n- Tibs (Aiven) la décrit comme une enquête de détective.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "QqnQoxkx62E",
+        "title": "Hana Litavská - Explore the role of PostgreSQL in GitLab ecosystem - pgDay Paris 2025",
+        "publishedAt": "2025-05-07",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Maintenir un inventaire de l'écosystème communautaire autour de PostgreSQL (Jérôme Desroziers, Stéphane Schildknecht)",
+    "PostgreSQL Automation made easy with Ansible and pglift (Damien Clochard)",
+    "Dear Azure Database for PostgreSQL, can you automate my index? (Emmanuel Deletang)",
+    "Distributed vector database with aidb and PGD (Boriss Mejías)",
+    "Waiting for PostgreSQL 18 (Frederic Delacourt)",
+    "My Journey in PostgreSQL bug fixing (Bertrand Drouvot)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel pgDay Paris 2025",
+      "url": "https://www.postgresql.eu/events/pgdayparis2025/schedule/"
+    },
+    {
+      "label": "Playlist vidéo pgDay Paris 2025 (PostgreSQL Europe)",
+      "url": "https://www.youtube.com/playlist?list=PLF36ND7b_WU4eJEzvCiHvMRBZbJ4s1aHt"
+    },
+    {
+      "label": "Aiven : pgDay Paris 2025 (Tibs, 28 mars 2025)",
+      "url": "https://aiven.io/blog/pgday-paris-2025"
+    },
+    {
+      "label": "CYBERTEC : premier talk de Viktoriia Hrechukha (extraits de recherche seulement)",
+      "url": "https://cybertec-postgresql.com/en/?p=128423"
+    },
+    {
+      "label": "EDB : devenir speaker (Xavier Fischer, 2026)",
+      "url": "https://enterprisedb.com/blog/birds-feather-how-about-being-speaker"
+    },
+    {
+      "label": "Slides d'Ellyne Phneah",
+      "url": "https://2025.pgday.paris/events/pgdayparis2025/sessions/session/6334/slides/654/pgDay%20Paris%202025_Tuning%20community%20parameters%20Hosting%20PostgreSQL%20events%20that%20perform.pdf"
+    }
+  ],
+  "revisit": "Au 2026-12-16 : presque aucun retour participant lu (aucun post LinkedIn) ; synthèse fondée sur le programme, 7 transcripts et des billets d'éditeurs ou de speakers."
 }

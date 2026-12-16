@@ -7,8 +7,284 @@
   "city": "Paris",
   "venue": "Espace Saint-Martin",
   "url": "https://2023.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2023/schedule/",
   "dateConfidence": "ok",
   "note": "Formation le 22 mars, conférence le 23 mars.",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "corpus": "Programme officiel et interviews de speakers, transcripts automatiques de six vidéos de PostgreSQL Europe, quatre jeux de slides et deux billets de participants (Floor Drees sur dev.to, dbi services), publiés en mars 2023.",
+  "limits": "Seulement deux retours publics, dont l'un vient d'une collègue d'un speaker et l'autre parle surtout de l'ambiance ; aucun post LinkedIn lu. Pas de contenu pour les formations du 22 mars, et les transcripts automatiques peuvent contenir des erreurs.",
+  "tldr": "Une édition tenue en pleine grève, où le sujet était autant **la communauté et l'accueil des nouveaux** (développeurs, contributeurs, femmes) que les fondamentaux d'exploitation : mises à jour, vacuum, bloat et restauration.",
+  "keyTakeaways": [
+    "Rester sur une version maintenue et préférer des montées régulières aux grands sauts (Lætitia Avrot).",
+    "Avant toute montée de version : lire toutes les notes de version intermédiaires, tester la sauvegarde, puis en refaire une après (Lætitia Avrot).",
+    "Traquer les sessions « idle in transaction » et les requêtes longues qui empêchent VACUUM de nettoyer (Boriss Mejias).",
+    "Régler l'autovacuum table par table et revoir les accès applicatifs avant de traiter le bloat à coups de réécritures (Chelsea Dole).",
+    "Répéter les restaurations et choisir explicitement la cible de recovery et la timeline (Stefan Fercot).",
+    "Transformer les scripts de DBA en fonctions packagées, versionnées et déployées sur chaque base (Henrietta Dombrovskaya).",
+    "Chercher dans les archives des listes avant de poster, et donner version, système et plan d'exécution (Daniel Westermann).",
+    "Contribuer sans écrire de C : relire des patches, tester, améliorer la documentation, aider aux événements (Daniel Westermann).",
+    "Organiser la documentation par type de besoin et par profil pour abaisser la marche des débutants (Sarah Haïm-Lubczanski)."
+  ],
+  "sessions": [
+    {
+      "id": "talkception-non-technical-talks",
+      "day": "2023-03-23",
+      "type": "keynote",
+      "title": "Talkception: why non-technical talks in tech events are so important",
+      "speakers": [
+        "Magali Milbergue"
+      ],
+      "feedbackFrom": [
+        "Floor Drees (Aiven)"
+      ],
+      "summary": "- Point de départ : l'IA de recrutement d'Amazon, devenue sexiste en apprenant de l'historique de l'entreprise. Pour la speaker, le plus grave est que personne ne l'avait anticipé.\n- **Aucune technologie n'est neutre**, car personne n'échappe aux biais. Elle annonce les siens en ouverture (ancienne travailleuse sociale, féministe, handicapée).\n- Exemples d'outils bien construits mais mal pensés : applications de suivi des règles utilisées contre des femmes, données d'applications de rencontre LGBT revendues.\n- Sans sciences sociales, le secteur produit des outils qui blessent. Elle voit dans **les conférences tech le meilleur endroit pour les vulgariser**, les écoles ne le faisant pas assez.\n- En questions, aux hommes qui veulent aider : se former, relayer les travaux des femmes, leur faire de la place, ne pas se sentir attaqués quand on parle du groupe dominant.\n- Côté salle : Henrietta Dombrovskaya appuie le propos par son expérience. Floor Drees s'étonne qu'une communauté aussi mûre ait encore besoin de l'entendre, puis juge qu'il reste une nette marge de progrès. La session a été promue en keynote, l'orateur prévu étant tombé malade (Floor Drees).",
+      "summarySources": [
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "LTKSH5PooR0",
+        "title": "Talkception : why non-technical talks in tech events are so important - Magali Milbergue",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "postgresql-and-software-engineers",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "PostgreSQL and Software Engineers",
+      "speakers": [
+        "Henrietta Dombrovskaya — DRW"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Thèse : **les développeurs sont les premiers clients de PostgreSQL**, et leurs griefs sont fondés. Ils ne peuvent pas travailler avec la base comme avec leur code.\n- Manques cités : outils de conception, versionnement, comparaison de bases, déploiement, gestion des droits. L'ORM ne disparaîtra pas faute d'alternative.\n- *« Let me give you a script »* : les DBA partagent des scripts épars là où les développeurs ont des bibliothèques. Chez DRW, tout ce qui sert plus de deux fois est empaqueté dans un schéma `dba_tools` déployé sur chaque base.\n- Démonstration de **DIFF** (github.com/hettie-d/diff) : comparaison des catalogues de deux bases et génération de correctifs, y compris sur les privilèges.\n- Aucune commande ne donne les droits effectifs d'un utilisateur ; sa fonction pour le faire compte 117 lignes. Elle demande que ce genre de requête soit documenté dans PostgreSQL.\n- Débat en salle : un développeur suggère un outil autonome, plus facile à adopter qu'une installation dans une base tierce.",
+      "summarySources": [
+        "transcript",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "zyRKfpQKRI8",
+        "title": "PostgreSQL and Software Engineers - Henrietta Dombrovskaya",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "fix-your-strings",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Fix Your Strings!",
+      "speakers": [
+        "Francesco Tisiot — Aiven"
+      ],
+      "feedbackFrom": [
+        "Floor Drees (Aiven), collègue du speaker"
+      ],
+      "summary": "- Le stockage de tout en chaînes de caractères évite les erreurs à la saisie mais produit des **jeux de données inexploitables** (interview du speaker avant l'événement).\n- Cas fil rouge annoncé : un système de réservation de restaurant à remettre d'aplomb avec les bons types, les tableaux, les domaines et l'extension `fuzzystrmatch`.\n- Le programme couvre aussi les expressions régulières et l'extension `unaccent`.\n- Retour de Floor Drees : l'enjeu est le bon usage des chaînes pour éviter des données impossibles à analyser.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ]
+    },
+    {
+      "id": "upgrade-postgres",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Upgrade Postgres!",
+      "speakers": [
+        "Lætitia Avrot — EDB"
+      ],
+      "feedbackFrom": [
+        "Floor Drees (Aiven)"
+      ],
+      "summary": "- Constat : beaucoup de clients restent sur d'anciennes versions, notamment 9.3.5. Les versions mineures ne contiennent que des correctifs ; cinq versions majeures sont maintenues.\n- Trois raisons de monter : **la sécurité** (les failles corrigées sont publiées), éviter les grands sauts, et contribuer en testant bêtas et release candidates hors production.\n- **Lire toutes les notes de version** entre la version de départ et la cible : certains correctifs imposent de reconstruire des index.\n- Trois voies : export et import (long, mais élimine le bloat), `pg_upgrade` (quelques minutes avec `--link`), réplication logique (quasi sans coupure, mais séquences et DDL non répliqués).\n- Le quasi sans interruption n'est pas toujours rentable : un long projet pour éviter cinq minutes de coupure se discute. Les extensions tierces compliquent le chemin.\n- Tester la sauvegarde avant, en refaire une après. *« The best tool you can use to upgrade Postgres is your own brain. »*\n- Floor Drees retient que la communauté a encore besoin de rappeler qu'il faut mettre à jour.",
+      "summarySources": [
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "d1cst28VXkE",
+        "title": "Upgrade Postgres! - Lætitia AVROT",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "working-effectively-with-the-community",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Working effectively with (-support-) the community",
+      "speakers": [
+        "Daniel Westermann — dbi services"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour sur dix ans, depuis un premier message de 2013 sur la liste performance, lors d'une migration Oracle.\n- Tout passe par **les listes de diffusion**, en texte brut et sans top-posting : pas de pull requests, pas de dépendance à un tiers, archives publiques.\n- Avant de poster : chercher dans les archives, lire la page wiki *Don't Do This* et celle sur les requêtes lentes, décrire version, système et plan d'exécution.\n- *« Patches welcome »* : il n'y a pas de feuille de route. Une fonctionnalité absente demande de lancer la discussion et de s'impliquer.\n- Contribuer ne veut pas dire écrire du C : relecture de patches, documentation, organisation d'événements, sponsoring, machines pour la build farm.\n- Message aux entreprises : passer d'une logique de consommation à une logique de don, faute de quoi le projet peinera à grandir.",
+      "summarySources": [
+        "transcript",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "I2j2DlPkcsg",
+        "title": "Working effectively with (-support-) the community - Daniel Westermann",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "understanding-mvcc-vacuum",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Understanding MVCC, Vacuum, and how to monitor it with the pg_catalog",
+      "speakers": [
+        "Boriss Mejias — EDB"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Base du sujet : un `UPDATE` est une suppression suivie d'une insertion ; `DELETE`, `UPDATE` et `ROLLBACK` laissent des lignes mortes qui gonflent les tables.\n- `VACUUM` ne retire pas les lignes encore potentiellement visibles : **traquer les sessions `idle in transaction` et les requêtes longues** via `pg_stat_activity`.\n- `VACUUM` laisse passer les écritures mais ne réduit pas la taille ; `VACUUM FULL` verrouille tout et réécrit la table.\n- Suivi par les vues `pg_stat_all_tables`, `pg_stat_progress_vacuum` et `pg_stat_progress_analyze`, puis surveillance de l'âge des transactions (freezing) dans `pg_database`.",
+      "summarySources": [
+        "slides"
+      ]
+    },
+    {
+      "id": "managing-your-tuple-graveyard",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Managing Your Tuple Graveyard",
+      "speakers": [
+        "Chelsea Dole — Brex"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le bloat est une **mauvaise densité des pages** : il coûte en lectures disque, en latence et en facture, et naît d'écritures intensives combinées à un autovacuum mal réglé.\n- Mesure : `pgstattuple` est précis mais lit toute la table ; les requêtes d'estimation sont légères et servent surtout à comparer des tables entre elles.\n- Seuils personnels, présentés comme une opinion : sans importance sous 1 Go, puis environ 25 % jusqu'à 30 Go, 20 % jusqu'à 100 Go, 18 % au-delà.\n- Réglages **table par table** : `autovacuum_vacuum_scale_factor` (0,2 par défaut), `autovacuum_vacuum_cost_delay` à 2 ms.\n- Préférer `pg_repack` à `VACUUM FULL` (verrou exclusif), en prévoyant le double d'espace disque et une forte charge CPU.\n- Surtout, **réduire les mises à jour côté application** : table en ajout seul, partitionnement, petits lots quotidiens plutôt qu'une grosse purge hebdomadaire.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "aW94NwTACBM",
+        "title": "Managing your Tuple Graveyard - Chelsea Dole",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    },
+    {
+      "id": "first-6-months-hacking-on-postgres",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Takeaways from the First 6 Months of Hacking on Postgres",
+      "speakers": [
+        "Melih Mutlu — Microsoft"
+      ],
+      "feedbackFrom": [
+        "Floor Drees (Aiven)"
+      ],
+      "summary": "- Témoignage d'un nouveau venu, jusqu'à sa première contribution à la réplication logique (programme).\n- Surprises pour qui vient des pull requests : patches envoyés par liste de diffusion, IRC, commitfest (Floor Drees).\n- Méthode : compiler PostgreSQL de plusieurs façons, lire la documentation pour repérer des améliorations, demander à des committers où être utile.\n- La communauté est accueillante, mais **il est difficile d'obtenir des réponses tant qu'on n'est pas connu** ; tester et commenter son code avec de bons messages de commit aide.\n- Débat rapporté par Floor Drees : des nouveaux réclament GitHub, des contributeurs historiques y sont surtout opposés par crainte des contributions de passage.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ]
+    },
+    {
+      "id": "postgis-for-newbies",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "PostGIS for Newbies",
+      "speakers": [
+        "Elizabeth Garrett Christensen — Crunchy Data"
+      ],
+      "feedbackFrom": [],
+      "summary": "- D'après le programme (vidéo publiée sans transcript exploitable) : démonstration des bases de PostGIS pour débutants.\n- Parcours annoncé : import d'un fichier vectoriel, requêtes et fonctions, affichage de cartes et d'itinéraires dans un navigateur.\n- La speaker voit dans PostGIS et les données ouvertes une bonne porte d'entrée vers Postgres (interview avant l'événement).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "vmbNpre02hk",
+        "title": "PostGIS for Newbies - Elizabeth Garrett Christensen",
+        "publishedAt": "2023-10-03",
+        "transcript": false
+      }
+    },
+    {
+      "id": "postgresql-recovery-targets",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Explore the PostgreSQL recovery process and its targets",
+      "speakers": [
+        "Stefan Fercot — EDB"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La restauration des fichiers relève des outils, **la recovery est faite par PostgreSQL** et exige une suite continue de WAL archivés.\n- Cibles possibles : état cohérent (`immediate`), point de restauration nommé, horodatage, identifiant de transaction ou LSN ; `recovery_target_action` décide de la suite.\n- Piège des timelines : les noms de fichiers sont en hexadécimal, `recovery_target_timeline` se lit différemment avec ou sans préfixe `0x`.\n- `pg_waldump` aide à retrouver le point juste avant une suppression accidentelle.\n- Rappel de fin : **une sauvegarde n'est connue qu'après une tentative de restauration**.",
+      "summarySources": [
+        "slides"
+      ]
+    },
+    {
+      "id": "documentation-lets-make-it-better",
+      "day": "2023-03-23",
+      "type": "talk",
+      "title": "Documentation: Let's make it better, now, together!",
+      "speakers": [
+        "Sarah Haïm-Lubczanski — Bedrock"
+      ],
+      "feedbackFrom": [
+        "Floor Drees (Aiven)"
+      ],
+      "summary": "- Critique assumée d'une non-utilisatrice actuelle : la documentation PostgreSQL est riche mais écrite **par des experts pour des experts**, avec des murs de texte.\n- Propositions : classer selon **Diátaxis** (explication, référence, tutoriel, guide pratique), des parcours par profil, des résumés, des mises en avant.\n- Seulement **trois images** dans toute la documentation, dont une peu lisible pour les daltoniens. Les schémas trouvés ailleurs peuvent être faux.\n- Version consultée trop peu visible quand on arrive par un lien externe.\n- Contribution peu claire : guide difficile à trouver, gouvernance et rythme de mise à jour obscurs, seul Emacs documenté pour l'édition XML.\n- Elle reconnaît des points forts (humour discret, exemples, documentation livrée avec le logiciel). En salle, Henrietta Dombrovskaya cite un paragraphe sur `REVOKE` illisible selon elle, qu'un participant trouve au contraire clair.",
+      "summarySources": [
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "MrcqWPEbwLI",
+        "title": "Documentation : Let’s make it better, now, together! - Sarah Haïm-Lubczanski",
+        "publishedAt": "2023-10-03",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "How to Tame a Mastodon: Lessons for PostgreSQL at Scale (David Christensen)",
+    "Formation : Troubleshooting Postgres (Jean-Sebastien Defontenay, Sebastien Sire)",
+    "Formation : Bien démarrer avec votre instance PostgreSQL (Patrick Francelle, Stéphane Schildknecht)",
+    "Formation : Pools de connexions (Frédéric Delacourt)",
+    "Formation : Disaster recovery avec pgBackRest (Philippe Viegas, Stéphane Schildknecht)",
+    "Formation : CREATE EXTENSION, la vôtre de préférence (Cédric Villemain)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel",
+      "url": "https://www.postgresql.eu/events/pgdayparis2023/schedule/"
+    },
+    {
+      "label": "Interviews des speakers",
+      "url": "https://2023.pgday.paris/speaker-interviews/"
+    },
+    {
+      "label": "Playlist pgDay Paris 2023 (PostgreSQL Europe)",
+      "url": "https://www.youtube.com/playlist?list=PLF36ND7b_WU79s4kcewouIYidX4aGPQY9"
+    },
+    {
+      "label": "Floor Drees : pgDay Paris, no notes (dev.to)",
+      "url": "https://dev.to/floord/pgday-paris-no-notes-ddb"
+    },
+    {
+      "label": "dbi services : pgDay Paris 2023",
+      "url": "https://www.dbi-services.com/blog/pgday-paris-2023/"
+    },
+    {
+      "label": "Slides : PostgreSQL and Software Engineers",
+      "url": "https://www.postgresql.eu/events/pgdayparis2023/sessions/session/4366/slides/374/PostgreSQL_SE_PGDay_Paris_23.pdf"
+    },
+    {
+      "label": "Slides : Working effectively with the community",
+      "url": "https://www.postgresql.eu/events/pgdayparis2023/sessions/session/4259/slides/371/P-DBI-E-20230323-PGDayParis-WorkingEffectivelySupportTheCommunity.pdf"
+    },
+    {
+      "label": "Slides : MVCC et Vacuum",
+      "url": "https://www.postgresql.eu/events/pgdayparis2023/sessions/session/4379/slides/368/bmejias_mvcc_pgdayparis2023.pdf"
+    },
+    {
+      "label": "Slides : Recovery targets",
+      "url": "https://pgstef.github.io/talks/en/20230323_pgDayParis_PostgreSQL-Recovery-Targets.reveal.pdf"
+    }
+  ]
 }

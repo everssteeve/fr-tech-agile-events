@@ -6,7 +6,177 @@
   "city": "Paris",
   "venue": "Espace Saint-Martin",
   "url": "https://2022.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2022/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "corpus": "Programme officiel, annonce du programme, supports de six talks sur huit (tous sauf ceux de Cédric Villemain et Anthony Nowocien) et un billet de speaker (Karen Jex, mars 2022). Aucun retour de participant trouvé.",
+  "limits": "Aucune vidéo (Karen Jex écrit que les talks n'ont pas été enregistrés) et aucun retour public trouvé : la synthèse dit ce qui a été présenté, pas comment cela a été reçu. Les supports lus pour PostgreSQL 15 et « Will Postgres Live Forever? » sont des versions postérieures à l'événement.",
+  "revisit": "Aucun retour participant (blogs, posts) trouvé ; aucun post LinkedIn lu.",
+  "tldr": "Pour son retour après deux annulations, pgDay Paris a surtout parlé d'**exploiter PostgreSQL à grande échelle** : montées de version, sauvegardes, multi-tenant et choix entre base managée et Kubernetes.",
+  "keyTakeaways": [
+    "Avant un pg_upgrade : lire les notes de version, automatiser, puis tester sur des données proches de la production (Thomas Boussekey).",
+    "Nettoyer le bloat et les LargeObjects avant une migration pour en réduire la durée (Thomas Boussekey).",
+    "Choisir son modèle multi-tenant selon l'isolation voulue : un schéma par client facilite le reporting mais empêche les sauvegardes individuelles (Karen Jex).",
+    "Avec plusieurs dépôts pgBackRest, activer archive-async=y pour continuer d'archiver quand un dépôt tombe (Stefan Fercot).",
+    "Surveiller l'archivage en continu : limiter la file d'attente protège le disque, au prix d'archives manquantes (Stefan Fercot).",
+    "Ne pas découvrir Kubernetes avec une base de données : maîtriser d'abord la plateforme (Michał Nosek).",
+    "Préparer PostgreSQL 15, qui retire le droit de création par défaut sur le schéma public (Magnus Hagander, support postérieur à l'événement)."
+  ],
+  "sessions": [
+    {
+      "id": "postgresql-in-the-cloud-dbaas-vs-kubernetes",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "PostgreSQL in the Cloud: DBaaS vs Kubernetes",
+      "speakers": [
+        "Michał Nosek — Percona"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Comparaison de Google CloudSQL et de l'opérateur PostgreSQL de Percona sur GKE : mise en place, exploitation, haute disponibilité, reprise, mises à jour, montée en charge et coût.\n- Exemple chiffré pour six microservices : **257 594 $ par an en CloudSQL contre 126 713 $ sur GKE** (tarifs sans engagement, hors sauvegardes, réseau et pooling).\n- Conclusion : l'opérateur est une alternative intéressante, mais *« K8s knowledge is required, don't start with databases »*.\n- Il invite à évaluer plusieurs opérateurs, dans un écosystème qui évolue vite.\n- Lecture critique : le speaker travaille pour l'éditeur de l'opérateur comparé, et le calcul ne compte pas le temps d'exploitation.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "divide-and-conquer-multi-tenancy-in-postgres",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "Divide and Conquer: Multi-tenancy in Postgres",
+      "speakers": [
+        "Karen Jex — EDB"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Fil rouge : une pâtisserie qui se franchise, où chaque franchise ne doit voir que ses données.\n- Arbitrage posé d'emblée entre **performance, isolation et coût**, mais aussi disponibilité, facilité de gestion et confiance du client.\n- Un cluster par franchise permet réglages, montées de version et restaurations séparés, au prix d'un reporting global complexe.\n- Une base par franchise garde les schémas indépendants, mais configuration, mise à jour de PostgreSQL et sauvegarde deviennent communes.\n- Un schéma par franchise facilite le reporting et les données de référence ; une quatrième option, des tables partagées et partitionnées par client, figure au programme.\n- Elle précise sur son blog que les slides ne disent pas tout.",
+      "summarySources": [
+        "slides",
+        "blog",
+        "program"
+      ]
+    },
+    {
+      "id": "a-journey-to-over-5000-instances",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "A journey to (over) 5000 instances",
+      "speakers": [
+        "Anthony Nowocien — Société Générale"
+      ],
+      "feedbackFrom": [],
+      "summary": "- D'après le seul programme (aucun support trouvé) : Société Générale a choisi PostgreSQL en 2017 comme base de référence, pour accompagner sa transformation numérique.\n- Partie de bases surtout propriétaires, l'entreprise en a fait **sa base la plus utilisée**, avec plus de 5 000 instances selon le titre.\n- Annoncés : l'histoire de la transition, l'outillage et les difficultés techniques et non techniques.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "using-multiple-backup-repositories-with-pgbackrest",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "Using multiple backup repositories with pgBackRest",
+      "speakers": [
+        "Stefan Fercot — EDB"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Depuis la version 2.33 (avril 2021), pgBackRest gère plusieurs dépôts : **redondance et rétentions différentes**.\n- `stanza-create` et `check` agissent sur tous les dépôts ; les sauvegardes se planifient dépôt par dépôt.\n- Une erreur d'archivage empêche PostgreSQL de recycler le WAL ; `archive-async=y` permet de continuer vers les dépôts qui fonctionnent.\n- `archive-push-queue-max` évite de saturer le disque, mais **crée des trous dans les archives** : surveiller l'archivage.\n- Restaurer les fichiers n'est pas la recovery PostgreSQL ; `archive-get` cherche dans les dépôts par ordre de priorité.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "keeping-up-with-postgresqls-lifecycle",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "Keeping up with PostgreSQL's lifecycle",
+      "speakers": [
+        "Thomas Boussekey — Mirakl"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience sur **quatre versions majeures d'un coup** (9.5 vers 12) avec `pg_upgrade`, sur un parc qui comptait 200 instances de production et 14 To de données en 2019.\n- Préalable : démanteler l'usage des LargeObjects, sources de bloat, ce qui réduit fortement la taille et les durées.\n- Lire les notes de version (CTE, JIT, statistiques à recalculer), puis scripter avec Ansible et un mode de vérification.\n- Toutes les migrations ont été rejouées la semaine précédant le jour J sur des copies de production.\n- Pièges : locales hétérogènes, effet du JIT sur certaines requêtes, autovacuum à désactiver avant l'opération.\n- Conclusion : découper le projet en lots, faire confiance à la gestion de configuration, tester au plus près de la production.",
+      "summarySources": [
+        "slides",
+        "program"
+      ]
+    },
+    {
+      "id": "partitioning-with-postgresql",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "Partitioning with PostgreSQL",
+      "speakers": [
+        "Cédric Villemain — Data Bene"
+      ],
+      "feedbackFrom": [],
+      "summary": "- D'après le seul programme (aucun support trouvé) : le partitionnement natif, **ses apports, ses limites et les évolutions envisagées**.\n- Élargissement annoncé vers la montée en charge par les serveurs de données distants, et leur lien avec le partitionnement horizontal entre serveurs.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "a-look-at-the-elephants-trunk-postgresql-15",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "A look at the Elephant's trunk: PostgreSQL 15",
+      "speakers": [
+        "Magnus Hagander — Redpill Linpro"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Programme : tour d'horizon des fonctions déjà intégrées ou encore en attente, à l'approche du gel des fonctionnalités.\n- Le support lu est celui d'une présentation ultérieure (PGConf.NYC 2022) : son contenu peut différer de ce qui a été dit à Paris.\n- Ruptures qu'il signale : **plus de droit de création par défaut sur le schéma public**, fin du mode de sauvegarde exclusif et de Python 2 dans PL/Python.\n- Nouveautés citées : droits sur des paramètres, journaux JSON, vues `security_invoker`, locales ICU par base.",
+      "summarySources": [
+        "program",
+        "slides"
+      ]
+    },
+    {
+      "id": "will-postgres-live-forever",
+      "day": "2022-03-24",
+      "type": "talk",
+      "title": "Will Postgres Live Forever?",
+      "speakers": [
+        "Bruce Momjian — EDB"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Comparaison des cycles de vie : un logiciel propriétaire meurt quand son détenteur n'en tire plus profit ; un logiciel libre reste actif tant qu'il sert.\n- Thèse : *« Postgres will live, as long as it is useful »*.\n- Il souligne la parité proche avec les grandes bases propriétaires, puis **l'innovation au-delà** (types, extensions, données distantes, sharding).\n- Garanties avancées : la licence BSD et une direction répartie entre pays et entreprises.\n- Le support en ligne a été mis à jour depuis (septembre 2026) : certains exemples sont postérieurs à 2022.",
+      "summarySources": [
+        "program",
+        "slides"
+      ]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel",
+      "url": "https://www.postgresql.eu/events/pgdayparis2022/schedule/"
+    },
+    {
+      "label": "Annonce du programme (postgresql.org)",
+      "url": "https://www.postgresql.org/about/news/pgday-paris-2022-schedule-published-2395"
+    },
+    {
+      "label": "Karen Jex : Divide and Conquer, billet et slides",
+      "url": "https://karenjex.blogspot.com/2022/03/divide-and-conquer-multi-tenancy-in.html"
+    },
+    {
+      "label": "Slides : DBaaS vs Kubernetes",
+      "url": "https://www.postgresql.eu/events/pgdayparis2022/sessions/session/3612/slides/294/PostgreSQL%20in%20the%20Cloud_%20DBaaS%20vs%20Kubernetes.pdf"
+    },
+    {
+      "label": "Slides : multiple backup repositories with pgBackRest",
+      "url": "https://pgstef.github.io/talks/en/20220324_pgDayParis_Using-multiple-backup-repositories-with-pgBackRest.pdf"
+    },
+    {
+      "label": "Slides : Keeping up with the lifecycle",
+      "url": "https://www.postgresql.eu/events/pgdayparis2022/sessions/session/3643/slides/287/support_pgday.pdf"
+    },
+    {
+      "label": "Slides : PostgreSQL 15 (version PGConf.NYC 2022)",
+      "url": "https://www.hagander.net/talks/PostgreSQL%2015.pdf"
+    },
+    {
+      "label": "Slides : Will Postgres Live Forever? (version actualisée)",
+      "url": "https://momjian.us/main/writings/pgsql/forever.pdf"
+    }
+  ]
 }

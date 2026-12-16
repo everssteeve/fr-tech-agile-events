@@ -7,7 +7,160 @@
   "city": "Paris",
   "venue": "199bis rue Saint-Martin",
   "url": "https://2019.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2019/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "corpus": "Programme officiel et ses résumés pour les 8 talks, slides des 8 talks (lues en entier ou en partie) et un billet de participante (Marion Hurteau, JoliCode) qui couvre 5 talks.",
+  "limits": "Un seul retour participant, aucun post LinkedIn lu et aucun transcript récupéré. Les talks de Markus Winand, Stefanie Janine Stölting et Miroslav Šedivý ne reposent que sur le programme et des lectures partielles des slides, qui ne disent pas tout ce qui a été dit à l'oral.",
+  "tldr": "Une journée à piste unique centrée sur **l'exploitation concrète de PostgreSQL**, de l'écriture d'une requête à la sauvegarde de grosses bases, ouverte par un talk sur l'inclusion.",
+  "keyTakeaways": [
+    "**La taille de la base change les règles** : Christophe Pettus découpe les priorités par paliers (10 Go, 100 Go, 1 To, 10 To), car ce qui marche à 1 Go ne marche plus à 10 To.",
+    "**Tester les restaurations** est obligatoire : Flavio Gurgel (leboncoin) cite la corruption, les procédures, les bugs et surtout le temps de restauration.",
+    "Une **vue matérialisée** transforme une requête lente en lecture rapide (près de 5 minutes contre environ 1 ms dans les plans montrés par Stéphanie Baltus), mais elle ne se rafraîchit pas seule.",
+    "`REFRESH` bloque les lectures ; `REFRESH CONCURRENTLY` les laisse passer mais **exige un index unique** (Stéphanie Baltus).",
+    "Les colonnes `INCLUDE` de PostgreSQL 11 **ne servent qu'aux Index Only Scans** : ne pas y déplacer des colonnes de clé sans être sûr de soi (Markus Winand).",
+    "**Écrire du SQL s'apprend** en partant d'une question métier et en construisant la requête par itérations (Dimitri Fontaine).",
+    "Les types **RANGE et les contraintes d'exclusion** permettent de retrouver l'état des données à n'importe quelle date (Miroslav Šedivý).",
+    "Les Foreign Data Wrappers font de PostgreSQL un **outil d'intégration de données** sans ETL intermédiaire (Stefanie Janine Stölting).",
+    "**L'inclusion est l'affaire de toute la salle**, pas seulement des comités dédiés (Renee Phillips)."
+  ],
+  "sessions": [
+    {
+      "id": "so-youll-be-working-with-other-people",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "So You'll be Working With Other People!",
+      "speakers": ["Renee Phillips"],
+      "feedbackFrom": ["Marion Hurteau (JoliCode)"],
+      "summary": "- Talk d'ouverture sur le travail avec des personnes d'horizons variés ; le titre barre progressivement les mots sur les femmes et les groupes sous-représentés.\n- Deux questions à se poser : **qui je veux attirer** dans mes espaces, et ce que je veux y faire.\n- Comportements à décourager : blagues blessantes, pression à boire, propos méprisants, contacts non désirés.\n- Les slides listent aussi les réponses qui disqualifient un signalement, comme « apprends à comprendre la blague ».\n- En première ligne : comités diversité et code de conduite, PostgreSQL Women, Core Team, directions d'entreprise et toute la salle.\n- Pour Marion Hurteau, un talk plus sociologique que technique et un bon rappel.\n- Le programme officiel nomme l'oratrice Renee Huinker ; les slides, la vidéo et le billet disent Renee Phillips.",
+      "summarySources": ["program", "slides", "blog"],
+      "video": {
+        "youtubeId": "A3t9RdDrk6U",
+        "title": "So You'll be Working With Other People! — Renee Phillips",
+        "transcript": false
+      }
+    },
+    {
+      "id": "how-to-write-an-sql-query",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "How to write an SQL query",
+      "speakers": ["Dimitri Fontaine — Citus Data"],
+      "feedbackFrom": ["Marion Hurteau (JoliCode)"],
+      "summary": "- La démarche va d'une **question formulée en anglais** (besoin métier, user story, tableau de bord) à la requête relue et maintenue.\n- La requête se construit par itérations ; les démos combinent `generate_series`, `LEFT JOIN` et `lag` pour un suivi d'une semaine sur l'autre.\n- Pour les plages de dates, inclure le début et exclure la fin.\n- Démos avec `LATERAL`, des opérateurs spécialisés, la géolocalisation (trouver le pub le plus proche) et des histogrammes dans `psql`.\n- Conseil retenu par Marion Hurteau : pratiquer le SQL 15 minutes par jour sur une question.\n- Elle retient aussi `pgloader`, qui migre une base en une commande.",
+      "summarySources": ["program", "slides", "blog"],
+      "video": {
+        "youtubeId": "N0S8U1VgDrQ",
+        "title": "How to Write SQL Queries — Dimitri Fontaine",
+        "transcript": false
+      }
+    },
+    {
+      "id": "be-inclusive-welcome-non-key-columns-in-b-tree-indexes",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "Be Inclusive: Welcome Non-key Columns in B-Tree Indexes",
+      "speakers": ["Markus Winand"],
+      "summary": "- La clause `INCLUDE` de PostgreSQL 11 ajoute des colonnes hors clé pour permettre des **Index Only Scans**.\n- Ces colonnes n'aident ni le `WHERE` en dehors de ce cas, ni le tri, et ne comptent pas dans l'unicité d'une clé primaire ou d'un index unique.\n- Gains annoncés face à des colonnes de clé : arbre moins profond (jusqu'à environ 40 %), index un peu plus petit (jusqu'à environ 3 %).\n- `INCLUDE` documente aussi l'intention de l'index.\n- Règle de conclusion : les colonnes ajoutées pour un Index Only Scan vont dans `INCLUDE`, on n'y déplace pas des colonnes de clé existantes sans être vraiment sûr.",
+      "summarySources": ["program", "slides"],
+      "video": {
+        "youtubeId": "FdIEgGryZyg",
+        "title": "Be Inclusive: Welcome Non-key Columns in B-Tree Indexes — Markus Winand",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dont-forget-the-materialized-views",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "Don't forget the Materialized Views",
+      "speakers": ["Stéphanie Baltus — Algolia"],
+      "feedbackFrom": ["Marion Hurteau (JoliCode)"],
+      "summary": "- Une vue matérialisée **met en cache le résultat** d'une requête lente et s'interroge comme une table.\n- Dans le cas montré, on passe d'environ 295 secondes à environ 1 ms.\n- `REFRESH` construit une nouvelle table puis l'échange, avec un verrou exclusif qui bloque les lectures.\n- `REFRESH CONCURRENTLY` calcule une différence avec l'ancienne version ; il exige un index unique et peut être plus lent ou plus rapide.\n- Le rafraîchissement n'est pas automatique : `pg_cron` est proposé pour le planifier.\n- Bilan : bien lire la documentation et, en cas de doute, lire le code C, que Marion Hurteau juge bien commenté.",
+      "summarySources": ["program", "slides", "blog"],
+      "video": {
+        "youtubeId": "X8_ZY-XMM0E",
+        "title": "Don't forget the Materialized Views — Stéphanie Baltus",
+        "transcript": false
+      }
+    },
+    {
+      "id": "breaking-postgresql-at-scale",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "Breaking PostgreSQL at Scale",
+      "speakers": ["Christophe Pettus — PostgreSQL Experts"],
+      "feedbackFrom": ["Marion Hurteau (JoliCode)"],
+      "summary": "- **10 Go** : la configuration par défaut suffit, `pg_dump` et un basculement manuel aussi ; activer les logs et rester à jour.\n- **100 Go** : garder les plus gros index en mémoire et passer à la restauration à un instant donné (pgBackRest, WAL-E), avec `pg_stat_statements` et pgBadger pour trouver les requêtes lentes.\n- **1 To** : sauvegardes incrémentales, I/O rapides, réplicas de lecture, partitionnement, index partiels et parallélisme.\n- Toujours laisser tourner l'autovacuum ; n'ajouter des workers qu'au-delà de 500 tables environ.\n- **10 To** : des décisions difficiles, les copies deviennent trop lentes et les instantanés de système de fichiers prennent le relais.\n- PostgreSQL tient toutes les tailles : la plus grosse base sur laquelle il a travaillé faisait plusieurs pétaoctets.",
+      "summarySources": ["program", "slides", "blog"],
+      "video": {
+        "youtubeId": "XUkTUMZRBE8",
+        "title": "Breaking PostgreSQL at Scale — Christophe Pettus",
+        "transcript": false
+      }
+    },
+    {
+      "id": "postgresql-as-data-integration-tool",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "PostgreSQL As Data Integration Tool",
+      "speakers": ["Stefanie Janine Stölting"],
+      "summary": "- Faire l'ETL **directement dans la base** au lieu d'un outil externe gourmand en mémoire.\n- Base normative : SQL/MED, mis en oeuvre par les Foreign Data Wrappers, en lecture seule ou en lecture et écriture selon la source.\n- Sources citées : Oracle, SQL Server, MongoDB, MariaDB, SQLite, HDFS, ODBC, Kafka, fichiers et autres bases PostgreSQL ; Multicorn permet d'écrire des connecteurs en Python.\n- Démo reliant PostgreSQL, CSV, SQLite et MariaDB.\n- Exemple de flux RSS dans une vue matérialisée rafraîchie chaque minute avec `REFRESH CONCURRENTLY` et un job cron dans PostgreSQL.",
+      "summarySources": ["program", "slides"],
+      "video": {
+        "youtubeId": "FUFqudCY6rc",
+        "title": "PostgreSQL As Data Integration Tool — Stefanie Janine Stölting",
+        "transcript": false
+      }
+    },
+    {
+      "id": "bitemporality-in-postgresql-update-your-data-without-losing-information",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "Bitemporality in PostgreSQL: Update Your Data Without Losing Information",
+      "speakers": ["Miroslav Šedivý"],
+      "summary": "- Modèle conçu pour des données sur des centaines de milliers de générateurs électriques, en Allemagne et dans le monde.\n- Chaque modification ferme l'ancienne version et en insère une nouvelle : **rien n'est écrasé** et tout état passé reste consultable.\n- Outils : `INT4RANGE`, `TSTZRANGE`, contraintes `EXCLUDE USING GIST`.\n- Côté Python, des context managers regroupent les modifications en révisions confirmées explicitement avant commit.\n- Pour des lectures cohérentes, fixer une fois le « maintenant » ou le numéro de révision et le transmettre à chaque appel.\n- Piège signalé : avec `psycopg2`, les transactions bloquent sur les lignes modifiées.",
+      "summarySources": ["program", "slides"],
+      "video": {
+        "youtubeId": "x5ooi_pKxQc",
+        "title": "Bitemporality in PostgreSQL — Miroslav Šedivý",
+        "transcript": false
+      }
+    },
+    {
+      "id": "large-databases-lots-of-servers-on-premises-on-the-cloud-get-them-all",
+      "day": "2019-03-12",
+      "type": "talk",
+      "title": "Large databases, lots of servers, on premises, on the cloud - get them all!",
+      "speakers": ["Flavio Henrique Araque Gurgel — leboncoin"],
+      "feedbackFrom": ["Marion Hurteau (JoliCode)"],
+      "summary": "- Contexte présenté : plus de 70 serveurs PostgreSQL, une base de 3 To, 50 000 requêtes par seconde, deux datacenters et AWS.\n- Disponibilité : réplication, serveurs de secours et répartition des lectures (HAProxy), mais aussi redondance matérielle et alertes.\n- `pg_dump` chaque nuit, chiffré et envoyé sur S3, plus des sauvegardes physiques avec Barman dont la fréquence suit le volume de WAL ; **restaurations testées**.\n- Mises à jour : même version partout, `pg_upgrade` répété en QA et staging, environ 3 heures pour une majeure en gardant le site en ligne.\n- Étape suivante : migration quasi sans interruption par réplication logique vers la version 11.\n- Marion Hurteau retient l'alerte sur les datacentres d'Île-de-France en bord de Seine, exposés aux crues.",
+      "summarySources": ["program", "slides", "blog"],
+      "video": {
+        "youtubeId": "4GB7EDxGr_c",
+        "title": "Large databases, lots of servers, on premises, on the cloud - get them all! — Flavio Henrique Araque Gurgel",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Be Inclusive: Welcome Non-key Columns in B-Tree Indexes",
+    "PostgreSQL As Data Integration Tool",
+    "Bitemporality in PostgreSQL: Update Your Data Without Losing Information"
+  ],
+  "sources": [
+    { "label": "Programme officiel pgDay Paris 2019", "url": "https://www.postgresql.eu/events/pgdayparis2019/schedule/" },
+    { "label": "Playlist YouTube pgDay Paris 2019 (PostgreSQL Europe)", "url": "https://www.youtube.com/playlist?list=PLF36ND7b_WU4kG1ri3p0W-JJOMChnIRLJ" },
+    { "label": "Retour sur le pgDay Paris 2019, Marion Hurteau (JoliCode)", "url": "https://jolicode.com/blog/retour-sur-le-pgday-paris-2019" },
+    { "label": "Slides Renee Phillips", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2401/slides/168/paris%20slides.pdf" },
+    { "label": "Slides Dimitri Fontaine", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2306/slides/163/How%20to%20Write%20an%20SQL%20query.pdf" },
+    { "label": "Slides Markus Winand", "url": "https://modern-sql.com/slides/PostgreSQL-BTree-INCLUDE-20190312.pdf" },
+    { "label": "Slides Stéphanie Baltus", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2398/slides/164/%5BpgDay%20Paris%5D%20MatViews.pdf" },
+    { "label": "Slides Christophe Pettus", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2369/slides/172/broken-2019-pgday-paris.pdf" },
+    { "label": "Slides Stefanie Janine Stölting", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2349/slides/166/PostgreSQL-As-Data-Integration-Tool.pdf" },
+    { "label": "Slides Miroslav Šedivý", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2291/slides/171/pgdayparis_2019_msedivy_bitemporality.pdf" },
+    { "label": "Slides Flavio Gurgel", "url": "https://www.postgresql.eu/events/pgdayparis2019/sessions/session/2376/slides/165/pgDay%20Paris%202019.pdf" }
+  ],
+  "revisit": "un seul billet participant, aucun post LinkedIn lu, transcripts des 8 vidéos non récupérés"
 }

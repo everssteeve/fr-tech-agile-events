@@ -7,7 +7,154 @@
   "city": "Paris",
   "venue": "Espace Saint-Martin",
   "url": "https://2026.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2026/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "revisit": "Aucun compte rendu détaillé de participant trouvé (un seul message sur une liste de diffusion) et aucune vidéo de pgDay Paris 2026 repérée à ce jour.",
+  "corpus": "Programme officiel et résumés des 12 sessions, supports publiés pour 3 sessions lus en tout ou en partie (Westermann, van Veen, Lopes) et un message d'une participante sur la liste pgsql-general.",
+  "limits": "La synthèse repose presque entièrement sur les annonces et les supports des speakers, sans vidéo ni transcript. Le support sur Wordle n'a pas été lu et ceux de Teresa Lopes et Derk van Veen ne l'ont été qu'en partie.",
+  "tldr": "Une journée PostgreSQL centrée sur **l'exploitation en conditions réelles** : pièges à éviter, corruption, bases de plus de 100 To, observabilité, avec une ouverture sur l'autonomie des bases et l'IA.",
+  "keyTakeaways": [
+    "**Très grande taille** : au-delà de 100 To, Teresa Lopes (Adyen) invite à remettre en cause les évidences sur les sauvegardes, la haute disponibilité et le vacuum.",
+    "**Vacuum** : impossible de l'éviter à grande échelle, d'après les slides de Teresa Lopes, qui complètent l'autovacuum par des passes manuelles ciblées.",
+    "**Corruption** : Derk van Veen (Adyen) montre comment inspecter les pages et les données TOAST quand restaurer une sauvegarde n'est pas forcément possible.",
+    "**Pièges SQL** : NOT IN avec un NULL, CHAR, SERIAL ou BETWEEN sur des horodatages restent des sources d'erreurs (démonstration de Daniel Westermann, dbi services).",
+    "**Sécurité par défaut** : ALTER USER peut écrire un mot de passe en clair dans les logs, et la méthode trust n'est pas sûre même sur socket local (Daniel Westermann).",
+    "**Requêtes lentes** : Ryan Booz (pganalyze) annonce une méthode qui part d'une question avant de régler les paramètres ou d'ajouter des logs.",
+    "**Autonomie** : Luigi Nardi et Marc Linster (DBtune) situent les bases auto-pilotées sur les cinq niveaux d'autonomie des véhicules définis par la SAE.",
+    "**IA et agents** : Matt Cornillon (Google) annonce un maître de donjon sur PostgreSQL, avec une architecture MCP qui doit empêcher un agent de détruire des tables."
+  ],
+  "sessions": [
+    {
+      "id": "self-driving-databases",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "A framework for self-driving databases",
+      "speakers": ["Luigi Nardi — DBtune", "Marc Linster — DBtune"],
+      "feedbackFrom": [],
+      "summary": "- Trois difficultés posées en ouverture : des équipes de développement sans DBA dédié, une pénurie de DBA d'exploitation et le **coût de gestion de milliers d'instances**.\n- L'ORM et le vibe coding sont cités parmi les contextes du premier problème.\n- Le talk passe en revue les travaux sur l'auto-réglage et l'autonomie, avec Kubernetes et l'IA.\n- Il les replace sur une échelle à cinq niveaux inspirée des véhicules autonomes (SAE).\n- DBtune édite un outil de réglage automatique : le sujet touche directement son activité.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "breaking-postgresql",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Breaking PostgreSQL - Learning by doing it wrong",
+      "speakers": ["Daniel Westermann — dbi services"],
+      "feedbackFrom": [],
+      "summary": "- Démonstration en direct sur PostgreSQL 19 en développement : moins casser la base que montrer **ce qu'il faut éviter**.\n- SQL : NOT IN avec un NULL ne renvoie aucune ligne, LIMIT NULL renvoie tout, NULL = NULL n'est pas vrai.\n- Schéma : éviter CHAR et SERIAL (préférer les colonnes identity) et se méfier de BETWEEN sur des horodatages.\n- Exploitation : ne pas couper l'autovacuum, ne pas modifier le catalogue, activer les checksums, savoir que les tables unlogged manquent dans une sauvegarde physique.\n- Sécurité : utiliser \\password pour ne pas journaliser le mot de passe en clair, se méfier de trust et de COPY FROM PROGRAM.\n- Pour les habitués d'Oracle : ne pas désactiver les triggers pour contourner des contraintes et ne pas compter sur la seconde colonne d'un index multicolonne comme là-bas.\n- Un trigger de connexion raté peut bloquer tout le monde ; le support montre comment reprendre la main avec event_triggers=off.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "detect-and-fix-corruptions",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "From Crisis to Control: Detect and Fix Corruptions",
+      "speakers": ["Derk van Veen — Adyen"],
+      "feedbackFrom": [],
+      "summary": "- Cible : les corruptions causées par le système, parfois anciennes, pour lesquelles **restaurer une sauvegarde peut être impossible**.\n- Démarche annoncée : détecter, débloquer le vacuum, décider, puis atténuer ou réparer, à l'aide de plusieurs extensions.\n- Le support rappelle le mécanisme TOAST : les lignes de plus de 2 ko environ sont découpées en morceaux.\n- Il montre comment décoder un pointeur TOAST avec pageinspect pour retrouver les morceaux d'une ligne.\n- Avertissement du speaker : le support contient des manipulations qui peuvent corrompre une base, à manier avec précaution en production.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "postgresql-org-hidden-parts",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "postgresql.org: The hidden parts",
+      "speakers": ["Magnus Hagander — Redpill Linpro"],
+      "feedbackFrom": [],
+      "summary": "- Le projet PostgreSQL exploite lui-même **la plus grande partie de son infrastructure**.\n- Le résumé annonce qu'on y trouve étonnamment peu de PostgreSQL.\n- Le talk présente le fonctionnement de ces services et les raisons des choix faits.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "optimization-digital-pollution",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Database optimization and reducing global digital pollution",
+      "speakers": ["Catherine Bouxin — Data Bene"],
+      "feedbackFrom": [],
+      "summary": "- Session sponsorisée, portée par une intervenante qui se présente comme non technique.\n- Thèse annoncée : des bases plus efficaces apportent **vitesse, coûts réduits et moins d'émissions**.\n- L'optimisation finira par s'imposer, selon le résumé, qui promet des actions concrètes.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "operating-100tb-databases",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Operational hazards of managing PostgreSQL DBs over 100TB",
+      "speakers": ["Teresa Lopes — Adyen"],
+      "feedbackFrom": [],
+      "summary": "- Accroche : comment sauvegarder et restaurer plus de 100 To ? **Peut-être qu'on ne le fait pas** ainsi.\n- Le support compare les plafonds de stockage de plusieurs services managés avant d'aborder les bases hors norme.\n- La difficulté vient du cumul : volume, débit de transactions, latence attendue et données chaudes.\n- Répartition de la charge : d'une instance unique à un primaire avec réplicas, puis à la réplication en cascade, avec le choix entre synchrone et asynchrone.\n- Le vacuum reste incontournable et peut durer des jours ; des passes manuelles visent les tables gonflées, le gel, le wraparound et les plus grosses tables.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "column-level-encryption",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "The Cryptic Elephant: Column-Level Encryption for PostgreSQL",
+      "speakers": ["Damien Clochard — Dalibo"],
+      "feedbackFrom": [],
+      "summary": "- Session sponsorisée. Contexte posé : DORA et PCI DSS 4.0 demandent de chiffrer les données au repos, en transit et de plus en plus pendant leur usage.\n- Le chiffrement du disque ne suffit pas, d'après le résumé.\n- Réponse présentée : une extension open source en Rust pour un **chiffrement transparent par colonne**, sur les versions majeures de PostgreSQL.\n- Chiffrement d'enveloppe : la clé des données est protégée par une clé externe gérée dans un KMS.\n- Les bibliothèques cryptographiques utilisées (RustCrypto) sont annoncées comme auditées.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "dungeon-master-mcp",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Creating a \"Dungeon Master\" with Postgres and MCP",
+      "speakers": ["Matt Cornillon — Google"],
+      "feedbackFrom": [],
+      "summary": "- Un agent IA joue le maître de jeu de Donjons et Dragons et **repose entièrement sur PostgreSQL**.\n- Le sujet de fond : donner à un agent un accès au contexte de la base sans perdre la sécurité.\n- Le talk annonce une architecture de serveur MCP pour éviter qu'un agent incontrôlé ne supprime des tables.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "logical-replication-slots-sync",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Synchronisation of logical replication slots",
+      "speakers": ["Stéphane Schildknecht — Loxodata", "Sébastien Lardière — Loxodata"],
+      "feedbackFrom": [],
+      "summary": "- Session sponsorisée. La réplication logique repose sur un slot attaché à une instance.\n- Question posée : que se passe-t-il si **l'instance qui porte le slot disparaît** ?\n- Le talk traite de la tolérance aux pannes et de ce qu'apporte PostgreSQL 17.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "wordle-with-postgresql",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Customizing the Wordle Game Experience with PostgreSQL",
+      "speakers": ["Pavlo Golub — CYBERTEC"],
+      "feedbackFrom": [],
+      "summary": "- Le jeu Wordle sert de prétexte pour explorer des fonctions de PostgreSQL.\n- Listes de mots selon la popularité, le thème, la longueur ou la langue.\n- Calcul de score alternatif avec la **distance de Levenshtein** ou les bigrammes et trigrammes.\n- Règles de validation des essais par dictionnaire ou expression régulière.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "actionable-observability-slow-queries",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Actionable Observability: Finding the root cause of Slow Queries in Postgres",
+      "speakers": ["Ryan Booz — pganalyze"],
+      "feedbackFrom": [],
+      "summary": "- Session sponsorisée. Une méthode pour configurer logs et analyse afin de repérer **les requêtes qui méritent une enquête**.\n- Outils cités : pg_stat_statements, le log des requêtes lentes, auto_explain et les métriques intégrées, avec leurs limites.\n- Erreurs visées : réglage global prématuré, sur-instrumentation, logs sans question précise.\n- Le résumé mentionne aussi pganalyze, édité par l'entreprise du speaker, et les outils d'IA.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "postgres-therapy-session",
+      "day": "2026-03-26",
+      "type": "talk",
+      "title": "Postgres Therapy Session: What the Elephant Can Learn from Its Rivals.",
+      "speakers": ["Mayuresh Suresh Bagayatkar — Veeam"],
+      "feedbackFrom": [],
+      "summary": "- Ce qui manque encore à PostgreSQL, comparé à d'autres bases.\n- Exemples annoncés : DRCP d'Oracle, compression adaptative de Db2, **Query Store de SQL Server**, index TTL de MongoDB, requêtes directes sur stockage objet de DuckDB.\n- Le talk cherche les raisons historiques de ces absences.\n- Il examine ce qui peut arriver dès maintenant, dans le cœur ou par extension.",
+      "summarySources": ["program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Site officiel pgDay Paris 2026", "url": "https://2026.pgday.paris/" },
+    { "label": "Programme officiel (postgresql.eu)", "url": "https://www.postgresql.eu/events/pgdayparis2026/schedule/" },
+    { "label": "Annonce sur postgresql.org", "url": "https://www.postgresql.org/about/news/pgday-paris-2026-3221/" },
+    { "label": "Slides Daniel Westermann, Breaking PostgreSQL", "url": "https://www.postgresql.eu/events/pgdayparis2026/sessions/session/7221/slides/828/P-DBI-E-20260327-PGDAYPARIS-Breaking-PostgreSQL.pdf" },
+    { "label": "Slides Derk van Veen, corruptions", "url": "https://www.postgresql.eu/events/pgdayparis2026/sessions/session/7435/slides/827/2026_pgday_paris_corruptions.pdf" },
+    { "label": "Slides Teresa Lopes, bases de plus de 100 To", "url": "https://www.postgresql.eu/events/pgdayparis2026/sessions/session/7226/slides/836/PGDayParis2026-TeresaLopes-reduced.pdf" },
+    { "label": "Message d'une participante sur la liste pgsql-general", "url": "https://www.postgresql.org/message-id/239735570.16309607.1774622075708.JavaMail.zimbra%40inria.fr" }
+  ]
 }

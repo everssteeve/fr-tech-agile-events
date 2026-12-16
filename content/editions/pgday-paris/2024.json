@@ -7,7 +7,145 @@
   "city": "Paris",
   "venue": "Espace Saint-Martin",
   "url": "https://2024.pgday.paris/",
+  "programUrl": "https://2024.pgday.paris/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "revisit": "Un seul compte-rendu (speaker), aucun post LinkedIn lu ; transcript de la session de Drouvot à récupérer (qHge8J0j-yc, HTTP 429).",
+  "corpus": "Programme officiel et descriptifs, transcripts automatiques (en anglais) de 6 des 7 vidéos officielles, slides de Davin, Drouvot, Mejías/van Veen et Kosmodemiansky (lecture partielle pour certaines), billet de Boriss Mejías sur DEV Community (20 mars 2024, speaker) et annonce EDB.",
+  "limits": "Un seul compte-rendu public trouvé, écrit par un speaker ; aucun post LinkedIn lu et aucun retour de participant non intervenant. Transcript de la session de Drouvot indisponible (limite de débit YouTube), les sessions de Bennett et Pitts n'ont ni vidéo ni slides publiées, et les transcripts automatiques peuvent déformer noms et termes.",
+  "tldr": "Une journée PostgreSQL très tournée vers **l'exploitation réelle** (multi-tenant, partitionnement, profilage, stockage cloud, réplication logique), avec un fil communautaire fort de l'ouverture aux lightning talks.",
+  "keyTakeaways": [
+    "Pour du multi-tenant, éviter la colonne tenant_id et préférer une base ou un schéma par client, en testant les outils avant de s'engager (Ducroquet).",
+    "Avec des milliers de tables, vérifier que pg_stat_statements, pg_dump et les sauvegardes tiennent l'échelle ; l'option repo-bundle de pgBackRest a transformé les restaurations (Ducroquet).",
+    "Conserver l'historique des statistiques avec PG_PROFILE (snapshots et rapports comparatifs) plutôt que de se fier au seul cumul de pg_stat_statements (Krautschick).",
+    "Ajouter BUFFERS à EXPLAIN ANALYZE pour expliquer pourquoi une requête est lente (Christofides).",
+    "Faire signer aux développeurs un contrat JSON de maintenance à la création de chaque table partitionnée : création, détachement et suppression des partitions (Mejías, van Veen).",
+    "Écrire une politique de reprise après sinistre (RPO, RTO, rétention, rôles, tests de restauration) plutôt qu'une simple politique de sauvegarde (Jex).",
+    "Faire parler DBA et développeurs : ne pas le faire figure dans la liste des pires pratiques (Kosmodemiansky, repris par Mejías).",
+    "Rejoindre la communauté par un user group local, les listes de diffusion et la relecture de patches (Kaplan)."
+  ],
+  "sessions": [
+    {
+      "id": "elephant-in-a-nutshell-navigating-the-postgres-community-101",
+      "day": "2024-03-14",
+      "type": "keynote",
+      "title": "Elephant in a nutshell - Navigating the Postgres community 101",
+      "speakers": ["Valeria Kaplan (Data Egret)"],
+      "feedbackFrom": ["Boriss Mejías (speaker d'une autre session)"],
+      "summary": "- **La base et sa communauté ne font qu'un** : la formule *« Postgres doesn't have a community, it is a community »*, reprise d'une amie de l'oratrice, a marqué (Mejías).\n- Cartographie des entités (PostgreSQL Europe, association américaine, association française, comités, core team), des événements reconnus et du cycle des commitfests.\n- **Pas de roadmap officielle** : chacun propose les patches qui l'intéressent, soumis à une relecture exigeante.\n- Conseils pour lancer un user group : pas besoin d'autorisation, être plusieurs organisateurs, persévérer au début.\n- Contribuer sert aussi la pérennité de l'outil qu'on utilise et la carrière (réseau, compétences).",
+      "summarySources": ["transcript", "blog", "program"],
+      "video": { "youtubeId": "cH04e1UJbNc", "title": "Valeria Kaplan : Elephant in a nutshell, Navigating the Postgres community 101", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "sustainable-database-performance-profiling-in-postgresql",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Sustainable Database Performance profiling in PostgreSQL",
+      "speakers": ["Dirk Krautschick (Aiven)"],
+      "feedbackFrom": ["Boriss Mejías (speaker d'une autre session)"],
+      "summary": "- Le monitoring montre qu'une chose est lente, rarement pourquoi ; les logs complets deviennent vite ingérables.\n- **Les wait events sont sous-estimés** : avec pg_wait_sampling, on enquête même sans connaître la requête fautive.\n- **PG_PROFILE** (PL/pgSQL, à la manière des rapports AWR d'Oracle) stocke des snapshots de pg_stat_statements, pg_stat_kcache et des attentes, puis produit des rapports HTML.\n- Le rapport différentiel compare deux fenêtres (hier midi contre avant-hier) ; les « baselines » nomment les périodes à retenir ; un pas de 30 minutes est suggéré.\n- En questions : empreinte jugée faible, mais les valeurs des variables liées ne sont pas restituées et l'automatisation passe par cron. Mejías retient l'intérêt d'aller au-delà de pg_stat_statements.",
+      "summarySources": ["transcript", "blog", "program"],
+      "video": { "youtubeId": "NoaFXKKrqso", "title": "Dirk Krautschick : Sustainable Database Performance profiling in PostgreSQL", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "postgresql-without-permanent-local-data-storage",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "PostgreSQL without permanent local data storage",
+      "speakers": ["Matthias van de Meent"],
+      "summary": "- Retour de Neon : **séparer calcul et stockage** en remplaçant le système de fichiers local par le WAL, répliqué sur des « safekeepers » (quorum Paxos) puis indexé par un « page server » adossé à S3.\n- Bénéfices revendiqués : clones instantanés, mise à l'échelle à zéro, retour à un instant donné.\n- **Les angles morts sont tout ce qui n'est pas journalisé** : slots de réplication, réplication logique, statistiques, dont la perte perturbe l'autovacuum après un arrêt.\n- Démarrage à froid : chargement à la demande des segments et des extensions pour alléger une image Docker montée à 1,2 Go.\n- En questions : extensions des clients vérifiées et isolées en machines virtuelles ; les extensions qui écrivent directement sur disque ne sont pas prises en charge.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "L_Lvjohp2Lc", "title": "Matthias van de Meent : PostgreSQL without permanent local data storage", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "select-amazing-features-from-postgresql",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "SELECT 'amazing_features' FROM \"postgresql\"",
+      "speakers": ["Kevin Davin (Gradle)"],
+      "summary": "- Objectif annoncé : éviter de **recoder dans l'application** ce que SQL et PostgreSQL savent faire.\n- Les slides, illustrées d'affiches de films, rappellent l'ordre d'évaluation d'une requête et l'importance de bien nommer les CTE.\n- Exemples vus dans la partie lue : `count(*) filter (where …)` pour plusieurs agrégats en une passe, `row_number()` pour dédoublonner, puis les jointures latérales.\n- Le descriptif annonce aussi un tour des « distributions » PostgreSQL, sur site ou dans le cloud. Pas de vidéo dans la playlist officielle ; les slides n'ont été lues qu'en partie.",
+      "summarySources": ["slides", "program"]
+    },
+    {
+      "id": "lightning-talks",
+      "day": "2024-03-14",
+      "type": "lightning",
+      "title": "Lightning Talks!",
+      "speakers": ["Claire Giordano (Microsoft)", "Léo Unbekandt (Scalingo)", "Karen Jex", "Chris Ellis", "Matt Cornillon (Aiven)", "Michael Christofides", "Floor Drees (Aiven)"],
+      "feedbackFrom": ["Boriss Mejías (speaker d'une autre session)"],
+      "summary": "- Giordano : **oser le premier talk**, en partant de ses échecs et questions, avec un résumé précis pour le comité.\n- Unbekandt : DBaaS à base de Patroni, etcd, pgBackRest, LVM chiffré et réseaux privés par cluster.\n- Jex : remplacer la politique de sauvegarde par une **politique de reprise après sinistre** testée.\n- Cornillon : recherche de fromages proches avec pgvector et des embeddings (retenu par Mejías) ; Ellis : badges LED en forme d'éléphant.\n- Christofides : ajouter **BUFFERS** à EXPLAIN ANALYZE, pour montrer les pages lues en cache ou hors cache.\n- Drees : **fragilité du projet** (bénévolat, mainteneurs isolés, gouvernance très masculine, parcours de contributeur opaque) et appel à ce que les entreprises salarient des contributeurs.",
+      "summarySources": ["transcript", "blog", "program"],
+      "video": { "youtubeId": "WfY-mSpUzaQ", "title": "Lightning talks", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "multi-tenant-database-the-good-the-bad-the-ugly",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Multi-tenant database: the good, the bad, the ugly.",
+      "speakers": ["Pierre Ducroquet"],
+      "summary": "- REX d'un DBA (environ 24 000 tables et près d'un million d'index sur son serveur principal). **La colonne tenant_id est déconseillée** : risque de fuite au moindre filtre oublié, statistiques trompeuses, index gonflés.\n- La Row Level Security en rattrapage a été douloureuse (fonctions « leakproof », plans lents, restaurations).\n- Base par client : plus sûre, mais le **pooling de connexions** devient la limite (PgBouncer seul jugé praticable). Schéma par client : attention au `search_path` avec le pooling par transaction, source possible de fuite.\n- À cette échelle, pg_stat_statements devient inutilisable, pg_dump parallèle ne suffit pas (la création des tables domine) et les graphes de monitoring sont illisibles.\n- pgBackRest et son regroupement de petits fichiers (repo-bundle) ont rendu les restaurations praticables.\n- Conclusion : **aucune solution parfaite** ; l'autovacuum reste un problème ouvert à ce volume.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "4uxuPfSvTGU", "title": "Pierre Ducroquet : Multi tenant database, the good, the bad, the ugly", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "collaboration-between-devs-and-dbas-creating-a-contract-for-long-term-partition-maintenance-in-json",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Collaboration between DEVs and DBAs - creating a contract for long term partition maintenance in JSON",
+      "speakers": ["Boriss Mejías (EDB)", "Derk van Veen (Adyen)"],
+      "feedbackFrom": ["Boriss Mejías (speaker)"],
+      "summary": "- Problème : des tables partitionnées créées pour un an puis **oubliées**, jusqu'à l'erreur d'insertion.\n- Réponse : un **« contract as code »** en JSON, enregistré dans une table de configuration des DBA (maintenance automatique, partitions à préparer, détachement après 2 ans, suppression 14 jours après dans l'exemple des slides).\n- Les slides opposent « liberté » des développeurs et « contrôle » des DBA, pour finir sur une poignée de main.\n- L'effet recherché est la discussion avant création : choix de la clé de partition, moins d'ambiguïté (descriptif, speaker).\n- Les auteurs renvoient aux pires pratiques 5 et 6 de Kosmodemiansky : DBA et développeurs qui ne se parlent pas (Mejías).",
+      "summarySources": ["slides", "blog", "program"]
+    },
+    {
+      "id": "calculating-the-future-how-to-model-postgresql-performance",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Calculating the future: how to model PostgreSQL performance",
+      "speakers": ["Dmitry Dolgov (Red Hat)"],
+      "summary": "- Prédire le comportement **complète le benchmark** : savoir à quoi s'attendre permet de le valider.\n- Calcul de coin de table sur un index B-tree simple : 407 entiers par page feuille de 8 Ko.\n- Bloat : les tuples morts oscillent autour d'un plateau (environ 1/5 dans l'expérience) car PostgreSQL nettoie la page avant de la scinder.\n- Un petit modèle Python des I/O colle aux mesures, au prix de fortes restrictions (un seul index, vacuum et checkpoints neutralisés).\n- Latences : une simulation par états montre qu'une **queue de lecture réseau** (environ 10 % des appels) s'amplifie sur la latence moyenne.\n- Limite assumée : on ne modélise qu'un petit morceau à la fois.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "V5Kr9Akedao", "title": "Dmitry Dolgov : Calculating the future, how to model PostgreSQL performance", "publishedAt": "2024-03-25", "transcript": true }
+    },
+    {
+      "id": "beyond-b-trees-looking-at-columnar-storage-and-lsm-trees",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Beyond B-trees looking at Columnar Storage and LSM trees",
+      "speakers": ["Dave Pitts (Adyen)"],
+      "feedbackFrom": ["Boriss Mejías (speaker d'une autre session)"],
+      "summary": "- Comparaison jugée **académique** des B-trees et des arbres LSM ; Mejías s'attend à voir les LSM compter davantage pour les gros volumes.\n- D'après le descriptif : démonstrations du stockage en colonnes et des LSM (via foreign data wrappers), dont les performances peuvent passer de très bonnes à très mauvaises selon l'usage.\n- Ni vidéo ni slides publiées.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "postgres-16-highlight-logical-decoding-on-standby",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "Postgres 16 highlight: Logical decoding on standby",
+      "speakers": ["Bertrand Drouvot (Amazon Web Services)"],
+      "summary": "- PostgreSQL 16 permet le **décodage logique depuis un standby**, chantier proposé dès 2016 et difficile à concevoir.\n- Principal défi : le rejeu du WAL du primaire peut supprimer des lignes de catalogue encore nécessaires ; il faut détecter le conflit et invalider les slots.\n- Choix de conception : ne pas imposer de configuration particulière (hot_standby_feedback et slot physique) au primaire.\n- Autres sujets : promotion et timelines, réveil des walsenders logiques après rejeu seulement, fonction `pg_log_standby_snapshot()`.\n- L'agenda annonçait démo et bascule des slots entre primaire et standby. Résumé établi sur les slides, sans transcript.",
+      "summarySources": ["slides", "program"],
+      "video": { "youtubeId": "qHge8J0j-yc", "title": "Bertrand Drouvot : Postgres 16 highlight, Logical decoding on standby", "publishedAt": "2024-03-25", "transcript": false }
+    },
+    {
+      "id": "postgresql-worst-practices",
+      "day": "2024-03-14",
+      "type": "talk",
+      "title": "PostgreSQL worst practices",
+      "speakers": ["Ilya Kosmodemiansky (Data Egret)"],
+      "feedbackFrom": ["Boriss Mejías (speaker d'une autre session)"],
+      "summary": "- Format : une liste de **plus de 140 pires pratiques** tirées de cas réels, dont quelques-unes sont tirées au sort avant le talk.\n- Exemples ironiques à ne pas suivre : indexer tout, laisser des transactions ouvertes, couper l'autovacuum, ne jamais mettre à jour.\n- Côté modèle : tout en JSONB, EAV, jointures refaites dans l'application, pas de clés étrangères.\n- Côté sécurité : tout en superuser, `trust` à la place de scram-sha-256.\n- **DBA et développeurs qui ne se parlent pas** : pratiques 5 et 6, reprises par Mejías. Les slides ne disent pas lesquelles ont été présentées sur scène.",
+      "summarySources": ["slides", "blog", "program"]
+    }
+  ],
+  "sessionsWithoutFeedback": ["So Help Me Codd: The non-tech mind and PostgreSQL (Eliza Bennett)"],
+  "sources": [
+    { "label": "Programme officiel pgDay Paris 2024", "url": "https://2024.pgday.paris/schedule/" },
+    { "label": "Pages de sessions et slides (postgresql.eu)", "url": "https://www.postgresql.eu/events/pgdayparis2024/sessions/" },
+    { "label": "Slides de Kevin Davin", "url": "https://download.davinkevin.fr/presentations/select-amazing-features-from-postgresql/pgday-paris-2024/select-amazing-features-from-postgresql.pdf" },
+    { "label": "Playlist vidéo pgDay Paris 2024 (PostgreSQL Europe)", "url": "https://www.youtube.com/playlist?list=PLF36ND7b_WU5obp2-lfMsjzsCmVgbE25T" },
+    { "label": "Boriss Mejías, PgDay Paris: Postgres, community, cheese and wine (DEV Community)", "url": "https://dev.to/bmejias/pgday-paris-postgres-community-cheese-and-wine-1e84" },
+    { "label": "EDB, annonce de la session Mejías et van Veen", "url": "https://www.enterprisedb.com/index.php/blog/unlocking-power-collaboration-journey-developers-and-dbas-pgday-paris" }
+  ]
 }

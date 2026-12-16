@@ -7,6 +7,114 @@
   "city": "Paris",
   "url": "https://web.archive.org/web/20170901/https://www.dotai.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "revisit": "Un seul retour participant lu (blog Marmelab), slides non lues, aucune vidéo trouvée pour le talk de Charles Ollion.",
+  "corpus": "Page d'accueil archivée (Wayback, 31 août 2017), 7 vidéos officielles dotconferences (sous-titres automatiques anglais, publiées de mai à juillet 2017) et un compte-rendu participant (Marmelab, 5 mai 2017).",
+  "limits": "Un seul retour participant et aucune slide lue. Les transcriptions automatiques comportent des erreurs, en particulier sur les noms et les chiffres ; le talk de Charles Ollion n'est connu que par le compte-rendu.",
+  "tldr": "Pour sa première édition, dotAI parle surtout d'images et de recommandation : **le deep learning devient un outil d'ingénierie**, à condition de maîtriser les données, le calcul et le passage en production.",
+  "keyTakeaways": [
+    "Livrer d'abord un produit minimal sans images, puis ajouter le deep learning par itérations (Pierre Gutierrez).",
+    "Avant d'entraîner un modèle d'images, chercher des jeux de données publics et des modèles pré-entraînés, puis faire du transfer learning (Pierre Gutierrez).",
+    "Pour une application mobile, entraîner côté serveur, puis quantifier et élaguer le modèle pour faire l'inférence sur le téléphone (Yufeng Guo).",
+    "Versionner tout le contexte d'entraînement (données, architecture, fonction de perte, mise à jour des poids), pas seulement le modèle obtenu (Mathias Ortner).",
+    "En production, réinjecter les faux positifs dans le jeu de données et réentraîner en continu (Mathias Ortner).",
+    "En recommandation, les embeddings et les réseaux de neurones permettent de mêler interactions, métadonnées et contenus (Olivier Grisel).",
+    "Sur GPU, mesurer : taille des blocs, synchronisations et branches divergentes changent fortement les temps (Arnaud Bergeron).",
+    "En apprentissage par renforcement, soigner la fonction de récompense et réduire l'exploration avec le temps (Lian Li)."
+  ],
+  "sessions": [
+    {
+      "id": "alpha2048",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Alpha2048",
+      "speakers": ["Lian Li — Datenfreunde"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Projet personnel : **apprendre à une machine à jouer à 2048**, en JavaScript dans le navigateur.\n- L'apprentissage supervisé sur des parties jouées au hasard échoue : le modèle n'a aucune stratégie de long terme.\n- Elle passe à l'apprentissage par renforcement avec la bibliothèque reinforcejs.\n- **La fonction de récompense est décisive** : le score final seul ne donne rien, le score normalisé multiplié par le nombre de coups fonctionne mieux.\n- Réduire l'exploration au fil des parties et ajouter une couche cachée fait apparaître une progression, que la speaker présente comme modeste.\n- Retour participant : les résultats s'améliorent sans devenir très bons (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "WLt2B-B3ef0", "title": "dotAI 2017 - Lian Li - Alpha2048", "publishedAt": "2017-05-19", "transcript": true }
+    },
+    {
+      "id": "pragmatic-deep-learning-for-image-labelling",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Pragmatic Deep Learning for image labelling",
+      "speakers": ["Pierre Gutierrez — Dataiku"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Cas client : recommander des offres de voyage éphémères, où le filtrage collaboratif souffre d'une matrice très creuse.\n- Une première version sans images, combinant plusieurs moteurs, a généré **+7 % de revenu** en test en ligne (speaker).\n- Pour étiqueter les photos : réutiliser des jeux publics (Places, SUN) et un modèle pré-entraîné, puis **faire du transfer learning** plutôt que repartir de zéro.\n- Une factorisation de matrice (NMF) regroupe les étiquettes redondantes et rend le résultat explicable au marketing.\n- Trois conseils : data science itérative, produit minimal d'abord, ne pas réinventer la roue.\n- Retour participant : présentation destinée aux initiés ; le réseau de neurones n'est qu'une partie d'une stratégie plus large (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "J7qpJiJtZ2M", "title": "dotAI 2017 - Pierre Gutierrez - Pragmatic Deep Learning for image labelling", "publishedAt": "2017-05-18", "transcript": true }
+    },
+    {
+      "id": "on-device-machine-learning-tensorflow-on-android",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "On-device machine learning: TensorFlow on Android",
+      "speakers": ["Yufeng Guo — Google"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Démonstration : un téléphone en mode avion **reconnaît des confiseries en temps réel**.\n- Recette : filmer chaque objet, découper la vidéo en images, puis réentraîner la dernière couche d'Inception v3.\n- La quantification sur 8 bits réduit le modèle d'environ 84 Mo à une vingtaine de Mo ; on élague aussi les nœuds du graphe utiles au seul entraînement.\n- Choix à faire : embarquer le modèle dans l'application ou le livrer à part (mises à jour, taille, protection).\n- Retour participant : l'inférence locale est sans doute le point le plus intéressant, avec l'idée d'une progressive web app hors ligne (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "X3jKLNyKRhg", "title": "dotAI 2017 - Yufeng Guo - On-device machine learning: TensorFlow on Android", "publishedAt": "2017-06-13", "transcript": true }
+    },
+    {
+      "id": "charles-ollion-heuritech",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Reconnaissance de vêtements et d'accessoires sur des photos (titre officiel non trouvé)",
+      "speakers": ["Charles Ollion — Heuritech"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Heuritech reconnaît sur des photos les vêtements et accessoires portés, jusqu'à la marque (Marmelab).\n- **Une seule convolution sur l'image entière ne suffit pas** : le décor ajoute trop de bruit.\n- La solution empile plusieurs modèles : détection et localisation (Faster R-CNN), puis segmentation (Mask R-CNN).\n- Les objets détourés, sans arrière-plan, sont ensuite étiquetés par un réseau classique.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "ai-trends-in-intelligent-transport-systems",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "AI Trends in Intelligent Transport Systems",
+      "speakers": ["Laurent Smadja — Navya"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Retour historique, du perceptron aux réseaux profonds, relancés par les GPU et les données.\n- Deux limites pour un véhicule : **embarquer le calcul** et disposer de données annotées.\n- Les grands acteurs collectent ces annotations auprès de leurs utilisateurs ; des sociétés spécialisées en vendent.\n- Les démonstrateurs à gros ordinateur dans le coffre ne sont pas industrialisables : il faut du matériel certifié pour l'automobile (speaker).\n- **Conduire dépasse largement la détection d'obstacles**, par exemple pour traverser un lieu bondé.\n- Retour participant : le poids des GAFA, qui détiennent calcul et données, frappe l'auteur (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "vF6mKEttj4Q", "title": "dotAI 2017 - Laurent Smadja - AI Trends in Intelligent Transport Systems", "publishedAt": "2017-06-06", "transcript": true }
+    },
+    {
+      "id": "deep-learning-for-space-imagery-applications",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Deep learning for Space imagery applications",
+      "speakers": ["Mathias Ortner — Airbus Defence and Space"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Trois usages : détection de nuages (**taux d'erreur divisé par quatre**), débruitage obtenu en deux mois, comptage d'avions.\n- Pas de transfer learning possible selon lui : les images satellite, sans haut ni bas, diffèrent trop des images du web.\n- « Je fais pousser des algorithmes » : versionner données, structure, fonction de perte et schéma d'optimisation, avec git.\n- **Les exemples tirés au hasard ne suffisent pas** : il faut chercher les cas trompeurs (un carrefour pris pour un avion) et réentraîner.\n- Pas de modèle final en production : intégration et apprentissage continus.",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "xasA9EUop_w", "title": "dotAI 2017 - Mathias Ortner - Deep learning for Space imagery applications", "publishedAt": "2017-06-09", "transcript": true }
+    },
+    {
+      "id": "optimizing-for-gpus",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Optimizing for GPUs",
+      "speakers": ["Arnaud Bergeron — MILA"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Talk bas niveau : écrire ses propres opérations quand TensorFlow ou Theano ne suffisent pas.\n- Les threads s'exécutent par groupes indivisibles (32 chez NVIDIA, 64 chez AMD), et la taille des blocs et de la grille se règle **par la mesure**.\n- **Éviter les synchronisations** : synchroniser à chaque opération peut tripler le temps, et les allocations mémoire sont bloquantes.\n- Des branches divergentes dans un même groupe coûtent l'exécution des deux chemins.\n- La mémoire partagée et le tuilage accélèrent les accès mal disposés en mémoire.\n- Retour participant : très détaillé, difficile à suivre, intéressant pour voir les rouages (Marmelab).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "5WyrWkDWKjk", "title": "dotAI 2017 - Arnaud Bergeron - Optimizing for GPUs", "publishedAt": "2017-05-26", "transcript": true }
+    },
+    {
+      "id": "neural-networks-for-recommender-systems",
+      "day": "2017-04-25",
+      "type": "talk",
+      "title": "Neural Networks for Recommender Systems",
+      "speakers": ["Olivier Grisel — Inria"],
+      "feedbackFrom": ["Blog Marmelab (Florian Ferbach)"],
+      "summary": "- Panorama : recommandation par contenu, filtrage collaboratif, systèmes hybrides, retours explicites ou implicites.\n- **Les embeddings** représentent utilisateurs et articles, des symboles sans sens propre, par des vecteurs appris.\n- La factorisation de matrice se réécrit en réseau de neurones, ce qui permet ensuite d'ajouter couches et métadonnées.\n- Sans notes explicites, une architecture à triplets apprend à classer un contenu consulté au-dessus d'un contenu tiré au hasard.\n- Message : **les outils du deep learning apportent beaucoup de flexibilité** (exemple de YouTube).",
+      "summarySources": ["transcript", "blog"],
+      "video": { "youtubeId": "HG3FDCegKVc", "title": "dotAI 2017 - Olivier Grisel - Neural Networks for Recommender Systems", "publishedAt": "2017-07-20", "transcript": true }
+    }
+  ],
+  "sources": [
+    { "label": "Page d'accueil dotAI 2017 archivée (Wayback Machine)", "url": "https://web.archive.org/web/20170831205958/https://www.dotai.io/" },
+    { "label": "Playlist YouTube dotAI 2017 (dotconferences)", "url": "https://www.youtube.com/playlist?list=PLMW8Xq7bXrG6-vlD0QFfFf0oi5vtTDcmQ" },
+    { "label": "Marmelab, We attended the first dot AI conference (Florian Ferbach)", "url": "https://marmelab.com/blog/2017/05/05/dotai.html" }
+  ]
 }

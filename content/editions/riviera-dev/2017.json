@@ -5,8 +5,336 @@
   "start": "2017-05-11",
   "end": "2017-05-12",
   "city": "Sophia Antipolis",
+  "venue": "SKEMA Business School",
   "url": "https://2017.rivieradev.fr",
+  "programUrl": "https://2017.rivieradev.fr/programme.html",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-16",
+  "revisit": "Seulement trois retours de participants lus, aucune vidéo trouvée ; le billet d'une autre participante (« Fanny »), recommandé par Corinne Krych, reste introuvable.",
+  "corpus": "Programme officiel et descriptifs des sessions, trois retours publiés en mai 2017 (Corinne Krych, Lance Ball sur le blog Red Hat Developers, Sandor Dargo), la page JUDCon de JBoss et quatre supports de présentation (Hélaïli, Viet, Morling, Ball).",
+  "limits": "Les retours viennent de trois personnes, dont un orateur, et couvrent surtout les sessions cloud et Java. La plupart des résumés reposent sur le descriptif officiel ; aucune vidéo de 2017 n'a été trouvée.",
+  "tldr": "La première édition commune avec **JUDCon** (Red Hat) a réuni plus de 400 personnes selon une participante, avec le **cloud et les conteneurs** comme fil dominant et une ouverture sur l'éthique et l'accessibilité.",
+  "keyTakeaways": [
+    "Passer en production sous Docker oblige à traiter le monitoring, les logs, l'ordonnancement et les données (F. Teychene, descriptif).",
+    "Livrer de petits changements plus tôt et séparer déploiement et activation avec des feature flags (slides d'A. Hélaïli).",
+    "Pour la forte concurrence, les entrées-sorties non bloquantes comptent autant que le passage à HTTP/2 (slides de J. Viet).",
+    "Structurer les logs comme une fonctionnalité, voire comme un élément d'architecture (G. Polaert, descriptif).",
+    "Découpler une base relationnelle monolithique par étapes : vues, tables miroirs, CQRS, event sourcing, capture des changements (E. Yanaga, descriptif).",
+    "La qualité et l'accessibilité web concernent aussi les développeurs back : templating, formulaires, configuration serveur (A. Levy, descriptif).",
+    "Attendre d'une conférence des idées, des mots-clés à creuser et des rencontres, plus qu'un approfondissement (S. Dargo)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-des-organisateurs",
+      "day": "2017-05-11",
+      "type": "keynote",
+      "title": "Keynote des organisateurs",
+      "speakers": [],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- L'équipe Riviera DEV ouvre la conférence et **annonce la première édition commune avec JUDCon** (Corinne Krych).\n- Sébastien Blanc y intervient, avec Mark Little (Red Hat) à distance (Corinne Krych, Lance Ball).",
+      "summarySources": ["blog", "feedback"]
+    },
+    {
+      "id": "hacking-culture-datadog",
+      "day": "2017-05-11",
+      "type": "keynote",
+      "title": "Hack + Graph = ♥ : hacking culture and fun problem solving at Datadog",
+      "speakers": ["Nadir Kadem — Datadog"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Présentation de hacks nés en hackathon, hors travail ou au travail, et de **leur effet sur la culture d'entreprise** (descriptif).\n- Exemples annoncés : des « hacks » de toilettes, un site sur la disponibilité de Pokémon Go, des tableaux de bord Minecraft.\n- Avec la keynote suivante, elle donne le ton d'une conférence faite pour les développeurs (Corinne Krych).",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "where-the-wild-projects-are",
+      "day": "2017-05-11",
+      "type": "keynote",
+      "title": "Where the Wild Projects Are",
+      "speakers": ["Hendrik Ebbers — Canoo"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Tester et déployer un projet open source sur son temps libre est difficile sans l'infrastructure d'une entreprise (descriptif).\n- La session présente des **outils et services gratuits** pour construire, tester et déployer ce type de projet.\n- Corinne Krych salue des diapositives très soignées sur la vie d'un projet.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "deployments-kubernetes-openshift",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Mastering Deployments with Kubernetes & OpenShift: from Basic to Zero Downtime, Blue/Green, Canary and A/B",
+      "speakers": ["Edson Yanaga — Red Hat"],
+      "feedbackFrom": ["Corinne Krych", "Lance Ball"],
+      "summary": "- Démo de stratégies de déploiement, du plus simple au blue/green, canary et A/B, avec Kubernetes, OpenShift, Fabric8, Zuul et FF4J (descriptif).\n- Point de départ : *« Now every company is a software company »* (citation de Forbes reprise en ouverture, selon Corinne Krych).\n- Elle retient surtout l'**organisation des équipes et des outils au service de la valeur utilisateur** : A/B testing, feature toggles, monitoring et zéro interruption.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "nodejs-on-openshift",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Node.js on OpenShift For Your Enterprise",
+      "speakers": ["Lance Ball — Red Hat"],
+      "feedbackFrom": ["Lance Ball (speaker)", "Corinne Krych"],
+      "summary": "- Les microservices apportent leurs difficultés : **résilience, élasticité, découverte de services**, exploitation (slides).\n- Sur OpenShift : images Node.js officielles, Dockerfiles avec ONBUILD, images s2i communautaires et import d'ImageStreams (L. Ball).\n- L'orateur explique avoir remplacé une partie du live coding par des captures d'écran, avec une démo sur Minishift (speaker).\n- Corinne Krych retient le source-to-image depuis la console et la démo de circuit breaker.",
+      "summarySources": ["slides", "blog", "feedback"]
+    },
+    {
+      "id": "jigsaw-classpath",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Jigsaw est prêt à tuer le classpath",
+      "speakers": ["Alexis Hassler — Indépendant"],
+      "summary": "- Le projet Jigsaw est attendu dans le JDK 9, dont la sortie est alors prévue en juillet 2017 (descriptif).\n- La modularité touche **le JDK et les applications**.\n- La session annonce les problèmes résolus et les nouveaux : il faudra penser autrement les dépendances et l'encapsulation.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "ergonomie-web-bases",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Ergonomie web, les bases pour tous",
+      "speakers": ["Ivan Dalmet — Saagie"],
+      "summary": "- Un code irréprochable ne suffit pas si les utilisateurs ne comprennent pas l'interface (descriptif).\n- La session (re)donne les **bases de l'ergonomie à des développeurs**.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "elm",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Un langage que tout le monde Elm !",
+      "speakers": ["Jordane Grenat — Viseo"],
+      "summary": "- Elm est présenté comme un langage fonctionnel compilé en JavaScript, **sans erreurs à l'exécution**, aux messages de compilation clairs (descriptif).\n- On peut l'introduire progressivement dans une application JavaScript existante.\n- La session se termine par un live coding.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "kickass-benchmarking-jmh",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Kickass benchmarking with JMH",
+      "speakers": ["Leonardo Gomes — Amadeus", "Nenad Bogojevic — Amadeus"],
+      "summary": "- Mesurer la performance est difficile : **warmup, JIT et optimisations du compilateur** faussent les benchmarks (descriptif).\n- JMH est présenté comme l'équivalent de JUnit pour le benchmarking.\n- Il sert aussi à repérer ce qu'il n'est pas nécessaire d'optimiser.\n- Retour d'expérience sur des composants critiques des systèmes distribués d'Amadeus et sur l'intégration continue.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "le-changement-cest-maintenant",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Le changement c'est maintenant",
+      "speakers": ["Alain Hélaïli — GitHub"],
+      "summary": "- Des sprints de deux semaines et une mise en production mensuelle restent **loin du Continuous Delivery** (descriptif).\n- Il propose de découpler les plannings de développement, de QA et de production.\n- Les slides questionnent le poids des étapes Sprint, Scrum, Kanban et QA avant la mise en production.\n- Outils cités : Flipper (feature flags), Scientist (comparaison de chemins de code), gh-ost (migrations de schéma MySQL en ligne).",
+      "summarySources": ["program", "slides"]
+    },
+    {
+      "id": "ionic-iot",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Quand Ionic rencontre l'IoT",
+      "speakers": ["Stéphanie Moallic — Apside"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Piloter en Bluetooth un robot à base d'Arduino depuis une application mobile Ionic (descriptif).\n- Corinne Krych retient qu'un **robot Arduino revient à moins de 100 euros** et que la limite est l'imagination.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "vertx-ecosysteme",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Vert.x : un écosystème pour construire des applications réactives de toutes tailles (parties 1 et 2)",
+      "speakers": ["Julien Viet — Red Hat"],
+      "summary": "- Vert.x est un toolkit **réactif et polyglotte** pour la JVM (descriptif).\n- Son écosystème couvre web temps réel, IoT, adaptateurs de protocoles, applications distribuées et microservices.\n- Connecteurs SQL et NoSQL, authentification, logs, monitoring, messaging ; plusieurs modèles de concurrence (fibres, RxJava, futures Scala).",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "prod-sous-docker",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Au secours, ma prod est sous Docker !",
+      "speakers": ["François Teychene — TabMo"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Docker s'adopte vite en développement, mais **la production révèle d'autres problèmes** : monitoring, logs, ordonnancement, données (descriptif).\n- Retour d'expérience et solutions adaptées à ces points.\n- Question qu'en tire Corinne Krych : avec Docker, peut-on vraiment se passer d'une équipe Ops ?",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "chatops-en-moins-dune-heure",
+      "day": "2017-05-11",
+      "type": "workshop",
+      "title": "Monter une usine ChatOps en moins d'1 heure",
+      "speakers": ["Philippe Charrière — Clever Cloud"],
+      "summary": "- Objectif : **faire évoluer sa boîte** plutôt que d'en changer après une conférence DevOps (descriptif).\n- Au menu : pull requests GitHub, validation par la CI et les revues, Jenkinsfile, webhooks, blue/green sur Clever Cloud, Hubot.\n- L'orateur annonce le placement de produit et précise que chaque outil est remplaçable.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "logging-driven-development",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Logging-driven development : logs are not just logs",
+      "speakers": ["Guillaume Polaert — Logmatic"],
+      "summary": "- Le logging se fait souvent à l'instinct, peu d'équipes le codifient (descriptif).\n- Le traiter **comme une fonctionnalité et un élément d'architecture**.\n- Relier les modules et microservices par les logs change la vision du produit.\n- Retour sur des patterns et anti-patterns.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "pouvoirs-du-web",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Les nouveaux supers pouvoirs du web",
+      "speakers": ["Jean-François Garreau — Lucca"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Le navigateur sait interagir avec les objets : **capteurs, Bluetooth, USB, Physical Web**, App Manifest, sans application à installer (descriptif).\n- Corinne Krych retient la démo de l'API Physical Web et les possibilités d'UX (vibration, notifications).",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "graphql-nouvelle-ere",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "GraphQL, le début d'une nouvelle ère pour nos APIs ?",
+      "speakers": ["Stanislas Chollet — Dailymotion"],
+      "summary": "- GraphQL, né chez Facebook en 2012 et ouvert en 2015, interroge une application comme SQL interroge une base (descriptif).\n- Il permet d'exposer des **schémas de données imbriqués et dépendants**.\n- Construction pas à pas d'une API.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "bean-validation-2",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Keeping your data sane with Bean Validation 2.0",
+      "speakers": ["Gunnar Morling — Red Hat"],
+      "summary": "- Principe rappelé : **contraindre une fois, valider partout** (slides).\n- La version 2.0 (JSR 380) exploite Java 8 : annotations répétables et sur les types, comme `List<@Email String>`.\n- Support d'`Optional`, de `java.time` et de conteneurs personnalisés ; nouvelles contraintes `@NotBlank`, `@Email`, `@Positive`.\n- Au moment du talk, la spécification est en revue publique, visée pour Java EE 8.",
+      "summarySources": ["program", "slides"]
+    },
+    {
+      "id": "microprofile-kafka",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Reactive Stream Processing with MicroProfile and Apache Kafka",
+      "speakers": ["Matthias Wessendorf — Red Hat"],
+      "summary": "- MicroProfile vise à **adapter Java EE aux microservices** avec quelques API (JAX-RS, CDI, JSON-P) (descriptif).\n- Démo de traitement de données d'applications mobiles avec WildFly Swarm et Apache Kafka.\n- Ouverture vers Docker, Kubernetes et Vert.x.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "dessine-moi-une-monade",
+      "day": "2017-05-11",
+      "type": "talk",
+      "title": "Dis… dessine-moi une monade",
+      "speakers": ["Philippe Charrière — Clever Cloud", "Nicolas Leroux — Lunatech", "Guillaume Lours — Saagie", "Gautier de Saint Martin Lacaze — Freelance"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Démystifier la programmation fonctionnelle à l'heure de l'apéro (descriptif).\n- Corinne Krych décrit `map` et `switchMap` illustrés **avec des bouteilles, des poires et de l'alcool**.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "qualite-accessibilite-devs-back",
+      "day": "2017-05-12",
+      "type": "keynote",
+      "title": "Qualité et accessibilité web, c'est aussi pour les devs back",
+      "speakers": ["Aurélien Levy — Temesis"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Templating, base de données, back-office, DevOps, formulaires, serveur, IA : **tous ces sujets pèsent sur l'accessibilité** (descriptif).\n- La qualité ne se limite pas à des règles HTML, CSS et JavaScript réservées au front.\n- Corinne Krych : un sujet souvent négligé, alors qu'un développeur peut changer la vie de quelqu'un.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "ethique-pour-les-developpeurs",
+      "day": "2017-05-12",
+      "type": "keynote",
+      "title": "Quelle éthique pour les développeurs ?",
+      "speakers": ["Guillaume Champeau — Qwant"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Le code a un impact sur la société : quelles règles d'éthique pour les développeurs et les startups ? L'éthique freine-t-elle la croissance ? (descriptif)\n- Accent sur le **traitement des données personnelles**.\n- Corinne Krych retient que de grands pouvoirs impliquent de grandes responsabilités, avec l'exemple de la vie privée dans la recherche Google.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "http2-grpc-vertx",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Microservices hautes performances avec HTTP/2 et gRPC",
+      "speakers": ["Julien Viet — Red Hat"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- HTTP/2 garde la sémantique HTTP et ajoute trames binaires, compression des en-têtes et **multiplexage** (slides).\n- Sur le banc présenté, une connexion HTTP/2 fait mieux que huit connexions HTTP/1.1 avec 20 ms de traitement serveur.\n- Le modèle non bloquant est posé comme facteur clé de la forte concurrence ; gRPC et Protocol Buffers s'appuient sur HTTP/2.\n- Corinne Krych a trouvé la démo HTTP/1 contre HTTP/2 très visuelle et veut creuser gRPC.",
+      "summarySources": ["program", "slides", "feedback"]
+    },
+    {
+      "id": "rxjava-vertx",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Modernisez vos applications avec RxJava et Vert.x",
+      "speakers": ["Thomas Segismont — Red Hat"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- La fin des gains matériels « gratuits » pousse à la **programmation réactive** (descriptif).\n- Construction d'une application web avec Vert.x 3 et RxJava, bases de données et services distants.\n- Corinne Krych retient la démo en direct et la classe `Single` de RxJava.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "skynet-vs-planete-des-singes",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Skynet vs Planète des Singes, fight !",
+      "speakers": ["Laurent Grangeau — Finaxys", "Ludovic Piot — Oxalide"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Une plateforme Docker auto-gérée sur des clouds publics affronte **la Simian Army de Netflix** (descriptif).\n- Au programme : résilience, scalabilité, microservices, orchestration, multi-cloud, stockage distribué.\n- Corinne Krych a apprécié le ton léger.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "cloud-native-java",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Cloud Native Java",
+      "speakers": ["Josh Long — Pivotal"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- **Réduire le délai jusqu'à la production** est critique, mais la vitesse seule est risquée : les microservices ajoutent de la complexité (descriptif).\n- Réponse proposée : Spring Boot, Spring Cloud et des plateformes comme Cloud Foundry.\n- Démo de déploiement avec A/B testing et Zuul (Corinne Krych, qui l'a jugée réussie).",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "grid-layout",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Grid Layout arrive, t'es prêt(e) ?",
+      "speakers": ["Raphaël Goetter — Alsacreations"],
+      "feedbackFrom": ["Corinne Krych"],
+      "summary": "- Flexbox et Grid Layout doivent rendre obsolètes les **bidouilles à base de float et de clearfix** (descriptif).\n- Focus sur Grid Layout, annoncé comme imminent dans les navigateurs.\n- Corinne Krych : bonne introduction, parfois très poussée, à relire avec les slides.",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "relationnel-vers-microservices",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Migrating to Microservice Databases: From Relational Monolith to Distributed Data",
+      "speakers": ["Edson Yanaga — Red Hat"],
+      "summary": "- « Une base par microservice » se heurte à la **base historique** que la plupart des équipes doivent garder (descriptif).\n- Il faut réexaminer transactions, CRUD et cohérence face au CQRS et à l'event sourcing.\n- Stratégies d'intégration : vues, vues matérialisées, tables miroirs, virtualisation, capture des changements.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "apache-qpid-messaging",
+      "day": "2017-05-12",
+      "type": "talk",
+      "title": "Building a scalable and highly available messaging system! Lessons learned from collaborating with the Apache Qpid community",
+      "speakers": ["Justin Ross — Red Hat", "Adel Boutros — Murex"],
+      "summary": "- Comment intégrer en production un système de messagerie distribué, dans un contexte de marchés financiers (descriptif).\n- S'appuyer sur **AMQP 1.0 pour éviter la dépendance** à un éditeur.\n- Comment contribuer durablement à une communauté open source, et l'apport de leur intégration continue.",
+      "summarySources": ["program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Retrogaming demystified (Frédéric Leroy), descriptif seul",
+    "L'accessibilité numérique : faisons parler le web (Matthieu Benassaya), descriptif seul",
+    "Réconcilions web et audio (Florent Berthelot, Benjamin Plouzennec), descriptif seul",
+    "Lock Picking (Florian Loitsch), descriptif seul",
+    "Une formule magique pour récolter des spécifications (Valériane Dusaucy, Paulin Kitieu), descriptif seul",
+    "Tripotage de Flexbox (Raphaël Goetter), descriptif seul",
+    "Building a scalable messaging service on OpenShift (Ulf Lilleengen), descriptif seul",
+    "Et Java 8 devient plus fonctionnel avec Vavr (Guillaume Lours), descriptif seul",
+    "Retour vers le futur : programmation Neo-Geo avec NGDevKit (Damien Ciabrini), descriptif seul",
+    "Project Amber, what's new in Java 10 (Rémi Forax), descriptif seul",
+    "React Native dans vos apps, vos apps dans React Native (Damien Cavaillès), descriptif seul",
+    "Architecture par la pratique : systèmes in-memory (Emmanuel Bernard), descriptif seul",
+    "Builds composites : mort aux snapshots ! (Cédric Champeau), descriptif seul",
+    "Le management visuel par la pratique (Olivier My), descriptif seul",
+    "De l'application mobile à l'application web progressive (Macha da Costa), descriptif seul",
+    "Le hacking du hiking (Youri Bonnaffé), descriptif seul",
+    "Master your integration projects with Fuse Tooling (Aurélien Pupier), descriptif seul",
+    "Production Engineering @ Facebook (Polo-François Poli), descriptif seul",
+    "Rightsize your services with WildFly Swarm (Heiko Braun)",
+    "Introduction to Blockchain (Joe Drumgoole), descriptif seul"
+  ],
+  "sources": [
+    { "label": "Programme officiel Riviera DEV 2017", "url": "https://2017.rivieradev.fr/programme.html" },
+    { "label": "Descriptifs des sessions et liens vers les slides", "url": "https://2017.rivieradev.fr/sessions.html" },
+    { "label": "Corinne Krych : RivieraDEV 2017, What a great edition!", "url": "https://corinnekrych.blogspot.com/2017/05/rivieradev-2017-what-great-edition.html" },
+    { "label": "Lance Ball : Riviera DEV/JUDCon 2017 recap (Red Hat Developers)", "url": "https://developers.redhat.com/blog/2017/05/17/riviera-devjudcon-riviera-2017-recap" },
+    { "label": "Sandor Dargo : Attending my first IT conference", "url": "https://sandordargo.com/blog/2017/05/16/attending-my-first-it-conference" },
+    { "label": "JBoss : JUDCon 2017 Riviera", "url": "https://developer.jboss.org/en/judcon/judcon2017_riviera" },
+    { "label": "Slides d'Alain Hélaïli", "url": "https://speakerdeck.com/helaili/change" },
+    { "label": "Slides de Julien Viet (HTTP/2 et gRPC)", "url": "https://speakerdeck.com/vietj/2-and-grpc" },
+    { "label": "Slides de Gunnar Morling", "url": "https://speakerdeck.com/gunnarmorling/keeping-your-data-sane-with-bean-validation-2-dot-0" },
+    { "label": "Slides de Lance Ball", "url": "http://lanceball.com/riviera-dev-2017" }
+  ]
 }
