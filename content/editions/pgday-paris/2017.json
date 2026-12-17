@@ -7,7 +7,138 @@
   "city": "Paris",
   "venue": "2bis rue Mercœur",
   "url": "https://2017.pgday.paris/",
+  "programUrl": "https://www.postgresql.eu/events/pgdayparis2017/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-17",
+  "revisit": "un seul retour participant lu (billet de Paul Bonaud), aucune vidéo trouvée, aucun post LinkedIn lu, slides de Kaarel Moppel, Fabien Coelho et Joe Conway non lues.",
+  "corpus": "Programme officiel (8 talks), notes de Paul Bonaud sur la journée, billet de l'orateur Simon Riggs publié le 24 mars 2017 et supports lus pour quatre talks (en partie pour Christophe Pettus, Magnus Hagander et Sylvie Aune, via un résumé automatique pour Steve Simpson).",
+  "limits": "Le retour de salle repose sur une seule personne, et le talk de Joe Conway n'est documenté que par son descriptif. Les supports ne disent pas tout ce qui a été dit à l'oral ; le PDF lu pour PostgreSQL 10 est la version présentée à PGDay UK.",
+  "tldr": "Une journée à piste unique tournée vers **l'exploitation de PostgreSQL** : outiller, sauvegarder et tester, mesurer la latence, et préparer l'arrivée de PostgreSQL 10 et de sa réplication logique.",
+  "keyTakeaways": [
+    "**Tester les sauvegardes** : une stratégie non testée n'en est pas une (Christophe Pettus).",
+    "Activer les checksums de page et vérifier que le matériel respecte réellement `fsync` (Christophe Pettus).",
+    "Surveiller les logs : un autovacuum en alerte de wraparound peut passer inaperçu (Christophe Pettus).",
+    "Regarder la latence et pas seulement le débit, et éviter de se reconnecter à chaque transaction (Fabien Coelho).",
+    "Préparer PostgreSQL 10 dans les scripts et la supervision : `pg_xlog` devient `pg_wal` et `pg_clog` devient `pg_xact` (Magnus Hagander).",
+    "Envisager PostgreSQL pour les métriques et les logs avant d'empiler des bases spécialisées (Steve Simpson).",
+    "Lire la documentation officielle avant de copier des exemples trouvés en ligne (Sylvie Aune)."
+  ],
+  "sessions": [
+    {
+      "id": "postgresql-dbas-toolbelt-2017",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "A PostgreSQL DBAs Toolbelt for 2017",
+      "speakers": ["Kaarel Moppel — Cybertec"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Panorama des outils de l'écosystème, de la configuration (PGtune) au benchmark (`pgbench`).\n- Sauvegarde : WAL-E, Barman, pgBackRest.\n- Supervision et diagnostic : `pg_stat_statements`, pg_activity, pgBadger, check_postgres, PgHero.\n- Index et bloat : HypoPG pour tester des index hypothétiques, pg_repack pour réduire le bloat sans verrous longs.\n- Côté développeurs et montée en charge : pgTAP, sqitch, PostgREST, pgloader, pgbouncer et pgpool-II.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "corruption-war-stories",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "Corruption War Stories",
+      "speakers": ["Christophe Pettus — PostgreSQL Experts"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Point de départ des slides : la corruption de base **arrivera tôt ou tard**, et même une bonne sauvegarde peut être trop ancienne ou déjà atteinte.\n- Quatre causes : pannes matérielles, matériel qui triche sur `fsync`, bugs de PostgreSQL et erreurs d'exploitation.\n- Prévention : bon matériel, RAM ECC, checksums, pas de stockage réseau pour les données ni les sauvegardes.\n- Un `pg_dump` vers `/dev/null` lit toutes les lignes et révèle une corruption latente.\n- D'après les notes de Paul Bonaud : arrêter le serveur, copier tous les fichiers et travailler sur la copie ; des cas réels de bascule qui tourne mal et d'alertes non lues.\n- L'incident GitLab de janvier 2017 sert d'illustration, avec un éloge de la transparence de son compte rendu.",
+      "summarySources": ["slides", "blog"]
+    },
+    {
+      "id": "newbie-postgresql-linux-in-a-month",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "Can't imagine what a newbie can do with PostgreSQL on Linux in a month",
+      "speakers": ["Sylvie Aune — SA Infoconsulting"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Récit d'un projet en centre de formation (IPREC) : déployer en un mois un outil libre de gestion d'inventaire.\n- Équipe : quatre débutants, un formateur et un chef de projet sans temps à donner.\n- Démarche agile et apprentissage inversé, sur une architecture Linux, Apache, PHP et PostgreSQL.\n- Erreurs avouées : chercher des exemples PHP avant de lire la documentation, et croire que du SQL MySQL fonctionne tel quel.\n- Leçon des slides : **pas besoin d'être DBA** pour installer et maintenir une base simple.\n- Paul Bonaud retient des débutants restés motivés.",
+      "summarySources": ["slides", "blog"]
+    },
+    {
+      "id": "measuring-reducing-transaction-latency",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "Measuring and Reducing PostgreSQL Transaction Latency",
+      "speakers": ["Fabien Coelho — MINES ParisTech"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- En charge transactionnelle, la **latence compte autant que le débit**.\n- Se reconnecter à chaque transaction coûte cher : connexion et SSL pèsent autant que la transaction elle-même.\n- D'après les notes du participant : avec `pgbench`, débit comparable entre 9.5 et 9.6, mais un écart-type de latence qui passe de 79,5 ms à 20 ms.\n- Même source : 406 TPS sur disque dur contre 4 700 sur SSD.\n- Leviers cités : connexions persistantes, requêtes préparées, fonctions PL/pgSQL, proximité du client.\n- Les tables `UNLOGGED` vont bien plus vite mais risquent la perte de données : déconseillées.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "elephants-trunk-postgresql-10",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "A look at the Elephants trunk: PostgreSQL 10",
+      "speakers": ["Magnus Hagander — Redpill Linpro"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Aperçu d'une version pas encore publiée, avec une nouvelle numérotation (10, puis 11).\n- Ruptures : répertoires, fonctions et commandes `xlog` renommés en `wal`, `pg_clog` en `pg_xact`.\n- Authentification **SCRAM**, plus sûre que MD5, et connexion libpq à plusieurs hôtes.\n- Partitionnement déclaratif plus simple, mais avec encore beaucoup de limites.\n- D'après les notes : réplication logique encore en cours de développement, réplication synchrone par quorum, davantage de parallélisme.\n- Appel final à la salle : **télécharger et tester** la version.",
+      "summarySources": ["slides", "blog"]
+    },
+    {
+      "id": "infrastructure-monitoring-with-postgres",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "Infrastructure Monitoring with Postgres",
+      "speakers": ["Steven Simpson — StackHPC"],
+      "feedbackFrom": ["Paul Bonaud"],
+      "summary": "- Contexte : la supervision d'un cluster de calcul OpenStack, avec un empilement d'outils (Kafka, InfluxDB, Elasticsearch, MySQL) jugé trop complexe.\n- Proposition : **PostgreSQL pour les métriques et les logs**, avec JSONB, index GIN et recherche plein texte.\n- Les slides comparent trois schémas, dont un qui pré-agrège par tranches de 5 minutes.\n- Argument : moins de systèmes à sauvegarder, à rendre redondants et à apprendre.\n- Prototype pgmon présenté comme pas encore prêt pour la production (notes de Paul Bonaud).",
+      "summarySources": ["slides", "blog"]
+    },
+    {
+      "id": "multi-level-security-rls-selinux",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "MLS PostgreSQL: Implementing Multi-level Security in PostgreSQL with RLS and SELinux",
+      "speakers": ["Joe Conway"],
+      "feedbackFrom": [],
+      "summary": "- D'après le descriptif officiel : construire une base à **sécurité multiniveau** (MLS).\n- Combinaison de la Row Level Security (depuis PostgreSQL 9.5), d'une extension sepgsql quelque peu adaptée et de SELinux.\n- Plan annoncé : cas d'usage, configuration du système, du réseau et de SELinux, schéma, résultats et performances.\n- Contenu présenté non documenté : Paul Bonaud n'en note qu'une ligne et les slides n'ont pas été lues.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "replication-recovery-postgresql-10",
+      "day": "2017-03-23",
+      "type": "talk",
+      "title": "Replication & Recovery in PostgreSQL 10.0",
+      "speakers": ["Simon Riggs — 2ndQuadrant"],
+      "feedbackFrom": ["Paul Bonaud", "Simon Riggs (speaker)"],
+      "summary": "- Au programme d'après l'orateur : **réplication logique**, progrès de la réplication physique, quorum commit et mesure du retard.\n- Paul Bonaud note trois mesures de retard (écriture, flush, application).\n- Usages cités pour la réplication logique : bases de reporting, mises à niveau en ligne, réplication d'une sélection de tables.\n- Plusieurs briques issues de BDR, le multi-maître de 2ndQuadrant, ont rejoint le cœur au fil des versions.\n- Simon Riggs dit avoir parlé sans slides et juge la conférence très réussie (speaker).",
+      "summarySources": ["blog"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel",
+      "url": "https://www.postgresql.eu/events/pgdayparis2017/schedule/"
+    },
+    {
+      "label": "Paul Bonaud : PgDay Paris 2017",
+      "url": "https://paulrbr.gitlab.io/2017/03/pgday-paris-2017.html"
+    },
+    {
+      "label": "Simon Riggs (speaker) : PgDay Paris 2017",
+      "url": "https://www.enterprisedb.com/blog/pgday-paris-2017"
+    },
+    {
+      "label": "Wiki PostgreSQL : liste des talks et supports",
+      "url": "https://wiki.postgresql.org/wiki/PgDay_Paris_2017"
+    },
+    {
+      "label": "Slides : Corruption War Stories",
+      "url": "http://thebuild.com/presentations/corruption-pgday-paris-2017.pdf"
+    },
+    {
+      "label": "Slides : Can't imagine what a newbie can do",
+      "url": "https://wiki.postgresql.org/images/5/5c/PGDayParis2017_SAInfoConsulting.pdf"
+    },
+    {
+      "label": "Slides : PostgreSQL 10 (version PGDay UK)",
+      "url": "https://www.hagander.net/talks/PostgreSQL_10.pdf"
+    },
+    {
+      "label": "Slides : Infrastructure Monitoring with Postgres",
+      "url": "https://www.slideshare.net/StevenSimpson30/infrastructure-monitoring-with-postgres"
+    }
+  ]
 }

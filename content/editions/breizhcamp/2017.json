@@ -6,8 +6,728 @@
   "start": "2017-04-19",
   "end": "2017-04-21",
   "city": "Rennes",
+  "venue": "Campus de Beaulieu (université de Rennes 1)",
   "url": "https://2017.breizhcamp.org/",
+  "programUrl": "https://2017.breizhcamp.org/conference/programme/",
+  "theme": "Breaking Bad",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-17",
+  "revisit": "Aucun retour participant trouvé (3 recherches web) ; synthèse fondée sur le programme officiel et les transcripts des vidéos. Slides publiées des sessions non filmées non lues.",
+  "corpus": "Programme officiel (données JSON du site 2017), billets du blog de l'organisation et transcripts automatiques de 29 vidéos de la playlist officielle, lus par extraits. Aucun compte rendu de participant trouvé.",
+  "limits": "Les résumés disent ce qui a été annoncé sur scène, pas sa réception. Les transcripts automatiques déforment noms et chiffres et n'ont pas été lus intégralement ; seul l'amphi A était équipé pour la captation, les autres salles sont absentes.",
+  "tldr": "Une édition complète sur le thème Breaking Bad, entre big data, front-end et architectures distribuées, avec un même fil : **automatiser et découper aide, à condition de mesurer, d'avancer par étapes et de penser aux personnes**.",
+  "keyTakeaways": [
+    "Passer au déploiement continu étape par étape, en mesurant chaque changement et en séparant déploiement et mise en service (Guillaume Scheibel).",
+    "Découper les services selon le fonctionnel, pas la technique, et migrer sans big bang (Jean-Philippe Gouigoux).",
+    "Isoler les services non critiques défaillants avec un disjoncteur, les timeouts seuls ne suffisant pas (Gabriel Magniez).",
+    "Tester les jobs Spark en mode distribué et rapatrier le moins de données possible sur le driver (Alexandre Dubreuil, Yann Vanderstockt).",
+    "Optimiser Angular quand un problème de performance apparaît, pas avant (Cyril Balit, Wassim Chegham).",
+    "Utiliser JWT pour propager une identité, en HTTPS, sans en faire une session (Mathieu Pousse).",
+    "Ne pas journaliser les données personnelles des utilisateurs d'un bot, ou les tronquer (Stève Sfartz).",
+    "Définir lecteur, objectif et structure avant de produire une dataviz (Thomas Fournaise).",
+    "Traiter le design dès le début du projet mobile (Quentin Sallat).",
+    "Questionner chaque contrainte d'identité imposée par un formulaire (Antonin Le Mée)."
+  ],
+  "sessions": [
+    {
+      "id": "million-dollar-logs",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Million Dollar Logs",
+      "speakers": [
+        "Yann Vanderstockt"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience PagesJaunes : **plusieurs centaines de millions de logs d'audience par jour**, collectés via Kafka puis traités avec Spark, HDFS et Elasticsearch.\n- Les données sont restituées aux annonceurs et aux clients internes (affichages des fiches professionnelles).\n- En streaming, anticiper les pics de collecte et la réémission inattendue de données, qu'il faut pouvoir rejouer.\n- Côté Spark, comprendre qui fait quoi entre driver et exécuteurs et se méfier de `collect`, qui rapatrie tout sur le driver.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "EaJhrUZLz_A",
+        "title": "Million Dollar Logs",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "apache-spark-api-java",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Apache Spark : deep dive dans l'API Java pour développeur",
+      "speakers": [
+        "Alexandre Dubreuil"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Présentation avec live coding de l'API Java de Spark, sur des données de tarifs d'assurance (LesFurets, environ 3 millions de devis par an).\n- Le code exécuté sur les workers n'accède pas aux variables du driver, et Java ne le signale pas.\n- **Tester en mode distribué** : en local, tout tourne dans la même JVM et les problèmes de sérialisation restent cachés.\n- Ne rapatrier que peu de données sur le driver ; Parquet, format orienté colonnes et typé, est conseillé pour les résultats intermédiaires.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "oxRxMl4OSkM",
+        "title": "Apache Spark : Deep dive dans l'API Java pour développeur",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "angular-2-et-performances",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Angular (2) et performances",
+      "speakers": [
+        "Cyril Balit",
+        "Wassim Chegham"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Trois leviers : le build, le chargement et l'exécution.\n- La compilation AOT et le tree shaking réduisent le code livré et le travail du navigateur ; Angular Universal sert le rendu côté serveur.\n- À l'exécution : détacher des composants de la détection de changement, exécuter du code hors de la zone Angular, ou passer en stratégie OnPush avec des données immuables, en commençant par les feuilles de l'arbre.\n- Le conseil de départ : **si ça marche, ne changez rien** ; optimiser quand un problème de performance apparaît.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "K3xW5y4xZUQ",
+        "title": "Angular (2) et performances",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pas-developpeur-a-40-ans",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Si t'es pas développeur à 40 ans... il n'est pas trop tard !",
+      "speakers": [
+        "Eric Siber"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'expérience en cours sur la **reconversion de salariés de DSI vers le développement Java**, avec Simplon, en alternance sur 8 mois ; moyenne d'âge annoncée au-delà de 50 ans.\n- Atouts observés : connaissance du métier et du monde du travail. Difficultés : rythme d'alternance rigide, formation jugée trop courte, algorithmique survolée.\n- Aucun des six apprenants n'avait abandonné au moment du talk, à deux mois de la fin ; ils s'estimaient en moyenne à 50 % du parcours.\n- Leçons : apprendre à apprendre, ne pas trop miser sur les frameworks en formation, compléter le « débrouillez-vous » par du compagnonnage.\n- L'orateur précise qu'il n'engage que lui (speaker), pas l'organisme de formation ni le client.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "h_exGbGGePI",
+        "title": "If you're not a developer at 40... it's not too late!",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "millions-de-fichiers-github",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Qu'apprend-on de millions de fichiers dans GitHub ?",
+      "speakers": [
+        "Guillaume Laforge"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Analyse du code **Groovy, Gradle et Grails** publié sur GitHub avec BigQuery et des requêtes SQL.\n- Le dataset ne couvre que les dépôts sous licence open source ; des tables d'échantillons évitent de consommer tout son quota gratuit.\n- Des expressions régulières permettent d'extraire imports, annotations, bases de données ou noms de contrôleurs les plus fréquents (MySQL en tête en production avec Grails).\n- Invitation à faire de même avec ses propres données ou d'autres jeux publics.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "wk2CRBRrki8",
+        "title": "Qu'apprend-on de millions de fichiers dans Github ?",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "circuit-breaker",
+      "day": "2017-04-19",
+      "type": "talk",
+      "title": "Circuit-breaker : comment disjoncter pour éviter de « péter les plombs »",
+      "speakers": [
+        "Gabriel Magniez"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Chez PagesJaunes, un **disjoncteur isole automatiquement les services non critiques défaillants** avant qu'ils ne saturent les ressources des autres.\n- Un timeout seul ne suffit pas : trop court, il crée des erreurs ; trop long, il dégrade l'expérience.\n- Solution présentée : annuaire de services Consul, configuration régénérée à chaque changement d'état et load balancer logiciel HAProxy.\n- Restent à traiter : la visibilité de l'état des circuits pour la production, le pilotage manuel (maintenance annoncée par un partenaire) et le réglage des seuils API par API, jugé le plus difficile.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "e3n6zhoJd2M",
+        "title": "Circuit-Breaker: Comment disjoncter pour éviter de \"péter les plombs\"",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ouverture-jeudi",
+      "day": "2017-04-20",
+      "type": "keynote",
+      "title": "Keynote d'ouverture du jeudi",
+      "speakers": [
+        "Équipe BreizhCamp"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'équipe ouvre la 7e édition en sketch sur le **thème Breaking Bad** : la conférence comme une « production » avec sa chimie, ses dealers (les speakers) et ses clients (le public).\n- Sa « formule » d'un événement réussi : des orateurs, un lieu, de l'argent et une communauté.\n- Côté pratique : remerciements à l'université de Rennes 1, à l'ISTIC et aux sponsors, application de programme pour composer son parcours, espace lab au sous-sol, soirée Meet and Greet avec galettes-saucisses.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "b3XoD6lhq9Y",
+        "title": "Keynote d'ouverture - Jeudi",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "recruteur-developpeur-meilleur-pair",
+      "day": "2017-04-20",
+      "type": "keynote",
+      "title": "Recruteur/Développeur, pour le meilleur et pour le pair",
+      "speakers": [
+        "Shirley Almosni Chiche",
+        "Nathalie Ikedjian"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Deux recruteuses jouent la relation entre recruteur et développeur comme un **mariage**, de la rencontre à la rupture.\n- Elles partent d'un constat : l'humain (communication, management, erreurs de casting) revient sans cesse chez les candidats et tient peu de place dans une conférence technique.\n- Reproches mis en scène : messages non personnalisés, candidats traités comme des CV, et côté développeur, attitude de consommateur et méconnaissance du métier de recruteur.\n- Conclusion : **bienveillance, empathie et respect** ; le recruteur d'ESN qu'on rabroue aujourd'hui peut être demain celui de l'entreprise visée.\n- Elles disent ne pas apporter de solution toute faite.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "sHLG9LXQsAI",
+        "title": "Recruteur/Développeur, pour le meilleur et pour le pair",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "qu-est-ce-que-tu-fais-dans-la-vie",
+      "day": "2017-04-20",
+      "type": "keynote",
+      "title": "Qu'est-ce que tu fais dans la vie ?",
+      "speakers": [
+        "Cérès Carton"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une data scientist (analyse des consommations énergétiques d'usines chez Energiency) explique un métier que même ses proches techniques confondent avec le big data ou la magie.\n- Le travail peut porter sur de **petits volumes de données**, avec d'autres difficultés de modélisation.\n- Choisir et régler un modèle puis analyser ses erreurs n'occupe qu'environ 20 % du temps ; **80 % va à la préparation des données** (collecte, trous, valeurs aberrantes).\n- *« Tous les modèles sont faux »*, mais certains sont utiles ; si les données d'entrée sont mauvaises, le résultat le sera aussi.\n- Les organisateurs soulignent le lendemain que c'était sa première conférence.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "mRRobyxdvaE",
+        "title": "Qu’est ce que tu fais dans la vie ?",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "qui-veut-gagner-une-carriere-de-developpeur",
+      "day": "2017-04-20",
+      "type": "keynote",
+      "title": "Qui veut gagner une carrière de développeur ?",
+      "speakers": [
+        "Jean-François Garreau",
+        "CommitStrip"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Keynote de fin de journée en faux jeu télévisé : un développeur à qui l'on propose de devenir chef de projet gravit les paliers jusqu'à CTO.\n- Sujets abordés par les questions : salaires à Rennes, offshore, stagiaires, contribution open source, indentation.\n- Idées glissées dans le jeu : la pénurie met les développeurs en position de force ; **ajouter des personnes n'accélère pas un projet** ; un bon profil GitHub peut peser plus qu'un CV.\n- La dernière question (tabulations ou espaces) se conclut par *« toutes les réponses »*.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "vGO-h9qH0rw",
+        "title": "Who Wants to Win a Developer Career",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "datavisualisation-pour-les-nuls",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "La datavisualisation pour les nuls",
+      "speakers": [
+        "Thomas Fournaise"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une dataviz sert à **rendre des données compréhensibles** pour décider, pas à tout montrer.\n- Avant de dessiner, fixer les données, le lecteur, l'objectif et la structure ; sinon le reporting n'a pas d'intérêt.\n- Retirer grilles, fonds et décorations qui n'apportent rien (ratio encre/données) ; choisir des palettes lisibles par les daltoniens (ColorBrewer).\n- D3.js est puissant, surtout pour les cartes, mais lourd ; Chart.js ou Vega suffisent souvent.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "xZBrfxUo7kM",
+        "title": "La datavisualisation pour les nuls",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "deploiement-continu-chez-expedia",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "Retour d'expérience : le déploiement continu chez Expedia",
+      "speakers": [
+        "Guillaume Scheibel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Déploiement jusqu'en production sur les **pages de paiement** : image Docker construite une fois, puis promue de l'environnement de test à la production.\n- Séparer le déploiement de la mise en service (bascule du trafic), et automatiser scripts, réseau et documentation.\n- Mesurer et journaliser chaque changement : la question fait partie du développement d'une fonctionnalité.\n- **Ne pas passer d'un déploiement par an à plusieurs par jour** : automatiser étape par étape, avec des rétrospectives.\n- Limite : la méthode vaut ici pour de petites applications et des réécritures ; le contexte compte.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "9-DILpxnhco",
+        "title": "Lessons Learned: Continuous Deployment at Expedia",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "wtfjs-ambiguites-syntaxe",
+      "day": "2017-04-20",
+      "type": "lightning",
+      "title": "WTFJS !! Comprendre les ambiguïtés de la syntaxe en JavaScript",
+      "speakers": [
+        "Grégory Houllier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Selon le contexte, des accolades sont lues comme un objet ou comme un bloc, ce qui explique des résultats surprenants dans la console.\n- Les points-virgules sont optionnels, mais une ligne qui commence par une parenthèse, un crochet ou un accent grave peut être rattachée à la précédente.\n- Conseil : **inspecter l'arbre syntaxique** (AST Explorer, outils Chrome) et lire la spécification.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "sq_o1_zotkE",
+        "title": "WTFJS!! Comprendre les ambiguïtés de la syntaxe en JavaScript pour éviter les pièges",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "angular-reactif-rxjs",
+      "day": "2017-04-20",
+      "type": "lightning",
+      "title": "Des applications Angular réactives avec RxJS",
+      "speakers": [
+        "Wassim Chegham"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction aux observables : proches des promesses, mais un flux **ne fait rien tant qu'on ne s'y abonne pas**.\n- Exemples : saisie filtrée et temporisée, formulaires réactifs, module HTTP, événements de composants.\n- La standardisation des observables dans JavaScript était alors en discussion au TC39.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "CXfeoGoRDzc",
+        "title": "Des applications Angular reactives avec RxJS",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tensorflow-in-the-cloud",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "Machine Learning at scale: TensorFlow in the Cloud",
+      "speakers": [
+        "Yufeng Guo"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Talk en anglais : classer des données structurées avec TensorFlow, stable en 1.0 depuis février 2017.\n- Modèle « wide and deep » : une partie linéaire et un réseau de neurones profond combinés.\n- Le plus dur reste **collecter, nettoyer et préparer les données**.\n- Entraînement et prédiction peuvent se faire en local ou dans Cloud ML, et l'entraînement reprend à partir des checkpoints quand arrivent de nouvelles données.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ph-0TPuNBG0",
+        "title": "Machine Learning at scale: TensorFlow in the Cloud",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "creer-un-bot",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "Créer un bot, pas si simple. Faisons le point.",
+      "speakers": [
+        "Stève Sfartz"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'un an de développement de bots chez Cisco (speaker), avec démonstrations sur Cisco Spark.\n- Règle sur les données : se demander s'il faut les stocker, **ne pas journaliser** d'informations personnelles comme les numéros de téléphone, ou les tronquer.\n- Soigner l'accueil et les questions complémentaires ; prévoir hébergement, reverse proxy et supervision par ChatOps.\n- La compréhension du langage naturel n'est pas toujours nécessaire quand l'usage du bot est déjà cadré.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "mqWAjv5Plnw",
+        "title": "Créer un bot, pas si simple. Faisons le point.",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "monolithe-microservices-multitenants",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "REX : d'un monolithe à des microservices multitenants en Docker",
+      "speakers": [
+        "Jean-Philippe Gouigoux"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Éditeur de logiciels pour collectivités : en trois ans, un monolithe devient des services REST conteneurisés, avec DevOps et feature teams.\n- Ici, l'intérêt premier est l'**alignement fonctionnel**, pas la mise à l'échelle ; un découpage purement technique mène à un mur.\n- La finesse du découpage dépend de la capacité à automatiser le déploiement ; s'appuyer sur des normes pour définir les contrats.\n- Migration possible sans big bang, en branchant des services sur l'existant.\n- **Sans la bonne équipe**, la méthode et la technique ne suffisent pas.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "PjUsN6TU-3w",
+        "title": "REX : d'un monolithe à des microservices multitenants en Docker",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "vuejs-meme-un-dev-java",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "Vue.js, même un dev Java peut en faire !",
+      "speakers": [
+        "Bruno Bonnin"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Après Angular, l'orateur explique son choix de Vue.js pour ses tableaux de bord : un cœur centré sur la vue, orienté composants et flexible.\n- Un fichier regroupe template, script et style ; routeur, gestion d'état et outils de débogage complètent l'ensemble.\n- Son critère : **être productif en quelques heures**, y compris avec les bibliothèques de composants.\n- La documentation est citée comme un point fort.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "rbCnLNu8Y_c",
+        "title": "Vue.js, même un dev Java peut en faire !",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "test-intrusion-red-team",
+      "day": "2017-04-20",
+      "type": "talk",
+      "title": "Le test d'intrusion Red Team : digne successeur de l'audit de sécurité ?",
+      "speakers": [
+        "Clément Michel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'audit vérifie la conformité à un référentiel ; le test d'intrusion attaque en boîte noire, grise ou blanche, mais sur un périmètre et un temps limités.\n- La Red Team vise **toute l'entreprise**, y compris l'ingénierie sociale et l'intrusion physique, avec l'accord de la direction et sans destruction.\n- Exemple raconté : un faux jeu de Noël du comité d'entreprise a permis de récupérer des identifiants.\n- Verdict *« oui et non »* : Red Team pour une vue globale, test classique avant la mise en production d'une application.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "d1rMYQZLVek",
+        "title": "Le test d’intrusion Red Team : digne successeur de l’audit de sécurité ?",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ouverture-vendredi-vie-de-l-association",
+      "day": "2017-04-21",
+      "type": "keynote",
+      "title": "Keynote d'ouverture du vendredi : les coulisses",
+      "speakers": [
+        "Équipe BreizhCamp"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Après 500 personnes en 2016, l'édition affiche **complet, autour de 650 personnes** ; quelques tweets ont suffi à vendre les places.\n- Le CFP a reçu environ 335 propositions, plus de 25 % de plus que l'année précédente ; un vote départage, et même un habitué peut être refusé.\n- Coulisses : « capitaines » responsables de chaque chantier, comptabilité gérée sur GitHub, nouveau site généré avec Hugo, trophées sponsors imprimés en 3D, bénévoles.\n- L'association, créée à l'origine par le BreizhJUG, accueille d'autres communautés rennaises et cherche des orateurs locaux pour ses meetups.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Lu4VvwgbYaQ",
+        "title": "Keynote d'ouverture - Vendredi",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "comment-les-logiciels-pourrissent-ma-vie",
+      "day": "2017-04-21",
+      "type": "keynote",
+      "title": "Comment les logiciels pourrissent ma vie",
+      "speakers": [
+        "Antonin Le Mée"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les formulaires et les modèles de données imposent des contraintes d'identité qui forcent des personnes à tenir deux comptes, par exemple autour d'un changement de prénom.\n- Ces contraintes produisent l'effet inverse du but recherché : les gens contournent et **la base se remplit de données non qualifiées**.\n- Avant de demander le sexe ou le genre, demander à quoi la donnée servira ; éviter de poser des contraintes au niveau du stockage.\n- Avatars, codes bleu et rose et pictogrammes véhiculent aussi des stéréotypes.\n- Limite assumée : handicap, accessibilité et maîtrise du français ne sont pas traités ; il faut aller voir les personnes concernées.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "eJb3xYNcTzw",
+        "title": "Comment les logiciels pourrissent ma vie",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "design-mobile-pas-facile",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "Le design mobile, c'est pas facile !",
+      "speakers": [
+        "Quentin Sallat"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Des histoires inspirées de situations réelles, avec un client fictif, surtout côté Android, pour apprendre à convaincre.\n- **Le design se fait dès le début** ; ce n'est pas une couche de peinture finale, et il demande des compétences.\n- Placer le logo avec parcimonie (chargement, listes vides) plutôt que partout.\n- Repérer les écrans encore incertains, les questionner et les développer plus tard pour éviter de les refaire.\n- Rester pédagogue, patient et de bon conseil avec le client.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "UmsjIsfMVAc",
+        "title": "Le design mobile, c'est pas facile !",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jwt-in-depth",
+      "day": "2017-04-21",
+      "type": "lightning",
+      "title": "JWT in depth",
+      "speakers": [
+        "Mathieu Pousse"
+      ],
+      "feedbackFrom": [],
+      "summary": "- JWT sert à **transférer une identité entre deux applications** ; il ne remplace pas le cookie de session et n'est pas un stockage de session.\n- Un token signé (JWS) reste lisible : HTTPS obligatoire ; le base64 n'est pas une sécurité ; JWE ajoute le chiffrement.\n- HS repose sur un secret partagé ; RS et ES permettent à chacun de vérifier avec la clé publique.\n- Stockage : le JavaScript expose au vol par XSS, le cookie part avec chaque requête.\n- La révocation reste à coder, par exemple avec une liste noire d'identifiants de tokens.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "YmS87djSLuA",
+        "title": "JWT in depth",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "junit-5-tests-imbriques-dynamiques",
+      "day": "2017-04-21",
+      "type": "lightning",
+      "title": "JUnit 5 : tests imbriqués dynamiques",
+      "speakers": [
+        "Benoit Averty"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Noms lisibles, tests paramétrés (dont fichiers CSV), tests dynamiques, assertions groupées et modèle d'extensions qui permet de combiner Spring et Mockito.\n- Le moteur « vintage » fait cohabiter les tests JUnit 4 : **pas de migration forcée**.\n- En avril 2017, la version finale était attendue au 3e trimestre et l'outillage (Maven, Eclipse) restait incomplet.\n- Bilan : pas révolutionnaire à l'usage, mais à adopter.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "UemFPnjvx44",
+        "title": "JUnit 5 : Tests imbriqués dynamiques",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "internet-chats-de-schrodinger",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "Quand Internet sera gouverné par les chats de Schrödinger",
+      "speakers": [
+        "Nicolas De Loof"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Vulgarisation de l'informatique quantique : supports physiques de qubits (ions piégés, jonctions Josephson, diamant), intrication et chiffrement.\n- RSA repose sur des nombres premiers et l'algorithme de Shor menace ce principe.\n- La distribution quantique de clés permet de **détecter une écoute** par des statistiques (inégalités de Bell), mais le matériel lui-même peut être douteux.\n- La mise en œuvre pratique demandera encore beaucoup de vérifications.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Fu5KwRhBOcw",
+        "title": "Quand Internet sera gouvernée par les |chats⟩ de Shrödinger",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "retour-panama-papers-graphes",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "Retour sur les Panama Papers et les bases de données graphe",
+      "speakers": [
+        "Benoit Simard"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'orateur, consultant graphe, précise ne pas avoir travaillé sur l'enquête : il compile ce qu'il a appris de collègues et de conférences.\n- Pour traiter des millions de documents, l'ICIJ a parallélisé la reconnaissance de texte sur 35 serveurs Amazon, avec Apache Tika pour l'extraction.\n- Le modèle graphe (nœuds, relations typées, propriétés) sert à **explorer les liens** entre personnes, sociétés et adresses ; démonstration avec Neo4j et Cypher.\n- Les doublons d'orthographe des noms sont reliés par des relations de similarité.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "6aSXzYXi_HE",
+        "title": "Retour sur les panama papers et les bases de donnés graphe",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "introduction-unikernel",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "Introduction à Unikernel",
+      "speakers": [
+        "Tomas Rodriguez",
+        "Jean-Baptiste Claramonte"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un unikernel n'embarque que les composants nécessaires à l'application, comme alternative à un Linux complet ou à un conteneur.\n- Démonstration avec l'outil UniK : une application Java compilée en image et lancée sur VirtualBox.\n- La démo a été **très difficile à faire fonctionner** (outil qui change, réseau non accessible comme prévu).\n- Toutes les fonctions POSIX ne sont pas forcément implémentées : à vérifier selon l'application.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "DgPViXRS-W8",
+        "title": "Introduction à Unikernel",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "typescript-ami-ou-pas",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "TypeScript, un ami qui vous veut du bien... ou pas",
+      "speakers": [
+        "Vincent Ogloblinsky",
+        "Matthieu Brechet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Live coding d'un petit jeu pour comparer ES6 et TypeScript : types, interfaces, visibilité, classes abstraites.\n- Les interfaces documentent une API pour l'équipe et disparaissent à la compilation.\n- Limites : une étape de compilation et des définitions de types de bibliothèques parfois désynchronisées.\n- Recommandation : **adopter progressivement**, sur un petit projet ou morceau par morceau.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "tWWeVF8BL_A",
+        "title": "TypeScript, un ami qui vous veut du bien... ou pas",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ansible-gestion-environnements",
+      "day": "2017-04-21",
+      "type": "talk",
+      "title": "Automatiser la gestion de vos environnements avec Ansible",
+      "speakers": [
+        "Fabien Paitry"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : des environnements hétérogènes qui provoquent le *« ça marche sur ma machine »*.\n- Ansible agit par SSH ; des rôles et des variables par groupe décrivent une machine locale et une machine de production avec le même playbook.\n- Exemple : nginx partout, certificat Let's Encrypt en production seulement, redémarrage déclenché par des handlers.\n- Figer les versions voulues et **limiter le nombre de machines traitées en parallèle** sur un grand parc.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "vzGuggea_n0",
+        "title": "Automate the management of your environments with Ansible",
+        "publishedAt": "2017-05-02",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Emporter votre fabrique de développement (Antoine Stalin, Yan Matagne)",
+    "Des Lego, des bonnes pratiques et du fun ! (Cécile Especel)",
+    "Iot inception : Mesure de l'énergie d'Android Things sur Raspberry 3 avec Arduino Uno (Olivier Philippot)",
+    "Luigi : le Machine Learning lui dit merci (Sandra Pietrowska, Antoine Michaud)",
+    "[LAB] Code like a child (Cécilia Bossard, Jean Paliès)",
+    "Atelier Eventstorming (Maxime Sanglan-Charlier)",
+    "The Core OS galaxy (Nicolas Diez)",
+    "Condensé de MOM illustré (Antonio Gomes Rodrigues, safa mabrouk)",
+    "La DockerCon comme si vous y étiez (Nicolas De Loof)",
+    "Set up a Kappa architecture (Chéné Youen, Aurélien Vandel)",
+    "Apache Cassandra en production (Jérôme Mainaud)",
+    "Skynet vs Planète des Singes, fight ! (Adrien Blind, Laurent Grangeau, Ludovic Piot)",
+    "Domain Driven Architecture (Arnaud LEMAIRE)",
+    "Introduction à Rust (Olivier Bourgain, Jean-Baptiste Petit)",
+    "Les problèmes que l’on rencontre en microservice : configuration, authentification et autre joyeusetés (Quentin ADAM)",
+    "Des deux mondes de l'open source et de l'entreprise. Lequel des deux est une industrie ? (Nicolas Ledez, Cédric PATCHANE)",
+    "Coding Game Challenge (Matthieu BRECHET, Vincent Ogloblinsky, Nicolas Roussel, Anthony Guélé)",
+    "Les infrastructures auto-adaptives (Sylvain REVEREAULT)",
+    "Dis … Dessine moi une monade (Philippe Charrière, Quentin ADAM)",
+    "CQRS, Fonctionel, Event Sourcing & Domain Driven Design (Arnaud LEMAIRE)",
+    "Quand on change le code, on prévient ! (Guillaume Renaudin)",
+    "MinuteJS - Les nouveautés Javascript à ne pas rater ! (Fabien JUIF)",
+    "Doit-on encore faire du PHP en 2017 ? (Frédéric Bouchery)",
+    "Construire et automatiser l'ecosystème de son SaaS grâce à une spécification Swagger (Francois-Guillaume Ribreau)",
+    "Dev VS Wild (Yoann Ono Dit Biot)",
+    "Logging-driven development (Guillaume Polaert)",
+    "Cobalt, l'hybride qui respecte les utilisateurs (Sébastien Vitard, Guillaume Gendre)",
+    "Hey Bob! Comment ça va? (Philippe Charrière)",
+    "Containers et configuration: de la promesse au concret avec git et confd (Christophe Furmaniak)",
+    "Premiers pas en Deep Learning avec Keras (Manuel Verriez)",
+    "Qu'apportent les accélérateurs matériels sur FPGA ? L'exemple de l'anti-DDoS d'OVH (Tristan Groléat)",
+    "Comment j’ai diminué la consommation d'énergie d'une application native Google Android (et pourquoi) (Olivier Philippot)",
+    "Les algorithmes génétiques dans tous leurs états (Julien Sebrien)",
+    "Je vois avec mes yeux (Jeff Abrahamson)",
+    "CDS - Le continuous delivery sous stéroïdes (François SAMIN, Yvonnick Esnault, Steven Guiheux)",
+    "Comment ça marche systemd déjà ? (Quentin ADAM)",
+    "Comment hacker la webcam de ton voisin(e) ? (Charles BOCHET)",
+    "Lerna, the end of monolithic JavaScript applications (Grégory Houllier)",
+    "Les stars du X : VertX, RX, HystriX : La seule conférence PEGI 18 (Gabriel Magniez)",
+    "Humbug, un framework de mutation testing (Serge HARDY, Nastasia Saby)",
+    "Sentry : la chasse aux bugs est ouverte ! (Nicolas Pennec)",
+    "Smartphone et blockchain, armes de révolution massive (Damien LECAN, Guillaume NICOLAS)",
+    "Progressive Web Apps avec Polymer (Horacio Gonzalez, Fabrice Le Coz)",
+    "Haskell for the noobs (Frédéric Menou)",
+    "Patterns et antipatterns pour la gestion des cycles de vie des images Docker (Jonathan Roquelaure)",
+    "Développez des applications web desktop avec Electron de Github (Eric Briand, Yvonnick FRIN)",
+    "Ingest node : (ré)indexer et enrichir des documents dans Elasticsearch (David Pilato)",
+    "Sinon, quoi de neuf côté Apache Groovy ? (Guillaume Laforge)",
+    "Compilation JIT et AOT avec Angular (Wassim Chegham)",
+    "Une API REST et GraphQL sans code grâce à Postgrest, Sub0 et PostgreSQL (Francois-Guillaume Ribreau)",
+    "Retour sur la ElasticOn 2016 (Maxime Odye)",
+    "Parenting 2.1 : calmer son bébé avec du machine learning et un Raspberry Pi (Giulia Bianchi)",
+    "Lao-Tseu, Software Craftsman (Gautier Mechling)",
+    "Les Trends UX/UI pour 2017 (michel Rousseau)",
+    "Builds composites : mort aux snapshots ! (Cédric Champeau)",
+    "Le Kata Kebab: Luttez contre les raisons systémiques de la tristesse de votre code (Romeu MOURA)",
+    "Introduction à JHipster 4 (Pierre Besson)",
+    "Et Java 8 devient plus fonctionnel avec Javaslang (Guillaume LOURS)",
+    "REX refonte d'une appli avec un front Isomorphic (Cécile Especel, David Jegat)",
+    "Kanban from the startup warfare (Chéné Youen)",
+    "Ici le commandant de bord, on passe en mode avion ! (Olivier Leplus, Wassim Chegham)",
+    "REX: Migrez efficacement 300+ jobs Maven en Pipeline avec Jenkins 2 & Docker (Maxime GREAU)",
+    "Tree shaking - Déployer moins de code en production (Vincent Ogloblinsky)",
+    "JOOQ et JOO? : Comment écrire du code propre dans vos DAO (Mathieu Gandin)",
+    "RAML une autre façon de concevoir vos APIs RESTful (Sébastien LECACHEUR)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel BreizhCamp 2017 (données JSON)",
+      "url": "https://2017.breizhcamp.org/json/talks.json"
+    },
+    {
+      "label": "Playlist officielle BreizhCamp 2017 (YouTube)",
+      "url": "https://www.youtube.com/playlist?list=PLv7xGPH0RMUQoCtdnj4T-Hou9IbbQ0nm7"
+    },
+    {
+      "label": "Blog de l'organisation : lettre d'information n° 6",
+      "url": "https://2017.breizhcamp.org/blog/2017/03/21/2017-03-21-newsletter-6/"
+    },
+    {
+      "label": "Blog de l'organisation : la captation vidéo",
+      "url": "https://2017.breizhcamp.org/blog/2017/05/02/2017-05-02-video/"
+    }
+  ]
 }

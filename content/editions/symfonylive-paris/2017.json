@@ -5,9 +5,456 @@
   "start": "2017-03-30",
   "end": "2017-03-31",
   "city": "Paris",
+  "venue": "Cité internationale universitaire de Paris",
   "url": "https://live.symfony.com/2017-paris/",
+  "programUrl": "https://joind.in/event/symfonylive-paris-2017",
   "dateConfidence": "ok",
-  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu non retrouvé.",
-  "status": "pending",
-  "sessions": []
+  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu indiqué par joind.in.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-17",
+  "corpus": "Les vidéos de 13 sessions (sous-titres automatiques, lus par larges extraits), les commentaires de participants sur joind.in (mars à mai 2017), le programme, les diapositives du talk PHP 7, le résumé des diapositives sur le PaaS et la page du talk de Kévin Dunglas sur son blog.",
+  "limits": "Les sous-titres automatiques déforment noms et termes techniques. Les retours viennent surtout de joind.in, d'un petit groupe de contributeurs réguliers et très bienveillants ; aucun post LinkedIn ou Twitter n'a été lu et aucun compte rendu détaillé n'a pu être consulté. La keynote d'ouverture et le talk PHP 7 sont sans vidéo trouvée.",
+  "tldr": "À un an de Symfony 4, **Flex annonce une nouvelle façon de construire ses applications**, pendant que la salle confronte micro-services, CQRS et architecture à leur coût réel.",
+  "keyTakeaways": [
+    "Se préparer à Symfony 4 en suivant les versions 3.x, où arrivent les fonctionnalités ; la rupture porte sur la façon de construire l'application avec Flex (keynote).",
+    "Découper en micro-services fonctionnalité par fonctionnalité, après un POC, en soignant le périmètre de chaque service (Étienne Broutin).",
+    "Réserver CQRS et event sourcing aux domaines métier riches : la complexité ne se justifie pas partout (Samuel Roze).",
+    "Invalider le cache HTTP par tags plutôt qu'attendre son expiration, en sachant que l'atomicité est perdue (Jérémy Derussé).",
+    "Donner aux JWT une durée courte et prévoir un refresh token (André Tapia).",
+    "Injecter les secrets par variables d'environnement et préparer des migrations compatibles avec le rollback (Tristan Darricau).",
+    "Essayer le composant Serializer natif avant de garder JMS Serializer (Grégoire Pineau, commentaires).",
+    "Travailler en UTF-8 et normaliser les entrées (Nicolas Grekas)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-symfony-4",
+      "day": "2017-03-30",
+      "type": "keynote",
+      "title": "Symfony 4",
+      "speakers": [
+        "Fabien Potencier"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Alex Rock",
+        "Valentin Carage",
+        "Jonathan Buguet",
+        "Yohann Marillet"
+      ],
+      "summary": "- Le descriptif annonce Symfony 4 pour décembre 2017. Les fonctionnalités arrivent dans les versions 3.x (dont la 3.4, publiée en même temps) ; la nouveauté est **la façon de développer, avec Symfony Flex**.\n- La keynote comporte une démonstration en direct de Flex, dont plusieurs participants soulignent qu'elle a fonctionné.\n- Réactions : *« Flex est vraiment une révolution pour l'écosystème Symfony »* (Hugo Hamon).\n- L'idée d'installer les dépendances au besoin séduit, malgré beaucoup d'évolutions côté configuration (Jonathan Buguet). Un participant espère pouvoir proposer ses propres projets dans le registre de recettes (Alex Rock).\n- Aucune vidéo trouvée : le contenu vient du descriptif et des commentaires.",
+      "summarySources": [
+        "program",
+        "feedback"
+      ]
+    },
+    {
+      "id": "decouverte-composant-serializer",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "A la découverte du composant Serializer",
+      "speakers": [
+        "Grégoire Pineau"
+      ],
+      "feedbackFrom": [
+        "Alex Rock",
+        "Thomas André",
+        "Valentin Carage",
+        "Yohann Marillet",
+        "lnc"
+      ],
+      "summary": "- Le composant sépare deux étapes : **normaliser** un objet en tableau, puis **encoder** ce tableau (JSON, XML, YAML, CSV).\n- Sont montrés : la désérialisation dans un objet existant, les groupes, la conversion des noms en snake_case et les références circulaires.\n- Pour ajouter une URL ou une donnée calculée, le speaker décore le normaliseur par défaut.\n- Plusieurs participants envisagent de quitter JMS Serializer pour le composant natif (Alex Rock, Thomas André, lnc).\n- Lecture critique : des cas simples pour rester accessible ; les cas limites et erreurs classiques auraient été utiles (Yohann Marillet).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ixm3MkavO4A",
+        "title": "SymfonyLive Paris 2017 - Grégoire Pineau - A la découverte du composant Serializer",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tags-varnish-prod-raspberry-pi",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "Grâce aux tags Varnish, j'ai switché ma prod sur Raspberry Pi",
+      "speakers": [
+        "Jérémy Derussé"
+      ],
+      "feedbackFrom": [
+        "Valentin Carage",
+        "Fabien Bourigault",
+        "Guillaume Camus",
+        "lnc"
+      ],
+      "summary": "- Le principe : **le plus rapide est de ne pas appeler le backend**. La difficulté n'est pas de mettre en cache, mais d'invalider.\n- Chaque réponse porte en en-tête les tags des entités utilisées. À chaque écriture, l'application demande à Varnish de purger les tags concernés ; des tags génériques couvrent les listes.\n- Limites données sur scène : les entités absentes de la réponse mais utilisées pour la calculer, la perte d'atomicité (cache obsolète un court instant), des écritures ralenties et un backend qui doit connaître l'infrastructure.\n- Une démonstration sur Raspberry Pi ferme le talk ; le speaker précise que ce n'est pas une solution miracle.\n- Retours enthousiastes (*« Dès lundi j'essaye de jouer avec Varnish »*, Fabien Bourigault). Une réserve : peu de neuf si l'on connaît les tags, et les cas compliqués manquent (lnc).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "0Ajjo1wwTzk",
+        "title": "SymfonyLive Paris 2017 - Jérémy Derussé - Grâce aux tags Varnish, j'ai switché ma prod sur Raspberry",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jwt-securisez-vos-apis",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "JWT : sécurisez vos APIs",
+      "speakers": [
+        "André Tapia — Webnet"
+      ],
+      "feedbackFrom": [
+        "Jérémy Derussé",
+        "Maxime Veber",
+        "Yohann Marillet",
+        "Vincent Nicopolsky"
+      ],
+      "summary": "- Une API sans état authentifie chaque appel : **HTTPS d'abord**, puis un jeton signé.\n- Le jeton JWT est signé mais lisible. Il porte des propriétés réservées (expiration, émetteur, destinataire) et des données propres à l'application.\n- Un jeton émis reste valable même après un changement de rôle ou de mot de passe : prévoir **une expiration courte** (5 minutes à 1 heure selon la criticité) et un refresh token.\n- Intégration Symfony montrée avec un authenticator Guard, puis avec LexikJWTAuthenticationBundle complété d'un bundle de refresh token.\n- Points de débat : trop de temps sur Guard alors que Lexik fait déjà le travail (Jérémy Derussé) ; JWE et JWS absents (Yohann Marillet).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "s3GqpeEhbLk",
+        "title": "SymfonyLive Paris 2017 - André Tapia - JWT : Sécurisez vos APIs",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "micro-services-meetic-deux-ans",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "Micro-services Symfony chez Meetic : retour d'expérience après 2 ans de refonte",
+      "speakers": [
+        "Étienne Broutin — Meetic"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Guillaume Camus",
+        "Jean-Baptiste Isnardon",
+        "Valentin Carage",
+        "Yohann Marillet"
+      ],
+      "summary": "- Point de départ : un monolithe sur base centrale, avec logique dupliquée et code instable. Un premier projet Symfony redevenait un monolithe (tests allant jusqu'à 40 minutes), d'où un POC puis le passage aux micro-services.\n- La refonte s'est faite **fonctionnalité par fonctionnalité**, en parallèle des projets métier. La clé citée : bien définir le périmètre de chaque service, quitte à regrouper des domaines très liés (photos et modération).\n- Chiffres donnés : un milliard d'appels par jour, 25 ms en moyenne, une centaine de serveurs. Le démarrage de Symfony coûte environ 25 % du temps de réponse, compensé en partie par la parallélisation.\n- Gains décrits : changements plus petits, mises à jour de Symfony au fil de l'eau, appropriation par les développeurs, supervision plus lisible. Les tests de cohérence entre services restaient manuels.\n- Très bien reçu pour la démarche et les supports (Hugo Hamon, Jean-Baptiste Isnardon). Critique : *« pas assez technique »*, sans code ni configuration (Yohann Marillet).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "awQ34xooJ0Q",
+        "title": "SymfonyLive Paris 2017 - Etienne Broutin - Micro-Services Symfony chez Meetic : retour d’expérience",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "webpack-application-symfony",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "Utiliser Webpack dans une application Symfony",
+      "speakers": [
+        "Alain Hippolyte — SensioLabs"
+      ],
+      "feedbackFrom": [
+        "Alex Rock",
+        "Manuel Raynaud",
+        "Valentin Carage",
+        "Michael Coulleret"
+      ],
+      "summary": "- Assetic n'est plus inclus dans la Standard Edition depuis Symfony 2.8 et offre une faible expérience développeur.\n- **Webpack** regroupe les modules (JS, styles) à partir d'un graphe de dépendances. La configuration est construite pas à pas : loaders, serveur de développement, rechargement à chaud, source maps.\n- En réponse à une question, le speaker conseille l'outil seul plutôt qu'un bundle Symfony, et précise que Grunt ou Gulp lancent des tâches alors que Webpack assemble des modules.\n- La salle apprécie l'initiation malgré une démonstration capricieuse. La réserve : il faut installer des dizaines de modules, même la solution clé en main reste complexe (Alex Rock).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "pJWo5Sq6eyE",
+        "title": "SymfonyLive Paris 2017 - Alain Hippolyte - Utiliser Webpack dans une application Symfony",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "introduction-cqrs-event-sourcing",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "Introduction to CQRS and Event Sourcing",
+      "speakers": [
+        "Samuel Roze"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Jérémy Derussé",
+        "Manuel Raynaud",
+        "Maxime Veber",
+        "Michael Coulleret"
+      ],
+      "summary": "- Parti d'un monolithe puis d'API devenus difficiles à maintenir, le speaker s'est tourné vers le DDD et le langage partagé avec le métier.\n- Avec l'**event sourcing**, les événements sont la source de vérité ; CQRS sépare écritures et lectures, ces dernières servies par des projections. L'exemple est un objet de déploiement, écrit tests d'abord.\n- Après un an et demi en production : arrivée de nouveaux développeurs facilitée, système plus simple à comprendre.\n- Aux questions, il prévient que la complexité ne se justifie pas pour une application à faible valeur métier ou à peu de cas d'usage.\n- Accueil partagé : exemple jugé pertinent (Hugo Hamon), ou trop théorique et trop généraliste sur les problèmes concrets (Maxime Veber, Jérémy Derussé), avec un manque de dynamisme signalé.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "VpzSMz_XbqM",
+        "title": "SymfonyLive Paris 2017 - Samuel Roze - Introduction to CQRS and Event Sourcing",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "quoi-de-neuf-symfony-un-an",
+      "day": "2017-03-30",
+      "type": "talk",
+      "title": "Quoi de neuf dans Symfony depuis un an ?",
+      "speakers": [
+        "Sarah Khalil"
+      ],
+      "feedbackFrom": [
+        "Alex Rock",
+        "Valentin Carage",
+        "Jonathan Buguet",
+        "Yohann Marillet"
+      ],
+      "summary": "- Le talk se concentre sur la **version 3.3**, attendue en mai 2017, après environ 70 releases depuis novembre 2015.\n- Dépréciations et nouveautés citées : AbstractController sans accès direct au conteneur, identifiant de service égal au nom de classe, application sans bundle, API de cache simplifiée, WebServerBundle, journalisation des erreurs console.\n- La speaker recommande l'application de démonstration comme référence de bonnes pratiques et rappelle le statut « expérimental » de certaines fonctionnalités.\n- Une clôture de journée appréciée pour son énergie (et ses images de chats) ; quelques remarques sur les hésitations à l'oral.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "tU1YbogWvfg",
+        "title": "SymfonyLive Paris 2017 - Sarah Khalil - Quoi de neuf dans Symfony depuis un an ?",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "qui-veut-gagner-une-carriere",
+      "day": "2017-03-31",
+      "type": "keynote",
+      "title": "Qui veut gagner une carrière de développeur ?",
+      "speakers": [
+        "Thomas Gx — CommitStrip"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Jérémy Derussé",
+        "Alex Rock",
+        "Guillaume Camus"
+      ],
+      "summary": "- Un sketch de CommitStrip en forme de jeu télévisé : le candidat gravit les postes, de stagiaire à membre de la core team.\n- Sous la parodie, les questions portent sur le choix de l'éditeur, les workflows Git, l'estimation (un projet de six mois en dure douze), la contribution open source.\n- Le format fait l'unanimité : *« Excellent sketch, à la fois drôle et très instructif »* (Alex Rock) ; *« pas mal de petites vérités »* (Guillaume Camus).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "FdBFFRCn2qw",
+        "title": "SymfonyLive Paris 2017 - Thomas Gx - Qui veut gagner une carrière de développeur ?",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "architecture-inutile",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Architecture inutile ?",
+      "speakers": [
+        "Jérôme Vieilledent — Code Rhapsodie"
+      ],
+      "feedbackFrom": [
+        "Alex Rock",
+        "Guillaume Camus",
+        "Zakaria Gatra",
+        "Yohann Marillet"
+      ],
+      "summary": "- Contre le code « spaghetti », mais aussi contre l'empilement de couches et l'excès de découpage (« raviolis ») : l'architecture sert à tenir dans le temps.\n- Démonstration sur un projet bancaire en production : une classe utilitaire d'environ 300 lignes, statique et non testable, réécrite en classes et interfaces avec les composants Symfony et les principes **SOLID, DRY, KISS**.\n- Le prix assumé : bien plus de fichiers, et une documentation indispensable pour l'équipe. Des tests fonctionnels ont servi de filet, complétés ensuite par des tests unitaires.\n- Retours positifs sur les schémas. Critiques : exemples de code montrés trop tard (Zakaria Gatra, Guillaume Camus), goût de déjà-vu et pas de réponse aux problèmes d'architecture (Yohann Marillet).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "_wGg0nKjXWg",
+        "title": "SymfonyLive Paris 2017 - Jérôme Vieilledent - Architecture inutile ?",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "deployer-symfony-paas",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Déployer une app Symfony dans un PaaS",
+      "speakers": [
+        "Tristan Darricau — SensioLabs"
+      ],
+      "feedbackFrom": [
+        "Yohann Marillet",
+        "Zakaria Gatra"
+      ],
+      "summary": "- Retour d'un projet client parmi les premiers sur une plateforme OpenShift naissante.\n- Séparer le **build** de l'exécution : Composer, autoload optimisé, warmup du cache, OPcache et APCu.\n- Les secrets passent par des variables d'environnement, pas par des fichiers versionnés (possible depuis Symfony 3.2).\n- Points durs : quand jouer les migrations Doctrine (déploiement en trois étapes compatible avec le rollback) et où stocker les sessions (Redis).\n- Les trois commentaires publiés sont brefs et encourageants (première présentation saluée par Zakaria Gatra).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "DhhooojScM8",
+        "title": "SymfonyLive Paris 2017 - Déployer une app Symfony dans un PaaS",
+        "transcript": true
+      }
+    },
+    {
+      "id": "securite-web-continuait-a-tout-casser",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Sécurité web : et si on continuait à tout casser ?",
+      "speakers": [
+        "Alain Tiemblo"
+      ],
+      "feedbackFrom": [
+        "Valentin Carage",
+        "Manuel Raynaud",
+        "Alex Rock",
+        "Fabien Bourigault"
+      ],
+      "summary": "- Suite d'un talk de l'édition précédente : montrer les attaques pour apprendre à s'en protéger.\n- Au menu : **bannir SHA-1**, mots de passe longs et gestionnaire de mots de passe, injections SQL (y compris dans les scripts de back-office), homme du milieu, contournement des captchas.\n- Côté Twig : préciser la stratégie d'échappement hors HTML, notamment en JavaScript, et ne pas abuser du filtre raw.\n- Talk très bien noté pour son humour ; des participants demandent plus sur le CSRF (Alex Rock) et moins de références pornographiques (Manuel Raynaud).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "xzxPM6dnhVI",
+        "title": "SymfonyLive Paris 2017 - Alain Tiemblo - Sécurité web : et si on continuait à tout casser",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "webapps-symfony-reactjs-api-platform",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Créer des webapps modernes avec Symfony, ReactJS et API Platform",
+      "speakers": [
+        "Kévin Dunglas — Les-Tilleuls.coop"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Alex Rock",
+        "Guillaume Camus",
+        "Zakaria Gatra"
+      ],
+      "summary": "- Une **API centrale**, consommée par le web, le mobile ou d'autres clients. API Platform fournit pagination, validation, filtres, documentation Swagger et Hydra, au format JSON-LD.\n- Côté client : une administration générée à partir de la documentation de l'API (Admin On Rest, React) et un générateur d'applications React et React Native, présenté comme expérimental et publié juste avant la conférence.\n- Annonces pour la version 2.1 : règles d'autorisation par annotation et invalidation de Varnish par tags (en lien avec le talk de Jérémy Derussé).\n- La salle est conquise (*« Kévin m'a convaincu »*, Hugo Hamon) mais juge le créneau trop court pour un sujet aussi dense.",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "I9qt4azxcyQ",
+        "title": "SymfonyLive Paris 2017 - Kévin Dunglas - Créer des webapps modernes avec Symfony, ReactJS et API...",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "unicode-ce-qu-un-dev-devrait-savoir",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Tout ce qu'un dev devrait savoir à propos d'Unicode",
+      "speakers": [
+        "Nicolas Grekas"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Yoann Brieux",
+        "Alex Rock",
+        "Christophe Clapot"
+      ],
+      "summary": "- D'ASCII aux pages de codes puis à Unicode : une histoire autant linguistique que technique.\n- **UTF-8** s'impose par sa compatibilité avec ASCII et son auto-synchronisation. La casse, la composition, le tri ou la segmentation dépendent de la langue.\n- En pratique : travailler en UTF-8 et normaliser les entrées, sachant que la longueur d'une chaîne accentuée reste un piège de validation.\n- Effet immédiat : un participant y trouve l'origine d'un bug d'emoji dans une table MySQL (Yoann Brieux). Le sujet, jugé rébarbatif au départ, a captivé (Christophe Clapot).",
+      "summarySources": [
+        "transcript",
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Jrq7M1JbZOs",
+        "title": "SymfonyLive Paris 2017 - Nicolas Grekas - Tout ce qu'un dev devrait savoir à propos d'Unicode",
+        "publishedAt": "2018-01-12",
+        "transcript": true
+      }
+    },
+    {
+      "id": "optimisations-performances-php-7",
+      "day": "2017-03-31",
+      "type": "talk",
+      "title": "Optimisations de performances avec PHP 7",
+      "speakers": [
+        "Julien Pauli"
+      ],
+      "feedbackFrom": [
+        "Hugo Hamon",
+        "Valentin Carage",
+        "Alex Rock",
+        "Yoann Brieux"
+      ],
+      "summary": "- Moteur revu : compilation via un AST, structures de données plus compactes, nouveau gestionnaire de mémoire, chaînes partagées (diapositives).\n- Conseils : activer **OPcache** et dimensionner son tampon de chaînes, préférer l'interpolation à la concaténation, utiliser des clés entières séquentielles pour les listes.\n- Mesure présentée : environ 0,13 s sous PHP 7.1 contre 0,77 s sous PHP 5.6 (builds de debug).\n- Jugé très technique mais compréhensible ; moins utile au quotidien, mais bon à connaître (Valentin Carage). Aucune vidéo trouvée.",
+      "summarySources": [
+        "slides",
+        "program",
+        "feedback"
+      ]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Programme officiel SymfonyLive Paris 2017",
+      "url": "https://live.symfony.com/2017-paris/schedule"
+    },
+    {
+      "label": "Programme, supports et commentaires joind.in",
+      "url": "https://joind.in/event/symfonylive-paris-2017"
+    },
+    {
+      "label": "Playlist YouTube officielle SymfonyLive Paris 2017 (vidéos publiées en janvier 2018)",
+      "url": "https://www.youtube.com/playlist?list=PLo7mBDsRHu11lFVvylEAnY38VGNMK4Cf3"
+    },
+    {
+      "label": "Vidéo du talk sur le déploiement PaaS",
+      "url": "https://www.youtube.com/watch?v=DhhooojScM8"
+    },
+    {
+      "label": "Diapositives : Optimisations de performances avec PHP 7 (Julien Pauli)",
+      "url": "https://www.slideshare.net/jpauli/symfony-live-2017php7performances"
+    },
+    {
+      "label": "Diapositives : déployer sur un PaaS (Tristan Darricau)",
+      "url": "https://speakerdeck.com/nicofuma/symfony-live-paris-2017"
+    },
+    {
+      "label": "Blog de Kévin Dunglas : API Platform 2.1 à SymfonyLive 2017",
+      "url": "https://dunglas.dev/2017/04/api-platform-2-1-when-symfony-meets-reactjs-symfony-live-2017/"
+    },
+    {
+      "label": "Blog Symfony : A Week of Symfony #535",
+      "url": "https://symfony.com/blog/a-week-of-symfony-535-27-march-2-april-2017"
+    }
+  ]
 }

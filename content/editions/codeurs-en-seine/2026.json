@@ -10,9 +10,9 @@
   "theme": "Rencontre de codeuses & codeurs à Rouen (la conférence IT en Normandie)",
   "dateConfidence": "ok",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-16",
-  "corpus": "Programme officiel de la journée (titres, speakers, formats, horaires), page d'infos de l'édition, page Meetup de la communauté, et les transcripts de douze vidéos : conférence de Vinorth Varatharasan (2026-12-15), quickie de Jean-François Greffier (remis en ligne le 2026-12-15), keynotes de Houleymatou Baldé (publiée le 2026-12-07) et de Maxime Fournes (2026-11-26), conférences de Nicolas Frizzarin (2026-11-30), d'Olivier Doucet (2026-12-01), de Guillaume Lours (2026-12-02) quickie de François Eoche (2026-12-03) REX de Xavier Gorse (2026-12-04) quickie de Youen Chéné (2026-12-08) conférence de Loïc Magnette (2026-12-09) et conférence de Hafsa Elmaizi sur les code reviews (remise en ligne le 2026-12-15). Aucun retour participant public, article de blog ni slide trouvé à J+14.",
-  "limits": "Synthèse faite à J+14 : les retours participants n'existent toujours pas dans les sources accessibles. Hors les douze sessions avec transcript, les résumés se limitent à ce que disent les titres du programme. Les propos des speakers n'ont pas été vérifiés ici : Maxime Fournes milite pour une pause de l'IA, Guillaume Lours présente un produit de son employeur (Docker), et le témoignage d'Olivier Doucet est personnel et non mesuré.",
+  "synthesisUpdatedAt": "2026-12-17",
+  "corpus": "Programme officiel de la journée (titres, speakers, formats, horaires), page d'infos de l'édition, page Meetup de la communauté, et les transcripts de treize vidéos : quickie de Lansana Diomande (2026-12-16), conférence de Vinorth Varatharasan (2026-12-15), quickie de Jean-François Greffier (remis en ligne le 2026-12-15), keynotes de Houleymatou Baldé (publiée le 2026-12-07) et de Maxime Fournes (2026-11-26), conférences de Nicolas Frizzarin (2026-11-30), d'Olivier Doucet (2026-12-01), de Guillaume Lours (2026-12-02) quickie de François Eoche (2026-12-03) REX de Xavier Gorse (2026-12-04) quickie de Youen Chéné (2026-12-08) conférence de Loïc Magnette (2026-12-09) et conférence de Hafsa Elmaizi sur les code reviews (remise en ligne le 2026-12-15). Aucun retour participant public, article de blog ni slide trouvé à J+14.",
+  "limits": "Synthèse faite à J+14 : les retours participants n'existent toujours pas dans les sources accessibles. Hors les treize sessions avec transcript, les résumés se limitent à ce que disent les titres du programme. Les propos des speakers n'ont pas été vérifiés ici : Maxime Fournes milite pour une pause de l'IA, Guillaume Lours présente un produit de son employeur (Docker), et le témoignage d'Olivier Doucet est personnel et non mesuré.",
   "revisit": "Aucun post LinkedIn, blog ni retour de participant trouvé à J+1, J+3, J+5, J+8, J+13 ni J+14 (recherches web des 2026-11-24, 2026-11-25, 2026-11-27, 2026-12-02 et 2026-12-03 : seulement des annonces ; vidéos publiées à ce jour : Maxime Fournes, Heroes (sans transcript), Nicolas Frizzarin, Olivier Doucet, Guillaume Lours) : à reprendre quand retours et autres replays seront publiés.",
   "tldr": "Journée gratuite d'une trentaine de sessions au Kindarena de Rouen, **dominée par l'IA appliquée au développement** (agents de code, sécurité des LLM, REX), avec des contre-points sur la diversité, la qualité du code et l'accessibilité.",
   "keyTakeaways": [
@@ -228,6 +228,17 @@
       "video": { "youtubeId": "TOw4z63VbxI", "title": "Craftez vos composants front avec Playwright - Jean-François Greffier", "publishedAt": "2026-12-15", "transcript": true }
     },
     {
+      "id": "namastack-outbox-le-pattern-transactional-outbox-sans-prise-de-tete",
+      "day": "2026-11-19",
+      "type": "lightning",
+      "title": "Namastack Outbox : le pattern Transactional Outbox sans prise de tête",
+      "speakers": ["Lansana Diomande"],
+      "feedbackFrom": [],
+      "summary": "- Quickie de 15 minutes, en salle C, à 14h00. Ce qui suit vient du transcript de la vidéo (propos du speaker), pas de retours de participants.\n- **Le problème du dual write** : écrire en base et déclencher une action externe (e-mail, Kafka, API) ne sont pas atomiques. Un e-mail de bienvenue peut partir alors que l'inscription n'est pas enregistrée.\n- **Première parade** dans Spring : publier un événement traité après le commit ; l'action peut alors encore échouer et se perdre.\n- **Outbox** : écrire l'événement dans la même transaction que les données, puis le traiter par interrogation régulière. La livraison est *at least once*, d'où des traitements **idempotents** quand l'enjeu le demande (un remboursement, par exemple).\n- **Namastack Outbox**, bibliothèque open source Java et Kotlin : démo d'intégration Spring Boot, puis retries avec backoff et fallback, répartition entre instances par 256 partitions sans verrou ni leader, ordre préservé par clé.\n- Coûts admis : un léger délai lié au polling et un peu de complexité. Aucun retour de participant trouvé.",
+      "summarySources": ["transcript", "program"],
+      "video": { "youtubeId": "-FVdmNebEBM", "title": "Namastack Outbox : le pattern Transactional Outbox sans prise de tête - Lansana Diomande", "publishedAt": "2026-12-16", "transcript": true }
+    },
+    {
       "id": "de-6-mois-a-2-jours-la-revolution-llm-pour-le-traitement-documentaire",
       "day": "2026-11-19",
       "type": "talk",
@@ -252,7 +263,7 @@
     "Des MP3 d'eMule au web décentralisé (Grangeau)",
     "Lovable at first sight, atelier (Khin)",
     "Stop au code parano (Saint Etienne)",
-    "Quickies : DCQL/EUDI, TMUX, Namastack Outbox",
+    "Quickies : DCQL/EUDI, TMUX",
     "IA vocale souveraine : le défi des 500 ms (Lecocq)",
     "L'animation web responsable (Makelele)",
     "Accessibilité à l'échelle, atelier (Barbier)"
@@ -274,6 +285,7 @@
     {"label": "Vidéo : JavaScript : Pas celui auquel vous pensez - Loïc Magnette", "url": "https://www.youtube.com/watch?v=l-2P5nEDtzQ"},
     {"label": "Vidéo : Craftez vos composants front avec Playwright - Jean-François Greffier", "url": "https://www.youtube.com/watch?v=TOw4z63VbxI"},
     {"label": "Vidéo : Pourquoi vos code reviews passent à côté de l'essentiel - Hafsa Elmaizi", "url": "https://www.youtube.com/watch?v=A4NHWomdlDA"},
-    {"label": "Vidéo : De 6 mois à 2 jours, LLM et traitement documentaire - Vinorth Varatharasan", "url": "https://www.youtube.com/watch?v=ARaM7PbaIqc"}
+    {"label": "Vidéo : De 6 mois à 2 jours, LLM et traitement documentaire - Vinorth Varatharasan", "url": "https://www.youtube.com/watch?v=ARaM7PbaIqc"},
+    {"label": "Vidéo : Namastack Outbox, le pattern Transactional Outbox - Lansana Diomande", "url": "https://www.youtube.com/watch?v=-FVdmNebEBM"}
   ]
 }
