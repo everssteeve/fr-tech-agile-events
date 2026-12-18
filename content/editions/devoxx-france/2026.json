@@ -13,7 +13,7 @@
   "dateConfidence": "ok",
   "note": "14ᵉ édition, 22–24 avril 2026, Palais des Congrès de Paris — 4 980 participants (chiffre des organisateurs), 307 speakers, 259 talks dont 65 sur l'IA et les agents (décompte OVHcloud). Replays publiés en bloc le 12 mai 2026 sur la chaîne YouTube Devoxx France.",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-11",
+  "synthesisUpdatedAt": "2026-12-18",
   "corpus": "15 comptes-rendus publics lus (blogs d'entreprises : OVHcloud, Ippon, OCTO, Lunatech, Onepoint/dev.to, MARGO, Darkwood, Criteo/Medium, Néosoft, Takima ×2 ; blogs personnels : Denis Germain/zwindler (3 récaps quotidiens), Julien Wittouck, David Micheneau, Estéban Soubiran), publiés entre le 22 avril et le 16 juin 2026, plus un post LinkedIn d'entreprise (Crédit Agricole Technologies et Services), la description de la vidéo récap officielle et **9 transcripts** (les 6 keynotes, Éloge de la simplicité, L'Agentic Coding chez Doctolib, GitHub Actions et supply chain). S'y ajoutent des interviews Studio Devoxx de speakers, transcrites et signalées comme hors session (Paul Pinault, Albane Fagot-Veyron en deux parties, Sylvain Wallez, Théo Gianella), publiées entre septembre et novembre 2026.",
   "limits": "Aucun post LinkedIn individuel n'a pu être lu (la recherche web ne remonte que les posts officiels ou d'entreprises) : le corpus est un corpus de **blogs**, plus détaillé mais biaisé vers les entreprises sponsors/speakers (OVHcloud, Ippon, Takima, Criteo…) et vers l'IA. Sur 259 sessions, une cinquantaine seulement ont un retour, souvent d'une seule source ; le blog Darkwood, aux résumés proches des descriptifs officiels, n'est utilisé qu'en complément.",
   "tldr": "**L'IA a colonisé le programme (65 talks sur 259) mais l'édition marque son passage de la démo à l'ingénierie : agents, protocoles, évaluation, sécurité et plateforme. Les keynotes et les talks les plus appréciés rappellent pourtant que le vrai sujet reste humain et organisationnel.**",
@@ -1064,6 +1064,27 @@
       }
     },
     {
+      "id": "postgresql-sous-le-capot-mvcc-wal-et-requetes-benjamin-coenen",
+      "type": "other",
+      "title": "PostgreSQL sous le capot : MVCC, WAL et requêtes, interview de Benjamin Coenen (partie 1)",
+      "speakers": [
+        "Benjamin Coenen — Supabase"
+      ],
+      "feedbackFrom": [
+        "Benjamin Coenen (speaker, interview Studio Devoxx)"
+      ],
+      "summary": "- Contenu connu par l'**interview de Benjamin Coenen** (software engineer chez Supabase, développe en Rust autour de Postgres), partie 1, animée par Emmanuel (Bernard) ; le transcript ne rattache pas l'échange à une session précise de l'édition et s'interrompt en cours de discussion. Pas de retours de participants.\n- **Parcours** : électronique, assembleur sur microcontrôleurs, C, web (JavaScript, Node.js), Go, puis Rust, qu'il n'a réussi à apprendre qu'après avoir lu le livre en entier avant d'écrire du code, le compilateur guidant ensuite le développement. Il est arrivé à Supabase via ses contributions Rust et a révisé les internals de Postgres pendant deux semaines de congé avant de prendre le poste.\n- **Supabase** : présenté comme un back-end as a service open source, un Postgres managé « avec des super-pouvoirs » (API depuis le front, temps réel sur les changements de table, authentification OIDC, outils d'advisor et d'observabilité sur les plans de requête et la sécurité). Avec le vibe coding, beaucoup d'utilisateurs ne regardent pas ce qui tourne derrière ; lui apprécie de pouvoir quitter la plateforme.\n- **Pourquoi Postgres** : extensibilité (géospatial, séries temporelles, JSON/JSONB), bonnes configurations par défaut, communauté sérieuse qui ne fait pas la course à la feature, et sentiment de sécurité chez les décideurs. Position : éviter l'optimisation prématurée, utiliser Postgres pour beaucoup de choses en gardant un **chemin de migration** pensé, les problèmes de scale étant des « problèmes de riche » ; l'analytique (OLAP) reste une limite. Débat sur Doctolib et son monolithe, et exemple d'une file de tâches faite sur Postgres chez Supabase, qui ne tiendra pas à terme.\n- **MVCC** : lecture et écriture sans verrou tant qu'on n'en pose pas explicitement (`SELECT FOR UPDATE`). Chaque transaction reçoit un identifiant et un snapshot de ce qu'elle a le droit de voir ; un `UPDATE` ou `DELETE` crée une nouvelle version de la ligne, comme une liste chaînée, au lieu d'écraser ; le **vacuum** nettoie ensuite les versions que plus aucune transaction ne peut voir. Sur le cas de deux transactions qui modifient la même ligne, les interlocuteurs reconnaissent ne pas être sûrs du résultat (dépend du niveau d'isolation, Read Committed par défaut) et renvoient à une vérification.\n- **WAL** : seul écrit réellement synchrone (`fsync`), il note ce qu'on veut exécuter avant de répondre un succès, pour rejouer après un crash ce qui n'a pas encore été flushé du cache mémoire vers le disque ; les checkpoints (redo points) marquent jusqu'où les données sont durables.\n- **Cycle d'une requête** : analyse syntaxique puis sémantique, réécriture/optimisation, plan de requête (choix d'index ou de full scan), exécuteur qui ne connaît que le plan. Début d'explication sur la différence entre stockage par lignes (heap tables) et stockage en colonnes pour l'analytique.\n- Lecture critique : explications de vulgarisation de l'intervieweur et de l'invité, avec plusieurs points signalés comme à vérifier par eux-mêmes ; le transcript est automatique et la suite (partie 2) n'est pas intégrée.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "olIIwQFp5-I",
+        "title": "PostgreSQL sous le capot : MVCC, WAL et requêtes avec Benjamin Coenen (Supabase) partie 1",
+        "publishedAt": "2026-12-17",
+        "transcript": true
+      }
+    },
+    {
       "id": "github-actions-une-bombe-a-retardement",
       "type": "talk",
       "title": "GitHub Actions : une bombe à retardement pour la supply chain security",
@@ -1131,6 +1152,10 @@
     {
       "label": "Interview Studio Devoxx : « MCP : le Far West des specs IA, vu par un mainteneur du SDK Java », Daniel Garnier-Moiroux (10/12/2026, transcript 7rU0lx3zF5o)",
       "url": "https://www.youtube.com/watch?v=7rU0lx3zF5o"
+    },
+    {
+      "label": "Interview Studio Devoxx : « PostgreSQL sous le capot : MVCC, WAL et requêtes », Benjamin Coenen, partie 1 (17/12/2026, transcript olIIwQFp5-I)",
+      "url": "https://www.youtube.com/watch?v=olIIwQFp5-I"
     },
     {
       "label": "Chaîne YouTube Devoxx France — playlist 2026",

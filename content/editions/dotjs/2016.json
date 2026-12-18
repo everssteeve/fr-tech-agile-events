@@ -8,6 +8,205 @@
   "venue": "Dock Pullman",
   "url": "https://web.archive.org/web/20161101/http://www.dotjs.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-18",
+  "revisit": "Corpus mince : deux comptes-rendus de participants seulement (blog Marmelab, notes GitHub), aucun post LinkedIn lu, programme officiel et vidéos dotconferences non consultés (archive web inaccessible).",
+  "corpus": "Deux comptes-rendus publics de l'époque : les « Minutes of DotJS 2016 » du blog Marmelab (22/12/2016, deux auteurs) et des notes personnelles publiées sur GitHub (dépôt inside/dotjs2016-recap). Aucune transcription ni slide lue directement.",
+  "limits": "Corpus très mince et partiel : les auteurs reconnaissent avoir manqué certaines conférences (dont celle d'Evan You pour Marmelab) et les notes GitHub sont incomplètes. Le programme officiel et les vidéos n'ont pas pu être consultés ; les titres de talks sont ceux des sujets rapportés, pas forcément les intitulés officiels. Les résumés sont des paraphrases de ces deux sources.",
+  "tldr": "**dotJS 2016 a surtout tourné autour du futur du web et de l'écosystème npm : service workers et apps progressives, modules natifs contre bundles, Babel ciblé, rendu serveur React avec Next.js, Vue.js en ascension.**",
+  "keyTakeaways": [
+    "Ne pas tout transpiler : cibler les environnements avec babel-preset-env (Porteneuve, d'après Marmelab).",
+    "Adopter progressivement une nouvelle config de lint avec lint-filter, qui ne signale que les erreurs sur le code modifié (lightning talk, d'après Marmelab et notes GitHub).",
+    "Valider les données entrantes pour éviter les injections NoSQL avec MongoDB (lightning talk, d'après les notes GitHub).",
+    "Se méfier des compteurs de téléchargements GitHub (gonflés par la CI) et regarder la vitalité réelle d'un projet (Sikelianos, d'après Marmelab).",
+    "Le rendu serveur compte pour l'accessibilité : une app React classique est vide au premier chargement (Rauch, d'après Marmelab).",
+    "Surveiller les standards à venir (type de script module, service workers) avant de miser sur un bundler (Bedford, d'après Marmelab)."
+  ],
+  "sessions": [
+    {
+      "id": "service-workers-et-appification-du-web",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Service workers et « appification » du web",
+      "speakers": [
+        "Nolan Lawson"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Les **apps progressives** sont présentées comme la prochaine grande étape du web.\n- Les service workers apportent **offline, notifications push et synchronisation en arrière-plan**.\n- Les notes GitHub précisent que le talk couvrait l'implémentation dans Microsoft Edge.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "realite-virtuelle-sur-le-web",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Réalité virtuelle sur le web",
+      "speakers": [
+        "Ada Rose Edwards — Samsung Internet"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Vision d'une **« Remote Copresence »** sur le web, appuyée sur le RTC pair à pair, le streaming audio, les CDN et les service workers.\n- Travail vers un possible **standard W3C** pour le VR web.\n- Cas d'usage évoqué dans les notes GitHub : les annonces immobilières.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "surgical-usage-of-babel",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Surgical usage of Babel",
+      "speakers": [
+        "Christophe Porteneuve"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- ES6 est presque entièrement supporté par navigateurs et Node : **transpiler tout est souvent inutile**.\n- Démo de **babel-preset-env** qui, selon Marmelab, « a impressionné » la salle.\n- Babel reste utile car certaines specs n'atteindront jamais le stade 4.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "unbundling-the-future-web",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Unbundling the future web",
+      "speakers": [
+        "Guy Bedford"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Un futur type de script **`module`** permettrait au navigateur d'importer les modules directement, au lieu de gros bundles.\n- Sujets liés : partage de code, lazy loading, tree shaking, élimination du code mort ; défense de **SystemJS**.\n- Marmelab note qu'aucune échéance n'existe pour le standard ; les auteurs des notes GitHub ont préféré webpack.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "javascript-userland",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "JavaScript userland",
+      "speakers": [
+        "Zeke Sikelianos"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Comparaison de la scission io.js/Node.js avec la situation **Yarn/npm** ; npm@5 axé performance et shrinkwrap.\n- **Les compteurs de téléchargements GitHub sont peu fiables** (gonflés par la CI) : regarder plutôt le pouls du projet.\n- Outils cités : **ghub.io** (redirection vers la page GitHub d'un paquet npm), bangs DuckDuckGo, et une liste d'outils (npmrc, npm-hub, OctoLinker, etc.) dans les notes GitHub.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "crypto-in-node-js",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Crypto in Node.js",
+      "speakers": [
+        "Fedor Indutny"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab"
+      ],
+      "summary": "- Talk sur la **disposition mémoire du heap V8** et le débogage bas niveau, avec la recommandation de **llnode**.\n- Les auteurs de Marmelab avouent avoir été « complètement perdus » : talk très technique.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "livejs",
+      "day": "2016-12-05",
+      "type": "other",
+      "title": "LiveJS",
+      "speakers": [
+        "Sam Wray",
+        "Tim Pietrusky"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Performance audiovisuelle : **Web Audio API** (meyda, modV) pour des visualisations canvas en temps réel.\n- **Web MIDI API** pilotant machine à fumée, lumières et rideau de LED via un Raspberry Pi ; les notes GitHub mentionnent aussi une Game Boy Advance.\n- Qualifié de « show audiovisuel incroyable » par Marmelab.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "next-js-et-javascript-universel",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Next.js et JavaScript universel",
+      "speakers": [
+        "Guillermo Rauch — Zeit"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- **Le rendu serveur compte pour l'accessibilité** : une app React typique est vide au premier chargement.\n- Next.js, micro-framework de rendu serveur React : composant `Link` avec préchargement via service worker, code splitting intégré, composant `Head`, CSS-in-JS.\n- Défis cités : apps mobiles rapides et fin de la fatigue des frameworks. Formule retenue : *« There is no silver bullet, just tradeoffs. »*",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "how-the-web-ecosystem-shaped-angular",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "How the web ecosystem shaped Angular",
+      "speakers": [
+        "Igor Minar — Google"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Retour sur les quatre années entre Angular 1 et 2 : ES6, Web Components, RxJS, TypeScript, Ember CLI.\n- React décrit comme un **« idea challenger »** plutôt qu'un concurrent.\n- Conseil aux mainteneurs open source : **rester ouvert et écouter les contributeurs**.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "vue-js",
+      "day": "2016-12-05",
+      "type": "talk",
+      "title": "Vue.js",
+      "speakers": [
+        "Evan You"
+      ],
+      "feedbackFrom": [
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Selon les notes GitHub, Vue optimise le rendu par **push plutôt que pull**, sans avoir à écrire `shouldComponentUpdate` comme dans React.\n- Le projet est financé via Patreon.\n- Marmelab dit avoir manqué ce talk, notamment sur le futur virtual DOM de Vue.",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "lightning-talks",
+      "day": "2016-12-05",
+      "type": "lightning",
+      "title": "Lightning talks",
+      "speakers": [
+        "Marko Kovacevic",
+        "Rolf Erik Lekang",
+        "Maxime Thirouin",
+        "Bertrand Chevrier",
+        "Gonçalo Morais",
+        "Sebastien Chopin",
+        "Thomas Belin"
+      ],
+      "feedbackFrom": [
+        "Blog Marmelab",
+        "Notes GitHub (inside)"
+      ],
+      "summary": "- Marmelab les juge **« lourds en publicité, légers en substance »**, avec quelques astuces utiles.\n- Sujets : RxJS avec Redux (Kovacevic), **lint-filter** et auto-fix ESLint (Lekang), phenomic.io, générateur statique React (Thirouin), webvim (Chevrier), opérateurs binaires (Morais), **Nuxt.js** inspiré de Next.js sur Vue (Chopin), cycle.js (Belin).\n- Les notes GitHub ajoutent un talk non attribué sur l'injection NoSQL dans MongoDB (valider les données).",
+      "summarySources": ["blog"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    {
+      "label": "Minutes of DotJS 2016 (Marmelab, 22/12/2016)",
+      "url": "https://marmelab.com/blog/2016/12/22/minutes-of-dotjs-2016.html"
+    },
+    {
+      "label": "Notes personnelles dotJS 2016 (GitHub, inside/dotjs2016-recap)",
+      "url": "https://github.com/inside/dotjs2016-recap"
+    },
+    {
+      "label": "Site dotJS 2016 (archive web)",
+      "url": "https://web.archive.org/web/20161101/http://www.dotjs.io/"
+    }
+  ]
 }

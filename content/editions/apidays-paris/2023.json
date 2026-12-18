@@ -11,10 +11,10 @@
   "dateConfidence": "sec",
   "note": "Dates annoncées sur la page archivée en janvier 2023 et confirmées par l'OpenAPI Initiative, Axway et Orange ; CNIT Forest rénové (blog Cisco). Environ 3 500 inscriptions selon le rapport de l'OpenAPI Initiative. Playlist YouTube « Apidays Paris 2023 ».",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-10-28",
-  "revisit": "Aucun post LinkedIn ni compte-rendu de participant indépendant lu (quota de 8 recherches épuisé) ; programme officiel non consulté (Wayback Machine inaccessible), aucun transcript YouTube récupéré (pas d'accès shell à yt-dlp). Synthèse fondée sur les slides publiées et des billets de sponsors ou speakers.",
-  "corpus": "Une soixantaine de decks « Apidays Paris 2023 » publiés par apidays sur Speaker Deck (14 au 29 décembre 2023), dont 26 lus en détail ; rapport post-événement de l'OpenAPI Initiative (14 décembre 2023) ; billets de JSON Schema (Benjamin Granados, 18 décembre 2023), de Cisco DevNet (Stève Sfartz, speaker, 20 décembre 2023) et d'Orange Developer ; page sponsor d'Axway ; une vingtaine de titres de vidéos de la playlist YouTube repérés via la recherche.",
-  "limits": "Aucun retour de participant indépendant : les seules voix extérieures aux slides sont des sponsors, des organisations de standards ou des speakers parlant de leur propre session. Les résumés reposent sur le texte extrait des slides (sans le discours oral) et les keynotes du main stage n'ont pas pu être identifiées faute d'accès au programme archivé. Les jours de session ne sont connus que pour la piste OpenAPI et la keynote Axway.",
+  "synthesisUpdatedAt": "2026-12-18",
+  "revisit": "Revue du 2026-12-18 : toujours aucun post LinkedIn ni compte-rendu de participant indépendant trouvé (recherches web sans résultat LinkedIn, Medium ou dev.to) ; programme officiel apidays.global/paris2023 en 404, aucun transcript. Les seules voix ajoutées sont celles d'une speaker (Postman) et d'un sponsor (Telefónica).",
+  "corpus": "Une soixantaine de decks « Apidays Paris 2023 » publiés par apidays sur Speaker Deck (14 au 29 décembre 2023), dont 26 lus en détail ; rapport post-événement de l'OpenAPI Initiative (14 décembre 2023) ; billets de JSON Schema (Benjamin Granados, 18 décembre 2023), de Cisco DevNet (Stève Sfartz, speaker, 20 décembre 2023) et d'Orange Developer ; page sponsor d'Axway ; une vingtaine de titres de vidéos de la playlist YouTube repérés via la recherche. Ajouts du 18 décembre 2026 : billet de Meenakshi Dhanani (Postman, 9 janvier 2024) sur le GraphQL Day et page Telefónica Open Gateway sur sa participation.",
+  "limits": "Aucun retour de participant indépendant : les seules voix extérieures aux slides sont des sponsors, des organisations de standards ou des speakers parlant de leur propre session. Les résumés reposent sur le texte extrait des slides (sans le discours oral) et les keynotes du main stage n'ont pas pu être identifiées faute d'accès au programme officiel. Les jours de session ne sont connus que pour la piste OpenAPI, la keynote Axway, le GraphQL Day (6 au 8 décembre) et les interventions Telefónica (8 décembre).",
   "tldr": "Une édition très « plateforme » où l'API est traitée comme un **contrat à gouverner à l'échelle** (OpenAPI, AsyncAPI, design first, versioning, sécurité des accès), avec en toile de fond les **API réseau des opérateurs** (Open Gateway, CAMARA) et une première vague de réflexions sur **l'IA générative et la sobriété numérique**.",
   "keyTakeaways": [
     "Ne versionner que les changements cassants du contrat, exposer les versions derrière une gateway et **communiquer** (changelog, en-têtes de dépréciation, scopes par version) (Alexandre Touret, Worldline).",
@@ -153,10 +153,28 @@
       "speakers": [
         "Martin Bonnin — Apollo GraphQL"
       ],
-      "feedbackFrom": [],
-      "summary": "- **Le null est surchargé** : *« Error null != Semantic null »*.\n- Post-mortem : une vidéo fraîchement uploadée sans titre a cassé les clients, alors que *« This was a backward compatible schema change! »*.\n- Les données partielles créent un **jeu de devinettes** : 10 champs, 1 024 combinaisons d'états.\n- Propositions du groupe de travail : `@semanticNonNull`, strict nullability, Client Controlled Nullability (`@catch`)… En attendant, **documenter la nullabilité** dans le schéma et rejoindre le nullability-wg.",
+      "feedbackFrom": [
+        "Meenakshi Dhanani (blog Postman, GraphQL Day)"
+      ],
+      "summary": "- **Le null est surchargé** : *« Error null != Semantic null »*.\n- Post-mortem : une vidéo fraîchement uploadée sans titre a cassé les clients, alors que *« This was a backward compatible schema change! »*.\n- Les données partielles créent un **jeu de devinettes** : 10 champs, 1 024 combinaisons d'états.\n- Propositions du groupe de travail : `@semanticNonNull`, strict nullability, Client Controlled Nullability (`@catch`)… En attendant, **documenter la nullabilité** dans le schéma et rejoindre le nullability-wg.\n- Le billet de Postman distingue null d'erreur, null sémantique et formes mixtes, et note que la gestion du null reste source de confusion malgré les types et l'introspection.",
       "summarySources": [
-        "slides"
+        "slides",
+        "blog"
+      ]
+    },
+    {
+      "id": "how-to-not-break-your-graphql-clients",
+      "type": "talk",
+      "title": "How to Not Break Your GraphQL Clients",
+      "speakers": [
+        "Pascal Senn — Chilli Cream"
+      ],
+      "feedbackFrom": [
+        "Meenakshi Dhanani (blog Postman, GraphQL Day)"
+      ],
+      "summary": "- Talk du GraphQL Day sur la stabilité d'un schéma utilisé par de nombreux clients.\n- Met en avant les **registres de schémas et de clients** pour faire évoluer un schéma sans casser les applications existantes.\n- Résumé tiré d'un billet de Postman (ni slides ni retour direct lus).",
+      "summarySources": [
+        "blog"
       ]
     },
     {
@@ -166,8 +184,10 @@
       "speakers": [
         "Meenakshi Dhanani — Postman"
       ],
-      "feedbackFrom": [],
-      "summary": "- En GraphQL, un quota de requêtes ne suffit pas : il faut une **analyse du coût des requêtes** (complexité de type, taille des données).\n- La pagination change radicalement le coût d'un même champ ; le calcul de complexité a lui-même un coût sur les requêtes profondes.\n- Le coût peut servir à l'équilibrage de charge, à la prévention des attaques et à la **monétisation**.\n- Conclusion : une bonne stratégie *« consists of not one but a combination of all these techniques »* ; pistes futures, compilation de requêtes et ML pour ajuster les règles.",
+      "feedbackFrom": [
+        "Meenakshi Dhanani (speaker, blog Postman)"
+      ],
+      "summary": "- Selon le billet de la speaker, le talk s'inscrivait dans le **GraphQL Day**, organisé avec la GraphQL Foundation : un endpoint unique pour des requêtes très variées impose des approches plus fines que le décompte de requêtes (speaker).\n- En GraphQL, un quota de requêtes ne suffit pas : il faut une **analyse du coût des requêtes** (complexité de type, taille des données).\n- La pagination change radicalement le coût d'un même champ ; le calcul de complexité a lui-même un coût sur les requêtes profondes.\n- Le coût peut servir à l'équilibrage de charge, à la prévention des attaques et à la **monétisation**.\n- Conclusion : une bonne stratégie *« consists of not one but a combination of all these techniques »* ; pistes futures, compilation de requêtes et ML pour ajuster les règles.",
       "summarySources": [
         "slides"
       ]
@@ -205,15 +225,19 @@
     },
     {
       "id": "unlock-network-potential-using-the-open-gateway-api-codes",
+      "day": "2023-12-08",
       "type": "talk",
       "title": "Unlock Network Potential Using The Open Gateway API Codes",
       "speakers": [
         "David Del Val — Telefónica"
       ],
-      "feedbackFrom": [],
-      "summary": "- Les opérateurs détiennent des capacités précieuses (localisation, identité, paiement, connectivité) mais leur intégration est *« Ad-hoc, high cost, legal, contracts & mono-telco »*.\n- **Open Gateway** (initiative GSMA) les expose via des **API globales et standardisées**, issues du projet CAMARA : SIM Swap, Device Location, Carrier Billing, Quality on Demand.\n- Le **consentement et la vie privée restent à la charge de l'opérateur** ; agrégateurs et clouds sont la porte d'entrée la plus simple pour les développeurs.\n- Cas d'usage : événements sportifs immersifs, paiement sur facture opérateur, lutte contre la fraude. Aucun chiffre d'adoption dans les slides.",
+      "feedbackFrom": [
+        "Page Telefónica Open Gateway (sponsor)"
+      ],
+      "summary": "- Selon la page de Telefónica, intervention du 8 décembre de David del Val (Global Director, Open Gateway), titrée « Unlock network potential with the Open Gateway API code ».\n- Les opérateurs détiennent des capacités précieuses (localisation, identité, paiement, connectivité) mais leur intégration est *« Ad-hoc, high cost, legal, contracts & mono-telco »*.\n- **Open Gateway** (initiative GSMA) les expose via des **API globales et standardisées**, issues du projet CAMARA : SIM Swap, Device Location, Carrier Billing, Quality on Demand.\n- Le **consentement et la vie privée restent à la charge de l'opérateur** ; agrégateurs et clouds sont la porte d'entrée la plus simple pour les développeurs.\n- Cas d'usage : événements sportifs immersifs, paiement sur facture opérateur, lutte contre la fraude. Aucun chiffre d'adoption dans les slides.",
       "summarySources": [
-        "slides"
+        "slides",
+        "blog"
       ],
       "video": {
         "youtubeId": "C_QUbadHuSI",
@@ -223,8 +247,9 @@
     },
     {
       "id": "panel-open-gateway-ecosysteme-operateurs",
+      "day": "2023-12-08",
       "type": "roundtable",
-      "title": "Panel sur l'écosystème Open Gateway et la standardisation des API réseau",
+      "title": "GSMA Open Gateway Telco : A Global Ecosystem for Standard Telco APIs, Unlocking The Network for Developers",
       "speakers": [
         "Orange",
         "Telefónica",
@@ -234,9 +259,10 @@
         "GSMA"
       ],
       "feedbackFrom": [
-        "Blog Orange Developer (participant au panel)"
+        "Blog Orange Developer (participant au panel)",
+        "Page Telefónica Open Gateway (sponsor)"
       ],
-      "summary": "- Panel réunissant opérateurs, fournisseurs cloud et GSMA sur la manière dont l'industrie **ouvre les réseaux mobiles aux développeurs** via Open Gateway et la standardisation des API (titre exact non retrouvé).\n- Côté Orange, deux autres interventions : **Otilia Anton** sur l'usage des API CAMARA via Orange Developer, et **Bruno Salinier** (Orange Business) avec **Nicolas Muhadri** (StreamMind) sur les API **Live Identity** au service d'une offre d'identité numérique.\n- Message porté par Orange : *« APIs are a critical interface for connecting systems and data »* ; la collaboration entre opérateurs, clouds et organismes de standardisation est présentée comme le fait marquant.\n- Lecture critique : récit d'un participant sponsor, sans voix extérieure.",
+      "summary": "- Panel du 8 décembre (jour et titre donnés par la page de Telefónica) réunissant opérateurs, fournisseurs cloud et GSMA sur la manière dont l'industrie **ouvre les réseaux mobiles aux développeurs** via Open Gateway et la standardisation des API.\n- Côté Orange, deux autres interventions : **Otilia Anton** sur l'usage des API CAMARA via Orange Developer, et **Bruno Salinier** (Orange Business) avec **Nicolas Muhadri** (StreamMind) sur les API **Live Identity** au service d'une offre d'identité numérique.\n- Message porté par Orange : *« APIs are a critical interface for connecting systems and data »* ; la collaboration entre opérateurs, clouds et organismes de standardisation est présentée comme le fait marquant.\n- Lecture critique : récit d'un participant sponsor, sans voix extérieure.",
       "summarySources": [
         "blog"
       ]
@@ -525,6 +551,14 @@
     {
       "label": "Axway : page événement apidays Paris 2023 (keynote et workshop, page désormais redirigée)",
       "url": "https://go2.axway.com/2023_Apidays-PARIS_LP.html"
+    },
+    {
+      "label": "Postman : Highlights of GraphQL Day at Apidays Paris (Meenakshi Dhanani, 9 janvier 2024)",
+      "url": "https://blog.postman.com/highlights-of-graphql-day-at-apidays-paris/"
+    },
+    {
+      "label": "Telefónica Open Gateway : apidays Paris 2023",
+      "url": "https://opengateway.telefonica.com/en/news/events/apidays-paris-2023"
     },
     {
       "label": "Posts LinkedIn : aucun lu (aucun résultat exploitable dans les recherches)"
