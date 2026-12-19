@@ -7,7 +7,232 @@
   "city": "Blagnac",
   "venue": "IUT de Blagnac",
   "url": "https://devfesttoulouse.fr/fr/editions/2016",
+  "programUrl": "https://devfesttoulouse.fr/fr/editions/2016",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-19",
+  "revisit": "Un seul retour de participant trouvé (blog Palo IT) et deux supports lus ; le reste repose sur les descriptifs du programme.",
+  "corpus": "Page officielle 2016 (300 participants, 23 conférenciers et 3 tracks annoncés), programme et descriptifs de l'ancien site archivé, les supports de deux sessions (Feign, Kotlin) et un billet de participant (Julien Alagnou, blog Palo IT).",
+  "limits": "Aucune vidéo de session trouvée (la playlist 2016 ne contient que l'aftermovie, non exploité). La plupart des résumés reprennent l'annonce faite avant l'événement : ils disent ce qui était prévu, pas ce qui a été dit sur scène.",
+  "tldr": "Pour sa première édition, le DevFest Toulouse dresse la carte du développeur de 2016 : **données massives sur le cloud, web et mobile qui se rapprochent**, et les premiers pas de Kotlin, de TensorFlow et de Docker en production.",
+  "keyTakeaways": [
+    "En Big Data, le défi principal est de consommer de grands volumes d'événements et d'en tirer des analyses en temps réel, pas seulement de stocker (Didier Girard, d'après Julien Alagnou).",
+    "Pour un client REST en Java, déclarer une interface et laisser Feign l'implémenter, avec des encodeurs et un client HTTP interchangeables (Igor Laborie, slides).",
+    "Avec Feign, obtenir l'asynchrone par CompletableFuture ou Hystrix plutôt qu'en écrivant un décodeur dédié (Igor Laborie, slides).",
+    "Essayer Kotlin pour réduire la verbosité et les NullPointerException, en gardant l'interopérabilité avec Java (Arnaud Giuliani, slides).",
+    "Avant de mettre Docker en production, traiter le monitoring des conteneurs, les logs, le scheduling et les données (François Teychene, annonce de session).",
+    "Ce n'est pas parce qu'on peut partager du code entre web et natif qu'il faut le faire : regarder aussi la maintenance (Sebastian Witalec, annonce de session)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-d-ouverture-evolution-du-metier-de-developpeur",
+      "day": "2016-11-03",
+      "type": "keynote",
+      "title": "Évolution du métier de développeur ces dernières années",
+      "speakers": ["Alex Danvy — Microsoft"],
+      "summary": "- Keynote d'ouverture, précédée des remerciements aux sponsors et partenaires (programme).\n- Au menu annoncé : **les évolutions du métier de développeur** des dernières années.\n- L'intention affichée : faire comprendre aux participants pourquoi ils ont bien fait d'être là.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "cloud-analytics-de-0-a-100000-evenements-par-seconde",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Cloud Analytics : de 0 à 100000 événements par seconde en 50'",
+      "speakers": ["Didier Girard — Sfeir"],
+      "feedbackFrom": ["Julien Alagnou (blog Palo IT)"],
+      "summary": "- Annonce : construire en 50 minutes une chaîne d'analyse complète, de l'ingestion au reporting temps réel, avec du live coding (programme).\n- Retenu par un participant : **le défi n'est pas seulement de stocker**, mais de consommer de gros volumes d'événements et d'en tirer des informations en temps réel (Julien Alagnou).\n- Présentation d'une architecture type sur Google Cloud Platform, puis démo en direct d'une application traitant environ 100 000 événements par seconde.\n- Le billet qualifie la session d'excellente.\n- Outils cités dans l'annonce : BigQuery, Dataflow, PubSub, Data Studio, Datalab, Compute Engine.",
+      "summarySources": ["feedback", "program"]
+    },
+    {
+      "id": "client-rest-en-java-trop-facile-avec-feign",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Client REST en Java : trop facile avec Feign !",
+      "speakers": ["Igor Laborie — Darwin"],
+      "summary": "- Point de départ : les microservices remettent l'écriture du client REST au premier plan (programme).\n- Avec Feign (Netflix, licence Apache 2.0), on **déclare une interface Java** et la bibliothèque l'implémente à l'exécution par proxy et réflexion, sans « magie » (slides).\n- Comparaison de taille : environ 336 Ko pour Feign, 740 Ko pour Retrofit 2, 4,6 Mo pour Jersey.\n- Encodeurs JSON et XML au choix, client HTTP remplaçable (Apache HttpClient, OkHttp), répartition de charge avec Ribbon.\n- Pour l'asynchrone et le disjoncteur : CompletableFuture ou Hystrix ; HTTP/2 présenté à travers les préversions de Java 9.\n- Live coding annoncé sur un microservice de chats fourni en image Docker.",
+      "summarySources": ["program", "slides"]
+    },
+    {
+      "id": "develop-a-reactive-android-app-with-kotlin",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Develop a reactive Android app with Kotlin",
+      "speakers": ["Arnaud Giuliani — ekito"],
+      "summary": "- Kotlin 1.0, sorti début 2016, présenté comme une **alternative à Java sur Android** : moins de verbosité, sécurité face aux null, interopérabilité complète (slides).\n- Tour du langage : data classes, fonctions d'extension, lambdas, expression `when`, paramètres nommés et par défaut.\n- Outillage Android : configuration Gradle (Kotlin 1.0.4), Android Extensions pour se passer de `findViewById`, Anko pour les layouts et les tâches asynchrones.\n- Programmation réactive avec RxJava combiné à Retrofit et Realm.\n- Démo annoncée dans les slides : une application météo réactive.",
+      "summarySources": ["program", "slides"]
+    },
+    {
+      "id": "de-angular-a-react-ou-pas",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "De Angular à React (ou pas)",
+      "speakers": ["Gilles Debunne — Freelance"],
+      "summary": "- Retour d'expérience annoncé après un an de Tech Lead AngularJS, puis un projet en solo en React.\n- Raisons du choix : Angular 2 jugé **très différent du 1 et pas encore mûr**, échos favorables sur React, envie d'apprendre.\n- Contexte : une application utilisée par 5000 nouvelles personnes par jour, qui doit être fiable et donc fortement testée.\n- L'annonce promettait de comparer les deux et de dire s'il était resté sur React ; la réponse ne figure pas dans les sources lues.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "clean-code",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Clean Code",
+      "speakers": ["Antoine Vernois — Crafting Labs"],
+      "summary": "- Ouverture sur le 9e principe du manifeste agile : **l'excellence technique renforce l'agilité**.\n- Questions annoncées : à quoi sert un code propre, comment s'y mettre, par où commencer.\n- Une session qui veut d'abord interroger le rapport au code et au métier.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "sharing-code-between-web-and-native-apps",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Sharing Code Between Web and Native Apps",
+      "speakers": ["Sebastian Witalec — Progress"],
+      "summary": "- En anglais : NativeScript permet aux développeurs Angular de partager du code entre web et applications iOS et Android.\n- Démonstration annoncée de composants Angular utilisés dans le navigateur et sur mobile.\n- Mise en garde : **pouvoir partager ne veut pas dire devoir le faire** ; le même code est ensuite jugé sous l'angle de la maintenance.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "webvr-de-la-realite-virtuelle-dans-nos-navigateurs",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "WebVR : de la réalité virtuelle dans nos navigateurs, en route vers le Metaverse !",
+      "speakers": ["Olivier Guillet — Emotic"],
+      "summary": "- WebVR présentée comme une **future norme W3C**, encore à l'état de brouillon.\n- API JavaScript expérimentale pour piloter un casque depuis le navigateur.\n- Du Google Cardboard au HTC Vive.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "dans-les-coulisses-de-google-bigquery",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Dans les coulisses de Google BigQuery",
+      "speakers": ["Aurélie Vache — ATCHIK"],
+      "feedbackFrom": ["Julien Alagnou (blog Palo IT)"],
+      "summary": "- BigQuery, l'offre « Analytics as a Service » de Google (programme).\n- Angle annoncé : à côté d'Hadoop, Elasticsearch ou Spark, un service dont on parle peu mais qui peut **tirer son épingle du jeu** dans plusieurs cas.\n- Un participant cite la session parmi celles qui l'intéressaient sur le Big Data avec Google Cloud, sans en détailler le contenu (Julien Alagnou).",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "don-t-call-me-just-a-website-anymore-progressive-web-app",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Don't call me just a website anymore. I am a progressive web app",
+      "speakers": ["Olivier Leplus — Google"],
+      "summary": "- Après la domination des applications natives sur mobile, **le web n'a pas dit son dernier mot**.\n- Les progressive web apps visent à offrir sur un site la même expérience qu'une application native.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "wanna-more-fire-let-s-try-polymerfire",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Wanna more fire? Let's try polymerfire!",
+      "speakers": ["Sofiya Huts — JustAnswer.com"],
+      "summary": "- En anglais : construire une application web avec Polymer et Firebase en respectant les canons des progressive web apps.\n- Astuces annoncées sur le composant Polymerfire et sur **le mode hors ligne**.\n- Point d'attention : Firebase utilisant les WebSockets, un service worker ne suffit pas pour les données.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "tips-productivite-et-developpement-android",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Tips : productivité et développement Android",
+      "speakers": ["Romain Mouton — Webedia"],
+      "summary": "- Format annoncé : **une slide, une astuce**, avec interaction.\n- Raccourcis, configuration et plugins d'Android Studio, méthodes utilitaires peu connues du SDK, outils externes.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "les-acteurs-un-modele-pour-dompter-le-parallelisme",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Les Acteurs, un modèle pour dompter le parallélisme",
+      "speakers": ["Frédéric Cabestre — EasyMile"],
+      "summary": "- Programmer les machines multi-cœur tient souvent de l'exercice de style.\n- Le **modèle d'acteurs**, apparu dans les années 70, a fait ses preuves avec Erlang/OTP et Akka.\n- Tour annoncé des principes, des forces et des faiblesses.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "tensorflow-et-l-apprentissage-profond-sans-les-equations-differentielles",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Tensorflow et l'apprentissage profond, sans les équations différentielles",
+      "speakers": ["Martin Gorner — Google"],
+      "summary": "- Avec TensorFlow, l'apprentissage automatique passe **de la science de laboratoire au métier d'ingénieur**.\n- Au programme : choisir l'architecture de réseau de neurones adaptée et gérer son entraînement.\n- La reconnaissance d'écriture manuscrite en quelques lignes de Python, avec des astuces d'ingénieur.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "modules-angular-2-des-bundles-au-chargement-dynamique",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Modules Angular 2 : des bundles au chargement dynamique",
+      "speakers": ["Thierry Chatel — MethoTIC Conseil"],
+      "summary": "- Les modules, arrivés avec la RC5 d'Angular 2, **changent la façon de structurer une application**.\n- Ce qu'ils apportent en simplification et en encapsulation, et leur lien avec l'injection de dépendances hiérarchique.\n- Question posée : le mythe des composants sur étagère devient-il réalité ?",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "au-secours-ma-prod-est-sous-docker",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Au secours, ma prod est sous Docker !",
+      "speakers": ["François Teychene — Tabmo"],
+      "summary": "- Scénario annoncé : Docker adopté en développement, puis sur des environnements intermédiaires, et **la production fait surgir les problèmes**.\n- Monitoring des conteneurs, gestion des logs, scheduling, gestion des données.\n- Tour d'horizon des approches et des solutions existantes.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "fast-cars-big-data-streaming-formule-1",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Fast Cars, Big Data, ou comment le streaming peut aider la Formule 1 !",
+      "speakers": ["Tugdual Grall — MapR"],
+      "summary": "- Démonstration à partir des données d'un simulateur de course (TORCS).\n- Capture avec Kafka, traitement avec Spark Streaming, visualisation temps réel par WebSocket.\n- Analyse en lot avec Spark ML (maintenance prédictive) ou en SQL avec Apache Drill.\n- Idée directrice : **une seule plateforme** pour capturer, traiter, stocker et analyser.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "android-et-programmation-reactive-rxjava",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Android et programmation réactive : RxJava",
+      "speakers": ["Elisabel Généreux — DocDoku"],
+      "summary": "- Question posée : **comment et pourquoi** utiliser la programmation réactive avec RxJava sur Android.\n- L'annonce se limite à cette phrase.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "data-science-in-space",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "Data science in space",
+      "speakers": ["Cédric Cormont — Capgemini", "Delphine Nobileau — Capgemini"],
+      "summary": "- Cloud, big data et machine learning appliqués aux **données spatiales**.\n- Traitement, analyse et valorisation présentés comme des enjeux d'avenir.\n- Cas d'usage annoncé : le suivi de la culture du riz à partir des données Sentinel 1.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "20-cool-things-about-google-cloud-platform",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "20 cool things about Google Cloud Platform",
+      "speakers": ["Alain Regnier — Alto Labs"],
+      "feedbackFrom": ["Julien Alagnou (blog Palo IT)"],
+      "summary": "- Vue d'ensemble de GCP : machines virtuelles, PaaS, bases SQL et NoSQL, Big Data, conteneurs, machine learning (programme).\n- **Vingt points mis en avant**, avec astuces et retours d'un développeur utilisateur de la plateforme depuis plusieurs années.\n- Un participant cite la session parmi celles qui l'intéressaient, sans en détailler le contenu (Julien Alagnou).",
+      "summarySources": ["program", "feedback"]
+    },
+    {
+      "id": "de-java-a-swift-en-deux-temps-trois-mouvements",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "De Java à Swift en deux temps trois mouvements",
+      "speakers": ["Didier Plaindoux — Fungus"],
+      "summary": "- Prétexte : Swift devenu open source et son portage sur Android.\n- **Comparaison avec Java** pour montrer les similitudes et les différences entre les deux langages.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "my-resume-in-an-operating-system-un-buzz-et-ses-consequences",
+      "day": "2016-11-03",
+      "type": "talk",
+      "title": "My resumé in an operating system : un buzz et ses conséquences",
+      "speakers": ["Mathieu Passenaud — please-open.it"],
+      "summary": "- Un petit système d'exploitation écrit pour un article de blog, suivi d'**un buzz non voulu**.\n- Chiffres annoncés par le speaker : 240 000 vues en 2 jours, top 5 de Hacker News, 150 stars sur GitHub.\n- Récit de la gestion, « dans la panique », de cette exposition soudaine.",
+      "summarySources": ["program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Page officielle de l'édition 2016", "url": "https://devfesttoulouse.fr/fr/editions/2016" },
+    { "label": "Ancien site 2016 archivé : descriptifs des sessions (Wayback Machine)", "url": "https://web.archive.org/web/20190920141404/https://2016.devfesttoulouse.fr/data/sessions.json" },
+    { "label": "Blog Palo IT, Julien Alagnou : retour sur le DevFest Toulouse 2016", "url": "https://www.palo-it.com/en/adopt-a-cloud-solution-for-your-big-data-project" },
+    { "label": "Slides d'Igor Laborie : Java REST client with Feign", "url": "https://speakerdeck.com/ilaborie/java-rest-client-with-feign" },
+    { "label": "Slides d'Arnaud Giuliani : Making Android reactive apps with Kotlin", "url": "https://speakerdeck.com/agiuliani/making-android-reactive-app-with-kotlin-devfest-toulouse-2016" },
+    { "label": "Playlist YouTube 2016 (aftermovie seul)", "url": "https://www.youtube.com/playlist?list=PLuZ_sYdawLiXfCbTJ-kZ2uKgmU0-g7NC4" }
+  ]
 }
