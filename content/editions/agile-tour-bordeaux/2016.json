@@ -2,12 +2,97 @@
   "event": "agile-tour-bordeaux",
   "year": 2016,
   "title": "Agile Tour Bordeaux 2016",
+  "edition": "8e édition",
   "start": "2016-10-28",
   "end": "2016-10-29",
   "city": "Bordeaux",
   "venue": "Epitech Bordeaux",
-  "url": "https://web.archive.org/web/2016/http://at2016.agiletour.org/bordeaux.html",
-  "note": "Absente des archives du site officiel ; date issue de la page agiletour.org.",
-  "status": "pending",
-  "sessions": []
+  "url": "https://web.archive.org/web/20161102104202/http://www.agiletourbordeaux.fr/",
+  "programUrl": "https://web.archive.org/web/20161102104202/http://www.agiletourbordeaux.fr/",
+  "dateConfidence": "ok",
+  "note": "Absente des archives du site officiel ; programme retrouvé sur la page d'accueil de 2016 conservée par la Wayback Machine.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-20",
+  "revisit": "aucun retour participant trouvé ; seules trois sessions sur une trentaine sont documentées (une vidéo, un jeu de slides, une version parisienne)",
+  "corpus": "Programme officiel de 2016 archivé (titres et intervenants, sans descriptifs), transcript automatique de la keynote de Paul Stack (seule vidéo 2016 retrouvée sur la chaîne de l'événement), slides de Clément Bouillier et transcript de la session de Sam Cranford donnée à l'Agile Tour Paris 2016.",
+  "limits": "Aucun retour de participant, aucun article de blog sur l'édition. Le transcript automatique de la keynote (en anglais) comporte des erreurs, et la version parisienne du talk de Sam Cranford peut différer de celle donnée à Bordeaux.",
+  "tldr": "Les trois contenus retrouvés vont dans le même sens : l'agilité tient à des **pratiques et à une culture qui s'installent dans la durée**, pas à un outil ni à un framework qu'on plaque.",
+  "keyTakeaways": [
+    "Construire le livrable une seule fois : ne pas le reconstruire entre la recette et la production (keynote de Paul Stack).",
+    "Déployer avec le même mécanisme dans tous les environnements et vérifier chaque déploiement par un smoke test (keynote de Paul Stack).",
+    "Arrêter la chaîne et corriger dès que quelque chose casse, sans laisser s'accumuler la dette technique (keynote de Paul Stack).",
+    "Repérer les temps d'attente entre le code et la production avant d'accélérer ; le nombre de déploiements par jour est une métrique de vanité (keynote de Paul Stack).",
+    "Garder les options ouvertes : reporter les choix de framework, de base de données et d'infrastructure au dernier moment responsable (slides de Clément Bouillier).",
+    "Ne pas prendre le design émergent pour une absence de méthode : sans refactoring, revue de code ni pair programming, on obtient un « big ball of mud » (slides de Clément Bouillier).",
+    "Ne pas accepter de livrer du « quick and dirty » pour tenir une date : discuter de ce qui est faisable dans le délai (Sam Cranford, version parisienne)."
+  ],
+  "sessions": [
+    {
+      "id": "continuous-delivery",
+      "day": "2016-10-28",
+      "type": "keynote",
+      "title": "Continuous Delivery",
+      "speakers": ["Paul Stack"],
+      "summary": "- Keynote en anglais qui démonte les idées reçues sur la livraison continue : réservé aux startups ou à certains langages, livrable par un consultant, réductible à une équipe DevOps ou à un outil.\n- Quatre pratiques à retenir : **construire une seule fois**, déployer partout de la même façon, tester chaque déploiement, arrêter la chaîne quand quelque chose échoue.\n- Récit d'un monolithe de 1,6 million de lignes livré toutes les six semaines : la cartographie du flux montre 19,5 jours d'attente, et quelques années plus tard plusieurs applications sont déployées chaque jour.\n- Les « trois voies » du DevOps : flux vers la production, boucles de retour des opérations vers les développeurs, puis expérimentation (A/B testing, activation progressive).\n- Côté outillage : logs centralisés, déploiements marqués sur les graphes de supervision, infrastructure décrite en code avec Terraform, utile aussi à la reprise après sinistre.\n- DevOps n'est pas apprendre le métier de l'autre mais **le respect et la confiance mutuels** entre développement et opérations.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "Y5AFCj6kqXA",
+        "title": "Keynote Agile Tour 2016 : Paul Stack - Continuous Delivery",
+        "publishedAt": "2017-09-25",
+        "transcript": true
+      }
+    },
+    {
+      "id": "la-conception-emergente",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "La conception émergente",
+      "speakers": ["Clément Bouillier — Devcrafting"],
+      "summary": "- Sous le titre *« Emergent Design & Simplicity »*, une introduction à DDD, CQRS et Event Sourcing qui commence par le pourquoi et prévient qu'il n'y a pas de solution miracle (slides).\n- Les choix précoces sont des paris : limiter les dépendances (KISS, YAGNI) et **décider au dernier moment responsable**.\n- Exemple d'une application de type Twitter : partir des user stories décrites par des tests, avec un repository en mémoire, sans choisir la base au départ.\n- Une vue et son modèle de lecture pour la timeline, un agrégat qui reçoit des commandes et émet des événements pour la publication : une première séparation CQRS.\n- Les abonnements forment un second bounded context ; la cohérence à terme remplace la transaction systématique.\n- Mise en garde : le design émergent suppose refactoring, revue de code et pair programming.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "l-agilite-et-le-mal",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "L'agilité et le mal : l'histoire de l'aïe",
+      "speakers": ["Sam Cranford"],
+      "summary": "- Résumé établi sur la vidéo du même talk à l'**Agile Tour Paris 2016**, pas sur la version bordelaise.\n- Partant d'un essai sur la littérature et le mal, il demande à la salle quels maux ont poussé vers l'agilité : délais, coûts, effet tunnel, qualité, besoins mal compris ou changeants.\n- Valeurs du manifeste agile et du software craftsmanship : refuser le « quick and dirty », **le courage de dire qu'un délai n'est pas tenable**.\n- Auto-organisation dans un cadre posé, étapes de formation d'une équipe, cinq dysfonctionnements d'équipe (confiance, conflit, engagement, responsabilité, résultats).\n- Rythme soutenable et temps libre pour apprendre ; les heures supplémentaires ne tiennent pas dans la durée.\n- Conclusion : être honnête, et avoir le droit à l'erreur tant qu'on en apprend.",
+      "summarySources": ["transcript"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "La délicate agilité du mammouth (Grégory Estrade)",
+    "Implémenter DDD, CQRS, ES (Michaël Borde)",
+    "Kanbanzine (Anne Gabrillagues, Arnaud Gonzales)",
+    "Sensibilisation au Software Craftsmanship : Lego à la rescousse (Isabelle Blasquez, Alice Barralon)",
+    "Les phases du programmeur (Jean-Baptiste Dusseaut)",
+    "Matrix Agility (Aldrik Kleber)",
+    "Agnostiscaling (Frédéric Faure)",
+    "Lightning : Patience, une valeur fondatrice (Rui Carvalho)",
+    "Lightning : Mon pire client a 5 ans (Boris Schapira)",
+    "Lightning : Au secours, mon client veut faire son projet « en Agile » (David Couplez)",
+    "Startup d'État : l'agilité au profit des citoyen·ne·s (Hela Ghariani, Mauko Quiroga)",
+    "La Foire aux micro-services (Emmanuel Gaillot, Jonathan Perret)",
+    "Jeu Lego4Devops (Patrick Barroyer)",
+    "Management Hacking (Alexis Nicolas)",
+    "Développement guidé par les tests de rôles Ansible (Pascal Grange, Luc Mazardo)",
+    "Le Bon Gros Géant agile (Jérôme Froville, Rachel Jolin Dubois)",
+    "Plénière de clôture : Pédagogie Agile (Christian den Hartigh)",
+    "Plénière d'ouverture : Agilité & Liberté ou La petite histoire de Josiane et du jardinier (Denis Benoist, Claude Andrieux)",
+    "Innovation game (Robin Béraud-Sudreau)",
+    "Empathy game (Jérôme Urvoas)",
+    "User research game (Claire Morin, Nicolas Vérité)",
+    "L'adoption agile inversée (Bastien Gallay)",
+    "L'art d'avoir tort (Christophe Héral)",
+    "Coding Goûter (Sam Cranford)",
+    "Open Agile Games (Bastien Gallay)"
+  ],
+  "sources": [
+    { "label": "Page d'accueil et programme 2016 (archive Wayback)", "url": "https://web.archive.org/web/20161102104202/http://www.agiletourbordeaux.fr/" },
+    { "label": "Vidéo de la keynote de Paul Stack (chaîne Agile Tour Bordeaux)", "url": "https://www.youtube.com/watch?v=Y5AFCj6kqXA" },
+    { "label": "Slides de Clément Bouillier, Emergent Design & Simplicity", "url": "https://devcrafting.github.io/emergentDesignTalk" },
+    { "label": "Vidéo de Sam Cranford, L'agilité et le mal (Agile Tour Paris 2016)", "url": "https://www.youtube.com/watch?v=UJq3RPi5eWE" },
+    { "label": "Page agiletour.org 2016 de Bordeaux (archive)", "url": "https://web.archive.org/web/20170127215629/http://at2016.agiletour.org/bordeaux.html" }
+  ]
 }

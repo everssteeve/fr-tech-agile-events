@@ -7,7 +7,948 @@
   "city": "Montrouge",
   "venue": "Le Beffroi",
   "url": "https://event.afup.org/forum-php-2016/home-forum-php-2016/",
+  "programUrl": "https://event.afup.org/forum-php-2016/programme/",
+  "theme": "Ça passe en production !",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-20",
+  "corpus": "Programme officiel, 171 commentaires de participants sur joind.in (octobre 2016 et après), transcriptions automatiques de 29 vidéos de l'AFUP lues par extraits, deux textes de speakers (Pascal Martin, Frédéric Hardy) et une interview d'avant événement (JDN).",
+  "limits": "Les commentaires joind.in sont courts et très majoritairement positifs ; aucun compte rendu de participant n'a été trouvé. Les sous-titres automatiques sont approximatifs, les longues vidéos n'ont été lues que par extraits et les slides n'ont pas été consultées.",
+  "tldr": "Le Forum PHP 2016 (« Ça passe en production ! ») est une édition très concrète : **livrer souvent, mesurer ce qui tourne et rembourser la dette** comptent autant que le code.",
+  "keyTakeaways": [
+    "Mettre en production de petits incréments derrière des feature flags, avec un déploiement assez simple pour que chacun le lance (Sylvain Mauduit).",
+    "Rendre la dette technique visible et chiffrée, puis lui réserver une part de chaque sprint (Maxime Thoonsen).",
+    "Versionner la configuration de développement et partir d'un seul projet pour automatiser les postes (Pascal Martin).",
+    "Surveiller aussi les parcours métier et alerter sur les chutes brutales ou les écarts d'une semaine à l'autre (Alexandre Salomé, Mariusz Gil).",
+    "Durcir les en-têtes de sécurité progressivement, en commençant la CSP en mode rapport (Romain Neutron).",
+    "Vérifier l'encodage de toute la chaîne, connexion MySQL comprise (Damien Alexandre).",
+    "Évaluer la pérennité d'une dépendance et l'isoler derrière un adaptateur (Frédéric Bouchery).",
+    "Dépendre d'interfaces standard plutôt que d'un framework (David Négrier, Matthieu Napoli).",
+    "Supprimer le code mort par petites touches, avec l'aide de l'analyse statique (Damien Seguy).",
+    "Proposer un talk : son expérience suffit à légitimer le sujet (Frédéric Hardy)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-ouverture",
+      "day": "2016-10-27",
+      "type": "keynote",
+      "title": "Keynote d'ouverture",
+      "speakers": [
+        "Cyril Pascal — AFUP"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'AFUP rappelle qu'elle est une association de bénévoles, qui organise le Forum, un PHP Tour dans une ville différente chaque année et des rendez-vous locaux.\n- Appel à **créer ou rejoindre une antenne locale**, avec le soutien de l'association.\n- Radio France est sponsor platine de l'édition.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "bWi9h2PmBn0",
+        "title": "Keynote d'ouverture - Forum PHP 2016",
+        "publishedAt": "2016-11-22",
+        "transcript": true
+      }
+    },
+    {
+      "id": "deployer-50-fois-par-jour-etsy",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Comment Etsy déploie plus de 50x par jour en toute confiance",
+      "speakers": [
+        "Sylvain Mauduit — Etsy"
+      ],
+      "feedbackFrom": [
+        "Loïc Caillieux (joind.in)",
+        "Mathieu Santostefano (joind.in)",
+        "Lionel Brianto (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Richard DELOGE (joind.in)"
+      ],
+      "summary": "- Point de départ : des déploiements de 6 à 14 heures qui finissaient souvent avec un site en panne (programme).\n- Code poussé sur master, petits incréments mis en production tôt, même inachevés, derrière des **feature flags** pour ouvrir progressivement, tester des variantes ou couper vite.\n- Déploiement rendu trivial et piloté depuis le chat, avec un humain qui garde le contrôle ; tests obligatoires, les plus lents ou instables étant réexaminés.\n- Rythme annoncé : 30 à 40 déploiements par jour en 2013, puis 45 à 60 avec le déploiement par configuration.\n- Participants : les conseils pour les petites équipes et le « train du déploiement » sont les points les plus repris (Kenny Durand, Benoit Viguier).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "MN6leiyyN5I",
+        "title": "Comment Etsy déploie plus de 50x par jour en toute confiance - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "headers-http-bouclier",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Headers HTTP : un bouclier sur votre application",
+      "speakers": [
+        "Romain Neutron — Blackfire"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Richard (joind.in)",
+        "romain dunand (joind.in)",
+        "Ulrich (joind.in)",
+        "Thomas Jarrand (joind.in)",
+        "Amrouche Hamza (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Grégoire HUBERT (joind.in)",
+        "Thomas Dutrion (joind.in)",
+        "Jean-Marie Lamodière (joind.in)",
+        "Kévin Dunglas (joind.in)"
+      ],
+      "summary": "- Tour des en-têtes de sécurité contre le clickjacking, les attaques par rétrogradation de protocole et les XSS.\n- **HSTS** force le HTTPS pour une durée choisie ; l'option preload couvre aussi la toute première visite.\n- Content Security Policy : puissante mais difficile à poser sur un existant ; le mode rapport permet de durcir **progressivement**, en filtrant le bruit des extensions de navigateur.\n- Participants : talk le plus commenté de l'édition sur joind.in, jugé utile sur des en-têtes méconnus ; Thomas Dutrion aurait aimé des outils de vérification (il cite Mozilla Observatory).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "wKAyfbg0oqc",
+        "title": "Headers HTTP : un bouclier sur votre application - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "sylius-ecommerce-framework",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Sylius eCommerce Framework, Something for Every Developer",
+      "speakers": [
+        "Paweł Jędrzejewski — Lakion"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Richard (joind.in)",
+        "Ulrich (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Martin V (joind.in)",
+        "Amrouche Hamza (joind.in)",
+        "Mariusz Gil (joind.in)"
+      ],
+      "summary": "- Sylius est à la fois une plateforme e-commerce et un framework sous licence MIT, bâti sur Symfony et Doctrine, alors en alpha.\n- Composants découplés : on peut en **intégrer une partie dans un existant** et migrer pas à pas.\n- Petites classes à responsabilité unique, remplaçables par injection de dépendances (exemple d'un calcul de taxes réécrit en une quinzaine de minutes).\n- Couverture Behat et phpSpec mise en avant ; participants globalement séduits, avec une envie de démo en direct (Mariusz Gil).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "DabRfPuW86s",
+        "title": "Sylius eCommerce Framework, Something for Every Developer - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "industrialisation-m6web-lille",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Industrialisation et automatisation chez M6Web Lille",
+      "speakers": [
+        "Pierre Marichez — M6Web",
+        "Renaud Bougre — M6Web"
+      ],
+      "feedbackFrom": [
+        "lnc (joind.in)",
+        "romain dunand (joind.in)",
+        "Bolbo (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Thomas Dutrion (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Jean-Marie Lamodière (joind.in)"
+      ],
+      "summary": "- Constat de départ : équipes en silos, parfois une personne seule par projet, et pas de process commun de mise en production.\n- Intégration continue avec GitLab CI, déploiement par tag que chacun peut lancer, **tableaux de bord métier et techniques** alimentés par statsd.\n- Environnements de recette créés à la volée par branche avec Docker, et recettes menées à deux avec le métier.\n- Limites assumées : machine de recette saturée par les conteneurs, jeux de données figés, sentiment d'être encore trop à part du produit.\n- Participants : bon exemple de transition, mais davantage sur les échecs et les blocages aurait été apprécié (Thomas Dutrion).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "wWldpt4M9-k",
+        "title": "Industrialisation et automatisation chez M6Web Lille - Forum PHP 2016",
+        "publishedAt": "2016-11-22",
+        "transcript": true
+      }
+    },
+    {
+      "id": "dette-technique-en-toute-agilite",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Affrontez la dette technique de votre projet en toute agilité",
+      "speakers": [
+        "Maxime Thoonsen"
+      ],
+      "feedbackFrom": [
+        "Eric patrizio (joind.in)",
+        "Joubert (joind.in)",
+        "lnc (joind.in)",
+        "romain dunand (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Bolbo (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Richard DELOGE (joind.in)"
+      ],
+      "summary": "- La gestion de la dette sert à éviter le « game over » : le moment où l'équipe ne voit plus que la réécriture.\n- Méthode : un tableau dédié, une **carte par élément de dette, avec des points** issus d'une checklist (100 points pour une grosse faille de sécurité), et un suivi hebdomadaire du total.\n- Sur son projet, la courbe est remontée sous la pression des fonctionnalités ; l'équipe a ensuite obtenu 20 % de chaque sprint pour la dette.\n- Combiner outils automatiques (Scrutinizer) et jugement des développeurs.\n- Participants : **rendre la dette mesurable et lisible par le métier** est l'idée retenue (Benoit Viguier, lnc).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "8CX5nxcYklY",
+        "title": "Affrontez la dette technique de votre projet en toute agilité - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "environnement-de-developpement-plus-un-bizutage",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Notre environnement de développement n'est plus un bizutage !",
+      "speakers": [
+        "Pascal Martin — TEA"
+      ],
+      "feedbackFrom": [
+        "Rui TEIXEIRA (joind.in)",
+        "Mathieu Santostefano (joind.in)",
+        "Amrouche Hamza (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Grégoire HUBERT (joind.in)",
+        "Thomas Dutrion (joind.in)",
+        "Pascal Martin (speaker, blog)"
+      ],
+      "summary": "- À son arrivée, installer son poste prenait environ **deux semaines**, avec deux wikis qui se contredisaient.\n- Étapes : Vagrant et Chef, configurations de développement versionnées et liées avec stow, dnsmasq pour la résolution de noms, puis Docker avec registre interne.\n- Les recettes Chef laissent place à des Dockerfile faits de commandes shell que toute l'équipe sait lire.\n- Compromis assumés (une image par application, pas de Docker en production) ; un nouvel arrivant déploie en production dès son troisième jour (blog).\n- Participants : retour d'expérience jugé humble et honnête, échecs compris (Thomas Dutrion).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "ePNpixTs6F0",
+        "title": "Notre environnement de développement n'est plus un bizutage ! - Forum PHP 2016",
+        "publishedAt": "2016-11-22",
+        "transcript": true
+      }
+    },
+    {
+      "id": "teletravail-mangez-en",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Télétravail ? C'est bon, mangez-en !",
+      "speakers": [
+        "Manuel Raynaud"
+      ],
+      "feedbackFrom": [
+        "Benoit Viguier (joind.in)",
+        "Richard DELOGE (joind.in)"
+      ],
+      "summary": "- Retour vécu depuis Clermont-Ferrand pour une société parisienne, centré sur les difficultés : solitude, information, culture d'entreprise.\n- **Écrire ce qui se disait à l'oral** (stand-up hebdomadaire diffusé à toute l'entreprise), ce qui sert aussi aux équipes sur site.\n- Outils de chat et de visio, en privilégiant le logiciel libre, et un vrai bureau chez soi.\n- La confiance demande une volonté des deux côtés et un travail rendu visible.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "nYTRshf1Zwg",
+        "title": "Télétravail ? C'est bon, mangez-en ! - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "make-is-an-actual-task-runner",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Make is an actual task runner",
+      "speakers": [
+        "Julien Bianchi"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Joubert (joind.in)",
+        "Richard (joind.in)",
+        "romain dunand (joind.in)",
+        "Ivan Enderlin (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Thomas Jarrand (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Grégoire HUBERT (joind.in)",
+        "Jean-Marie Lamodière (joind.in)"
+      ],
+      "summary": "- Plutôt qu'un nouveau task runner par écosystème, utiliser **Make**, qui date de 1977, portable et indépendant de la technologie.\n- Make ne refait pas une tâche si ses prérequis n'ont pas changé : dépendances Composer, tests, outils de qualité.\n- Variables d'environnement pour distinguer développement et production, exécution en parallèle avec l'option -j.\n- Participants : talk court très apprécié, y compris par des utilisateurs de Make qui y ont découvert des usages (Richard, Kenny Durand).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "8EiRoQBzxho",
+        "title": "Make is an actual task runner - Forum PHP 2016",
+        "publishedAt": "2016-11-22",
+        "transcript": true
+      }
+    },
+    {
+      "id": "atelier-php-fonctionnel-reactivex",
+      "day": "2016-10-27",
+      "type": "workshop",
+      "title": "Le PHP fonctionnel pratique et rapide avec ReactiveX",
+      "speakers": [
+        "Vincent Vermersch",
+        "Etienne Roudeix"
+      ],
+      "feedbackFrom": [
+        "Joubert (joind.in)",
+        "Mathieu Santostefano (joind.in)",
+        "Manuel Raynaud (joind.in)"
+      ],
+      "summary": "- Atelier : un serveur HTTP asynchrone en PHP, avec Redis et délégation à un consommateur RabbitMQ (programme).\n- Objectif annoncé : tenir 10 000 requêtes par seconde sans cache (programme, non vérifié).\n- Participants : découverte d'un « nouveau monde » et d'aspects peu connus du langage, avec un rythme parfois rapide (Joubert, Mathieu Santostefano).",
+      "summarySources": [
+        "program",
+        "feedback"
+      ]
+    },
+    {
+      "id": "domain-events-sans-rabbitmq",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Publier des domain events sans RabbitMQ, c'est possible !",
+      "speakers": [
+        "Julien Salleyron — Alptis",
+        "Simon Delicata — Alptis"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "lnc (joind.in)",
+        "Ulrich (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Bolbo (joind.in)",
+        "Kenny Durand (joind.in)"
+      ],
+      "summary": "- Rappel DDD : des événements de domaine propagent les changements entre contextes, avec une cohérence à terme.\n- Alternative au broker : **stocker les événements dans MongoDB** et les dépiler par une tâche planifiée, avec la possibilité de les rejouer.\n- Motif : la complexité d'exploitation de RabbitMQ ; limite reconnue en questions, cette solution ne passe pas à l'échelle.\n- Débat chez les participants : plusieurs ne voient pas le gain à se passer de RabbitMQ (Matthieu Napoli, lnc), d'autres y trouvent une bonne étape intermédiaire (Ulrich).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "ynMTX7kaKIc",
+        "title": "Publier des domain events sans RabbitMQ, c'est possible ! - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "php-architecture-radio-france",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "La place de PHP dans l'architecture technique de Radio France",
+      "speakers": [
+        "Rodolfo Ripado — Radio France",
+        "Florian Tissot — Radio France"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Une cinquantaine de développeurs pour les sites et applications des antennes, sur une infrastructure presque entièrement dans le cloud, sans services propriétaires des fournisseurs.\n- Drupal pour le back-office éditorial, avec une distribution maison qui monte un site en moins d'une heure.\n- Symfony jugé trop lourd pour certains fronts : **petits composants PHP réunis dans un SDK** pour afficher les données des API.\n- Lectures et écritures séparées, cache Varnish ; nouvelle architecture de France Musique annoncée pour le 14 novembre.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "uXIj6b3iNM8",
+        "title": "La place de PHP dans l'architecture technique de Radio France - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "relire-du-code-pourri",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Comment relire du code pourri sans se fatiguer",
+      "speakers": [
+        "Damien Seguy"
+      ],
+      "feedbackFrom": [
+        "romain dunand (joind.in)",
+        "Bolbo (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Benoit Viguier (joind.in)"
+      ],
+      "summary": "- Séance interactive : la salle audite une application inconnue à partir des seuls résultats d'**analyse statique**.\n- Métriques (volume, complexité, PhpMetrics), noms les plus fréquents, arbre syntaxique, règles sur les dépendances entre couches.\n- L'application se révèle être une solution de paiement en ligne chinoise.\n- Participants partagés : tour d'outils instructif (Bolbo, Benoit Viguier), mais problématique et solutions jugées floues (Kenny Durand, romain dunand).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "w1SLqHW3NaM",
+        "title": "Comment relire du code pourri sans se fatiguer - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "refonte-prestashop-symfony",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Migrer d'une architecture custom à Symfony : la refonte de PrestaShop",
+      "speakers": [
+        "Xavier Borderie — PrestaShop",
+        "Julien Martin — PrestaShop"
+      ],
+      "feedbackFrom": [
+        "Richard (joind.in)",
+        "lnc (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Clement Test (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Nicolas Courtois (joind.in)"
+      ],
+      "summary": "- Après presque dix ans de développement, le coeur de PrestaShop montre ses limites ; la version 1.7 engage la migration vers Symfony (programme).\n- Participants : décision **courageuse** (Richard), sujet très intéressant mais exposé un peu hésitant (Richard, Richard DELOGE).\n- Résumé limité au programme et aux commentaires : la vidéo n'a pas de sous-titres.",
+      "summarySources": [
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "f_Dx-RX0l7I",
+        "title": "Migrer d'une architecture custom à Symfony : la refonte de PrestaShop - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": false
+      }
+    },
+    {
+      "id": "codeigniter-vers-cqrs",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "De CodeIgniter vers CQRS en passant par la case Capital",
+      "speakers": [
+        "Thomas Gasc",
+        "Gilles Roustan"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Eric patrizio (joind.in)",
+        "lnc (joind.in)",
+        "Olivier Mansour (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Benoit Viguier (joind.in)"
+      ],
+      "summary": "- Deux ans chez un site de parapharmacie en ligne, racontés comme une partie de Monopoly à deux voix.\n- Effet tunnel d'un grand projet jamais livré, puis micro-services adoptés par mode : ils ne règlent pas tout et isolent les développeurs, mais **permettent de retirer du legacy**.\n- Après une panne lors d'un passage à la télévision, architecture CQRS : écritures en MySQL, lectures dans Elasticsearch, feature flipping.\n- Leçons : le métier de développeur consiste surtout à faire vivre l'existant, et il faut des valeurs d'équipe communes.\n- Participants : fond apprécié, forme théâtrale qui divise (rafraîchissante pour lnc, excluante pour Alexandre Balmes et Benoit Viguier).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "8nq3DDJqwDw",
+        "title": "De CodeIgniter vers CQRS en passant par la case Capital - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pourquoi-strlen-pizza",
+      "day": "2016-10-27",
+      "type": "talk",
+      "title": "Pourquoi strlen(\"🍕\") != 1 ?",
+      "speakers": [
+        "Damien Alexandre — JoliCode"
+      ],
+      "feedbackFrom": [
+        "Richard (joind.in)",
+        "Romain Neutron (joind.in)",
+        "romain dunand (joind.in)",
+        "Mathieu Santostefano (joind.in)",
+        "Ulrich (joind.in)",
+        "Amrouche Hamza (joind.in)",
+        "Clement Test (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Dorothee (joind.in)",
+        "Matthieu Moquet (joind.in)"
+      ],
+      "summary": "- Encodages, Unicode et UTF-8 : un même texte se compte en octets, en points de code ou en graphèmes.\n- Piège MySQL : une connexion restée en latin1 **corrompt les données en base tout en les affichant correctement**.\n- Normaliser les chaînes avant comparaison et recherche ; plugin ICU pour Elasticsearch.\n- Unicode complet dans le langage était le but de PHP 6, abandonné.\n- Participants : parmi les talks préférés, clair et drôle (Ulrich, Richard DELOGE, Kenny Durand).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "jP24MCv7_Rc",
+        "title": "Pourquoi strlen(\"🍕\") != 1 ? - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lightning-talks",
+      "day": "2016-10-27",
+      "type": "lightning",
+      "title": "Lightning talks",
+      "speakers": [],
+      "feedbackFrom": [
+        "romain dunand (joind.in)",
+        "Olivier Mansour (joind.in)",
+        "Thomas Jarrand (joind.in)"
+      ],
+      "summary": "- Formats de cinq minutes en fin de première journée.\n- Curiosités de PHP (incrémentation de chaînes, Unicode dans les identifiants).\n- Histoire des CMS et du déploiement, de WordPress en FTP à aujourd'hui.\n- Fonctions de tableaux méconnues (array_intersect_key, array_map).\n- Présentation de PhpMetrics : des indicateurs à pondérer par le jugement humain.",
+      "summarySources": [
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "QfjRtTfhM4U",
+        "title": "Lightning talks - Forum PHP 2016",
+        "publishedAt": "2016-11-24",
+        "transcript": true
+      }
+    },
+    {
+      "id": "atelier-websockets",
+      "day": "2016-10-28",
+      "type": "workshop",
+      "title": "Atelier sur les WebSockets, amusons-nous tous ensemble",
+      "speakers": [
+        "Ivan Enderlin"
+      ],
+      "feedbackFrom": [
+        "Grégoire HUBERT (joind.in)"
+      ],
+      "summary": "- Atelier : découvrir le protocole WebSocket en construisant un jeu multijoueur et un chat avec Hoa\\Websocket (programme).\n- Participant : explications simples et exemples didactiques, mais **une heure et demie jugée trop courte** pour 18 personnes (Grégoire HUBERT).",
+      "summarySources": [
+        "program",
+        "feedback"
+      ]
+    },
+    {
+      "id": "specifications-rulerz",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Boost up your code with Specifications",
+      "speakers": [
+        "Patrik Karisch"
+      ],
+      "feedbackFrom": [
+        "Joubert (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Kenny Durand (joind.in)",
+        "David Négrier (joind.in)"
+      ],
+      "summary": "- Appliquer le **pattern Specification** pour sortir les règles de recherche des repositories et les découpler de l'ORM.\n- Avec la bibliothèque RulerZ, les mêmes règles filtrent Doctrine, Elasticsearch ou de simples tableaux.\n- Des règles peuvent même être saisies par les utilisateurs, à condition de les valider.\n- En questions : prudence sur l'injection dans les opérateurs personnalisés écrits en DQL.\n- Participants : talk jugé très instructif et bien construit (David Négrier, Kenny Durand).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "ODKhhj16kPE",
+        "title": "Boost up your code with Specifications - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "surveiller-ses-applications-en-production",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Surveiller ses applications en production, le retour d'Auchan",
+      "speakers": [
+        "Alexandre Salomé — Auchan"
+      ],
+      "feedbackFrom": [
+        "lnc (joind.in)",
+        "Olivier Mansour (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Vincent Composieux (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Thomas Dutrion (joind.in)"
+      ],
+      "summary": "- Deux familles de données : **les métriques (des nombres) et les événements (du texte)**, qui n'appellent pas les mêmes outils.\n- Panorama : Graphite et Grafana, pile Elasticsearch et Logstash, Splunk ; stocker des métriques dans Elasticsearch a mal tenu la charge dans son expérience.\n- Surveiller tout ce qui change, dont les parcours métier critiques, et alerter avant la panne (seuils, chutes brutales).\n- Participants : détails concrets appréciés ; des règles d'alerte précises et des incidents vécus ont manqué (Matthieu Napoli, Olivier Mansour).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "fL8lhGiKDfk",
+        "title": "Surveiller ses applications en production, le retour d'Auchan - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "allumez-le-feu",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Allumez le feu !",
+      "speakers": [
+        "Frédéric Hardy"
+      ],
+      "feedbackFrom": [
+        "Eric patrizio (joind.in)",
+        "Richard (joind.in)",
+        "Clement Test (joind.in)",
+        "Kenny Durand (joind.in)",
+        "Frédéric Hardy (speaker, blog)"
+      ],
+      "summary": "- Plaidoyer pour **devenir conférencier** : chacun a un vécu unique, donc quelque chose à raconter (blog).\n- Choisir son sujet et son format (du lightning talk à l'atelier), soigner l'abstract, qui sert de fil conducteur au talk comme à la sélection.\n- La préparation coûte cher (une dizaine de jours à plein temps pour ce talk) ; trac et syndrome de l'imposteur se travaillent (blog).\n- Il cite un atelier d'accompagnement des speakers en préparation à l'AFUP Lyon.\n- Participants : inspirant, plus proche de la psychologie que de la technique (Eric patrizio).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "4k8xBNQTH48",
+        "title": "Allumez le feu ! - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-donnee-presque-parfaite",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Une donnée presque parfaite",
+      "speakers": [
+        "Benoit Viguier — M6Web"
+      ],
+      "feedbackFrom": [
+        "Richard (joind.in)",
+        "Ulrich (joind.in)"
+      ],
+      "summary": "- La chaîne de données derrière les API de 6play, qui sert web, mobile et box.\n- **Faire les calculs à l'indexation** plutôt qu'à la requête, pour que l'API renvoie le document Elasticsearch presque tel quel.\n- Détecter les changements par événements ou par surveillance régulière de la base, qui regroupe les modifications et gère les publications programmées.\n- Workers PHP en boucle relancés par Supervisor, avec attention à la mémoire.\n- Participants : exemple concret de séparation entre écriture et lecture (Richard).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "kSlYXpezjIQ",
+        "title": "Une donnée presque parfaite - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "adr-psr-7-autowiring-symfony",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Pattern ADR, PSR-7, actions framework-agnostic et autowiring avec Symfony",
+      "speakers": [
+        "Kévin Dunglas — Les-Tilleuls.coop"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Joubert (joind.in)",
+        "lnc (joind.in)",
+        "Romain Neutron (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Vincent Composieux (joind.in)",
+        "Clement Test (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Nicolas Courtois (joind.in)",
+        "Michael COULLERET (joind.in)"
+      ],
+      "summary": "- Action-Domain-Responder : **une classe invocable par action**, avec des dépendances explicites, à la place du gros contrôleur.\n- L'autowiring supprime l'essentiel de la configuration et facilite le refactoring.\n- Avec PSR-7, PSR-15 et PSR-17, la même action tourne dans Symfony ou un autre middleware ; la conversion a un coût de performance, à réserver aux vrais besoins d'interopérabilité.\n- Participants : regard neuf sur Symfony (Matthieu Napoli, lnc), avec une remarque sur la lisibilité du code projeté.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "y7c-XWLYMVA",
+        "title": "Pattern ADR, PSR-7, actions framework-agnostic et autowiring avec Symfony - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "etendre-composer",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Étendre Composer",
+      "speakers": [
+        "Nicolas Joseph"
+      ],
+      "feedbackFrom": [
+        "lnc (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "Bolbo (joind.in)",
+        "Grégoire HUBERT (joind.in)"
+      ],
+      "summary": "- Des commandes méconnues : licenses, suggests, outdated, why.\n- Deux façons d'étendre Composer : les scripts, qui ajoutent des actions, et les **plugins**, qui modifient son fonctionnement.\n- Exemple cité comme indispensable : prestissimo, pour télécharger les dépendances en parallèle.\n- Participants : simple et utile, davantage de cas d'usage auraient aidé (Matthieu Napoli, Grégoire HUBERT).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "j3ufxno1Ujc",
+        "title": "Étendre Composer - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "independence-day",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Independence day",
+      "speakers": [
+        "Frédéric Bouchery — CCM Benchmark"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Joubert (joind.in)",
+        "Richard (joind.in)",
+        "romain dunand (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Nicolas Courtois (joind.in)"
+      ],
+      "summary": "- Beaucoup de paquets open source reposent sur **une seule personne**, qui peut s'arrêter du jour au lendemain.\n- Limiter le couplage avec des adaptateurs, regarder le nombre de contributeurs et les engagements de maintenance, voire versionner le dossier vendor.\n- SemVer ne garantit rien : les ruptures de Guzzle servent de contre-exemple ; mettre à jour paquet par paquet et tester.\n- Participants : le syndrome « left-pad » guette aussi PHP (Richard) ; talk qui pousse à réinterroger ses dépendances (Benoit Viguier).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "TkzgC-8tfUo",
+        "title": "Independence day - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "s-affranchir-de-sonataadminbundle",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Peut-on s'affranchir de SonataAdminBundle ?",
+      "speakers": [
+        "Suzanne Favot — JoliCode"
+      ],
+      "feedbackFrom": [
+        "lnc (joind.in)"
+      ],
+      "summary": "- Forces et limites de SonataAdminBundle après deux ans d'usage intensif sur un back-office complexe.\n- **EasyAdmin** se met en place très vite avec un simple fichier de configuration, pour des besoins plus simples.\n- Pas de réponse unique : le choix dépend du modèle de données, des délais et du niveau de personnalisation.\n- Appel à contribuer au projet plutôt qu'à seulement s'en plaindre.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "rR9vVHN8f-E",
+        "title": "Peut-on s'affranchir de SonataAdminBundle ? - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "middlewares-nouvelles-architectures",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Middlewares : un vieux concept au coeur des nouvelles architectures",
+      "speakers": [
+        "Matthieu Napoli"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Joubert (joind.in)",
+        "Richard (joind.in)",
+        "romain dunand (joind.in)",
+        "Ulrich (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "David Négrier (joind.in)",
+        "Richard DELOGE (joind.in)"
+      ],
+      "summary": "- Un middleware HTTP prend une requête et renvoie une réponse, en pouvant en décorer un autre.\n- PSR-7, bientôt PSR-15, rendent ces briques composables : par application, par route (authentification, cache), jusqu'au contrôleur lui-même.\n- Plusieurs stacks (API, admin, site) peuvent cohabiter dans un même projet ; « des fois le monolithe c'est bien » (transcription automatique, en questions).\n- Participants : vulgarisation saluée, qui donne envie de regarder sous la « magie » des frameworks (Benoit Viguier, Richard).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "Qma1HZ3gsu8",
+        "title": "Middlewares : un vieux concept au coeur des nouvelles architectures - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "understand-your-application-with-metrics",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Understand your application with metrics",
+      "speakers": [
+        "Mariusz Gil"
+      ],
+      "feedbackFrom": [
+        "Martin V (joind.in)"
+      ],
+      "summary": "- La responsabilité du développeur ne s'arrête pas au push : entre dev et exploitation, personne ne doit laisser un « no man's land ».\n- Bases de séries temporelles (Graphite, InfluxDB), compteurs façon StatsD, réduction de résolution des données anciennes.\n- Détection d'anomalies simple et efficace : **comparer à la valeur d'il y a sept jours** et alerter au-delà d'un seuil.\n- Exemple cité : 8 000 points de mesure toutes les 10 secondes sur un projet.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "smszpNSYcB0",
+        "title": "Understand your application with metrics - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "php-framework-agnostic",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "Écrire du code PHP framework-agnostic : aujourd'hui et demain",
+      "speakers": [
+        "David Négrier — TheCodingMachine"
+      ],
+      "feedbackFrom": [
+        "Alexandre Balmes (joind.in)",
+        "Richard DELOGE (joind.in)",
+        "Renaud Orienté Objet (joind.in)",
+        "Joubert (joind.in)",
+        "Richard (joind.in)",
+        "romain dunand (joind.in)",
+        "Mathieu Santostefano (joind.in)",
+        "Ulrich (joind.in)",
+        "Benoit Viguier (joind.in)",
+        "Matthieu Napoli (joind.in)",
+        "KEVIN NGUYEN (joind.in)",
+        "Julien Neuhart (joind.in)",
+        "Vincent Composieux (joind.in)"
+      ],
+      "summary": "- La fragmentation entre frameworks est « notre ennemi » : **dépendre d'interfaces** (PSR) plutôt que d'implémentations.\n- container-interop fonctionne déjà ; PSR-11 attendue d'ici la fin de l'année.\n- Proposition à venir : des service providers standard, pour intégrer une bibliothèque dans tout conteneur sans écrire un bundle par framework.\n- Participants : très commenté et apprécié ; le code montré dans l'IDE était moins lisible que des slides (Benoit Viguier).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "0thBhd-NuQ0",
+        "title": "Écrire du code PHP framework-agnostic : aujourd'hui et demain - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "point-sur-l-emploi-des-developpeurs",
+      "day": "2016-10-28",
+      "type": "roundtable",
+      "title": "Le point sur l'emploi des développeurs",
+      "speakers": [
+        "Xavier Leune — AFUP",
+        "Matthieu Segret — Human Coders",
+        "Antoine Crochet-Damais — JDN"
+      ],
+      "feedbackFrom": [
+        "Benoit Viguier (joind.in)",
+        "Matthieu Napoli (joind.in)"
+      ],
+      "summary": "- Table ronde sur le baromètre des salaires AFUP, réalisé cette année avec Human Coders.\n- Marché de l'emploi jugé **très tendu**, et métier qui s'industrialise (Docker, DevOps) avec un niveau d'expertise plus élevé.\n- Peu de femmes parmi les conférenciers des deux jours, reconnu sur scène malgré une démarche active de l'AFUP.\n- Résultats et code du baromètre ouverts sur barometre.afup.org.\n- Participants : intéressant mais placé trop tard après deux journées denses (Benoit Viguier).",
+      "summarySources": [
+        "transcript",
+        "program",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "NPO3TS17_8E",
+        "title": "Le point sur l'emploi des développeurs - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "a-la-recherche-du-code-mort",
+      "day": "2016-10-28",
+      "type": "talk",
+      "title": "À la recherche du code mort",
+      "speakers": [
+        "Damien Seguy"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Comment le code mort s'accumule, et comment le repérer : classes, traits, méthodes et variables inutilisés.\n- L'**analyse statique** donne des listes assez propres ; les appels dynamiques restent à vérifier à la main.\n- Supprimer par petites touches ; en cas de doute, signaler la fonction comme dépréciée avec trigger_error avant de la retirer.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "J5ZkQbqPMt4",
+        "title": "À la recherche du code mort - Forum PHP 2016",
+        "publishedAt": "2016-11-23",
+        "transcript": true
+      }
+    },
+    {
+      "id": "keynote-cloture",
+      "day": "2016-10-28",
+      "type": "keynote",
+      "title": "Keynote de clôture",
+      "speakers": [
+        "AFUP"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Tirage au sort de lots, remerciements aux sponsors, visiteurs et bénévoles.\n- Assemblée générale le 11 février ; **appel à conférenciers du PHP Tour 2017 déjà ouvert**, avec une nouveauté : le vote public sur les propositions.\n- Appel à proposer un sujet, à rejoindre une antenne ou à organiser des apéros.\n- Signalement d'un projet de financement participatif d'éléPHPants représentant la diversité de l'écosystème.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "gsCq2vdJkGI",
+        "title": "Keynote de clôture - Forum PHP 2016",
+        "publishedAt": "2016-11-24",
+        "transcript": true
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Deploying enterprise PHP applications (James Cowie)",
+    "Atelier : le déploiement continu de la théorie à la pratique (Ori Pekelman, Benjamin Talmard)",
+    "Clinique : profiling en live avec Blackfire",
+    "Clinique : Circuit breaker, le fusible de votre site",
+    "Clinique Microsoft : PHP on Steroïd avec Azure",
+    "Clinique : analyser un code source avec PhpMetrics"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel Forum PHP 2016",
+      "url": "https://event.afup.org/forum-php-2016/programme/"
+    },
+    {
+      "label": "AFUP, talks et slides du Forum PHP 2016",
+      "url": "https://afup.org/talks/evenements/forumphp2016"
+    },
+    {
+      "label": "Playlist YouTube AFUP, Forum PHP 2016",
+      "url": "https://www.youtube.com/playlist?list=PL9zDdgiGjkIce8X93J2zfmsJfz_pnTlYc"
+    },
+    {
+      "label": "joind.in, commentaires des participants au Forum PHP 2016",
+      "url": "https://joind.in/event/forum-php-2016"
+    },
+    {
+      "label": "Pascal Martin, transcript de sa conférence (blog)",
+      "url": "https://blog.pascal-martin.fr/post/forumphp-2016-paris-transcript-conference/"
+    },
+    {
+      "label": "Frédéric Hardy, texte de « Allumez le feu ! »",
+      "url": "http://forumphp2016.mageekbox.net/"
+    },
+    {
+      "label": "Journal du Net, interview de Cyril Pascal avant l'événement",
+      "url": "https://www.journaldunet.com/developpeur/1184729-interview-php-forum-2016/"
+    }
+  ]
 }

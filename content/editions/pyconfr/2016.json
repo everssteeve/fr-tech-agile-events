@@ -8,6 +8,1062 @@
   "venue": "Télécom Bretagne, campus de Beaulieu",
   "url": "https://www.pycon.fr/2016/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "sessions": [
+    {
+      "id": "programmation-asynchrone-avec-python",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "La programmation asynchrone avec Python",
+      "speakers": [
+        "Vincent Maillol"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction aux appels bloquants, aux coroutines et à la boucle d'événements, avec **les mots clés `async` et `await` de Python 3.5**.\n- Suite sur Tornado : web asynchrone, websockets, et pont avec asyncio.\n- En questions : un calcul lourd (hachage de mot de passe) se délègue à un pool d'exécution pour ne pas bloquer la boucle.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "rhRiBCHfPsw",
+        "title": "La programmation asynchrone avec Python.",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pourquoi-async-et-await-dans-python-3-5",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Pourquoi, mais pourquoi, async et await ont été inclu dans Python 3.5 ?",
+      "speakers": [
+        "Ludovic Gasc"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Talk volontairement accessible sur l'intérêt du modèle asynchrone et ses cas d'usage.\n- La **latence réseau augmente** avec les usages mobiles et les nouvelles architectures de services : c'est là que l'asynchrone paie.\n- Il ne remplace pas tout : le code bloquant se confie à des workers ou à des processus séparés.\n- En questions : l'outillage de débogage des coroutines reste un manque.\n- Retenu par un participant : l'approche de Python (`async`/`await`, `Future`) comparée aux promesses de JavaScript (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "l0hlX6Vbhcw",
+        "title": "Pourquoi, mais pourquoi, async et await ont été inclu dans Python 3.5 ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "python-c-est-rapide-ou-c-est-lent",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Python, c'est rapide, ou c'est lent ?",
+      "speakers": [
+        "Ludovic Gasc"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **La réponse n'est pas binaire** : l'architecture, la virtualisation, le réseau et les disques pèsent autant que le langage.\n- Mesurer au niveau du système avant d'optimiser (l'orateur cite Wireshark et sysdig).\n- Éviter la sur-ingénierie et les couches d'abstraction inutiles, mais garder en tête les modèles d'exécution.\n- En questions : la migration de l'orateur vers Python 3 et asyncio s'est faite service par service, derrière HAProxy.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "kfScq7OegTg",
+        "title": "Python, c'est rapide, ou c'est lent ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "asynctest-tester-du-code-asyncio",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "asynctest: testez plus facilement votre code asyncio",
+      "speakers": [
+        "Martin Richard"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plaidoyer pour les tests unitaires : ils remplacent l'inquiétude de l'astreinte par une mesure de fiabilité.\n- asynctest prolonge `unittest` : **mock de coroutines** et contrôle de la boucle et de son horloge.\n- Rendre les tests faciles à lancer par n'importe qui, puis les brancher sur une intégration continue (Travis).\n- En questions : la mesure de couverture a fonctionné sans souci particulier sur du code asynchrone, selon l'orateur.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "PmDDvd8Aj08",
+        "title": "asynctest: testez plus facilement votre code asyncio",
+        "transcript": true
+      }
+    },
+    {
+      "id": "qt-et-asyncio-avec-quamash",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Qt et Asyncio avec Quamash",
+      "speakers": [
+        "inso"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les signaux et slots de Qt mènent vite à un enchevêtrement de rappels difficile à maintenir.\n- **Quamash branche la boucle d'événements de Qt sur asyncio**, ce qui permet `async`/`await` dans une interface graphique.\n- Limite assumée : environ deux fois plus lent que d'autres boucles sur un test de serveur, sans effet visible pour une application cliente.\n- Cas réel : un portefeuille de cryptomonnaie développé sur le temps libre de l'orateur.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "rRUOArNkROs",
+        "title": "Qt et Asyncio avec Quamash",
+        "transcript": true
+      }
+    },
+    {
+      "id": "matrix-org-et-twisted",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Scalable decentralised communication with Matrix.org and Twisted",
+      "speakers": [
+        "Matthew Hodgson"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Matrix est un standard ouvert pour désenclaver les messageries ; son serveur de référence, Synapse, est écrit en Python avec Twisted, choisi avant qu'asyncio existe.\n- L'historique d'un salon forme un graphe **cohérent à terme**, qui se réconcilie entre serveurs.\n- Points durs : le calcul des notifications dans des salons de milliers de personnes, et le GIL qui limite le processus unique.\n- Recul de l'orateur : **à refaire, il regarderait Python 3.5 et asyncio**, le typage graduel et PyPy.\n- Retenu par un participant : le principe du protocole et le retour d'expérience sur Twisted, avec l'envie d'intégrer Synapse (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "ZYvlf6dxgTY",
+        "title": "Scalable decentralised communication with Matrix.org and Twisted",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pypy-python-faster-than-python",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "PyPy: Python faster than Python",
+      "speakers": [
+        "Ronan Lamy"
+      ],
+      "feedbackFrom": [],
+      "summary": "- PyPy est une implémentation de Python compilée à la volée ; elle dépasse CPython en vitesse depuis 2010.\n- Conseil : **écrire du Python simple** ; un petit objet à quelques attributs est plus performant qu'un dictionnaire.\n- Les listes homogènes de nombres sont stockées de façon compacte.\n- Extensions C : préférer cffi ; cpyext émule l'API C pour NumPy ou lxml, avec des difficultés liées au comptage de références.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "dW6YRrKhNMw",
+        "title": "PyPy: Python faster than Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "voyage-au-centre-du-monde-cpython",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Voyage au centre du monde CPython",
+      "speakers": [
+        "Stéphane Wirtel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Invitation à contribuer : l'orateur a commencé lors d'un sprint à la PyCon de Montréal, bien accueilli par des core developers.\n- Visite des sources : objets, bibliothèque standard, programme de lancement.\n- Suit une expression simple du parseur à la machine virtuelle ; une même instruction d'addition sert aux nombres et aux chaînes.\n- Regret d'ouverture : **on parle peu de CPython à la PyConFR**, alors qu'il manque de contributeurs.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "TjbfvmG53BU",
+        "title": "Voyage au centre du monde CPython",
+        "transcript": true
+      }
+    },
+    {
+      "id": "a-la-decouverte-du-bytecode-cpython",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "À la découverte du bytecode CPython !",
+      "speakers": [
+        "Emmanuel Leblond"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Ce que contiennent les fichiers `.pyc` et comment les lire avec le module `dis`.\n- Constantes, arguments d'instructions, pile de valeurs et **pile d'appels** expliqués pas à pas.\n- En clôture, un renvoi vers un interpréteur écrit en moins de 500 lignes pour comprendre la mécanique.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "ImHgcxIAZyw",
+        "title": "À la découverte du bytecode CPython !",
+        "transcript": true
+      }
+    },
+    {
+      "id": "import-et-compagnie",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Import et Compagnie",
+      "speakers": [
+        "Pierre-Yves David"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le mécanisme d'import est très souple : une chaîne de finders et de loaders qu'on peut étendre.\n- Mercurial s'en sert pour **charger les modules à la demande** et pour adapter son code à Python 3 à l'import.\n- Conseil : désactiver les imports relatifs implicites en Python 2.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "5G2_mGk1bMA",
+        "title": "Import et Compagnie",
+        "transcript": true
+      }
+    },
+    {
+      "id": "gast-un-ast-pour-python-2-et-3",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "GAST, daou naer - AST pour Python 2 et 3",
+      "speakers": [
+        "Serge Guelton"
+      ],
+      "feedbackFrom": [],
+      "summary": "- L'arbre syntaxique diffère entre Python 2 et 3, ce qui complique tout outil qui doit gérer les deux.\n- **gast** propose une représentation commune au-dessus du module `ast`, en moins de 500 lignes.\n- Implémentation par visiteur, introspection et génération de classes ; l'orateur dit que cela a facilité le passage à Python 3 d'un projet comme Pythran.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "K0iWfGL2e2w",
+        "title": "GAST, daou naer - AST pour Python 2 et 3",
+        "transcript": true
+      }
+    },
+    {
+      "id": "f-strings-python-3-6",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Python 3.6: utilisation des f-strings (PEP 498)",
+      "speakers": [
+        "Ludovic VAUGEOIS"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Nouveauté attendue de Python 3.6, découverte en réécrivant un générateur de code Delphi.\n- **Plus lisibles**, et devenues rapides grâce à une nouvelle instruction de bytecode ajoutée pendant la bêta.\n- Limites : l'expression est évaluée immédiatement, donc incompatible avec une traduction par gettext ; elle accepte du code arbitraire, à ne pas croire inoffensif.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "dRGlqSjB9zM",
+        "title": "Python 3.6: utilisation des f-strings (PEP 498)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "warehouse-the-future-of-pypi",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Warehouse - the future of PyPI",
+      "speakers": [
+        "Nicole Harris"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Nicole Harris, membre de la Python Packaging Authority, présente **la réécriture de PyPI**, dont le code historique est un frein.\n- Warehouse repose sur Pyramid, Elasticsearch et Docker, ce qui attire des contributeurs, y compris débutants.\n- Pistes envisagées : journal des versions, badges, Markdown, meilleurs filtres de recherche, statistiques.\n- En questions : PyPI ne jugera pas la qualité des paquets, et les dépôts privés ne sont pas une priorité.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "rBzsEkUb8qk",
+        "title": "Warehouse - the future of PyPI",
+        "transcript": true
+      }
+    },
+    {
+      "id": "l-enfer-du-packaging-python",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "L'Enfer du packaging Python",
+      "speakers": [
+        "Julien Castets"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour de production chez Online.net / Scaleway, écrit en grande partie en Python.\n- La résolution de dépendances de l'époque donne des **installations non reproductibles**, selon l'ordre des paquets.\n- Un virtualenv ne se déplace pas : ses scripts contiennent des chemins absolus.\n- Les wheels évitent de longues compilations ; Docker et Nix sont évoqués comme alternatives.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "CUMWlvOF0ro",
+        "title": "L'Enfer du packaging Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "packaging-wheel-et-devpi",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Packaging Python Wheel et Devpi",
+      "speakers": [
+        "Alexandre Galode",
+        "Pierre-Antoine Vitel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Du zip à l'egg puis au **wheel** (PEP 427), pour ne plus compiler à l'installation.\n- Contraintes contractuelles et de confidentialité : la société a monté un dépôt interne avec devpi, qui sert aussi de cache de PyPI.\n- Configurer `pip` par fichier ou variable d'environnement évite des lignes de commande compliquées.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "yR2XoVk49s8",
+        "title": "Packaging Python Wheel et Devpi",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lire-et-ecrire-la-doc",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Lire & Écrire la Doc",
+      "speakers": [
+        "Florian Strzelecki"
+      ],
+      "feedbackFrom": [],
+      "summary": "- La documentation se lit rarement de façon linéaire : **prévoir plusieurs points d'entrée** selon le lecteur.\n- Une documentation qui grossit sans revoir sa structure devient introuvable (exemple des modèles dans celle de Django).\n- L'orateur dit écrire la documentation avant le code, pour clarifier ses idées.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "8otwS8lT_0o",
+        "title": "Lire & Écrire la Doc",
+        "transcript": true
+      }
+    },
+    {
+      "id": "python-for-secops-vulnerabilites-protocoles",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Python for SecOps: recherche de vulnérabilités dans les implémentations d'un protocole",
+      "speakers": [
+        "Georges Bossert"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Chercher des failles dans des implémentations de HTTP/2, protocole alors tout récent.\n- Fuzzing ciblé : muter une partie du message, pas son intégralité.\n- Avec **Netzob et pylstar**, reconstruire pendant une nuit la machine à états d'un serveur (nginx) vu comme une boîte noire.\n- Netzob a d'abord été conçu pour des protocoles propriétaires binaires (botnets, industrie).\n- Retenu par un participant : une présentation jugée très impressionnante (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "RICSC6dbKc0",
+        "title": "Python for SecOps: recherche de vulnérabilités dans les implémentations d'un protocole",
+        "transcript": true
+      }
+    },
+    {
+      "id": "deep-learning-avec-python",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Deep learning : votre propre cerveau artificiel avec Python",
+      "speakers": [
+        "Nicolas Audebert"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Un doctorant de l'ONERA explique sans formalisme l'apprentissage d'un réseau de neurones par correction des erreurs.\n- Exemples en vision et compréhension de scène.\n- **Python pilote, le calcul se fait en C++ ou CUDA** sur carte graphique.\n- En questions : plus de données permet plus de profondeur, avec des gains qui deviennent marginaux ; pas de choix automatique d'architecture à sa connaissance.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "fDYRmzQbrrM",
+        "title": "Deep learning : votre propre cerveau artificiel avec Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "reseaux-bayesiens-avec-pyagrum",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Modélisation, inférence et apprentissage de Réseaux Bayésien avec pyAgrum",
+      "speakers": [
+        "Lionel Torti"
+      ],
+      "feedbackFrom": [],
+      "summary": "- pyAgrum est l'enveloppe Python d'aGrUM, bibliothèque C++ de modèles graphiques probabilistes développée depuis 2008.\n- **Apprendre les paramètres, ou aussi la structure** du réseau quand les corrélations sont inconnues.\n- Peu répandus en data science car difficiles à apprendre ; la compilation de l'extension pose des problèmes à certains.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "2PBIGJprJoo",
+        "title": "Modélisation, inférence et apprentissage de Réseaux Bayésien avec pyAgrum",
+        "transcript": true
+      }
+    },
+    {
+      "id": "introduction-au-notebook-jupyter",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Introduction au notebook Jupyter",
+      "speakers": [
+        "Romuald Texier-Marcadé"
+      ],
+      "feedbackFrom": [],
+      "summary": "- D'IPython au notebook : un noyau de calcul séparé de l'interface.\n- La présentation est elle-même un notebook en mode diapositives.\n- **Widgets interactifs** pour faire varier un paramètre et mettre à jour un graphique.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "JL5_JGtIkMY",
+        "title": "Introduction au notebook Jupyter",
+        "transcript": true
+      }
+    },
+    {
+      "id": "informatique-en-classes-preparatoires",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Enseignement d'informatique en classes préparatoires scientifiques",
+      "speakers": [
+        "Emeric Tourniaire",
+        "Alain Lioret"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Depuis la réforme de 2013, **Python est le langage d'enseignement** en prépa scientifique, avec NumPy, SciPy et Matplotlib.\n- L'option informatique conserve Caml pour son typage et ses structures récursives.\n- Effet visible : les élèves choisissent Python pour leurs projets personnels (billard, fractales, voyageur de commerce).",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "naDYvNzFxcc",
+        "title": "Enseignement d'informatique en classes préparatoires scientifiques",
+        "transcript": true
+      }
+    },
+    {
+      "id": "python-dans-les-grandes-ecoles",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Python dans les Grandes Écoles",
+      "speakers": [
+        "Ange de Saint Mont"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'enseignement à l'ESGI, à Paris, où la direction soutient Python.\n- La difficulté : convaincre des étudiants qui n'y voient qu'un langage de script.\n- **Le levier est métier** : Python est très présent dans la 3D, l'animation et le jeu vidéo.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "8qyA62ZAI9c",
+        "title": "Python dans les Grandes Écoles",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pyrat-un-jeu-pour-apprendre-l-informatique",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "PyRat - Un jeu pour l'apprentissage de l'informatique en Python",
+      "speakers": [
+        "Bastien Pasdeloup"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Cours de première année à Télécom Bretagne (Brest) : des programmes ramassent des fromages dans un labyrinthe pour apprendre les graphes.\n- Des étudiants sont allés jusqu'aux colonies de fourmis, à Monte-Carlo, et au sabotage du processus adverse.\n- **Débat en questions** : la compétition ne défavorise-t-elle pas les étudiantes ? L'orateur répond qu'en binômes il n'a pas vu d'écart, sans mesure par sexe.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "r3z5tsaKoWc",
+        "title": "PyRat - Un jeu pour l'apprentissage de l'informatique en Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "gestion-memoire-pandas-et-graphes-d-execution",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Gestion avancée de la mémoire dans Pandas et mise à jour de graphes d'exécution",
+      "speakers": [
+        "Vincent Dejouy",
+        "Pierre Sutter"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Les optimisations mémoire de Pandas, à connaître quand les volumes grossissent.\n- Un outil de Quantmetry, bâti sur Dask et Joblib, pour **recalculer seulement les données dont les sources ont changé**.\n- Retenu par un participant : les présentations sur pandas, avec des rappels utiles sur la mémoire des DataFrame (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "feedback"
+      ]
+    },
+    {
+      "id": "communiquer-avec-zeromq",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Communiquer avec ØMQ: patterns d'utilisation, API asynchrone et sécurité",
+      "speakers": [
+        "Thierry Chappuis"
+      ],
+      "feedbackFrom": [],
+      "summary": "- ØMQ n'est pas une socket classique : elle ne parle qu'à une autre socket ØMQ.\n- Patterns requête/réponse, publication/abonnement et push/pull, ce dernier répartissant la charge à tour de rôle.\n- **Fonctions de sécurité intégrées depuis la version 4.0** ; répartition plus fine à coder soi-même.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "5jsnbwimrp4",
+        "title": "Communiquer avec ØMQ: patterns d'utilisation, API asynchrone et sécurité",
+        "transcript": true
+      }
+    },
+    {
+      "id": "recette-pour-faire-venir-pyconfr-dans-ta-ville",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Recette pour faire venir PyConFr dans ta ville",
+      "speakers": [
+        "Rémy Hubscher",
+        "Arthur Vuillard"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les organisateurs de Lyon et de Rennes livrent leur mode d'emploi : d'abord **un noyau dur local**.\n- Beaucoup de propositions cette année ; l'essentiel doit être bouclé avant l'été.\n- La captation vidéo est un gros poste : environ une personne à plein temps pendant trois mois.\n- Ratés avoués : rotations de bénévoles, quantités, restaurants réservés restés vides.\n- Entre 500 et 600 personnes attendues sur le week-end (chiffre entendu à l'oral).",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "Zvn4KViwoLw",
+        "title": "Recette pour faire venir PyConFr dans ta ville",
+        "transcript": true
+      }
+    },
+    {
+      "id": "topic-modelling-avec-gensim",
+      "day": "2016-10-15",
+      "type": "talk",
+      "title": "Topic Modelling with Python and Gensim",
+      "speakers": [
+        "Bhargav SRINIVASA DESIKAN"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Identifier les thèmes d'un grand corpus de textes avec **Gensim**, sans charger tout en mémoire.\n- Usages : regroupement non supervisé et coloration des mots par thème.\n- Résumé tiré du seul descriptif (transcript non récupéré).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "zYC1ISDkNBA",
+        "title": "Topic Modelling with Python and Gensim",
+        "transcript": false
+      }
+    },
+    {
+      "id": "monkey-patcher-python-en-production",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Monkey-Patcher Python en production",
+      "speakers": [
+        "Boris Feld"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour de six mois de travail chez Sqreen pour protéger les applications des clients, contre les injections notamment.\n- Intercepter les modules à l'import (finders, loaders) et s'installer au démarrage via la configuration de site.\n- Règle de prudence : **ne jamais casser l'application**, les erreurs de l'agent sont rattrapées.\n- Surcoût visé de 5 % au maximum, et une matrice de 84 combinaisons de test, qui a révélé un bug de Gunicorn.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "y1RtDN6594g",
+        "title": "Monkey-Patcher Python en production",
+        "transcript": true
+      }
+    },
+    {
+      "id": "coconut-programmation-fonctionnelle",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Python, un langage à la noix pour la programation fonctionelle ? Essayez coconut !",
+      "speakers": [
+        "François Varas"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Présentation par un ingénieur opérations, qui revendique une vision pragmatique des langages.\n- **Coconut ajoute un style fonctionnel** (tuyaux, fonctions infixes, évaluation paresseuse) et se compile en Python.\n- Le code Python existant reste utilisable tel quel.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "304Zblgfa34",
+        "title": "Python, un langage à la noix pour la programation fonctionelle ? Essayez coconut !",
+        "transcript": true
+      }
+    },
+    {
+      "id": "memory-safety-with-rust",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Memory Safety with Rust",
+      "speakers": [
+        "Léo Testard"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Rust, langage système de Mozilla, stable depuis un peu plus d'un an.\n- La possession et l'emprunt interdisent **à la fois mutabilité et références partagées**, vérifiées à la compilation.\n- Comparaisons avec C++ ; en questions, les structures cycliques demandent des pointeurs intelligents ou une zone de données commune.\n- Retenu par un participant : le retour d'expérience sur Rust (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "TJ5GSZielsQ",
+        "title": "Memory Safety with Rust",
+        "transcript": true
+      }
+    },
+    {
+      "id": "infrastructure-moderne-developpement-en-equipes",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Infrastucture moderne pour le développement en équipes",
+      "speakers": [
+        "Alain Poirier"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Forge d'une société rennaise d'une vingtaine de développeurs (Net-ng), reconstruite en 2015 et 2016.\n- **Tout en open source et hébergé en interne** : GitLab et intégration continue dans des conteneurs Docker, dépôt privé de paquets.\n- Messagerie Zulip, choisie notamment parce qu'elle est écrite en Python, avec un bot d'intégration.\n- Le déploiement en conteneurs sert à la recette, pas à la production.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "6il-45kY6XI",
+        "title": "Infrastucture moderne pour le développement en équipes",
+        "transcript": true
+      }
+    },
+    {
+      "id": "au-secours-pas-de-projet-python-dans-ma-boite",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Au secours, on n'a pas de projet Python dans ma boîte",
+      "speakers": [
+        "Romain Touzé"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Même sans livrer de Python, on peut **automatiser le travail de bureau** : tableurs Excel, exports, API SOAP d'un outil de suivi de tests.\n- Cas vécu : une ressaisie qui prenait des heures, remplacée par un script.\n- Pour aller plus loin, l'orateur conseille un livre gratuit en ligne et une conférence de David Beazley.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "9btxpuVfK7Y",
+        "title": "Au secours, on n'a pas de projet Python dans ma boîte",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tests-par-proprietes-avec-hypothesis",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Hypothesis: testez moins mais tester mieux en vous concentrant sur les propriétés",
+      "speakers": [
+        "Thierry Chappuis"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Au lieu d'écrire des cas un par un, **décrire une propriété** ; Hypothesis génère les données et cherche les cas limites.\n- Exemple : la moyenne d'une liste doit rester entre son minimum et son maximum, et le choix de la propriété se discute.\n- Une base d'exemples problématiques peut être partagée ; le test avec état reste expérimental.\n- Retenu par un participant : l'équipe décide d'essayer Hypothesis pour rendre ses tests plus pertinents (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "O5v1cOQzmHw",
+        "title": "Hypothesis: testez moins mais tester mieux en vous concentrant sur les propriétés",
+        "transcript": true
+      }
+    },
+    {
+      "id": "test-tout-terrain-python-edition",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Test Tout Terrain (Python edition)",
+      "speakers": [
+        "Pierre Bousquié"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Introduction aux tests et à leurs pièges, depuis une start-up pressée de livrer.\n- **Écrire le test avant change la conception** du code.\n- On peut partir d'un gros test fonctionnel puis descendre ; outillage avec pytest, tox et un Makefile.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "VvPU05QAoDE",
+        "title": "Test Tout Terrain (Python edition)",
+        "transcript": true
+      }
+    },
+    {
+      "id": "python-et-la-securite-interpreteur-au-deploiement",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Python et la sécurité : de l'interpréteur au déploiement",
+      "speakers": [
+        "Thomas Duval"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Défense en profondeur** : chaque composant valide lui-même ce qu'il reçoit (slides).\n- Des vulnérabilités existent dans l'interpréteur et la bibliothèque standard, comme l'injection d'en-têtes HTTP via `urllib`.\n- Outiller l'analyse (dont vulture), tests d'intrusion par une personne extérieure, intégration continue et suivi des bugs.\n- Conclusion : la sécurité s'applique en amont, **automatisée, mesurée et partagée**.",
+      "summarySources": [
+        "program",
+        "slides"
+      ]
+    },
+    {
+      "id": "des-nouvelles-du-front",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Des nouvelles du Front !",
+      "speakers": [
+        "Gaël Durand"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Peut-on écrire aussi le navigateur en Python ? Panorama : Brython, traduction de Python en JavaScript, PyPy compilé pour le web.\n- **Des pistes encore expérimentales** pour certaines, selon l'orateur.\n- En questions, débat sur les performances des applications mobiles hybrides face au natif.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "LR1wMX6Aalk",
+        "title": "Des nouvelles du Front !",
+        "transcript": true
+      }
+    },
+    {
+      "id": "django-rest-framework-authentification-et-autorisation",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Autentification et autorisation avec Django REST framework",
+      "speakers": [
+        "Xavier Ordoquy"
+      ],
+      "feedbackFrom": [],
+      "summary": "- **Authentification et permissions sont deux sujets séparés** : savoir qui appelle, puis ce qu'il a le droit de faire.\n- Distinguer les réponses 401 (identité refusée) et 403 (action interdite).\n- Les listes ne sont pas filtrées objet par objet par défaut : un filtre dédié aux permissions par objet le permet.\n- Ce que définit la vue l'emporte sur les réglages globaux.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "FPkib8dfcBg",
+        "title": "Autentification et autorisation avec Django REST framework",
+        "transcript": true
+      }
+    },
+    {
+      "id": "creer-une-api-publique-avec-django-rest-framework",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Créer une API publique avec Django Rest Framework",
+      "speakers": [
+        "Lionel Porcheron",
+        "Pierre Fersing"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Plus d'un an et demi de retour sur l'API publique d'une plateforme de supervision (Bleemeo), servant aussi son interface web.\n- Jetons JWT plutôt que l'authentification basique, dont la boîte de dialogue du navigateur n'est pas maîtrisable.\n- django-guardian coûte en performance ; réimplémenter soi-même les vérifications a exposé à des oublis. **Le coût vaut la sécurité** (réponse en questions).",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "IpBxvQ73bZ8",
+        "title": "Créer une API publique avec Django Rest Framework",
+        "transcript": true
+      }
+    },
+    {
+      "id": "liberation-du-calculateur-des-impots",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Libération du calculateur des impôts",
+      "speakers": [
+        "Christophe Benz"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Avec **OpenFisca**, la législation sociale et fiscale s'écrit en Python depuis 2011.\n- But : permettre à chacun de vérifier des affirmations politiques et de simuler des réformes.\n- Réutilisations : simulateur d'aides sociales de l'incubateur de l'État, simulateur du coût d'une embauche.\n- Limite : les bases de données sur la population restent réservées aux chercheurs et à l'administration.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "f4LNw-AuA5s",
+        "title": "Libération du calculateur des impôts",
+        "transcript": true
+      }
+    },
+    {
+      "id": "une-chaine-de-production-3d-temps-reel",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Une chaine de production de 3D temps-réel en Python",
+      "speakers": [
+        "Thomas Simonnet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- HARFANG 3D, framework C++ pilotable en Python, né de projets de jeux et de simulateurs.\n- Frontière délicate : **beaucoup d'objets calculés côté Python font chuter les performances**.\n- Des scripts remplacent la correction manuelle des modèles 3D importés pour la réalité virtuelle.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "rYfYPiZf1Xo",
+        "title": "Une chaine de production de 3D temps-réel en Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "interoperabilite-python-c-plus-plus-motion-capture",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Interopérabilité Python/C++ pour la motion capture et l'animation faciale",
+      "speakers": [
+        "Nicolas Stoiber",
+        "Vincent Barrielle"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Retour d'une entreprise rennaise (Dynamixyz) qui fait de la capture de mouvement faciale.\n- Dans un domaine dominé par C++, **Python sert à explorer, organiser et tester** les algorithmes ; C++ reste pour les cœurs de calcul.\n- Résumé tiré du seul descriptif du programme, qui indique que la captation n'était pas autorisée.",
+      "summarySources": [
+        "program"
+      ]
+    },
+    {
+      "id": "commande-predictive-avec-python",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Commande prédictive avec Python, application au chauffage d'un bâtiment",
+      "speakers": [
+        "Pierre Haessig"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Alternative à Matlab/Simulink : **piloter le chauffage pour consommer moins** avec NumPy et l'optimiseur cvxopt.\n- Perspective annoncée : embarquer l'algorithme sur un Raspberry Pi pour la domotique.\n- Retenu par un participant : une discussion avec l'orateur sur l'automatique (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "feedback"
+      ]
+    },
+    {
+      "id": "ipv6-dans-son-code-python",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Faut-il être masochiste pour utiliser IPv6 (dans son code Python) ?",
+      "speakers": [
+        "Bruno Stévant"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Deux spécialistes de Télécom Bretagne, où IPv6 est déployé depuis des années.\n- **Le passage à IPv6 n'est pas transparent pour l'application** : à traiter tôt, pas dans l'urgence.\n- Démonstration des adresses IPv4 mappées qui apparaissent côté serveur.\n- Pour approfondir : le MOOC « Objectif IPv6 » et l'association G6.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "79RZzBed7B8",
+        "title": "Faut-il être masochiste pour utiliser IPv6 (dans son code Python) ?",
+        "transcript": true
+      }
+    },
+    {
+      "id": "sequenceur-pas-a-pas-avec-python",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Informatique musicale : créer un séquenceur pas-à-pas avec Python",
+      "speakers": [
+        "Yann Gravrand"
+      ],
+      "feedbackFrom": [
+        "Blog Toucan Toco (David Nowinsky)"
+      ],
+      "summary": "- Transformer un synthétiseur et des contrôleurs MIDI en séquenceur avec la bibliothèque mido.\n- Une grille tient le tempo et des tâches coopératives gèrent notes et entrées ; **raisonner en temps absolu** pour rester calé.\n- Démonstrations en direct ; reste à faire : accords, synchronisation externe.\n- Retenu par un participant : une présentation appréciée d'un séquenceur entièrement en Python (David Nowinsky).",
+      "summarySources": [
+        "program",
+        "transcript",
+        "feedback"
+      ],
+      "video": {
+        "youtubeId": "uK2FtwxPy6Q",
+        "title": "Informatique musicale : créer un séquenceur pas-à-pas avec Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pyduino-le-langage-arduino-en-python",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Pyduino : portage du langage Arduino en Python",
+      "speakers": [
+        "Xavier HINAULT"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Né en 2013 dans un club de robotique, avec l'arrivée des mini-PC.\n- **Écrire comme sur Arduino**, avec en plus le réseau, la webcam et les fichiers dans le même programme.\n- Des interfaces graphiques sont possibles ; le matériel spécifique reste à réimplémenter en Python.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "irzK-wpWGS4",
+        "title": "Pyduino : portage du langage Arduino en Python",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jolies-metriques-python-et-zabbix",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Jolies Métriques : Coordonner Python et Zabbix",
+      "speakers": [
+        "Alain Devarieux"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Supervision dans une structure d'informatique de santé (SIB, Rennes) avec Zabbix.\n- Des scripts Python **découvrent la configuration** (stockage Ceph, proxys, bases) et remontent les métriques.\n- Grafana affiche des tableaux de bord qui défilent.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "EoVhMEp-V9U",
+        "title": "Jolies Métriques : Coordonner Python et Zabbix",
+        "transcript": true
+      }
+    },
+    {
+      "id": "developpeur-durable",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Développeur durable",
+      "speakers": [
+        "Benoît Bryon"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Conférence-questionnement sur **l'impact du métier** sur soi, la société et l'environnement.\n- Faire le point sur ses savoir-faire avant de choisir un chemin.\n- Pistes : coopératives d'activités et d'emploi, réseaux locaux d'indépendants, tiers-lieux.\n- En questions : comment trouver des projets à impact quand on travaille parfois « pour les méchants ».",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "7PTAqMXFDZE",
+        "title": "Développeur durable",
+        "transcript": true
+      }
+    },
+    {
+      "id": "traduction-de-la-doc-python-et-internationalisation",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "Traduction de la doc de Python et l'internationalisation",
+      "speakers": [
+        "Julien Palard",
+        "Claire Revillet"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Internationaliser, c'est aussi la culture : monnaie, contexte, ordre des mots.\n- Ne pas passer à gettext une chaîne déjà formatée.\n- Traduction française de la documentation : tutoriel et glossaire terminés, **appel à traducteurs** ; seul, l'orateur dit en avoir pour 12 ans, à 12 pour un an.\n- Objectif : une publication sur le site officiel pour gagner en visibilité, avec des échanges lents avec l'amont.",
+      "summarySources": [
+        "program",
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "7fZhFLOzIYM",
+        "title": "Traduction de la doc de Python et l'internationalisation",
+        "transcript": true
+      }
+    },
+    {
+      "id": "notifications-webpush",
+      "day": "2016-10-16",
+      "type": "talk",
+      "title": "WebPush notifications What? Why? How?",
+      "speakers": [
+        "Ipsha Bhidonia"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Le parcours d'une notification web : abonnement (Push API), envoi, réception par un **Service Worker**, affichage.\n- Nouveautés citées : chiffrement du contenu et en-têtes TTL.\n- Résumé tiré du seul descriptif (transcript non récupéré).",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "b_pcUYeT1jE",
+        "title": "WebPush notifications What? Why? How?",
+        "transcript": false
+      }
+    }
+  ],
+  "programUrl": "https://www.pycon.fr/2016/pages/programme.html",
+  "synthesisUpdatedAt": "2026-12-20",
+  "revisit": "Un seul retour de participant trouvé (blog Toucan Toco) ; les résumés reposent surtout sur les transcripts automatiques lus par extraits ; ateliers et sprints non documentés.",
+  "corpus": "45 transcripts automatiques lus par extraits (début, deux passages, fin), le programme officiel, les descriptifs PyVideo de 47 vidéos, les slides du talk sécurité, l'annonce du programme sur LinuxFr et un billet de participant d'octobre 2016 (Toucan Toco).",
+  "limits": "Les transcripts automatiques français sont très bruités et n'ont pas été lus en entier. Presque aucun retour participant : les résumés disent surtout ce qu'ont dit les orateurs, et les ateliers, sprints, lightning talks et l'AG ne sont pas documentés.",
+  "tldr": "À Rennes, PyConFR 2016 montre un Python **en pleine bascule** : `asyncio` passe en production, PyPI se réécrit, le packaging reste douloureux et la communauté cherche des bras.",
+  "keyTakeaways": [
+    "Réserver l'asynchrone aux cas réseau, et déléguer le code bloquant à un pool ou à des processus (Ludovic Gasc, Vincent Maillol).",
+    "Mesurer au niveau système avant d'optimiser, et éviter la sur-ingénierie (Ludovic Gasc).",
+    "Distribuer des wheels, et monter un dépôt interne avec devpi quand la confidentialité l'impose (Alexandre Galode, Pierre-Antoine Vitel).",
+    "Essayer les tests par propriétés avec Hypothesis (Thierry Chappuis, retenu par David Nowinsky).",
+    "Séparer authentification et permissions, et vérifier le filtrage objet par objet des listes d'une API (Xavier Ordoquy).",
+    "Un agent ou un correctif injecté en production ne doit jamais casser l'application : rattraper ses erreurs et tester largement les combinaisons (Boris Feld).",
+    "Prévoir plusieurs points d'entrée dans une documentation, et l'écrire avant le code aide à clarifier (Florian Strzelecki).",
+    "Traiter IPv6 dès la conception de l'application (Bruno Stévant).",
+    "Pour organiser une PyConFR : un noyau local solide, le gros du travail avant l'été et un vrai budget temps pour la captation (Arthur Vuillard, Rémy Hubscher)."
+  ],
+  "sessionsWithoutFeedback": [
+    "Machine Learning Python libraries: accuracy and performance (maha mdini)",
+    "Introduction aux algorithmes d'apprentissage machine (Romuald Texier-Marcadé)",
+    "Prototypage rapide d'applications avec Kivy (Gabriel Pettier)",
+    "Mapping Learning : la cartographie vraiment assistée (Alban Thomas)",
+    "Key Signing Party (Pablo Seminario)",
+    "Programmer un robot mobile en Python (Mace Robotics)",
+    "Manipulating and analysing multi-dimensional data with Pandas (Sahil Dua)",
+    "Les dessous du portage d'Ansible à Python 3 (Michael Scherer)",
+    "Introduction au Deep Learning avec Theano (Julien Guillaumin)",
+    "Interface graphique moderne en Qt avec Python (Sacha Schutz)",
+    "Application en Python de modèles physiologiques des muscles humains (Maxime Yochum)",
+    "Python pour le text mining (Oussama Ahmia)",
+    "Découverte de Django (Pierre Charlet)",
+    "Faire une API REST/JSON et des WebSockets avec AsyncIO et aiohttp.web (Ludovic Gasc)",
+    "Life's too short: let's patch politics (James Pic)",
+    "Premiers pas pour assurer la qualité de vos applications (Arthur Vuillard)",
+    "Python et secondes intercalaires (Claire Revillet)",
+    "Ma première appli en 30 minutes (Guillaume Ayoub)",
+    "Outils d'analyse statique (Cyril Roelandt)",
+    "Créer son API avec Django REST framework (Xavier Ordoquy)",
+    "Evaluating Topic Models through Python (Devashish Deshpande)",
+    "Écrire des tests en Python (Boris Feld)",
+    "How Python influences JavaScript (Alex Marandon)",
+    "Sprints des 13 et 14 octobre"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel et descriptifs",
+      "url": "https://www.pycon.fr/2016/pages/programme.html"
+    },
+    {
+      "label": "Site PyConFR 2016, nouvelles (appel à propositions, bourses)",
+      "url": "https://www.pycon.fr/2016/archives.html"
+    },
+    {
+      "label": "Annonce du programme sur LinuxFr",
+      "url": "https://linuxfr.org/news/pycon-fr-les-13-16-octobre-2016-a-telecom-bretagne-rennes-le-programme-est-en-ligne"
+    },
+    {
+      "label": "Vidéos et descriptifs sur PyVideo",
+      "url": "https://pyvideo.org/events/pycon-fr-2016.html"
+    },
+    {
+      "label": "Retour de participant : « back from pycon », Toucan Toco (David Nowinsky)",
+      "url": "https://www.toucantoco.com/fr/tech-blog/back-from-pycon"
+    },
+    {
+      "label": "Slides : Python et la sécurité (Thomas Duval)",
+      "url": "https://www.pycon.fr/2016/documents/pysec_tduval.pdf"
+    }
+  ]
 }

@@ -2,11 +2,516 @@
   "event": "bdx-io",
   "year": 2016,
   "title": "BDX I/O 2016",
+  "edition": "3e édition",
   "start": "2016-10-21",
   "city": "Talence",
   "venue": "ENSEIRB-MATMECA",
   "url": "https://web.archive.org/web/20170111160518/http://www.bdx.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-20",
+  "revisit": "aucun retour de participant lu ; synthèse fondée sur les transcripts automatiques, les descriptifs des vidéos et les slides d'un speaker",
+  "corpus": "Transcripts automatiques de 18 vidéos de la playlist officielle (lus par extraits pour les plus longs), leurs descriptifs, la description du live du Grand Amphi, et le billet et les slides de Michel Casabianca (25 octobre 2016). Aucun compte rendu de participant trouvé.",
+  "limits": "Aucune réception par le public : les résumés disent ce qui a été présenté, pas ce qui a été retenu. Le programme officiel archivé ne se charge plus, les lives n'ont pas de sous-titres et plusieurs vidéos sont privées ou indisponibles : la liste des sessions est incomplète.",
+  "tldr": "En 2016, BDX I/O raconte **un web qui veut rattraper le natif** (Progressive Web Apps, nouvelles API du navigateur, HTTP/2), à côté de sessions sur l'outillage, la qualité du code et la relation avec les utilisateurs.",
+  "keyTakeaways": [
+    "Construire une PWA en amélioration progressive : le site doit rester utilisable sur un navigateur sans Service Worker (Hubert Sablonnière).",
+    "Ne pas stocker un JWT dans le local storage quand un cookie HttpOnly convient, et prévoir le cas de la révocation (Hubert Sablonnière).",
+    "Décrire le pipeline Jenkins dans un fichier versionné avec le code, y compris la validation manuelle avant publication (Adrien Lecharpentier).",
+    "Garder la documentation à jour en la reliant au code : extraits inclus depuis les sources, scénarios exécutables, glossaire et diagrammes générés (Benoît Prioux).",
+    "Bannir `null` à l'intérieur du code : `Optional`, null object, type `Either`, et adaptateurs aux frontières (Cyril Delmas).",
+    "Avant un gros chantier, tester une idée en cinq jours avec de vrais utilisateurs, et accepter de la jeter (Renaud Forestié).",
+    "Avec HTTP/2, revoir la concaténation de fichiers, les sprites et le domain sharding (Sébastien Augereau).",
+    "Pour un chatbot, commencer par des scénarios fermés et prévoir le relais par un humain (Antony Di Maiolo).",
+    "Ne jamais placer de contenu important dans un pseudo-élément CSS, pour l'accessibilité (Matthieu Bué)."
+  ],
+  "sessions": [
+    {
+      "id": "keynote-les-nouveaux-pouvoirs-du-developpeur",
+      "day": "2016-10-21",
+      "type": "keynote",
+      "title": "Les nouveaux pouvoirs du développeur",
+      "speakers": [
+        "Frédéric Camblor — BDX I/O",
+        "Mathieu Echasseriaud — Capgemini",
+        "Fabrice Epelboin — Yogosha"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Keynote d'ouverture annoncée dans le Grand Amphi (description officielle du live).\n- Seuls le titre et les intervenants sont connus : le live n'a pas de sous-titres, le contenu n'a pas pu être lu.",
+      "summarySources": [
+        "program"
+      ],
+      "video": {
+        "youtubeId": "_fietbuhw6o",
+        "title": "BDX i/o 2016 - Grand Amphi",
+        "publishedAt": "2016-10-21",
+        "transcript": false
+      }
+    },
+    {
+      "id": "progressive-web-apps",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Progressive Web Apps : le futur du Web arrive",
+      "speakers": [
+        "Hubert Sablonnière — OpenDevise"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Point de départ : un séjour au ski organisé entre amis, où l'on passe du mail au web mobile puis aux applications natives. L'installation d'une application reste un frein.\n- Le **Service Worker** s'intercale entre la page et le réseau avec son propre cache : chargement instantané, mode hors ligne, mises à jour maîtrisées.\n- Notifications push, synchronisation en arrière-plan et ajout à l'écran d'accueil rapprochent le site d'une application.\n- HTTPS est indispensable : un script injecté dans un Service Worker continuerait d'intercepter les requêtes.\n- Le site doit fonctionner normalement sur les navigateurs qui ne suivent pas encore (Edge et Safari sont en retrait au moment du talk).\n- L'orateur est enthousiaste mais dit sa crainte qu'à vouloir imiter le natif, on perde ce qui fait la force du web.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "dSKp-76Ur6E",
+        "title": "BDX I/O 2016 : Progressive Web Apps - Le futur du Web arrive...",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-web-devtools-en-2016",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Les Web DevTools en 2016",
+      "speakers": [
+        "Jean-François Garreau — Lucca"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Démonstration continue : débugger et transformer en PWA un jeu de dessin créé pour le DevFest Nantes.\n- Menu de commandes, émulation d'appareils, édition des sources SCSS depuis le navigateur.\n- **Profiler avant d'optimiser** : la timeline révèle un rendu trop fréquent, corrigé en direct.\n- Débogage à distance sur un téléphone, panneau Application pour les Service Workers, inspection de Node.js depuis les mêmes outils.\n- À regarder aussi : Lighthouse, les outils de Firefox et le projet debugger.html.",
+      "summarySources": [
+        "transcript",
+        "program",
+        "slides"
+      ],
+      "video": {
+        "youtubeId": "kwRtw0hZuIQ",
+        "title": "BDX I/O 2016 : Les Web DevTools en 2016",
+        "publishedAt": "2016-10-27",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-nouveaux-supers-pouvoirs-du-web",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Les nouveaux supers pouvoirs du Web",
+      "speakers": [
+        "Jean-François Garreau — Lucca"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Question de départ : faut-il encore une application native, ou le web suffit-il ?\n- Tour des API, avec démos et quiz : **Physical Web** (des balises qui diffusent une URL), Web Bluetooth, capteurs, caméra, reconnaissance et synthèse vocales, notifications, vibration, batterie, manifeste d'application.\n- Le support reste inégal : plusieurs API sont derrière un drapeau, propres à un navigateur ou absentes de certaines plateformes.\n- Une partie des démonstrations en direct ne fonctionne pas, ce qui illustre la jeunesse de ces API.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "yikv60tYzeA",
+        "title": "BDX I/O 2016 : Les Nouveaux Supers Pouvoirs du Web",
+        "publishedAt": "2016-10-27",
+        "transcript": true
+      }
+    },
+    {
+      "id": "stateless-avec-jwt",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "100% Stateless avec JWT (JSON Web Token)",
+      "speakers": [
+        "Hubert Sablonnière — OpenDevise"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les sessions côté serveur compliquent la montée en charge (réplication, affinité, cache partagé).\n- Un JWT porte les informations lui-même : en-tête, contenu et signature. Le contenu est **encodé, pas chiffré**.\n- Intérêt en architecture distribuée : une clé privée signe, les services vérifient avec la clé publique.\n- Limites assumées : révocation difficile, taille, durée de validité à régler selon le risque.\n- Stockage : le local storage est lisible par tout script injecté ; préférer un cookie HttpOnly et se protéger du CSRF.\n- Variante proposée : un identifiant de session opaque à l'extérieur, transformé en JWT à l'entrée du système d'information.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "ILKzajWgSC0",
+        "title": "BDX I/O 2016 : 100% Stateless avec JWT (JSON Web Token)",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "jenkins-2-et-pipeline-as-code",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Jenkins 2.0 et Pipeline-as-code",
+      "speakers": [
+        "Adrien Lecharpentier — CloudBees"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Jenkins 2 apporte un nouveau site, une installation guidée des plugins et une sécurité activée par défaut.\n- Le **Jenkinsfile** décrit le pipeline dans le dépôt : branches détectées automatiquement, étapes parallèles, images Docker.\n- Démo jusqu'à une validation humaine avant la publication de l'image.\n- Blue Ocean, la nouvelle interface, est présentée comme encore en cours de construction.\n- La mise à niveau depuis Jenkins 1 se fait sur place ; la démo en direct a connu quelques ratés.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "yfKJ6b1IKiY",
+        "title": "BDX I/O 2016 : Jenkins 2 et Pipeline-as-code",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "postgresql-base-orientee-document",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "PostgreSQL, la nouvelle base orientée document",
+      "speakers": [
+        "Yan Bonnel"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les types `json` puis surtout **`jsonb`** (depuis la 9.4, indexable) apportent des usages de base documentaire à une base relationnelle.\n- Démos sur des tweets liés à BDX I/O : extraction de champs, agrégations, index, lecture des plans d'exécution.\n- PostgreSQL peut produire directement le JSON attendu par le navigateur, sans couches intermédiaires.\n- Contrepartie : il s'agit de SQL natif, peu couvert par les frameworks (l'orateur ne cite que jOOQ).\n- Sur la comparaison avec MongoDB, il appelle à la prudence face aux benchmarks publiés par des partisans.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "cuf0Ov6_PxU",
+        "title": "BDX I/O 2016 : Postgresql - la nouvelle base orientée document",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "infrastructure-immuable-avec-nixos",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Infrastructure immuable et configuration déclarative avec NixOS",
+      "speakers": [
+        "David Sferruzza — Startup Palace / Université de Nantes"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Chaque paquet est rangé sous une empreinte de tout son graphe de dépendances : plusieurs versions cohabitent sans conflit.\n- Toute la machine est décrite dans des fichiers de configuration, versionnés dans Git.\n- Mises à jour atomiques et **retour arrière en une commande**, illustré par une montée de version qui avait cassé des services.\n- Le système de modules permet de créer ses propres options et de patcher un paquet.\n- L'orateur parle de ses projets personnels et reconnaît ne pas savoir répondre à certaines questions de déploiement à plus grande échelle.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "R2epeqS2Kd4",
+        "title": "BDX I/O 2016 : Infrastructure immuable et configuration déclarative avec NixOS ! (David Sferruzza)",
+        "publishedAt": "2016-11-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "design-sprint",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Design Sprint : réglez tous vos problèmes en 5 jours ou moins",
+      "speakers": [
+        "Renaud Forestié — Sud Ouest"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Méthode de Google Ventures : cartographier le problème, produire des idées, décider et storyboarder, prototyper, tester.\n- Utile quand l'échéance est proche ou qu'un projet tourne en rond.\n- Conditions : équipe réunie à plein temps, ni ordinateur ni téléphone, un facilitateur, de **vrais utilisateurs** (plus durs à trouver qu'il n'y paraît).\n- Une idée rejetée au test est un succès : on a économisé des mois.\n- Retour d'usage au journal Sud Ouest ; en réponse à une question, il maintient la présence de toute l'équipe pour favoriser l'adhésion.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "IfxnIwiJV-g",
+        "title": "BDX I/O 2016 : Design Sprint : réglez tous vos problèmes en 5 jours ou moins",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "mon-client-ne-comprend-rien",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Mon client ne comprend rien : et si on ne comprenait rien à nos clients ?",
+      "speakers": [],
+      "feedbackFrom": [],
+      "summary": "- Retournement proposé : quand on dit que le client ne comprend rien, c'est souvent qu'on ne le comprend pas.\n- La démarche **UX appliquée à la relation client** elle-même : observer, recueillir les besoins, tracer le parcours de chaque partie prenante avec sa courbe émotionnelle.\n- Les décalages se concentrent sur la compréhension du besoin, l'organisation et l'argent.\n- Pistes : découper le projet en boucles, fixer les points de contact dès le départ, désigner un interlocuteur unique, signer une charte de transparence.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "zmgj-X4DzWw",
+        "title": "\"Mon client ne comprend rien\" : et si on ne comprenait rien à nos clients ?",
+        "publishedAt": "2016-10-27",
+        "transcript": true
+      }
+    },
+    {
+      "id": "pseudo-elements-pseudos-mais-puissants",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Pseudo-éléments : pseudos mais puissants !",
+      "speakers": [
+        "Matthieu Bué"
+      ],
+      "feedbackFrom": [],
+      "summary": "- `::before` et `::after` vivent **à l'intérieur** de l'élément : icônes de liens, infobulles, compteurs, ratios, effets au survol, le tout sans balise ajoutée ni JavaScript.\n- De nombreuses démos, des plus simples aux plus acrobatiques, comme un voile qui ferme un menu au clic.\n- Réserve d'accessibilité, soulevée en questions : ne rien mettre d'important dans un pseudo-élément, les lecteurs d'écran se comportant de façon variable.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "7dVcF091v0I",
+        "title": "BDX I/O 2016 — Pseudo-éléments : Pseudos mais puissant !",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "css4-avec-postcss",
+      "day": "2016-10-21",
+      "type": "talk",
+      "title": "Plongez au cœur du futur de CSS4 avec PostCSS",
+      "speakers": [
+        "Pierrick Turelier — JS-Republic"
+      ],
+      "feedbackFrom": [],
+      "summary": "- PostCSS n'est pas un préprocesseur de plus mais **un socle de plugins JavaScript** qui transforment le CSS.\n- Démo d'un site statique : préfixes automatiques, variables natives, sélecteurs personnalisés, nesting, filtres.\n- Limites données par l'orateur : installation plus complexe que Sass, pas de fonctions natives, plugins parfois abandonnés.\n- Son conseil : garder Sass si l'on tient aux fonctions, quitte à passer ensuite par PostCSS.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "FO9my_6OT84",
+        "title": "BDX I/O 2016 : Plongez au coeur du futur de CSS4 avec PostCSS (Turelier Pierrick)",
+        "publishedAt": "2016-10-27",
+        "transcript": true
+      }
+    },
+    {
+      "id": "boite-a-outils-living-documentation",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "Boîte à outils pour une Living Documentation",
+      "speakers": [
+        "Benoît Prioux — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Inspiré par la conférence sur la Living Documentation vue un an plus tôt à BDX I/O.\n- Asciidoctor inclut des extraits tirés du code ; Cucumber rend les spécifications exécutables.\n- Des annotations Java servent à **générer un glossaire et des diagrammes** à montrer aux experts métier.\n- Si le diagramme surprend, c'est le code qu'on corrige, pas le dessin.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "xbcFyYIKZ_M",
+        "title": "BDX I/O 2016 : [Boite à outils pour une Living Documentation] ([Prioux Benoit])",
+        "publishedAt": "2016-10-30",
+        "transcript": true
+      }
+    },
+    {
+      "id": "null-pour-les-nuls",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "Null pour les nuls, ou comment l'éviter",
+      "speakers": [
+        "Cyril Delmas — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- `null` nuit à la lisibilité, n'a pas de sens précis et échappe au compilateur.\n- Réponse radicale : **ne pas l'utiliser**. Collections vides, null object, `Optional`, `Either` de Javaslang pour les erreurs.\n- Aux frontières avec du code ancien, l'isoler par un adaptateur ou une façade.\n- Des annotations et le Checker Framework peuvent faire échouer le build en cas de risque.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "SQi6ltoohnI",
+        "title": "BDX I/O 2016 : Null pour les nuls, ou comment l'éviter",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "lia-nous-envahit",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "L'IA nous envahit, nos services changent !",
+      "speakers": [
+        "Antony Di Maiolo — JeChange.fr"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Panorama rapide : IA faible et forte, machine learning, deep learning.\n- Exemples du moment : voiture autonome, robot Pepper, chatbots, recommandation.\n- **Les questions restent ouvertes** : choix en cas d'accident, influence sur les utilisateurs, dérive d'un bot devenu raciste chez Microsoft, responsabilité juridique.\n- L'orateur conclut qu'il n'a pas de réponse à donner.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "zunXlTxOxi0",
+        "title": "BDX I/O 2016 : L'IA nous envahit, nos services changent !",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "bot-par-ci-bot-par-la",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "Bot par-ci, bot par-là, ça vous botte ?",
+      "speakers": [
+        "Antony Di Maiolo — JeChange.fr"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Les messageries concentrent les usages, et Facebook a ouvert Messenger aux développeurs en avril 2016.\n- Constat sévère : beaucoup de bots sont **survendus et décevants** (phrases incomprises, spam, service jamais expliqué).\n- Conseils : scénarios fermés avec boutons, ton choisi, relais par un humain, suivi des conversations.\n- Outils cités : Chatfuel pour démarrer, api.ai et wit.ai pour aller plus loin.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "4a8rep5nT8Q",
+        "title": "BDX I/O 2016 : Bot par-ci, bot par-là, ça vous botte ?",
+        "publishedAt": "2016-10-26",
+        "transcript": true
+      }
+    },
+    {
+      "id": "http2-point-de-vue-developpeur",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "HTTP2 du point de vue développeur",
+      "speakers": [
+        "Sébastien Augereau — Ekino"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Protocole binaire, **multiplexage sur une seule connexion**, compression des en-têtes (HPACK).\n- L'orateur annonce des temps de chargement réduits de 25 à 50 %, avec HTTPS obligatoire dans les navigateurs.\n- Activation montrée avec Spring Boot, Undertow, Tomcat ou via un CDN.\n- Concaténation, sprites et domain sharding deviennent inutiles.\n- En questions, il juge le gain faible pour des API REST aux réponses courtes.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "YCNUkCOB_NM",
+        "title": "BDX I/O 2016 : [HTTP2 du point de vue développeur] (Sébastien Augereau)",
+        "publishedAt": "2016-10-29",
+        "transcript": true
+      }
+    },
+    {
+      "id": "feign-crest-rest-cli",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "FEIGN + CREST = REST CLI",
+      "speakers": [
+        "Benoît Prioux — Lectra"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Feign (Netflix) génère un client HTTP à partir d'une **simple interface annotée** ; Crest transforme des méthodes en commandes.\n- Démo : un outil en ligne de commande, avec complétion, pour piloter Dropbox.\n- Une commande est ajoutée en direct, terminée juste avant la fin du créneau.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "FVSaC-MmK0o",
+        "title": "BDX I/O 2016 : [FEIGN + CREST = REST CLI] (Prioux Benoit)",
+        "publishedAt": "2016-10-30",
+        "transcript": true
+      }
+    },
+    {
+      "id": "distributed-tracing-for-dummies",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "Distributed tracing for dummies",
+      "speakers": [
+        "Florian Garcia"
+      ],
+      "feedbackFrom": [],
+      "summary": "- En microservices, les logs seuls ne permettent plus de suivre une requête.\n- **Spring Cloud Sleuth** propage automatiquement identifiants de trace et de span ; Zipkin visualise les appels, les latences et les dépendances.\n- Ce qui n'est pas instrumenté d'office (une base de données, par exemple) s'ajoute à la main en quelques lignes.",
+      "summarySources": [
+        "transcript",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "Nib0AqaWwKo",
+        "title": "BDX I/O 2016 : Distributed tracing for dummies (Garcia Florian)",
+        "publishedAt": "2016-10-28",
+        "transcript": true
+      }
+    },
+    {
+      "id": "migration-de-base-de-donnees",
+      "day": "2016-10-21",
+      "type": "lightning",
+      "title": "Migration de base de données",
+      "speakers": [
+        "Michel Casabianca"
+      ],
+      "feedbackFrom": [
+        "Michel Casabianca (speaker)"
+      ],
+      "summary": "- Les scripts de base de données sont trop souvent relégués en vrac dans un coin du projet.\n- Organisation proposée : un répertoire d'initialisation, un par version, des scripts par plateforme, et **uniquement des migrations** pour faire évoluer le schéma.\n- **db_migration**, outil open source né chez Orange en 2008, automatise le passage des scripts pour MySQL et Oracle avec les clients du fournisseur.\n- Il ne gère pas le retour arrière : faire un dump avant, et ne jamais modifier un script d'une version passée.",
+      "summarySources": [
+        "slides",
+        "blog"
+      ]
+    },
+    {
+      "id": "keynote-michel-developpeur-a-50-ans",
+      "day": "2016-10-21",
+      "type": "keynote",
+      "title": "Michel, développeur à 50 ans",
+      "speakers": [
+        "Michel Casabianca"
+      ],
+      "feedbackFrom": [
+        "Michel Casabianca (speaker)"
+      ],
+      "summary": "- Keynote de clôture : il n'existe pas de **cimetière des éléphants** pour les développeurs ; leur nombre a tant crû que les plus âgés se voient peu.\n- Beaucoup quittent le code pour devenir chef de projet, manager, architecte ou commercial, parfois sous la pression.\n- Pour rester : devenir référent technique, lire un livre par mois, apprendre un langage par an, contribuer à l'open source.\n- La communication compte autant que la technique : écouter, faire des concessions, travailler en binôme avec de plus jeunes.\n- Entretenir sa visibilité (articles, conférences, CV à jour) et oser changer quand on tourne en rond.",
+      "summarySources": [
+        "slides",
+        "blog"
+      ],
+      "video": {
+        "youtubeId": "_fietbuhw6o",
+        "title": "BDX i/o 2016 - Grand Amphi",
+        "publishedAt": "2016-10-21",
+        "startSeconds": 34025,
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Entrons dans les zones d'Angular2 (Emmanuel Demey, Zenika)",
+    "Des APIs oui, du JSON pas forcément ! (Florian Garcia, Ippon Technologies)",
+    "Construire une station météo en NodeJS avec un Raspberry PI et un Arduino (Guillaume Membré, Zenika)",
+    "TypeScript 2.0 et le futur du Javascript (vidéo indisponible)"
+  ],
+  "sources": [
+    {
+      "label": "Site officiel archivé (Wayback, janvier 2017)",
+      "url": "https://web.archive.org/web/20170111160518/http://www.bdx.io/"
+    },
+    {
+      "label": "Playlist officielle « Talks BDX I/O 2016 »",
+      "url": "https://www.youtube.com/playlist?list=PLUJzERpatfsXGv1q1kolSgriwVZXRqKVw"
+    },
+    {
+      "label": "Live du Grand Amphi (programme de la salle en description)",
+      "url": "https://www.youtube.com/watch?v=_fietbuhw6o"
+    },
+    {
+      "label": "Billet de Michel Casabianca sur ses deux interventions (speaker)",
+      "url": "https://sweetohm.net/blog/137.html"
+    },
+    {
+      "label": "Slides « Développeur à 50 ans »",
+      "url": "https://sweetohm.net/slides/developpeur-50-ans/"
+    },
+    {
+      "label": "Slides « Migration de base de données »",
+      "url": "https://sweetohm.net/slides/db-migration/"
+    },
+    {
+      "label": "Slides « Les Web DevTools en 2016 » (Jean-François Garreau)",
+      "url": "https://jef.binomed.fr/binomed_docs/Prezs/DevTools2016/index.html"
+    },
+    {
+      "label": "Slides « Les nouveaux supers pouvoirs du Web » (Jean-François Garreau)",
+      "url": "https://jef.binomed.fr/binomed_docs/Prezs/SuperPowerWeb/index.html"
+    },
+    {
+      "label": "Slides « Pseudo-éléments » (Matthieu Bué)",
+      "url": "https://speakerdeck.com/twikito/pseudo-elements-pseudos-mais-puissants"
+    },
+    {
+      "label": "Slides « PostgreSQL » (Yan Bonnel)",
+      "url": "https://ybonnel.github.io/bdxio-postgres"
+    }
+  ]
 }
