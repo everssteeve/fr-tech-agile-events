@@ -13,7 +13,7 @@
   "dateConfidence": "ok",
   "note": "14ᵉ édition, 22–24 avril 2026, Palais des Congrès de Paris — 4 980 participants (chiffre des organisateurs), 307 speakers, 259 talks dont 65 sur l'IA et les agents (décompte OVHcloud). Replays publiés en bloc le 12 mai 2026 sur la chaîne YouTube Devoxx France.",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-18",
+  "synthesisUpdatedAt": "2026-12-22",
   "corpus": "15 comptes-rendus publics lus (blogs d'entreprises : OVHcloud, Ippon, OCTO, Lunatech, Onepoint/dev.to, MARGO, Darkwood, Criteo/Medium, Néosoft, Takima ×2 ; blogs personnels : Denis Germain/zwindler (3 récaps quotidiens), Julien Wittouck, David Micheneau, Estéban Soubiran), publiés entre le 22 avril et le 16 juin 2026, plus un post LinkedIn d'entreprise (Crédit Agricole Technologies et Services), la description de la vidéo récap officielle et **9 transcripts** (les 6 keynotes, Éloge de la simplicité, L'Agentic Coding chez Doctolib, GitHub Actions et supply chain). S'y ajoutent des interviews Studio Devoxx de speakers, transcrites et signalées comme hors session (Paul Pinault, Albane Fagot-Veyron en deux parties, Sylvain Wallez, Théo Gianella), publiées entre septembre et novembre 2026.",
   "limits": "Aucun post LinkedIn individuel n'a pu être lu (la recherche web ne remonte que les posts officiels ou d'entreprises) : le corpus est un corpus de **blogs**, plus détaillé mais biaisé vers les entreprises sponsors/speakers (OVHcloud, Ippon, Takima, Criteo…) et vers l'IA. Sur 259 sessions, une cinquantaine seulement ont un retour, souvent d'une seule source ; le blog Darkwood, aux résumés proches des descriptifs officiels, n'est utilisé qu'en complément.",
   "tldr": "**L'IA a colonisé le programme (65 talks sur 259) mais l'édition marque son passage de la démo à l'ingénierie : agents, protocoles, évaluation, sécurité et plateforme. Les keynotes et les talks les plus appréciés rappellent pourtant que le vrai sujet reste humain et organisationnel.**",
@@ -1081,6 +1081,27 @@
         "youtubeId": "olIIwQFp5-I",
         "title": "PostgreSQL sous le capot : MVCC, WAL et requêtes avec Benjamin Coenen (Supabase) partie 1",
         "publishedAt": "2026-12-17",
+        "transcript": true
+      }
+    },
+    {
+      "id": "analytics-replication-et-ia-chez-supabase-benjamin-coenen",
+      "type": "other",
+      "title": "Analytics, réplication et IA chez Supabase, interview de Benjamin Coenen (partie 2)",
+      "speakers": [
+        "Benjamin Coenen — Supabase"
+      ],
+      "feedbackFrom": [
+        "Benjamin Coenen (speaker, interview Studio Devoxx)"
+      ],
+      "summary": "- Contenu connu par la **partie 2 de l'interview de Benjamin Coenen** (software engineer chez Supabase, Rust autour de Postgres), tirée du transcript automatique ; l'échange n'est pas rattaché à une session précise de l'édition. Pas de retours de participants.\n- **MVCC et vacuum** : le MVCC permet plus de scalabilité qu'un verrouillage, mais reporte un coût, le **vacuum**, process parallèle qui consomme du CPU et du disque ; s'il nettoie moins vite qu'on n'ingère, la donnée inutile s'accumule. Désactiver l'autovacuum laisse la donnée vivre indéfiniment, et supprimer des lignes ne libère pas le disque tout de suite. Sur la question de savoir si les index sont aussi soumis au MVCC, l'invité répond qu'il ne sait pas et qu'il faudrait creuser.\n- **Réplication logique** : un système de réplication lit le WAL et indique à Postgres jusqu'où il a répliqué. S'il plante tout en signalant qu'il est vivant, Postgres garde le WAL (replication slots) et le disque gonfle ; une limite par slot existe (il cite 4 Go, sans être sûr de la valeur par défaut, et croit que c'est la configuration de Supabase).\n- **Analytics** : pour ne pas enfermer les utilisateurs, Supabase s'appuie sur des **Open Table Formats** qui séparent moteur et stockage. Il présente Apache Iceberg (fichiers Parquet en colonnes, métadonnées en fichiers JSON ou Parquet qui se fragmentent), Delta Lake (sans en connaître les détails) et **DuckLake**, qui range les métadonnées dans une base (Postgres par exemple) mais laisse les données en Parquet, sans résoudre la fragmentation des petits fichiers. Le stockage en colonnes ne tient pas dans l'API des Table Access Methods de Postgres, pensée pour les lignes (même OrioleDB reste orienté lignes).\n- **Le projet qu'il construit** : répliquer les tables Postgres choisies vers un stockage DuckLake et les interroger depuis Postgres, avec la même chaîne de connexion et les mêmes contrôles d'accès, l'exécution étant déléguée à des workers dédiés pour ne pas consommer les ressources de la base transactionnelle ; le code n'est pas encore ouvert (*« stay tuned »*). Les updates et deletes sont pénibles pour une base OLAP : il groupe les opérations par type en petits lots en gardant l'ordre, un update coupant le lot (en dessous, delete puis insert).\n- **ETL maison en Rust** : choisi plutôt que Debezium, jugé usine à gaz, pour un simple binaire. Source toujours Postgres ; destination BigQuery en stable, DuckLake, Snowflake et ClickHouse en bêta, ajoutées à la demande d'utilisateurs de Supabase. Contrainte absolue : **ne perdre aucune ligne**, quitte à arrêter la réplication et à examiner le problème plutôt qu'à sauter une erreur. Il juge l'analytics très orienté entreprise et voudrait la rendre accessible.\n- **Vie chez Supabase** : entreprise distribuée sans bureau (environ 350 personnes dans une soixantaine de pays selon lui, contre environ 200 six mois plus tôt), astreinte pendant les heures de travail grâce aux fuseaux, support et SRE en tampon, culture de l'écrit via des canaux Slack publics en interne, recrutement de profils autonomes. La croissance impose de traiter plus tôt que prévu des problèmes d'échelle et de legacy.\n- **IA** : le vibe coding ne représente pas la majorité du trafic selon lui, et la cible n'est pas l'expert Postgres, d'où les advisors et une interface qui guide. Pour lui, l'IA sert à explorer une base de code, à faire de longs brainstormings puis du **code jetable** qui donne un prototype en une semaine, et à moins dépendre des équipes infra ; il préfère Codex à Claude parce qu'il fonce moins vite dans le code. Il réécrit beaucoup à la main (performance, allocations) : l'écart entre un truc qui marche et un truc prêt pour la prod reste énorme. L'intervieweur nuance : en phase de prototype on accepte d'être moins regardant, mais le risque est la perte de maîtrise du code ; il continue donc la revue de code. Les deux conviennent que le code jetable ne vaut que tant qu'il reste à usage personnel.\n- **Conclusion** : à retenir, les soft skills (curiosité, envie d'avoir de l'impact) plus que la technique seule ; s'il avait une AGI, il lui demanderait un remède aux maladies graves et regrette que l'IA serve peu à la recherche médicale.\n- Lecture critique : transcript automatique, propos de vulgarisation en conversation, avec plusieurs points que l'invité dit ne pas maîtriser ; les chiffres d'effectifs sont les siens.",
+      "summarySources": [
+        "transcript"
+      ],
+      "video": {
+        "youtubeId": "I8KVi3OoKks",
+        "title": "Analytics, réplication et IA chez Supabase avec Benjamin Coenen – partie 2",
+        "publishedAt": "2026-12-21",
         "transcript": true
       }
     },

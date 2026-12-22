@@ -8,7 +8,154 @@
   "city": "Dijon",
   "venue": "IUT Dijon",
   "url": "https://devfest-2024.developers-group-dijon.fr",
+  "programUrl": "https://devfest-2024.developers-group-dijon.fr/schedule/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-22",
+  "revisit": "Un seul compte rendu de participants lu (blog marmelab, deux auteurs) ; vidéos de la playlist YouTube DevFest Dijon 2024 non listées ni transcrites (YouTube inaccessible sans yt-dlp). À compléter avec les transcripts et d'autres retours.",
+  "corpus": "Programme officiel complet (26 sessions, 4 scènes), un compte rendu de blog (marmelab, publié le 17 janvier 2025, deux développeurs) et une annonce de presse locale. Aucun post LinkedIn ni transcript n'a été lu.",
+  "limits": "Un seul retour de participants, centré sur sept sessions et sur un profil développeur web ; les autres sessions sont résumées d'après le programme. La playlist YouTube existe mais ses vidéos n'ont pas été exploitées.",
+  "tldr": "Troisième DevFest Dijon, une journée **tournée vers les pratiques d'exploitation et d'architecture** (incidents, logs, microservices, hexagonal, TDD), avec quelques sessions IA, accessibilité et sobriété.",
+  "keyTakeaways": [
+    "Gérer les incidents avec méthode : 4 niveaux de criticité, un responsable du suivi, post-mortems sans blâme (Alexis Chotard, PayFit, d'après marmelab).",
+    "Ne pas adopter les microservices par défaut : une équipe a refondu quatre services en monolithe en trois mois, sans coupure (Jacquot et Stefanski, d'après marmelab).",
+    "Soigner ses logs : définir les personas, intégrer des logs utiles à la Definition of Done, réserver ERROR aux cas demandant une action immédiate (Virginie Pageaud, d'après marmelab).",
+    "Relativiser les tendances d'architecture en les replaçant dans l'histoire (Adrien Nortain, d'après marmelab).",
+    "Explorer les DevTools de Chrome au-delà de console.log : console.table, console.time, console.count (Simon Belbeoch, d'après marmelab)."
+  ],
+  "sessions": [
+    {
+      "id": "alerte-tout-brule",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Alerte, tout brûle ! Comment gérer des incidents techniques",
+      "speakers": ["Alexis Chotard — PayFit"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- PayFit subit environ **un incident par jour** (paie et RH) ; le speaker présente son processus.\n- Les incidents sont classés en 4 niveaux de criticité, avec un responsable du suivi, puis détection, communication, résolution, amélioration et post-mortem.\n- Conseils retenus : avoir une procédure d'urgence, ne pas blâmer les individus, favoriser le dialogue entre équipes, exploiter les post-mortems.\n- Citation relevée : *« Si quelqu'un pense qu'il y a un incident, c'est que c'est sûrement le cas »* (rapportée par marmelab).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "microservices-maxi-supplice",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Microservices, maxi supplice",
+      "speakers": ["Yann Jacquot — Theodo", "Alexis Stefanski — CircularX"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- L'équipe a d'abord choisi les microservices, d'où lenteurs, indisponibilités et **couplage fort**.\n- Elle a fusionné quatre services en un monolithe en trois mois, sans interruption de service.\n- Outils cités : AWS Database Migration Service (réplication, retour arrière possible) et une API Gateway pour rediriger les requêtes.\n- Ressenti marmelab : retour honnête et drôle sur réussites et erreurs. Le talk avait déjà été donné à Touraine Tech 2024.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "chrome-devtools-from-zero-to-hero",
+      "day": "2024-12-06",
+      "type": "lightning",
+      "title": "Chrome DevTools from Zero to Hero",
+      "speakers": ["Simon Belbeoch — Octo Technology"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- Présentation de 20 minutes sur des **fonctions méconnues des DevTools**.\n- Piège évoqué : `console.log` affiche l'état d'un objet au moment de l'inspection, pas à celui de l'appel.\n- Commandes utiles : `console.table`, `console.time`, `console.count`, et une cheatsheet de raccourcis Mac.\n- Les auteurs auraient aimé une suite sur des sujets plus avancés, comme le profiler.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "les-tendances-en-architecture-entre-mythes-et-realite",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Les tendances en architecture : entre mythes et réalité",
+      "speakers": ["Adrien Nortain — Zenika"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- **Mise en perspective historique** de pratiques actuelles dont certaines remontent à plusieurs décennies.\n- Architectures émergentes présentées : Cell Based Architecture, Edge Computing, Modular Monolith.\n- Ressenti marmelab : talk dense de 50 minutes, riche en références, beaucoup de lectures à approfondir.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "comment-ne-plus-avoir-peur-de-vos-fichiers-de-log",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Comment ne plus avoir peur de vos fichiers de log",
+      "speakers": ["Virginie Pageaud"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- Les logs sont négligés alors qu'ils servent aux équipes d'exploitation et d'astreinte.\n- Recommandations rapportées : définir les **personas** qui lisent les logs, mettre des logs utiles dans la Definition of Done, hiérarchiser les niveaux (WARNING pour une dégradation, ERROR seulement si une action immédiate est requise).\n- Parler le langage métier et tenir compte du cadre réglementaire (RGPD, Cyber Resilience Act).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "tdd-decortique",
+      "day": "2024-12-06",
+      "type": "lightning",
+      "title": "TDD décortiqué",
+      "speakers": ["Jacqueline Rwanyindo — Ippon Technologies"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- Cité par marmelab parmi les sessions appréciées : une **introduction au TDD**, à son intérêt et à sa mise en pratique.\n- Le programme précise que le talk explique aussi pourquoi les équipes abandonnent souvent la pratique.\n- Pas de détail sur le contenu dans le compte rendu.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "synchronisation-des-data-platforms-chez-carrefour",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Les différents mode de synchronisation des Data platforms chez Carrefour",
+      "speakers": ["Guillaume Blaquiere — Carrefour"],
+      "feedbackFrom": ["Arnaud Tilbian et Antoine Fricker (blog marmelab)"],
+      "summary": "- Cité par marmelab parmi les sessions appréciées : modes de synchronisation utilisés pour **agréger les données quotidiennes** de magasins Carrefour dans le monde.\n- Pas de détail supplémentaire dans le compte rendu.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "architecture-hexagonale-live-coding",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "L'Architecture Hexagonale par la pratique, le live coding qui rendra vos applications plus pérennes",
+      "speakers": ["Julien Topçu — Shodo"],
+      "feedbackFrom": [],
+      "summary": "- Le programme annonce un **live coding** d'architecture hexagonale pour rendre les applications plus maintenables.\n- Résumé issu du seul programme.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "la-clean-archi-ca-marche-aussi-dans-le-front",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "La Clean Archi ca marche aussi dans le Front !",
+      "speakers": ["Dorian Lamandé — Octo Technology"],
+      "feedbackFrom": [],
+      "summary": "- Le programme défend l'idée que la **clean architecture** (hexagonale) s'applique aussi au code front-end.\n- Résumé issu du seul programme.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "lart-de-tester-une-ia",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "L'Art de Tester une IA: arrêtons de naviguer à vue !",
+      "speakers": ["Sarah Ghidalia — Laboratoire CIAD"],
+      "feedbackFrom": [],
+      "summary": "- Le descriptif plaide pour un **test structuré des systèmes d'IA**, plutôt que des vérifications ad hoc.\n- Résumé issu du seul programme.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "faire-simple-la-cle-de-la-durabilite",
+      "day": "2024-12-06",
+      "type": "talk",
+      "title": "Faire simple, la clé de la durabilité ?",
+      "speakers": ["Bertrand Delacrétaz — Adobe et Apache"],
+      "feedbackFrom": [],
+      "summary": "- Le programme avance que la **simplicité** est la clé de la durabilité des projets logiciels.\n- Résumé issu du seul programme.",
+      "summarySources": ["program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Guide de survie pour créer son authentification (Marine du Mesnil et Paul Molin, Theodo)",
+    "Quand le Terminal dévore la UI : TUI pour tout le monde (Thierry Chantier)",
+    "Vous ne connaissez pas le S de Solid (Julien Libert, Evoliz)",
+    "Le futur du design (Clémence Piteau)",
+    "Voyage guidé au pays de l'inaccessibilité (Thanh Lan Doublier)",
+    "Qui veut être mon dév ‽ (Les Docks Numériques)",
+    "La Crypto Hardware (Vincent Thivent, Odalid)",
+    "Et si les tests unitaires faisaient la revue de code (Alexandre Ruiz et Julien Creach, Apside)",
+    "Dis papa ! Comment ça marche l'IA générative ? (Arnaud Pichery, Dataiku)",
+    "Introduction pratique à OpenTelemetry (Nicolas Fränkel, Garm Solutions)",
+    "Quand l'IA s'appuie sur le champignon (Marine Sobas, Dataiku)",
+    "Vers un monde numérique plus sobre et éco-responsable (Thierno Diallo, Axa France)",
+    "Comment merger sa PR en 10 secondes : REX mob code review (Thibaut Cantet, Néosoft)",
+    "Tu connais ce type ? (Frédéric Bisson)",
+    "Panorama des outils open source pour l'information géographique (Cédric Darbon, Agaric IG)"
+  ],
+  "sources": [
+    { "label": "Site de l'édition", "url": "https://devfest-2024.developers-group-dijon.fr" },
+    { "label": "Programme officiel", "url": "https://devfest-2024.developers-group-dijon.fr/schedule/" },
+    { "label": "marmelab : DevFest Dijon 2024, retour sur la journée (Arnaud Tilbian, Antoine Fricker)", "url": "https://marmelab.com/blog/2025/01/17/devfest-dijon.html" },
+    { "label": "Playlist YouTube DevFest Dijon 2024", "url": "https://www.youtube.com/playlist?list=PLBEWom8MlRwaeHUd-W4XwGD-TI3u2v7pG" }
+  ]
 }

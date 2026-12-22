@@ -11,15 +11,16 @@
   "programUrl": "https://devfest.developers-group-dijon.fr/schedule/",
   "dateConfidence": "ok",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-12-21",
-  "corpus": "Programme officiel complet (29 interventions, 4 scènes), page d'accueil du site du DevFest et du Developers Group Dijon, descriptif officiel d'une session. Aucun post LinkedIn ni article de participant trouvé (3 recherches web sans résultat sur l'édition 2026), aucune vidéo 2026 publiée sur la chaîne YouTube au 2026-12-21.",
-  "limits": "Synthèse fondée presque uniquement sur le programme officiel, 17 jours après l'événement : aucun retour participant, aucun transcript. Les résumés décrivent ce qui était annoncé, pas ce qui a été dit sur scène.",
-  "tldr": "Pour sa **5e édition** (600 participants annoncés, 29 sessions, 4 scènes), le DevFest Dijon a mis l'accent sur la **manière de penser le métier** (pratique, éthique, legacy, parcours) et le **numérique responsable**, avec l'IA traitée sous l'angle de la sécurité et des limites.",
+  "synthesisUpdatedAt": "2026-12-22",
+  "corpus": "Programme officiel complet (29 interventions, 4 scènes), page d'accueil du site, descriptif officiel d'une session, et les transcripts de 15 vidéos publiées le 2026-12-21 sur la chaîne YouTube Developers Group Dijon. Aucun post LinkedIn ni article de participant trouvé (3 recherches web sans résultat sur l'édition 2026).",
+  "limits": "Les résumés des 15 sessions vidéo reflètent ce qui a été dit sur scène (transcripts automatiques, avec des erreurs de reconnaissance et quelques noms propres incertains). Aucun retour participant n'a été lu : on ne sait pas comment ces sessions ont été reçues. Les 7 sessions restantes du programme n'ont ni vidéo ni retour.",
+  "tldr": "Pour sa **5e édition** (600 participants annoncés, 29 sessions, 4 scènes), le DevFest Dijon a mis l'accent sur la **manière de penser le métier** (couplage et legacy, ego, parcours, place des femmes) et le **numérique responsable**, avec l'IA abordée sous l'angle de la sécurité, des coûts et de la responsabilité de l'ingénieur.",
   "keyTakeaways": [
     "Le programme est dominé par la catégorie « Manière de penser » : le métier de développeur est abordé par les pratiques, l'humain et la culture plus que par les outils.",
-    "Le numérique responsable occupe un créneau à part entière : écoconception, éthique en ingénierie, labellisation Numérique Responsable, souveraineté, sobriété des tokens.",
-    "L'IA est présentée avec un regard critique : failles de sécurité des LLM, context engineering, guide de survie.",
+    "Les talks vidéo convergent sur une idée : l'IA accélère la production mais la responsabilité du code reste humaine (relecture, ego, dette cognitive, validation humaine des actions sensibles).",
+    "Le numérique responsable occupe un créneau à part entière : écoconception, éthique en ingénierie, labellisation Numérique Responsable (retour d'expérience d'une Scop), sobriété des tokens.",
     "La diversité dans la tech est un fil rouge : keynote d'ouverture sur le parcours d'une femme dans l'IT, départs des femmes avant 35 ans, maternité dans la tech.",
+    "Plusieurs talks partent d'une expérience vécue (projet perso mené pendant une période de chômage, mise en place d'OpenTelemetry sur 600 dépôts, labellisation d'une Scop) plutôt que d'un tour d'horizon d'outils.",
     "Le format court (20 min) cohabite avec des ateliers de 110 min (accessibilité en mob, pratique délibérée)."
   ],
   "sessions": [
@@ -30,7 +31,7 @@
       "title": "De villageoise à l'IT Woman … Quelles actions pour faire de mon rêve TECH une réalité ?",
       "speakers": ["Houleymatou Baldé — Yeeso"],
       "feedbackFrom": [],
-      "summary": "- Keynote d'ouverture (60 min, 9h00), catégorie « Manière de penser », niveau débutant.\n- Le titre annonce un parcours personnel et des **actions concrètes** pour réaliser un projet de carrière dans la tech.\n- Résumé limité au titre et au programme : aucun retour lu.",
+      "summary": "- Keynote d'ouverture (60 min, 9h00), catégorie « Manière de penser », niveau débutant.\n- Le titre annonce un parcours personnel et des **actions concrètes** pour réaliser un projet de carrière dans la tech.\n- Résumé limité au titre et au programme : aucun retour lu, pas de vidéo publiée.",
       "summarySources": ["program"]
     },
     {
@@ -40,8 +41,14 @@
       "title": "Le seigneur du legacy, la communauté du code",
       "speakers": ["Edouard Mangel — Freelance"],
       "feedbackFrom": [],
-      "summary": "- Conférence de 50 min (17h00, La Table Carré), intermédiaire, filée avec l'univers du Seigneur des Anneaux.\n- Le **couplage fort** est comparé à l'Anneau Unique, qui corrompt tout ce qu'il touche, et la dette technique à une armée d'Orques qui grossit sans cesse.\n- Elle part de situations courantes : fichier « NE PAS TOUCHER », réunion d'architecture de quatre heures, correctif qui provoque d'autres bugs.\n- Elle annonce des techniques pour écrire du code plus facile à maintenir (descriptif officiel).",
-      "summarySources": ["program"]
+      "summary": "Sur scène (transcript) :\n- Récit filé du Seigneur des Anneaux : le service IAM et une classe « One Ring » figurent le **couplage fort**, qui est transitif. Edouard Mangel estime que c'est la variable qui met un projet dans le mur en 6 mois à 2 ans si elle n'est pas maîtrisée, et que le code généré par agents IA accélère le risque.\n- Dans le récit, une grande refonte « by the book » (clean archi, microservices, TDD) est abandonnée faute de rattraper les fonctionnalités du legacy : il faut passer au **refactoring progressif**. Il recommande de documenter les décisions d'architecture (ADR avec contexte, conséquences, alternatives rejetées).\n- Sur les tests : des tests couplés à l'implémentation (« can vote returns true when over 18 ») verrouillent le code. Il propose de tester le **changement d'état du système** et de nommer les tests par règle métier (« l'utilisateur adulte peut s'enregistrer pour voter »), ce qui donne une documentation vivante.\n- Code smells de couplage : classes aux dizaines d'imports, classes métier qui instancient des classes techniques, règles métier dispersées, violation de la loi de Déméter. Le principe DRY appliqué aveuglément produit une mauvaise abstraction : il vise la duplication de connaissance, pas de lignes de code. Il propose « Tell, don't ask » et l'encapsulation.\n- Le framework maison et le couplage direct à la base de production sont présentés comme des pièges : il applique l'inversion de dépendance (pattern repository). Il conclut qu'il faut prendre le temps de stabiliser : dans le récit, le product owner qui force la livraison malgré les alertes provoque des régressions en production.\n- Il présente en fin de talk un outil open source (en Rust, développé avec l'IA) qui détecte les hotspots (fréquence de changement et complexité cyclomatique), le bus factor et le couplage temporel. En questions, il dit qu'il faut à la fois un travail continu et du refactoring d'ampleur, qui demande l'aval des managers.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "fT_Ej9i5YM0",
+        "title": "Le seigneur du legacy, la communauté du code – Edouard Mangel | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
     },
     {
       "id": "je-malmene-ton-llm-en-direct-avec-10-failles-de-securites",
@@ -50,8 +57,14 @@
       "title": "Je malmène ton LLM en direct avec 10 failles de sécurités",
       "speakers": ["Gaëtan Eleouet — meritis"],
       "feedbackFrom": [],
-      "summary": "- Conférence de 50 min (11h15, La Table Carré), intermédiaire.\n- Le titre annonce une démonstration en direct de **dix failles de sécurité** touchant les LLM.\n- Résumé limité au titre et au programme.",
-      "summarySources": ["program"]
+      "summary": "Sur scène (transcript) :\n- Gaëtan Eleouet s'appuie sur le **Top 10 OWASP LLM** et sur des incidents réels cités (assistant de Meta, ServiceNow, Cursor, GitLab Duo), avec une démo en direct sur une application de bibliothèque : LLM, RAG, outil d'exécution SQL et recherche sémantique.\n- Il montre la fuite du prompt système, l'**injection de prompt** (directe et indirecte), la fuite de données personnelles et un agent aux pouvoirs excessifs (droits d'écriture sur la table users).\n- Remèdes évoqués : LLM garde-fou et jeton canari, filtrage des sorties, anonymisation avant indexation, mêmes droits que l'utilisateur, liste d'actions autorisées et **validation humaine** des actions sensibles.\n- Il aborde aussi l'empoisonnement de données et la supply chain, la désinformation (cas Air Canada), les faiblesses des embeddings, la sortie non échappée (XSS) et la consommation excessive.\n- Il détaille le cas GitLab Duo (cinq failles enchaînées) et le « trio létal » : données confidentielles, contenu non fiable, communication externe.\n- Message final : il n'y a jamais de parade complète contre l'injection, il faut en limiter l'impact et traiter tout ce qui entre et sort du LLM comme venant d'un acteur non fiable. Il précise que l'étude d'un éditeur de sécurité qu'il cite est intéressée.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "ut1vE02CEI4",
+        "title": "Je malmène ton LLM en direct avec 10 failles de sécurité – Gaëtan Eleouet | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
     },
     {
       "id": "ma-relation-toxique-avec-l-ia-context-engineering",
@@ -100,8 +113,14 @@
       "title": "Le bug n'est pas dans le code ! J'ai enfin compris pourquoi 50% des femmes quittent la tech avant 35 ans",
       "speakers": ["Vanessa Chodaton — MAIF"],
       "feedbackFrom": [],
-      "summary": "- Format court de 20 min (14h30, Le Sanctuaire de la Clairière), débutant.\n- Le titre annonce une analyse des **départs des femmes de la tech** avant 35 ans.\n- Résumé limité au titre et au programme.",
-      "summarySources": ["program"]
+      "summary": "Sur scène (transcript) :\n- Format court (environ 20 minutes). Vanessa Chodaton, développeuse depuis 10 ans, présente un **audit personnel** : elle avance qu'environ 50 % des femmes quittent la tech avant 35 ans (contre 20 % dans les autres secteurs) et que les femmes représentent environ 15 % des profils les plus techniques en France. Elle compare la situation à un « seau percé » : attirer ne sert à rien si on ne retient pas.\n- Elle structure l'exposé en « bugs » avec leurs « patchs ». Bug 1 : confondre **vélocité et compétence**, le système mesurant ce qui est facile et ignorant le travail invisible (qualité, documentation, mentorat), avec la loi de Goodhart en appui.\n- Bug 2 : les biais de personne (prouver deux fois plus), de posture (celui qui parle fort passe pour compétent) et d'apparence (« ne ressemble pas à une dev »). Patch proposé : sensibilisation obligatoire et continue.\n- Bug 3 : l'environnement toxique (microagressions, micromanagement, profils toxiques tolérés). Patchs : intelligence émotionnelle des managers, zéro tolérance mesurée par le turnover et les arrêts maladie, espaces d'expression sûrs.\n- Elle parle de **dette psychologique** : une usure lente qui fait partir, non par manque d'envie mais par manque d'énergie pour lutter contre le système. Elle reconnaît sa part (s'être faite petite) et appelle chacun à être un allié actif.\n- Elle précise que l'analyse est personnelle, que les exemples de biais ne s'appuient sur aucune statistique, et que ces bugs touchent aussi des hommes (introvertis, profils atypiques) mais plus fortement les femmes.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "6cD3EtM6RxA",
+        "title": "Le bug n'est pas dans le code ! – Vanessa Chodaton | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
     },
     {
       "id": "quand-l-accessibilite-rencontre-le-mob",
@@ -122,16 +141,209 @@
       "feedbackFrom": [],
       "summary": "- Conférence de 50 min (15h25, La Citadelle des Artisan·es), « Manière de penser », débutant.\n- Le titre indique que le jeu **Factorio** sert de support de réflexion.\n- Résumé limité au titre et au programme.",
       "summarySources": ["program"]
+    },
+    {
+      "id": "le-typage-sous-steroides-eviter-les-erreurs-au-runtime",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Le typage sous stéroïdes, éviter les erreurs au runtime",
+      "speakers": ["Léo Mouyna"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Live coding en TypeScript autour d'une application fil rouge : un témoin envoie un signalement local à un relais qui alerte la population (quatre langues). Léo Mouyna commence par le **typage intempestif** : nommer chaque notion métier (Texte, LanceurDAlerte, IdSignalement, Langue, Relais) au lieu de laisser des `string`.\n- Il réduit ensuite l'ensemble des valeurs possibles avec des unions de littéraux (langues) et des template literals (UUID, numéro de téléphone), jusqu'à une limite technique : une union est plafonnée à **100 000 éléments**, d'où un arbitrage entre précision et limites du langage.\n- Le typage structurel traitant deux numéros de téléphone comme interchangeables, il introduit les **branded types** et des fonctions de conversion pour empêcher l'inversion lanceur d'alerte et relais.\n- Pour les erreurs, il remplace le `reject` d'une promesse par le **pattern Result**, qui rend l'échec visible dans la signature, et ajoute un opérateur `map` pour éviter les `isSuccess` à répétition.\n- Il recommande de préférer Result aux exceptions pour un code plus prévisible et renvoie vers des ressources pour approfondir (workshop TypeScript, bibliothèque dédiée à Result). Il dit que c'est son premier talk.\n- Limites évoquées : on ne peut pas toujours être aussi restrictif qu'on le voudrait, et les branded types demandent des conversions.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "j-p7VEmrl3Y",
+        "title": "Le typage sous stéroïdes, éviter les erreurs au runtime – Léo Mouyna | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "git-le-super-heros-mal-aime-de-ton-repo",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Git : le super-héros mal aimé de ton repo",
+      "speakers": ["Yann-Thomas Le Moigne — CGI"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Yann-Thomas Le Moigne défend la **ligne de commande** : les interfaces graphiques aident à visualiser et à résoudre les conflits, mais ne suffisent plus quand « ça va mal ». Il cite Git Butler et lazygit comme outils qu'il apprécie.\n- Démos de commandes : `zdiff3` pour afficher l'ancêtre commun dans un conflit, `git restore` et `git switch` à la place de `checkout`, **`reflog`** pour retrouver une branche supprimée (peu de mains levées dans la salle), rebase interactif, `--fixup` avec autosquash.\n- Il montre aussi `git bisect` (jusqu'à `bisect run` avec les tests), `git worktree` (que les agents IA utilisent pour travailler en parallèle), submodules et subtree, et `rerere` pour réutiliser une résolution de conflit.\n- Cas du **secret poussé** : d'abord le faire tourner, puis réécrire l'historique avec `git filter-repo` et un force push, et ajouter un hook de pré-commit. Il avertit que les commits orphelins peuvent rester récupérables et qu'il faut prévenir l'équipe.\n- Il annonce Git 3 (printemps 2027) avec SHA-256, le backend reftable et `main` comme branche par défaut.\n- Questions de la salle : sur `.gitignore` et les worktrees (les fichiers ignorés ne suivent pas) et sur l'avantage du worktree face au clone (un seul `.git`, donc un pull met tout à jour).\n- Limites évoquées : le rebase interactif est risqué sur une branche partagée, réécrire l'historique n'est pas magique, et une mauvaise résolution mémorisée par `rerere` se rejoue.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "Q4WxXk5KOh0",
+        "title": "Git : le super-héros mal aimé de ton repo – Yann-Thomas Le Moigne | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ce-que-les-devs-haut-niveau-peuvent-apprendre-de-l-embarque",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Ce que les devs « haut niveau » peuvent apprendre de l'embarqué",
+      "speakers": ["Damien Hackett — SII"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Damien Hackett, développeur embarqué depuis 13 ans, veut montrer que développeurs embarqués et applicatifs viennent du même monde. Trois axes : écoconception, boucle de rétroaction (CI/CD) et **mindset industriel**.\n- Écoconception : en haut niveau on ajoute des ressources, en embarqué on est limité par le CPU, la RAM et la batterie. Il rappelle que le cloud est « l'ordinateur de quelqu'un d'autre ».\n- Boucle CI/CD : coder, builder, tester, déployer sur la carte, avec une **optimisation à chaque itération** et l'optimisation de la CI elle-même. Il insiste sur le benchmark et le tracing avant d'optimiser.\n- Exemples cités : la sonde Voyager, Quake, une réduction de champs DNS de 64 à 8 bits chez un grand acteur de l'infrastructure web, et Discord (backend Go vers Rust, client de 4 Go à 200 Mo).\n- Mindset industriel : KISS, matrices de risque, composants anciens dont tous les bugs sont connus, cycle en V encore utilisé en aéronautique, décrit comme « un V avec plein de petits W », et distinction IT et OT (exemple de frigos connectés piratés).\n- Questions de la salle : usage de l'IA (Copilot ou Claude, débogage sur carte plus délicat), langages (surtout C et C++), Rust adopté par Linux et Zephyr mais lentement à cause du conservatisme industriel.\n- Limite évoquée : optimiser à l'aveugle fait perdre du temps. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "y7-42CxXP0Y",
+        "title": "Ce que les devs \"haut niveau\" peuvent apprendre de l'embarqué – Damien Hackett | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "rust-pour-les-applications-metier-haut-niveau",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Rust pour les applications métier haut niveau !",
+      "speakers": ["Stéphane Trebel"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Stéphane Trebel, développeur web (JS/TS) qui voyait Rust comme ésotérique, soutient que le langage convient aussi aux **applications métier** (workflows, utilisateurs, paiements, paniers). Il évite volontairement le borrow checker et les pointeurs.\n- Modélisation par **new types** (un `UserEmail` construit par `parse`), en référence à « Parse, don't validate » : on valide à l'entrée, puis on traite avec des types fiables.\n- Le **pattern matching exhaustif** : le compilateur signale les branches manquantes, y compris sur des plages de valeurs. Il ajoute que les LLM profitent de ces messages d'erreur détaillés.\n- `Option` et `Result` répondent au « billion dollar mistake » du null. Il avertit que `unwrap` panique à l'exécution et cite l'incident Cloudflare. Il cite aussi `?`, Clippy, `anyhow` et `thiserror`.\n- Traits (`Debug`, implémentations génériques, `Drop`) reliés à l'architecture hexagonale et à la composition plutôt qu'à l'héritage.\n- Tests colocalisés, doctests, SQLx qui vérifie les requêtes SQL à la compilation, extracteurs Axum et Actix Web qui renvoient un 400 gratuit. Il mentionne Dioxus, Tauri, Loco et Cot, et conseille des lectures.\n- Limites : `unwrap` acceptable surtout en test, choix Axum ou Actix Web affaire de préférence, pas le temps de détailler Clippy, serde ou les macros. Aucun retour participant lu.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "65vBQJCL4pA",
+        "title": "Rust pour les applications métier haut niveau ! 🦀 – Stéphane Trebel | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "select-amazing-features-from-postgresql",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "SELECT 'amazing_features' FROM \"postgresql\"",
+      "speakers": ["Kevin Davin — Gradle"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Kevin Davin retrace l'histoire de PostgreSQL (Stonebraker, Ingres, Postgres95) et pose des conseils d'écriture : respecter l'ordre d'exécution (FROM et JOIN d'abord) et écrire en minuscules. Démos sur la base d'exemple Sakila.\n- Il présente les **CTE** comme des requêtes nommées pour rendre le SQL lisible, puis les window functions : `FILTER (WHERE ...)` pour pivoter un `GROUP BY`, `row_number()` pour supprimer des doublons, `LEFT JOIN LATERAL` pour les dernières locations de chaque film (« à vous de benchmarker »).\n- Il déconseille `serial` au profit des **UUID** (générés côté application, insert optimiste), défend les contraintes en base (`CHECK` avec regex, domaines, types custom) et présente `LISTEN/NOTIFY` comme un petit bus de messages intégré (n'envoyer que des identifiants).\n- Pour les arbres, il montre `ltree`, puis explique qu'une clé étrangère vers le parent et une CTE récursive suffisaient. Il détaille les foreign data wrappers (`file_fdw`, `postgres_fdw`).\n- À éviter : `NOT IN`, l'héritage de tables, les timestamps sans fuseau. À privilégier avant d'ajouter une brique : le full text search, PostGIS, JSONB, PostgREST.\n- Il conseille de déléguer l'exploitation (offres managées, CloudNativePG) et de tirer parti de la data locality. Questions de la salle : sur `ltree` (usage courant : arbre de catégories) et sur les ORM, qu'il déconseille pour ces fonctions avancées (il recommande une DSL au-dessus de SQL comme jOOQ).\n- Limites : les UUID pèsent 128 bits, les FDW perdent des optimisations du moteur, les CTE ne sont pas toujours les meilleures en parallélisme. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "P4az3duyBEk",
+        "title": "SELECT 'amazing_features' FROM \"postgresql\" – Kevin Davin | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "le-plus-dur-c-est-de-commencer",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Le plus dur, c'est de commencer…",
+      "speakers": ["Anne-Laure Gros"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, retour d'expérience en première personne) :\n- En décembre 2025, Anne-Laure Gros est développeuse (3 ans d'expérience après une reconversion) et au chômage depuis 3 mois. Elle se donne un **projet réel, utilisé et mené seule**, avec l'IA comme partenaire mais sans « vibe coder » : un site qui liste les conférences tech et envoie des alertes mail avant la fin des CFP ou de la billetterie.\n- Stack volontairement classique et employable : Kotlin et Spring Boot, Vue, Docker, GitLab, SQLite, Brevo pour les mails. Elle a commencé non par le code mais par **toute la CI/CD**, pour avoir tôt un produit minimal en production.\n- Craft : architecture hexagonale (modules séparés), puis constat que son arborescence reproduisait des couches classiques, réorganisée en bounded contexts. Test first plutôt que TDD strict, fakes en mémoire, temps abstrait. Le collectif lui a manqué.\n- Incidents : lancement sur LinkedIn le 15 janvier 2026 sur un vieux serveur récupéré, disque mort le 12 février sans backup, puis migration vers Scaleway où une API de montage de volume proposée par l'IA **n'existait pas** et a fait perdre les données une seconde fois. Leçon : lire la doc, et tester ses backups.\n- Produit : les retours utilisateurs sont arrivés tôt et elle a découvert que « c'est un vrai métier PO ». Elle a fait un « donut produit » (seuils minimal et maximal par axe) avec un coach agile pour borner la charge, visant une vingtaine d'utilisateurs. L'existence d'un site concurrent a été le retour le plus dur.\n- Bilan : visibilité accrue sur LinkedIn, entretiens techniques plus faciles, mais ce qu'elle a fait faire à l'IA, elle ne le maîtrise pas. Elle insiste sur le fait que ce projet n'a été possible que parce qu'elle avait du temps libre : **personne ne doit attendre un projet perso** d'un candidat ou d'un collègue.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "_MBGc9dWyUk",
+        "title": "Le plus dur, c'est de commencer… – Anne-Laure Gros | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "maternite-dans-la-tech-du-temoignage-a-l-action",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Maternité dans la tech : Du témoignage à l'action",
+      "speakers": ["Estelle Thou — Criteo"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, retour d'expérience de la speaker chez Criteo) :\n- Estelle Thou, software engineer enceinte de son deuxième enfant, ne plaide pas pour la diversité mais explique comment **aider les entreprises à recruter et garder plus de femmes**. Elle cite l'équivalent de 50 000 kcal pour une grossesse (revue Science 2024).\n- Avant le congé : l'annonce de grossesse est perçue comme un risque. Trois leviers de confiance : une communauté de parents, la parole des leaders sur la parentalité et un process RH clair. Elle ajoute la préparation (documentation, passation, plan B).\n- Au retour : entretien avec le manager pour choisir les projets (éviter la « placardisation »), objectifs revus, mentorat et **retour progressif** à salaire maintenu à 100 %.\n- Chiffres avancés : congé maternité de 16 semaines contre 28 jours pour le congé paternité, écart de salaire d'environ 23 % dans le privé (4 % à poste égal). Criteo s'engage à financer le nouveau congé naissance à 100 %.\n- Autres pistes : former les managers (PMA, fausse couche, dépression post-partum) et remettre en cause le présentéisme.\n- Questions de la salle : légitimité du sujet quand des dirigeants hommes en parlent, croyances limitantes, comment savoir si une entreprise est « safe » (se renseigner dès l'embauche, un label externe serait utile), salle d'allaitement.\n- Limites reconnues : le retour progressif à 100 % coûte et n'est pas à la portée de toutes les entreprises, et il reste à voir si les pères prendront les mois supplémentaires. Elle admet que son public (surtout des étudiants) n'était pas la cible prévue.\n- Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "cz-ucnyPpqI",
+        "title": "Maternité dans la tech : Du témoignage à l'action – Estelle Thou | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "relation-toxique-avec-sa-bdd-5-comportements-a-eviter",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Relation toxique avec sa BDD : 5 comportements à éviter",
+      "speakers": ["Léo Jacquemin"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript) :\n- Talk d'environ 20 minutes où Léo Jacquemin raconte dix ans de relation avec **PostgreSQL** à travers cinq comportements toxiques vécus en production, sur une appli e-commerce fictive qui passe de 20 000 à 3 millions de commandes. Le « mur de la réalité » est toujours le volume de données.\n- Chaos permanent : un `EXPLAIN` montre des millions de lignes lues puis jetées (« Rows Removed by Filter ») faute d'**index**, posé en `CONCURRENTLY`. Démo avec Kibana.\n- Surcharge mentale : une requête d'analytics sur le dashboard d'admin fait tomber l'appli, réglée par une **vue matérialisée** (du précalcul, « du caching version base de données »).\n- Emprise transactionnelle : une transaction restée ouverte pendant l'appel à Stripe et l'envoi d'un email, à cause de l'annotation transactionnelle Spring mise partout. Sa règle : une transaction doit être courte et limitée aux écritures.\n- Pénurie organisée : au Black Friday l'appli plante alors que le CPU est à 38 %, car le pool de connexions était resté à 5 par défaut (passé à 30). Voyage inutile : une boucle côté Node (50 requêtes) remplaçable par une seule, avec l'ORM comme source typique.\n- Il conclut sur un modèle mental trop simpliste et sur trois outils : `pg_stat_statements`, `EXPLAIN ANALYZE`, `pg_stat_activity`. Aucun retour participant lu.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "jOPwz3y82Ck",
+        "title": "Relation toxique avec sa BDD : 5 comportements à éviter – Léo Jacquemin | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "guide-de-survie-a-l-ere-des-llms",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Guide de survie à l'ère des LLMs",
+      "speakers": ["Camille Teruel"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, chiffres donnés par le speaker, présentés par lui comme des estimations) :\n- Camille Teruel se demande comment **rester ingénieur** à l'ère des agents. Il précise que son outil est lui-même une aide au dev par IA.\n- Coût : le coût d'un token croît de façon quadratique avec le contexte, un contexte long dégrade la qualité (« lost in the middle »). Il juge les abonnements massivement subventionnés, prévoit une hausse des prix et avance des chiffres de consommation d'électricité et d'eau des data centers, avec une comparaison à une bulle de type subprimes.\n- Qualité et dettes : les agents vont plus vite mais « un peu moins bien ». Il distingue la dette technique, la **dette cognitive** (le cerveau n'imprime pas ce qu'il n'a pas écrit) et la dette de compétences. Il cite, entre autres, les sources fuitées de Claude Code (fichiers et fonctions très longs), des mesures de GitClear sur le refactoring et le copier-coller, et une étude sur les failles du code généré.\n- La **review devient le goulot** : elle servait surtout à diffuser la connaissance dans l'équipe. Il critique le spec-driven development (« Waterfall 2.0 ») et la Dark Factory, et cite la « défense du tableau blanc » : expliquer sa partie du système sans ordinateur.\n- Recommandations : le harness compte plus que le modèle et se partage dans le dépôt, le modèle le moins cher qui fait le job, des contextes courts, écrire soi-même les tests, et une après-midi par semaine sans agent. Bons usages : pentest, spikes, exploration, boilerplate, refactoring. À bannir : les décisions techniques et ce qu'on ne sait pas vérifier.\n- Limites reconnues : il prédit une « catastrophe logicielle » à moyen terme mais n'a « pas de boule de cristal », et admet que les modèles récents sont meilleurs que ceux des études citées. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "mKIJmc8ZI7A",
+        "title": "Guide de survie à l'ère des LLMs – Camille Teruel | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "on-met-son-ego-de-cote",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "On met son ego de côté",
+      "speakers": ["Alban Clevy — Sfeir", "Hervé Letourneur — Sfeir"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, duo en trois « actes ») :\n- Alban Clevy et Hervé Letourneur, qui travaillent ensemble depuis 10 ans, reprennent l'**egoless programming** de Weinberg (1971), popularisé par Jeff Atwood. Leur thèse : l'ego se déplace du code vers l'agent, mais la responsabilité de ce qu'on produit ne se délègue pas.\n- Acte 1 (moi et mon ouvrage) : Hervé avait bâti un cycle de dev avec un sous-agent par étape malgré les avertissements. Le test montre un gain de qualité faible pour un temps bien plus long que la version simplifiée d'Alban. Il a appris à écouter, mesurer, partager, et le nom sur la PR reste celui de l'humain.\n- Acte 2 (moi et les autres) : distinction entre le savoir général du modèle et la connaissance du projet. Conseil : s'asseoir à côté de la personne plutôt que de répondre « demande à l'agent », et demander la source en cas de doute car l'agent peut halluciner.\n- Acte 3 (moi, l'agent et l'équipe) : Hervé a cliqué 60 fois sur 60 sur « je prends la recommandation » et le projet a dérivé. L'agent finit lui aussi par céder si on insiste. Les PR de 40 à 100 fichiers se produisent en une heure, mais la **relecture coûte** toujours cher (ils citent Curl, qui a fermé son bug bounty en janvier 2026).\n- Cinq gestes : détecter quand l'ego prend le dessus, écouter, mesurer, partager, changer son cadre. Ils plaident pour le pair et le mob programming avec l'agent : seul avec son agent, personne ne dit non.\n- Questions de la salle : convaincre une équipe d'une solution nécessaire (réponse : un POC rapide plutôt que l'autorité) et effet du télétravail sur l'ego (l'écrit perd le ton, appeler en visio).\n- Nuance : un agent relu par un autre agent n'est pas fiable à 100 %, et accepter une défaite n'est pas dire oui à tout. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "H8KKlLUT_Gg",
+        "title": "On met son ego de coté – Alban Clevy & Hervé Letourneur | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "arretez-de-deviner-regardez-votre-code-vivre",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Arrêtez de deviner, regardez votre code vivre",
+      "speakers": ["Xavier Calland — Atol CD"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, retour d'expérience de la société du speaker) :\n- Xavier Calland demande qui connaît son code, puis qui connaît son **comportement à l'exécution** (temps de réponse, RAM, CPU) : bien moins de mains. Sans référence, une latence ne veut rien dire, d'où l'idée de **baseline**, à construire dès le développement.\n- Trois signaux (logs, traces, métriques) dont la valeur vient de la corrélation (identifiant de trace dans les logs, métadonnées communes).\n- Contexte : environ 270 personnes, surtout des projets au forfait multitechno, environ 600 dépôts actifs. Pour **réduire la friction côté dev**, l'équipe infra fournit la plateforme et les équipes appliquent quelques règles.\n- OpenTelemetry est présenté comme un écosystème de SDK, conventions et protocoles, pas un produit, pour éviter la dépendance à un fournisseur. Stack Grafana : Mimir (métriques), Loki (logs), Tempo (traces), et un agent Alloy posé sur chaque serveur.\n- Instrumentation Java par un agent OpenTelemetry ajouté via l'image Docker (une dizaine de lignes de Dockerfile et d'entrypoint) ; PHP demande un peu plus de travail. Démo Grafana : Explorer, Drilldown, dashboards provisionnés par équipe.\n- Questions de la salle : le chantier a duré plus d'un an, en partie faute de disponibilité des équipes, et le retour sur investissement n'est pas chiffrable (gain à repérer tôt les mauvais patterns, « tranquillité » au déploiement).\n- Limites évoquées : pas de formule pour dimensionner les ressources, OpenTelemetry a un coût runtime à mesurer, le langage de requête des métriques reste peu accessible. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "w-ZZuQD1XBo",
+        "title": "Arrêtez de deviner, regardez votre code vivre – Xavier Calland | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
+    },
+    {
+      "id": "les-coulisses-de-notre-labellisation-numerique-responsable",
+      "day": "2026-12-04",
+      "type": "talk",
+      "title": "Les coulisses de notre labellisation Numérique Responsable",
+      "speakers": ["Arnaud Fornerot — Cadoles"],
+      "feedbackFrom": [],
+      "summary": "Sur scène (transcript, retour d'expérience de la Scop du speaker) :\n- Arnaud Fornerot, cogérant d'une Scop de 16 personnes portée par le libre, dit qu'ils n'auraient pas cherché le label sans un **marché public** qui l'exigeait. Il se présente comme non expert du numérique responsable et pense que les marchés publics l'exigeront de plus en plus.\n- Label contre normes ISO : il juge les ISO plus chères pour une petite structure et pensées pour l'industrie. Le label est délivré par une agence unique, avec un cabinet d'audit au choix. Parcours : contrat, formation de 3 jours, autoévaluation, audit au bout de 12 mois. Chez eux, passage devant le jury fin décembre.\n- Autoévaluation : un grand tableur de 52 critères en cinq axes ; la **gouvernance** pèse le plus. L'essentiel du travail est de documenter moyens et résultats, avec une équipe et une réunion hebdomadaire d'une heure.\n- Niveau 1 obtenu rapidement grâce au libre et aux actions sociales ; le niveau 2 a demandé de créer des indicateurs (consommation électrique, usage de l'IA, kilomètres évités par le télétravail). Le label demande de savoir mesurer et identifier où agir, pas d'être toujours vertueux.\n- Conseils : anticiper (un an), s'appuyer sur des personnes motivées, obtenir le soutien de la direction et des achats, être objectif sur ses notes. Engagement sur environ 15 actions pendant 3 ans.\n- Questions de la salle : le « digital cleanup » (purge annuelle de données mortes), la tension entre sécurité et réemploi du matériel (fin de Windows 10), sans réponse précise, et la comparaison ISO et label.\n- Limites évoquées : travail de preuve important, pas de piste pour réduire la consommation de tokens, embarquer les achats n'est pas évident. Aucun retour participant lu.",
+      "summarySources": ["transcript", "program"],
+      "video": {
+        "youtubeId": "C8WdSTj_114",
+        "title": "Les coulisses de notre labellisation Numérique Responsable – Arnaud Fornerot | DevFest Dijon 2026",
+        "publishedAt": "2026-12-21",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
-    "Les 19 autres sessions du programme (dont On met son ego de côté, Sfeir ; Tuez votre README, SCIAM ; PostgreSQL, Gradle ; Guide de survie à l'ère des LLMs, Camille Teruel ; Le bon chasseur, le mauvais chasseur, et le bon test, Yoan Thirion ; Souveraineté numérique, Ippon ; Git, CGI ; Observabilité OpenTelemetry, Atol CD)"
+    "Les 7 autres sessions du programme (dont Tuez votre README, SCIAM ; Le bon chasseur, le mauvais chasseur, et le bon test, Yoan Thirion ; Souveraineté numérique, Ippon), sans vidéo ni retour"
   ],
-  "revisit": "Aucun retour participant lu, vidéos 2026 non publiées : reprendre quand les vidéos et des posts seront disponibles.",
+  "revisit": "Aucun retour participant lu (les 15 vidéos publiées le 2026-12-21 sont intégrées) : reprendre quand des posts ou articles seront disponibles.",
   "sources": [
     { "label": "Programme officiel DevFest Dijon 2026", "url": "https://devfest.developers-group-dijon.fr/schedule/" },
     { "label": "Site du DevFest Dijon", "url": "https://devfest.developers-group-dijon.fr/" },
     { "label": "Developers Group Dijon", "url": "https://developers-group-dijon.fr" },
-    { "label": "Chaîne YouTube Developers Group Dijon", "url": "https://www.youtube.com/@developersgroupdijon3650" }
+    { "label": "Chaîne YouTube Developers Group Dijon", "url": "https://www.youtube.com/@developersgroupdijon3650" },
+    { "label": "Playlist YouTube DevFest Dijon", "url": "https://www.youtube.com/playlist?list=PLBEWom8MlRwaeHUd-W4XwGD-TI3u2v7pG" }
   ]
 }
