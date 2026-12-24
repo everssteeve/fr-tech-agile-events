@@ -6,7 +6,766 @@
   "end": "2016-06-03",
   "city": "Rennes",
   "url": "https://www.sstic.org/2016/",
+  "programUrl": "https://www.sstic.org/2016/programme/",
+  "edition": "14e édition",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-24",
+  "corpus": "Programme officiel et pages des présentations de sstic.org, page d'actualités de l'édition, les trois comptes rendus quotidiens d'Intrinsec (10 juin 2016) et le compte rendu en diapositives d'un participant d'Orange présenté à l'OSSIR Bretagne (juin 2016). Aucun post LinkedIn ni autre blog trouvé.",
+  "limits": "Corpus mince : deux sources de retours, toutes deux sous forme de notes de participants, lues en extraits condensés. Articles des actes, diapositives des orateurs et vidéos non exploités ; le compte rendu Orange ne couvre qu'une partie du programme (jour 1 et quelques sujets des jours 2 et 3).",
+  "revisit": "Deux comptes rendus de participants seulement (Intrinsec, Orange), aucun post LinkedIn ni blog personnel lu ; vidéos, actes et diapositives non exploités.",
+  "tldr": "SSTIC 2016 mêle **outillage défensif et offensif** (analyse de malwares, USB, débogage furtif) et **sécurité du matériel** (voitures, cartes à puce, LTE, circuits intégrés), avec une ouverture de Brad Spengler très critique envers la communauté.",
+  "keyTakeaways": [
+    "Ne pas se fier à un chiffrement maison : il crée un faux sentiment de sécurité et finit souvent par être inversé (Capillon).",
+    "Durcir le noyau Linux par défaut plutôt qu'après exploitation (Perez, Spengler, Eurisko).",
+    "Préférer les protections génériques et durables à la publication en série de bugs (Spengler).",
+    "Capitaliser les analyses de malwares dans une base partagée et filtrable (Polichombr).",
+    "Filtrer les périphériques USB par un pare-feu qui autorise un clavier mais pas une clé (USBiquitous).",
+    "Tester les modems LTE contre l'intégrité nulle et les fuites d'IMSI avant de leur faire confiance (Michau, Devine).",
+    "Isoler les réseaux industriels avec une diode à sens unique à bas coût (DYODE).",
+    "Collecter ses journaux d'erreurs Windows sur un serveur interne pour éviter les fuites et repérer des compromissions (Bordes).",
+    "Évaluer un candidat par le raisonnement plutôt que par les connaissances brutes (FizzBuzz pour le cyber)."
+  ],
+  "sessions": [
+    {
+      "id": "ouverture-brad-spengler",
+      "day": "2016-06-01",
+      "type": "keynote",
+      "title": "Conférence d'ouverture",
+      "speakers": [
+        "Brad Spengler — grsecurity"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Le créateur de grsecurity présente de nouvelles protections du noyau Linux : **DenyUSB, KSTACKOVERFLOW et RAP**, ce dernier présenté comme la fin des techniques ROP et JOP (Intrinsec).\n- Bilan critique de la communauté : trop focalisée sur le nombre de bugs, trop de conférences, des « charlatans » au contenu superficiel (Intrinsec).\n- Thèse résumée sur une diapositive : de mauvaises hypothèses (corriger des bugs améliore la sécurité, les chercheurs de bugs doivent être rémunérés, vendre à n'importe qui est acceptable) conduisent une industrie à se protéger de ses propres « professionnels » (Orange).\n- Conseil aux chercheurs : esprit critique, humilité, qualité plutôt que notoriété, protections génériques plutôt que publication en série de bugs (Intrinsec).\n- Le participant d'Orange juge la forme « austère » mais instructive sur le chemin du durcissement d'un noyau.",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "analyse-collaborative-codes-malveillants",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Démarche d'analyse collaborative de codes malveillants",
+      "speakers": [
+        "Adrien Chevalier",
+        "Stéfan Le Berre",
+        "Tristan Pourcelot"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Constat : il y a plus d'auteurs de malwares que d'analystes capables de les rétro-ingénierer (Intrinsec).\n- Présentation de **Polichombr**, plateforme libre de stockage, de classement et de partage des analyses, avec les sous-projets Skelenox (IDAPython) et Machoc (empreinte de graphe de flot de contrôle).\n- Les résultats se filtrent par niveau de sensibilité ; le participant d'Orange y voit un bon complément à VirusTotal pour garder des commentaires privés.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "gunpack",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Gunpack : un outil générique d'unpacking de malwares",
+      "speakers": [
+        "Julien Lenoir — Airbus Group Innovation"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Les outils de dépaquetage existent mais sont rarement libres et peu scriptables (Intrinsec).\n- Gunpack **instrumente le système** (pilote noyau et processus Python) en modifiant les permissions mémoire pour observer le packer.\n- Limites reconnues : détectable par un packer avancé, 32 bits seulement, Windows 7 en mode PAE, inefficace contre les virtualiseurs de code.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cryptanalyse-boite-noire",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Cryptanalyse en boite noire de chiffrement propriétaire : étude de cas",
+      "speakers": [
+        "Pierre Capillon — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Étude d'un équipement embarqué dont seul le fichier de mise à jour chiffré était accessible ; il a été déchiffré après environ **6 semaines au lieu des 2 jours prévus** (Intrinsec).\n- Le contenu révèle un RTOS propriétaire de 42 Mo ; le fabricant a corrigé des failles et changé d'algorithme.\n- Message : la cryptographie artisanale est souvent inversible et donne un faux sentiment de sécurité.\n- Le participant d'Orange juge l'exposé très clair et utilisable en sensibilisation de haut niveau.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "eurisko",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Eurisko : développement d'une carte électronique sécurisée",
+      "speakers": [
+        "Arnaud Ebalard — ANSSI",
+        "Ryad Benadjila — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Retour d'expérience sur une **carte sécurisée** autour d'un SoC ARMv7 Marvell Armada 370, avec deux interfaces Gigabit Ethernet, moins de 5 W et des composants du commerce (Intrinsec).\n- Exigences de sécurité : noyau Linux durci avec grsec, démarrage intègre, mises à jour sécurisées, règles de développement strictes (C99, pas d'allocation dynamique).\n- Le projet visait aussi à développer les compétences internes (Intrinsec).\n- Réserve du participant d'Orange : il ne voit pas la plus-value par rapport à un Raspberry Pi.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "systemes-multimedia-embarques",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Evolution et dé-évolution des systèmes multimédia embarqués",
+      "speakers": [
+        "François Pollet — Thales",
+        "Nicolas Massaviol — Toucan System"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Audit des systèmes embarqués de **deux véhicules** de constructeurs non nommés (Intrinsec).\n- Failles relevées : JTAG actif, mises à jour contournables, mots de passe lisibles en mémoire, Android obsolète, accès root sans mot de passe.\n- Un boîtier compromis peut perturber le conducteur, voire tenter d'agir sur le bus du véhicule ; le boîtier télécom offre une grande surface d'attaque.\n- Orange note deux architectures de bus (à plat ou avec passerelle) et l'impression que les constructeurs prennent conscience du danger.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "usb-toolkit",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "USB Toolkit",
+      "speakers": [
+        "Benoît Camredon — Airbus Group"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- **USBiquitous** : une carte sous Linux, un module noyau et une API qui émulent un client ou un hôte USB, ou font office de proxy (Intrinsec).\n- Usages : pare-feu USB (clavier ou souris autorisés, pas une clé), keylogger, fuzzing (une vulnérabilité Windows trouvée), émulation de type BadUSB, empreinte d'hôte.\n- Le participant d'Orange juge le module pare-feu pertinent, d'autant qu'il est libre.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "confusion-de-type-cpp",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Confusion de type en C++",
+      "speakers": [
+        "Florent Saudel — Amossys"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Étude de l'exploitation des **confusions de types** liées aux casts C++ (static_cast, reinterpret_cast, dynamic_cast), à l'origine de six CVE d'exécution de code en 2016 (Intrinsec).\n- Primitives nécessaires : fuite d'information, corruption mémoire, détournement du flot de contrôle.\n- Navigateurs et interpréteurs sont les plus exposés ; la détection à l'exécution existe mais ralentit les programmes.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "poly1305-fstar",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Composants logiciels vérifiés en F* : Poly1305",
+      "speakers": [
+        "Benjamin Beurdouche — INRIA",
+        "Jean Karim Zinzindohoue — INRIA"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Les orateurs s'interrogent sur la sécurité des briques critiques d'Internet comme OpenSSL et sur l'apport des **méthodes formelles**.\n- Le langage F* prouve statiquement la sûreté mémoire et l'absence de dépassements d'entiers ; application au MAC Poly1305 (Intrinsec).\n- Orange retient qu'une application dans la vraie vie semble compliquée ; Intrinsec signale un contenu peu détaillé.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "my-friends-botnet",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "My friends botnet: How to use your friends to perform Cyber Int ?",
+      "speakers": [
+        "Amaury Leroy — CERT Airbus"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Objectif : garder **une copie locale des informations réseau d'Internet** (WHOIS, noms de domaine, IP) pour les interroger vite et suivre leurs évolutions.\n- Pour contourner le coût du stockage, le blacklistage des hébergeurs et les limites de Tor, la collecte est répartie sur de petits boîtiers hébergés chez des amis, puis centralisée.\n- Deux usages montrés : les commentaires VirusTotal et l'historique DNS passif pour suivre un groupe d'attaquants.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P10.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "broken-synapse",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Broken Synapse",
+      "speakers": [
+        "Ivan Kwiatkowski"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Lever le **brouillard de guerre** du jeu Frozen Synapse pour obtenir un avantage.\n- L'analyse réseau n'ayant rien donné de net, l'orateur découvre que le jeu repose sur le moteur Torque et que la logique tient dans des scripts compilés (.cs.dso) ; il écrit un décompilateur, modifie les scripts, les recompile et les réinjecte (Intrinsec).\n- Réserve du participant d'Orange : hors le côté défi, il ne voit pas bien l'utilité d'un tel exposé.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P11.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "fizzbuzz-pour-le-cyber",
+      "day": "2016-06-01",
+      "type": "talk",
+      "title": "Un FizzBuzz pour le cyber",
+      "speakers": [
+        "Eric Jaeger — ANSSI",
+        "Olivier Levillain — ANSSI"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- L'ANSSI propose des **questionnaires à choix multiples** pour recruter ou sélectionner des candidats, soumis à froid, sans Google ni calculatrice (Orange).\n- Ils évaluent le raisonnement et la compréhension plutôt que les connaissances brutes ; la démarche compte plus que la bonne réponse (Intrinsec).\n- Thèmes : mathématiques, culture informatique, cryptologie, shell, réseaux, langage C, gestion d'incident.\n- Le questionnaire sert aussi à lancer le débat avec le candidat (Orange).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-01_P12.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "first-glance-u2f",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "A first glance at the U2F protocol",
+      "speakers": [
+        "Florian Maury",
+        "Mickaël Bergem"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Comparaison d'**U2F** avec d'autres solutions à deux facteurs : protocole d'authentification forte contre les mots de passe faibles et le phishing avec rejeu, qui vise notamment les codes SMS.\n- Atouts relevés par l'auteur du compte rendu : simplicité d'usage (une clé USB, une pression) et faible coût pour l'utilisateur.\n- Réserves : déploiement encore très limité et protocole imparfait, exposé aux attaques SLOTH (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "how-to-not-break-lte-crypto",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "How to not break LTE crypto",
+      "speakers": [
+        "Benoit Michau",
+        "Christophe Devine"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Banc de test avec stations de base Ettus USRP et Amarisoft, cœur de réseau en Python et smartphones Android, pour évaluer des modems Qualcomm, Mediatek et Samsung.\n- Deux familles de failles : **un modem accepte une intégrité nulle** (EIA0-RRC), ce qui permet d'intercepter des données face à une fausse antenne ; certains modems divulguent l'IMSI ou le TMSI sans NAS activé.\n- Des vulnérabilités sur tous les modems testés ; les fabricants corrigent vite, mais la diffusion aux abonnés est longue et leur transparence jugée insuffisante (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "signatures-signaux-ais",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "Méthodologie d'extraction de signatures issues des signaux AIS",
+      "speakers": [
+        "Erwan Alincourt",
+        "Pierre-Michel Ricordel"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- L'AIS, système radio de localisation des navires conçu sans considération de sécurité, peut être détourné : usurpation d'identité ou de position, fausses données, faux appels de détresse.\n- La couche logique ne pouvant garantir la sécurité, les orateurs **se tournent vers la couche physique** : force du signal comparée à la distance présumée, forme du signal comparée à des signaux précédents (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "comparaisons-attaques-http2",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "Comparaisons et attaques sur le protocole HTTP2",
+      "speakers": [
+        "Georges Bossert"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Panorama de HTTP/2 et de SPDY, puis techniques d'attaque : fuzzer, **empreinte des serveurs** et règles pour échapper aux IDS (Orange).\n- Selon l'orateur, les différences d'implémentation permettent d'identifier Apache, Nginx, H2O et Tomcat en quelques requêtes (Intrinsec).\n- HTTP/2 n'était pas encore proposé par les principaux IDS, ce qui promet du travail à leurs développeurs ; le participant d'Orange conclut que le protocole reste perfectible côté sécurité.",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "attaques-circuits-integres",
+      "day": "2016-06-02",
+      "type": "keynote",
+      "title": "Évolution des techniques d'attaques de circuits intégrés",
+      "speakers": [
+        "Olivier Thomas"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Conférence invitée distinguant trois familles d'attaques sur les puces : non invasives (bus, alimentation, horloge), semi-invasives (laser, électromagnétisme) et invasives.\n- Focus sur les **attaques invasives**, jugées possibles sur toutes les puces commerciales : déprocessation couche par couche, lecture de la ROM et de la flash, reconstruction des portes logiques.\n- Sur les puces récentes, l'orateur répond que l'équipe est « very close » (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "app-vs-wild",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "App vs Wild",
+      "speakers": [
+        "Stephane Duverger"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Protéger une application **dans un environnement hostile**, par exemple après compromission du noyau, grâce à un micro-hyperviseur bare-metal (ramooflax).\n- Les applications chiffrées sont déchiffrées à la volée par l'hyperviseur et placées en mémoire isolée, sans modification ni connaissance de l'OS.\n- Seules l'intégrité et la confidentialité du code sont garanties, pas celles des données ; binaires polymorphes et JIT non pris en charge (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "winbagility",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "Winbagility : Débogage furtif et introspection de machine virtuelle",
+      "speakers": [
+        "Nicolas Couffin"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Le débogage classique de pilotes noyau modifie la cible (mode /DEBUG), échoue aux vérifications d'intégrité et provoque des BSOD si PatchGuard est actif.\n- Approche présentée : **attacher le débogueur à l'hyperviseur**, sous le système, avec des HyperBreakpoints, PatchGuard restant actif et la cible intacte.\n- Selon l'orateur, les performances en mode débogage suffisent pour une alternative solide (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "deverrouillage-android-clavier-souris",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "Déverrouillage d'Android en simulant un clavier/souris",
+      "speakers": [
+        "Antoine Cervoise"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Déverrouiller un téléphone Android par le port USB OTG en simulant un clavier ou une souris, avec un Arduino et un Raspberry Pi qui **forcent le code PIN**, le schéma ou le mot de passe.\n- Méthode peu coûteuse et automatisée, sans attaque physique sur le téléphone, surtout efficace sur les anciennes versions d'Android (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "metabrik-platform",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "The Metabrik Platform: Rapid Development of Reusable Security Tools",
+      "speakers": [
+        "Patrice Auffret"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Plateforme de **développement rapide d'outils de sécurité** : un shell de type UNIX, un langage fondé sur Perl et plus de 200 « briks ».\n- But : centraliser et réutiliser les scripts, automatiser les tâches en ligne de commande avec une syntaxe standardisée (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dyode",
+      "day": "2016-06-02",
+      "type": "talk",
+      "title": "DYODE : Do Your Own DiodE, Une diode open source à moins de 200€ pour réseaux industriels",
+      "speakers": [
+        "Arnaud Soullie",
+        "Ary Kokos"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Diode réseau libre **à moins de 200 €** pour réseaux industriels : le sens unique est imposé par le câblage optique, donc seul UDP passe.\n- Trois fonctions : transfert de fichiers, transfert de données Modbus, partage d'écran sans interaction.\n- Limites : quelques Mo/s et pas de haute disponibilité garantie, composants non durcis.\n- Le projet est né du prix dissuasif des équipements du marché, rapporté par des fabricants (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-02_P10.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "rumps-jeudi",
+      "day": "2016-06-02",
+      "type": "lightning",
+      "title": "Rumps",
+      "speakers": [],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Format de 3 minutes, 25 rumps au total selon Orange.\n- Sujets cités : fuzzer libre Fuddly, force brute sur les UID Mifare avec Proxmark pour des distributeurs de bière, extraction du code PIN d'un disque externe USB 3 chiffré, ISO live d'analyse de logs (Suricata, Elasticsearch, Kibana), bibliothèques libidmef et libiodef.\n- Autres sujets rapportés par Intrinsec : qualité d'image des vidéoprojecteurs, chiffres de la billetterie, un script qui déclare de faux antivirus dans la table WMI et arrête certains codes malveillants.\n- Orange relève aussi des remarques de salle recopiées pour leur humour, comme « vos warnings sont un peu trop inquiétants, ils ont fait peur aux chefs ».",
+      "summarySources": [
+        "blog"
+      ]
+    },
+    {
+      "id": "macos-sip",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "MacOS : System Integrity Protection",
+      "speakers": [
+        "Nicolas Ruff"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Présentation de SIP, qui **restreint même root** : accès mémoire aux processus Apple signés bloqué, modules noyau non signés refusés.\n- Faiblesses passées en revue : pilotes non signés sur liste blanche, pilotes signés mais bogués qui permettent des contournements, applications dotées de droits (entitlements) plus larges que prévu (Intrinsec).",
+      "summarySources": [
+        "blog",
+        "program"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P01.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "java-card-software-combined-attacks",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Java Card security, Software and Combined attacks",
+      "speakers": [
+        "Jean Dubreuil"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Rappel du modèle Java Card : vérification de bytecode hors carte, signature et pare-feu embarqué.\n- Démonstrations : contournement du pare-feu par dépassement de pile et **injection de faute laser** qui force l'exécution de code mort.\n- Conclusion : ces mécanismes se contournent, les cartes doivent se défendre contre les attaques logicielles et combinées (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P02.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "fuzzing-overflows-java-card",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Fuzzing and Overflows in Java Card Smart Cards",
+      "speakers": [
+        "Guillaume Bouffard",
+        "Julien Lancia"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- **Fuzzing évolutionnaire** de fichiers CAP valides, en gardant les mutants qui passent la vérification de bytecode : une faille de ce vérificateur est trouvée en deux générations.\n- Les orateurs décrivent aussi des dépassements qui permettent d'exécuter du code natif arbitraire (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P03.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "noyaux-linux-durcis",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Noyaux Linux durcis",
+      "speakers": [
+        "Yves-Alexis Perez"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Argument : les noyaux ne sont en général corrigés qu'après exploitation ; **le durcissement devrait être la norme**.\n- Présentation de fonctions de sécurité activables par défaut (isolation de processus, d'utilisateurs, de ressources) et de GRSecurity, correctif maintenu depuis plus de quinze ans (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P04.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cryptographie-white-box",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Design de cryptographie white-box : et à la fin, c'est Kerckhoffs qui gagne",
+      "speakers": [
+        "Charles Hubain",
+        "Philippe Teuwen"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- La cryptographie white-box suppose un attaquant qui voit tout de l'exécution.\n- Les orateurs montrent l'**analyse de traces d'exécution** pour identifier les implémentations et l'analyse différentielle de consommation (DPA), qui corrèle la consommation aux poids de Hamming.\n- Conclusion, reprise dans le titre : c'est le principe de Kerckhoffs qui l'emporte (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P05.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "windows-error-reporting",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Windows Error Reporting",
+      "speakers": [
+        "Aurélien Bordes"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- WER a remplacé Dr. Watson et traite des dizaines de millions de rapports par jour.\n- Une organisation peut **héberger son propre collecteur**, ce qui évite les fuites vers l'extérieur et aide à repérer des compromissions ; l'orateur présente un serveur WER minimal en PHP (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P06.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "bypassing-dma-remapping",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Bypassing DMA remapping with DMA",
+      "speakers": [
+        "Benoît Morgan",
+        "Eric Alata",
+        "Guillaume Averlant",
+        "Vincent Nicomette"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- **L'IOMMU d'Intel peut être contourné** par un périphérique PCI Express malveillant branché avant le démarrage.\n- Une fois l'IOMMU chargé, le périphérique modifie des structures en RAM pour obtenir un accès illimité en lecture et en écriture (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P07.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "scapy-en-15-minutes",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Scapy en 15 minutes",
+      "speakers": [
+        "Guillaume Valadon",
+        "Pierre Lalet"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- Tour des fonctions principales de **Scapy** : envoi et réception de paquets, sniffing, PCAP, implémentation rapide de protocoles, mode répondeur pour des scénarios d'homme du milieu.\n- Évolutions annoncées : pipes, X.509, signature de certificats, prise en charge native de BSD (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P08.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "plaso-timesketch",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Plaso & Timesketch",
+      "speakers": [
+        "Romain Gayon"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec",
+        "Compte rendu Orange (OSSIR Bretagne)"
+      ],
+      "summary": "- **Plaso** produit une chronologie d'événements normalisés à partir d'images disque, avec des greffons VirusTotal et Viper pour les empreintes (Orange, Intrinsec).\n- **Timesketch** ajoute visualisation, annotation et collaboration, avec une démo publique en ligne.\n- Ensemble, ils aident à corréler les événements et à rédiger les rapports (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P09.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "graphes-de-dependances",
+      "day": "2016-06-03",
+      "type": "talk",
+      "title": "Graphes de dépendances : Petit Poucet style",
+      "speakers": [
+        "Aymeric Vincent",
+        "Camille Mougey",
+        "Caroline Leman",
+        "Fabrice Desclaux",
+        "Mathieu Blanc"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- Analyse de dépendances pour la rétro-ingénierie : les outils existants ne répondant que partiellement au besoin, l'équipe **traduit l'assembleur vers un langage intermédiaire** puis remonte les blocs de base.\n- Objectif : des résultats précis avec des temps de réponse courts (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P10.mp4",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cloture-karthikeyan-bhargavan",
+      "day": "2016-06-03",
+      "type": "keynote",
+      "title": "Conférence de clôture",
+      "speakers": [
+        "Karthikeyan Bhargavan — INRIA"
+      ],
+      "feedbackFrom": [
+        "Blog Intrinsec"
+      ],
+      "summary": "- L'orateur dirige l'équipe Prosecco de l'INRIA et présente **miTLS**, une bibliothèque TLS vérifiée formellement.\n- Son implémentation stricte de la RFC a révélé des failles, dont une faille de machine à états dans un client TLS Java permettant à un attaquant en position d'homme du milieu de désactiver le chiffrement.\n- Il évoque aussi les attaques Freak, Sloth et Logjam (Intrinsec).",
+      "summarySources": [
+        "blog"
+      ],
+      "video": {
+        "url": "https://static.sstic.org/videos2016/SSTIC_2016-06-03_P11.mp4",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Résultats et solution du challenge (aucun retour lu ; solutions publiées sur static.sstic.org)",
+    "Social event du jeudi soir (non détaillé)"
+  ],
+  "sources": [
+    {
+      "label": "Programme SSTIC 2016 et pages des présentations",
+      "url": "https://www.sstic.org/2016/programme/"
+    },
+    {
+      "label": "Actualités SSTIC 2016 (vidéos, actes, billetterie)",
+      "url": "https://www.sstic.org/2016/news/"
+    },
+    {
+      "label": "Streaming SSTIC (direct et rediffusions)",
+      "url": "http://streaming.sstic.org/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2016, première journée",
+      "url": "https://www.intrinsec.com/en/sstic-2016-premiere-journee/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2016, deuxième journée",
+      "url": "https://www.intrinsec.com/en/sstic-2016-deuxieme-journee/"
+    },
+    {
+      "label": "Intrinsec, SSTIC 2016, troisième journée",
+      "url": "https://www.intrinsec.com/en/sstic-2016-troisieme-journee/"
+    },
+    {
+      "label": "Compte rendu SSTIC 2016 (Orange), OSSIR Bretagne",
+      "url": "https://ossir.org/bretagne/supports/2016/201606/SSTIC_2016.pdf"
+    }
+  ]
 }

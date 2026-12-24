@@ -11,8 +11,24 @@
   "programUrl": "https://web.archive.org/web/20160719231524/http://ncrafts.io:80/2016/sessions",
   "dateConfidence": "ok",
   "note": "« NCrafts Conference 2016 » / « New Crafts 2016 » : software craftsmanship, architecture, design et pratiques. Site ncrafts.io consulté via la Wayback Machine.",
-  "status": "pending",
-  "synthesisUpdatedAt": "2026-10-09",
+  "theme": "Software craftsmanship, architecture, design et pratiques",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-24",
+  "corpus": "17 vidéos officielles de la chaîne NewCrafts (16 transcrites par les sous-titres automatiques YouTube), le programme archivé (Wayback Machine, une cinquantaine de sessions), les slides d'ouverture des organisateurs (SlideShare) et deux decks de speakers (Mathias Verraes, Stijn Volders). Aucun retour de participant (post, billet de blog, sketchnote) n'a été trouvé dans les recherches web de cette passe (4 recherches).",
+  "limits": "Les résumés décrivent ce qui a été dit sur scène, pas la réception par le public ; les ateliers (labs), l'open space et plusieurs keynotes ne sont pas couverts. Trois vidéos portent par erreur « NewCrafts 2025 » ou « 2015 » dans leur titre YouTube, rattachées à 2016 par leur description et le programme ; les sous-titres automatiques sont de qualité inégale.",
+  "revisit": "Aucun retour participant lu (billets de blog, posts LinkedIn ou X de mai 2016 introuvables par la recherche) ; une cinquantaine de sessions au programme, dont les keynotes de Liz Keogh et Sandro Mancuso, restent sans contenu.",
+  "tldr": "NCrafts 2016, troisième édition à Paris (350 participants, 48 intervenants), a fait de **l'event sourcing, du typage fort et de la rigueur de conception** le fil rouge de deux jours de talks, avec en contrepoint des voix qui rappellent que **la qualité dépend du produit, des gens et de la communication**.",
+  "keyTakeaways": [
+    "Piloter le design par des propriétés (QuickCheck, tests aléatoires) plutôt que par des exemples seuls : les invariants du domaine sont énoncés par les experts métier (Arnaud Bailly, Romeu Moura, Greg Young).",
+    "Modéliser en événements immuables : commandes, événements au passé, état reconstruit, projections pour la lecture (Jean Helou et Florent Pellet, Arnaud Bailly, Stijn Volders).",
+    "Tester le cas standard puis chaque écart réaliste, plutôt que toutes les combinaisons (Cyrille Martraire, congruence et saillance).",
+    "Chercher de petites métaphores locales avec le métier pour faire évoluer le modèle, sans en faire une spécification (Mathias Verraes, slides).",
+    "Traiter l'hébergement comme une commodité et l'infrastructure comme immuable : redéployer plutôt que se connecter en SSH (Quentin Adam).",
+    "Traiter les scripts d'automatisation comme du code de production : versionnés, relus, testés (Sven Peters).",
+    "Relire le code pour l'intention de l'auteur plutôt que pour imposer des standards (Asher Glynn).",
+    "Adapter le niveau de qualité au produit : la qualité n'est pas une propriété intrinsèque du code (Juan Delgado).",
+    "Lire les distributions (histogrammes de percentiles) plutôt que les moyennes, et surveiller les files d'attente bornées en production (Greg Young)."
+  ],
   "sessions": [
     {
       "id": "life-beyond-relational-database-event-sourcing-in-haskell",
@@ -132,8 +148,8 @@
       "title": "Distributed events with Web API",
       "speakers": ["Stijn Volders"],
       "feedbackFrom": [],
-      "summary": "Sur scène (transcript), sans retour de participant lu :\n\n- Vidéo titrée par erreur « NewCrafts 2025 » : sa description (« Recorded talks from NewCrafts 2016 ») et le programme 2016 (12 mai, 11h45, salle Gallia) la rattachent à cette édition.\n- Retour d'expérience, en production, d'un consultant .NET freelance belge sur le projet de billettique de **De Lijn**, le transporteur public flamand : 4 500 consoles conducteur et 12 000 valideurs, soit 16 500 appareils embarqués synchronisés en 3G.\n- Problème : une **« green list »** des contrats de transport payés en ligne ou par virement, à écrire sur la carte sans contact dès qu'elle passe devant un valideur ; des bus éteints pendant les week-ends et les deux mois de vacances doivent rattraper leur retard.\n- Solution : un flux d'**événements immuables** exposé façon Atom par une Web API, avec une ressource « current » stable ; l'appareil remonte les pages en arrière jusqu'au dernier événement connu, puis les rejoue dans l'ordre comme des projections (une base de plus d'un mois est remplacée par un fichier complet régénéré chaque nuit).\n- **Mise à l'échelle par le cache HTTP** : nginx en reverse proxy, pages anciennes cachées longtemps (un mois), page courante cinq minutes ; selon ses calculs, on passe de près de 200 000 connexions et requêtes base par heure à six.\n- **Bande passante 3G limitée par les ETags** et requêtes conditionnelles (304 Not Modified) : environ 165 Go au lieu de près de 2 To pour la flotte, un gain à mesurer selon la fréquence de modification et la taille des pages.\n- Questions de la salle : l'appareil renvoie un événement quand le contrat est écrit sur la carte, pour qu'il sorte de la liste ; cas de l'abonnement des plus de 65 ans devenu payant (400 000 virements passés par ce mécanisme).",
-      "summarySources": ["program", "transcript"],
+      "summary": "Sur scène (transcript), sans retour de participant lu :\n\n- Vidéo titrée par erreur « NewCrafts 2025 » : sa description (« Recorded talks from NewCrafts 2016 ») et le programme 2016 (12 mai, 11h45, salle Gallia) la rattachent à cette édition.\n- Retour d'expérience, en production, d'un consultant .NET freelance belge sur le projet de billettique de **De Lijn**, le transporteur public flamand : 4 500 consoles conducteur et 12 000 valideurs, soit 16 500 appareils embarqués synchronisés en 3G.\n- Problème : une **« green list »** des contrats de transport payés en ligne ou par virement, à écrire sur la carte sans contact dès qu'elle passe devant un valideur ; des bus éteints pendant les week-ends et les deux mois de vacances doivent rattraper leur retard.\n- Solution : un flux d'**événements immuables** exposé façon Atom par une Web API, avec une ressource « current » stable ; l'appareil remonte les pages en arrière jusqu'au dernier événement connu, puis les rejoue dans l'ordre comme des projections (une base de plus d'un mois est remplacée par un fichier complet régénéré chaque nuit).\n- **Mise à l'échelle par le cache HTTP** : nginx en reverse proxy, pages anciennes cachées longtemps (un mois), page courante cinq minutes ; selon ses calculs, on passe de près de 200 000 connexions et requêtes base par heure à six.\n- **Bande passante 3G limitée par les ETags** et requêtes conditionnelles (304 Not Modified) : environ 165 Go au lieu de près de 2 To pour la flotte, un gain à mesurer selon la fréquence de modification et la taille des pages.\n- Questions de la salle : l'appareil renvoie un événement quand le contrat est écrit sur la carte, pour qu'il sorte de la liste ; cas de l'abonnement des plus de 65 ans devenu payant (400 000 virements passés par ce mécanisme).\n- Les slides publiées par le speaker (SpeakerDeck, 12 mai 2016) nomment le projet ReTiBo (enregistrement, billetterie, ordinateur de bord) et chiffrent la bande passante quotidienne à environ 1,8 To contre environ 165 Go avec les requêtes conditionnelles.",
+      "summarySources": ["program", "transcript", "slides"],
       "video": {
         "youtubeId": "3FSVdCbDi_k",
         "title": "Stijn Volders-Distributed events with Web API - NewCrafts 2025",
@@ -156,6 +172,16 @@
         "publishedAt": "2026-10-08",
         "transcript": false
       }
+    },
+    {
+      "id": "designed-stickiness",
+      "day": "2016-05-13",
+      "type": "talk",
+      "title": "Designed Stickiness",
+      "speakers": ["Mathias Verraes"],
+      "feedbackFrom": [],
+      "summary": "D'après les slides publiées par le speaker (SpeakerDeck) et le descriptif du programme (13 mai, 10h45, salle Orval), sans vidéo ni retour de participant lu :\n\n- Le programme demande si les modèles, au lieu de refléter le métier, pourraient **le transformer**, grâce à une obsession saine du langage et de la métaphore (passer de « domain-driven » à « driving the domain »).\n- Le langage est lié au fonctionnement du cerveau : certaines formulations sont plus « collantes », ce que la publicité exploite depuis longtemps. Les percées de conception sont souvent linguistiques.\n- Cas de rapprochement de données (propriété de contenus, risque de fraude) : le concept manquant est la **confiance**, adopté par le métier dans le langage ubiquitaire, puis modélisé comme un Value Object sur une échelle de 0 à 10 aux propriétés algébriques.\n- Autre cas, la facturation d'appels téléphoniques : derrière « ce n'est qu'un algorithme », l'absence de métaphore ; celle des **seaux** (buckets) clarifie crédits, reports et expirations.\n- Conseils : de petites métaphores locales plutôt que les métaphores systémiques de XP (une métaphore n'est pas une spécification), aligner modèle mental, visuel et d'implémentation, rendre le logiciel « habitable » pour les non-programmeurs.",
+      "summarySources": ["program", "slides"]
     },
     {
       "id": "more-software-less-code",
@@ -301,7 +327,35 @@
       }
     }
   ],
+  "sessionsWithoutFeedback": [
+    "Liz Keogh, Cognitive Cynefin (keynote)",
+    "Sandro Mancuso, The Long Road",
+    "Greg Young, Private Eye (remplacé par Production Lessons) et son atelier",
+    "Simon Brown, The Art of Visualising Software Architecture",
+    "Vasco Duarte, No estimates",
+    "Laurent Bossavit, Rise of the Digital Hussars?",
+    "Carlo Pescio, On Growth and Software",
+    "Jef Claes, Evil by design",
+    "Mathias Brandewinder, Agile experiments in Machine Learning",
+    "Matthias Noback, Beyond patterns & principles",
+    "Cyrille Martraire, Interviewing Domain Experts",
+    "Tim Bourguignon, Developer's Journey",
+    "Michel Domenjoud, How to fail at code review in 5 lessons",
+    "Frédéric Rivain, Scaling Agile in a Lean Way",
+    "Ludwine Probst, Tech Beyond Borders",
+    "Houssam Fakih, Skills For Good Developers",
+    "Arnaud Lemaire, If the problem was the solution ?",
+    "Audrey Neveu, The ISS position in real time on my mobile",
+    "Pascal Batty, Think Sharp, Write Swift",
+    "Nicolas de Loof, Un CFP to rule them all",
+    "Etienne Pierrot, What I wish I had known before starting TDD",
+    "Cédric Tran-Xuan, Become a King with Kong et WebSockets & Server-Sent Events",
+    "Ateliers : Pablo Pernot (Cynefin trip, Open Adoption), Cédric Rup (Double loop TDD), Florent Pellet (CQRS & EventSourcing discovery), Diego Lemos (Extreme Carpaccio), David Pilato (Hands On Elasticsearch), Sebastien Fauvel (Lego4DevOps)"
+  ],
   "sources": [
+    { "label": "Slides d'ouverture N(EW)CRAFTS 2016 (SlideShare)", "url": "https://www.slideshare.net/slideshow/ncrafts-2016-opening-notes/62078527" },
+    { "label": "Designed Stickiness, Mathias Verraes (SpeakerDeck)", "url": "https://speakerdeck.com/mathiasverraes/designed-stickiness" },
+    { "label": "Distributed Events, Stijn Volders (SpeakerDeck)", "url": "https://speakerdeck.com/one75/distributed-events" },
     { "label": "Programme des sessions NCrafts 2016 (ncrafts.io/2016/sessions, Wayback Machine)", "url": "https://web.archive.org/web/20160719231524/http://ncrafts.io:80/2016/sessions" },
     { "label": "Agenda NCrafts 2016 (Wayback Machine)", "url": "https://web.archive.org/web/20160723151202/http://ncrafts.io:80/2016/agenda" },
     { "label": "Playlist YouTube NewCrafts Conference (Aardling)", "url": "https://www.youtube.com/playlist?list=PLIYFkjdIWfVxEKvmXrh7f6mmBdbXp5NgO" },

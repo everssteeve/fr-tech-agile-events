@@ -12,10 +12,10 @@
   "dateConfidence": "ok",
   "note": "13e édition, du 25 au 27 juin 2025 : mercredi consacré aux formats longs (universités), jeudi et vendredi aux conférences, quickies et tools in action ; une centaine de sessions sur 5 salles, 96 speakers, près de 700 personnes par jour ; billetterie par loterie (75 € les deux jours, 90 € les trois jours).",
   "status": "synthesized",
-  "synthesisUpdatedAt": "2026-10-29",
-  "revisit": "Passe du 23/12/2026 (2 recherches web : blogs, Medium, dev.to, keynote du vendredi) : rien de nouveau, seul le billet de Soubiran déjà lu est remonté. Recherche relancée le 29/10/2026 (8 recherches web : posts LinkedIn, blogs d'ESN, dev.to et Medium, Bluesky et Mastodon, noms de speakers ; fil Bluesky officiel ; playlist 2025 revérifiée) : aucun nouveau retour de participant trouvé, seul un transcript supplémentaire a été lu. Manquent toujours des retours LinkedIn individuels et toute trace des deux keynotes du vendredi (absentes de la playlist).",
-  "corpus": "Programme officiel (JSON du site, 95 sessions hors pauses), playlist YouTube « Breizhcamp 2025 » (91 vidéos), dont 20 transcripts automatiques lus (les deux keynotes filmées du jeudi, 4 universités et 14 talks), un billet de blog de speaker (Estéban Soubiran, 29/06/2025), un article d'Orange Business (Johanna Duigou, 22/07/2025), la vidéo-récap du sponsor Néosoft et le fil Bluesky officiel (@breizhcamp.org, juin-juillet 2025). Recherche complémentaire du 29/10/2026 : aucun post LinkedIn individuel ni billet de blog nouveau remonté par les moteurs de recherche.",
-  "limits": "Aucun retour d'un participant non lié à l'événement : un blog de speaker, un blog de sponsor, un fil Bluesky officiel sans avis sur les talks, aucun post LinkedIn individuel retrouvé par la recherche web (deux passes, octobre 2026). Les résumés reposent surtout sur des sous-titres automatiques (noms propres parfois incertains), donc sur ce qui a été dit sur scène, pas sur la réception ; les keynotes du vendredi matin et de clôture ne sont pas dans la playlist, et environ 70 sessions filmées restent sans contenu lu.",
+  "synthesisUpdatedAt": "2026-12-24",
+  "revisit": "Passe du 24/12/2026 : 12 transcripts supplémentaires lus (sans recherche web), mais toujours aucun retour de participant nouveau. Passe du 23/12/2026 (2 recherches web : blogs, Medium, dev.to, keynote du vendredi) : rien de nouveau, seul le billet de Soubiran déjà lu est remonté. Recherche relancée le 29/10/2026 (8 recherches web : posts LinkedIn, blogs d'ESN, dev.to et Medium, Bluesky et Mastodon, noms de speakers ; fil Bluesky officiel ; playlist 2025 revérifiée) : aucun nouveau retour de participant trouvé, seul un transcript supplémentaire a été lu. Manquent toujours des retours LinkedIn individuels et toute trace des deux keynotes du vendredi (absentes de la playlist).",
+  "corpus": "Programme officiel (JSON du site, 95 sessions hors pauses), playlist YouTube « Breizhcamp 2025 » (91 vidéos), dont 32 transcripts automatiques lus (les deux keynotes filmées du jeudi, 5 universités et 25 talks), un billet de blog de speaker (Estéban Soubiran, 29/06/2025), un article d'Orange Business (Johanna Duigou, 22/07/2025), la vidéo-récap du sponsor Néosoft et le fil Bluesky officiel (@breizhcamp.org, juin-juillet 2025). Recherche complémentaire du 29/10/2026 : aucun post LinkedIn individuel ni billet de blog nouveau remonté par les moteurs de recherche.",
+  "limits": "Aucun retour d'un participant non lié à l'événement : un blog de speaker, un blog de sponsor, un fil Bluesky officiel sans avis sur les talks, aucun post LinkedIn individuel retrouvé par la recherche web (deux passes, octobre 2026). Les résumés reposent surtout sur des sous-titres automatiques (noms propres parfois incertains), donc sur ce qui a été dit sur scène, pas sur la réception ; les keynotes du vendredi matin et de clôture ne sont pas dans la playlist, et environ 60 vidéos de la playlist restent sans transcript lu.",
   "tldr": "Un BreizhCamp **résolument artisanal et peu porté sur l'IA** (deux sessions seulement) : craft et architecture modulaire, accessibilité, sécurité et sobriété dominent, et la keynote des Restos du Cœur devenus « cloud provider » open source donne le ton, **« 1 € dépensé, c'est un repas qui n'est pas distribué »**.",
   "keyTakeaways": [
     "Partir en **monolithe modulaire** (Spring Modulith, pattern Hive) et n'extraire un microservice que pour un vrai besoin, en figeant puis en réduisant le couplage existant avec ArchUnit (Piscitelli, Topçu et Pierrain).",
@@ -351,6 +351,198 @@
         "publishedAt": "2025-07-14",
         "transcript": true
       }
+    },
+    {
+      "id": "demystifions-nos-clean-architectures",
+      "day": "2025-06-25",
+      "type": "talk",
+      "title": "Démystifions nos clean architectures",
+      "speakers": ["Yann Schepens — OnePoint", "Nicolas Giraud — OnePoint", "Thomas Blaisot — OnePoint"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (université de 2 heures, trois tech leads d'OnePoint, exemple d'un gestionnaire de call for paper en Java, API REST côté backend) : la clean architecture « by the book », puis ce qu'elle donne dans la vraie vie. Point de départ, le MVC en trois couches, où un même modèle mélange persistance, métier et rendu.\n- **Quatre patterns sous-jacents** : l'hexagonale et l'oignon (ports et adaptateurs, dépendances vers le centre), la *screaming architecture* (nommer fonctionnellement), DCI (use cases et rôles d'objets) et BCE (boundary, control, entity, chaque couche ne parle qu'à sa voisine), d'où viennent les couches du schéma d'oncle Bob. S'y ajoute le flux de contrôle (input port, interactor, présenteur, façon MVP).\n- L'implémentation intégrale pour copier un produit via REST et via ligne de commande : 12 classes, 6 interfaces, 4 à 5 couches, un diagramme *« complètement inexploitable »* ; retirer la ligne de commande n'enlève que trois classes.\n- Les pièges, en cinq familles : dogmes (DTO et mappers par couche, objets anémiques), erreurs de compréhension (use cases contre CRUD, gestion d'erreurs par couche), erreurs d'application (pattern appliqué à moitié), lutte contre le framework (contrôleur Spring « contaminé » par les annotations, présenteur JSON en conflit avec les transactions) et oublis (un champ ajouté touche toutes les couches).\n- **Voie proposée** : partir de l'hexagonale, y ajouter la découpe business et application et les use cases, autoriser le framework (injection, annotations) dans les adaptateurs, garder le métier propre, et ne reprendre présenteur ou CQRS que sur besoin avéré. *« Une architecture pour un besoin »*, documentée (Diátaxis), avec des garde-fous (ArchUnit) ; le DDD stratégique rapporte plus que n'importe quel pattern technique.\n- Verdict : la clean est robuste, modulaire et durable mais coûteuse en code et en compétences, l'hexagonale est plus simple mais moins robuste. En Q&R, un participant demande si l'on retombe sur l'oignon ; réponse : oui, si l'on n'a pas besoin de distinguer côté utilisateur et côté serveur.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "FW0UuA8Fx1Q",
+        "title": "Démystifions nos clean architectures - Yann Schepens, Nicolas Giraud, Thomas Blaisot",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "securiser-vos-pipelines-github-actions",
+      "day": "2025-06-26",
+      "type": "talk",
+      "title": "Sécuriser vos Pipelines GitHub Actions : Meilleures Pratiques et Stratégies",
+      "speakers": ["Adrien Pessu — GitHub"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (tool in action, par un spécialiste sécurité de GitHub ; propos valables pour les autres CI) : une pipeline exécute du code, avec accès aux secrets et à l'infrastructure ; les actions de la communauté sont du code inconnu que l'on réutilise sans le lire.\n- Démos : une commande injectée par une entrée utilisateur (commentaire d'issue) ; des secrets exfiltrés malgré le masquage des logs (encodage base64, chiffrement AES) ; une action tierce qui affiche le secret reçu en paramètre.\n- Cas réel cité : la compromission de l'action très utilisée tj-actions/changed-files, qui a fait fuiter les secrets de ses utilisateurs dans les logs.\n- **Traiter les workflows comme du code** : analyse statique CodeQL (détecte cache poisoning, permissions manquantes), détection de secrets dans tout l'historique, Dependabot, épinglage des actions par SHA de commit (tags et branches sont réécrivables).\n- Réglages : permissions minimales du GITHUB_TOKEN, OIDC pour se passer de secrets, liste blanche des actions autorisées, exécution sur forks désactivée, CODEOWNERS et ruleset sur le dossier .github, et renvoi à l'OWASP (moindre privilège, dépendances, configuration).",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "pWB5DvH-QsY",
+        "title": "Sécuriser vos Pipelines GitHub Actions : Meilleures Pratiques et Stratégies - Adrien Pessu",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "securiser-son-code-a-l-ere-du-devsecops",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Sécuriser son Code à l'Ère du DevSecOps : Outils et Stratégies Essentielles",
+      "speakers": ["Mehdi Chilla — groupe IMA", "Jean-Baptiste Joffre — groupe IMA"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (conférence scénarisée façon Indiana Jones) : plus de 25 000 CVE en 2023, un nombre qui double à peu près tous les quatre ans, et un MTTR qui fait la gravité des incidents ; exemples France Travail et CHU de Rennes. Selon un chiffre IBM Security 2020 cité, environ 78 % des vulnérabilités seraient évitables par une approche DevSecOps.\n- **Un changement de culture** avant un outillage : adhésion du top management, équipe sécurité alliée, travail de fond avec les développeurs et les ops (workshops, guildes) pour que la sécurité devienne un réflexe collectif.\n- Pipeline GitLab présenté (démo sur une application Go refaite pour l'occasion, pas le code d'IMA) : Gitleaks, SonarQube, govulncheck, Trivy pour les images, SBOM CycloneDX envoyé à Dependency-Track (score de risque EPSS), Vault pour les secrets de la CI, Argo CD pour le déploiement, OWASP ZAP en dynamique, DefectDojo comme agrégateur de rapports pour les managers.\n- Limites assumées : plus on ajoute de tests, plus la CI s'allonge et les runners s'engorgent (et les développeurs s'impatientent) ; DefectDojo est « extrêmement chiant à mettre en œuvre » ; la chaîne demande une équipe dédiée. Les policies de GitLab Ultimate empêchent un développeur de retirer un scan.\n- Q&R : scanner les secrets en CI est trop tard (usage encouragé d'un hook de pre-commit) ; l'arbitrage entre vélocité et sécurité se fait avec tech lead, architecte, sécurité et métier, souvent par un déploiement avec failles connues et un plan d'action sous 15 jours à un mois ; le top management tranche en dernier recours. Piste évoquée : une IA pour trier les anomalies selon le contexte.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "jQe1gtcB1M0",
+        "title": "Sécuriser son Code à l'Ère du DevSecOps : Outils et Stratégies Essentielles",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "conteneurisation-de-python-chute-de-performances-et-investigations",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Conteneurisation de Python : chute de performances et investigations",
+      "speakers": ["Gaston Gary — Pure Contrôle", "Luc Sorel-Giffo", "Sébastien Baguet — Pure Contrôle"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (tool in action, retour d'expérience de l'équipe de Pure Contrôle, pilotage d'installations industrielles par IA) : un service de calcul de séries temporelles (environ 50 000 tâches par minute), jusque-là déployé à la main sur une VM avec le Python système, passe dans une image `python:slim` officielle et perd **30 % de tâches par minute**, sans changement de code.\n- Le profilage n'a rien isolé (perte « diluée dans le code »). Rappel rapide des leviers Python (compréhensions, générateurs, bibliothèques en C, GIL désactivable en 3.14, pools de threads, processus et connexions, JIT de 3.13, attention aux `assert` avec `-O`), puis hypothèse retenue : l'interpréteur lui-même, compilé avec des options (PGO, LTO, BOLT, `-march=native`) qui changent les performances ; piège vécu, une image construite sur AMD plante sur Intel (instruction illégale).\n- **Méthode de benchmark** : une appli de test proche de la production, 30 minutes par image, cAdvisor, Prometheus et Grafana, métriques système, métier et « hybrides » (CPU par tâche). Images comparées : Debian, image officielle, pyenv avec options, uv (python-build-standalone).\n- Résultat : le benchmark n'a pas reproduit les 30 % de perte, mais l'image officielle consomme environ 20 % de CPU en plus par tâche que Debian ; uv se comporte comme Debian ; les builds avec pyenv montent jusqu'à 26 minutes. Piste non démontrée : Python en binaire autonome plutôt qu'en bibliothèque partagée.\n- Message des speakers : les chiffres sont propres à leur application (*« pas à prendre pour argent comptant »*), ce qui se transpose c'est la méthode et l'outillage (profiler avant d'optimiser, monitorer en production). Piste suivante : recompiler python-build-standalone, livré pour des jeux d'instructions CPU très anciens. Dépôt du benchmark annoncé.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "w-DdfOi_5Q4",
+        "title": "conteneurisation de Python : chute de performances et investigations",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "social-engineering-techniques-de-manipulation-et-influence",
+      "day": "2025-06-26",
+      "type": "talk",
+      "title": "Social Engineering : techniques de manipulation et influence, « ça ne m'arrivera jamais ! » ?",
+      "speakers": ["Pierre Chesneau — Bleu"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (conférence très interactive, par un responsable technique Azure passionné de psychologie sociale, d'hypnose conversationnelle et de PNL) : tout le monde est manipulable, et se cacher derrière *« ça ne m'arrivera pas »* ne protège pas, comme la publicité qui marche statistiquement même sur ceux qui la jugent inefficace.\n- Définition : l'influence ou la manipulation exploite les règles tacites de la vie en société au profit d'une personne plutôt que du collectif ; l'outil est ambivalent (comme un couteau, ou les méthodes d'un psychologue).\n- **Leviers primaires** : peur, plaisir (argent), séduction, exceptionnalité. **Biais d'engagement** : *yes ladder* (trois oui d'affilée), piège abscons (« ce serait dommage de s'arrêter maintenant »), low ball, *door in the face*, faux choix ou double bind (*« tu veux prendre ta douche maintenant ou après manger ? »*) : environ 95 % de la salle n'a pas vu un double bind glissé dans le talk.\n- Démo avec un volontaire : un faux appel de conseiller bancaire (paiement suspect à Hong Kong, notification Secur'Pass, coursier qui vient chercher la carte), où le public repère yes ladder, peur et urgence.\n- Autres techniques : établir le rapport (le « nuage bleu » pour soigner la première impression), la phrase « tu es libre d'accepter ou de refuser » qui augmente l'acceptation, les adverbes qui ouvrent la discussion. **Deux red flags absolus** : la culpabilisation (*guilt trip*) et le *gaslighting*.\n- Conseil final : repérer les patterns sans s'y fixer, se demander quel est l'objectif de la personne, et laisser couler si l'intention n'est pas hostile. Lectures citées : *Petit traité de manipulation à l'usage des honnêtes gens*, la BD *Manipulator* ; un participant nuance le *yes ladder* avec Chris Voss (viser plutôt le « non »). Les études de psychologie sociale invoquées ne sont pas référencées sur scène.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "CErjpi9vbOE",
+        "title": "Social Engineering ⚙, techniques de manipulation et influence : \"ça ne m'arrivera jamais !\" ?",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "quand-la-teleradiologie-ralentit-retour-sur-une-quete-d-optimisation",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Quand la téléradiologie ralentit : retour sur une quête d'optimisation",
+      "speakers": ["Joffrey Bétourné — Innovacom", "Amélie Serrand — Innovacom"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (récit en forme d'exploration de temple, par une lead dev et un développeur d'Innovacom, filiale du groupe Orange) : une application de téléradiologie refaite (Angular, Django, PostgreSQL, Kubernetes) pour 124 sites, migrés par vagues d'environ cinq établissements par semaine. Des lenteurs aléatoires apparaissent (de 600 ms à plus de 2 secondes sur une même API), dans un domaine où la prise en charge des patients est en jeu.\n- **Cinq pièces explorées** : le front (pas coupable), Kubernetes (de 2 à 10 pods, sans effet), le réseau (DNS, logs perdus parce que la journalisation n'était activée que sur un nœud), la base de données (plus de CPU et de RAM, tout en mémoire, aucun gain ; un log de 2 minutes révèle 88 000 requêtes pour une vingtaine d'utilisateurs), puis le backend.\n- Outils : Graylog (dashboards du temps de réponse et du pattern de charge, mis en regard des plaintes), Locust (tests de charge en Python qui reproduisent les lenteurs), django-silk (la preview déclenchait 93 requêtes SQL), `select_related` et `prefetch_related`, APIs redécoupées (preview, historique), pool de connexions Redis (2,6 s à 336 ms).\n- **Résultats en production** : la preview passe de 1,2 s à 250 ms (environ -80 %), la requête d'interprétation baisse d'environ 75 %, les API globales de 1 s à 600 ms (-43 %), et les tickets de support chutent.\n- Bilan chiffré : environ la moitié du temps de résolution (de l'ordre d'une semaine sur la base, six semaines sur le backend) a été passée ailleurs que dans le code, qui a pourtant apporté la solution. Leçons : observer tôt, reproduire les usages réels, mesurer, se remettre en question, sensibiliser le PO. Suite : tests de charge automatisés avant chaque release sur un jeu anonymisé, pg_stat_statements en production ; Sentry suggéré par la salle.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "UMaQCP5JaUA",
+        "title": "Quand la téléradiologie ralentit : retour sur une quête d'optimisation",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "tout-deleguer-mais-a-quel-prix-les-vrais-chiffres-derriere-un-bon-outillage",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Tout déléguer, mais à quel prix ? Les vrais chiffres derrière un bon outillage",
+      "speakers": ["Alexis « Horgix » Chotard — PayFit"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (tool in action, dernier talk de l'édition) : les factures de PayFit (paie et RH pour TPE et PME, environ 750 personnes dont une centaine de profils engineering), avant négociation et arrondies. Les remises vont de 20 % (facile) à 40 % (bonne) et parfois 70 %, selon fournisseur, volume, durée d'engagement et notoriété du client.\n- **Principes maison** (engineering tenets) : ne pas craindre le *lock-in* cloud (AWS assumé), acheter plutôt que construire tout ce qui n'est pas la logique métier.\n- Ordres de grandeur annuels cités : Slack 200 k€, Notion 130 k€, Atlassian 120 k€, Datadog 250 k€, Salesforce 500 k€, Okta 200 k€, Cursor 36 k€ et Copilot 7 k€. Postes : collaboration environ 1 000 € par employé, construction du produit environ 6 300 € par ingénieur, plus support client, données et sécurité (dont 70 k€ de primes de bug bounty pour environ 200 rapports par an).\n- Côté exploitation, la facture AWS a baissé d'environ 40 % en quelques années malgré la croissance, par réduction du gâchis ; la majorité de la dépense totale sert à héberger le produit. Des outils redondants ont été supprimés (visio, diagrammes, signature) ; le défi lancé au public était de compter les SaaS cités (68 trouvés, environ 80 en réalité).\n- Conclusion : l'outillage coûte peu face à la masse salariale. Lecture critique : chiffres d'une scale-up bien financée (430 M€ levés), non vérifiables et propres à son contexte.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "OeOYqL6Zs0E",
+        "title": "Tout déléguer, mais à quel prix ? Les vrais chiffres derrière un bon outllage",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "le-pouvoir-des-bonnes-pratiques-jouer-la-strategie-gagnante",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Le pouvoir des Bonnes Pratiques : Jouer la stratégie gagnante dans votre contexte mouvementé",
+      "speakers": ["Fabien Hiegel — Shodo"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (200 slides en 55 minutes, sans temps de questions) : un détour par le jeu de rôle (deux joueurs qui s'amusent l'un en s'immergeant, l'autre en optimisant les règles) pour introduire le métajeu, donc les **métapratiques**, pratiques portant sur d'autres pratiques.\n- Thèse : *« les bonnes pratiques n'existent pas sans contexte »*. Une pratique est un ensemble d'actions concrètes dans un contexte immédiat et culturel, avec une dimension d'acceptation sociale ; une « bonne » pratique codifie un comportement commun qui répond à ces attentes.\n- **Outiller la discussion** : décrire une pratique à la manière d'un ADR (contexte, objectif, procédure, exemples, justifications, bénéfices et risques, métriques), lui donner un statut d'adoption (adopter, essayer, évaluer, suspendre) et des niveaux d'exigence inspirés de la RFC 2119 (must, should, may), puis la suivre dans un catalogue ou un radar.\n- Questionner le « pourquoi » pour éviter le cargo cult (*« pourquoi faites-vous du TDD ? »*), y compris l'autorité de Robert Martin sur le clean code, et lire les rapports de pouvoir : sanctions formelles et informelles, contrôle de l'information, charisme, **violence symbolique** (Bourdieu), roue des privilèges. Trois libertés pour garder la main : se réorganiser, circuler, désobéir.\n- Cadres et ateliers : communautés de pratique (Wenger, tension entre participation et réification), matrice exigence/adoption à quatre quadrants, Quality View, Shu-Ha-Ri (image de la randonnée), micro-expériences PACT tirées de *Time Experiment*. Message final : *« votre comportement impacte votre entourage »*. Lecture critique : très théorique pour le temps imparti.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "sbKNG7hZx-E",
+        "title": "Le pouvoir des Bonnes Pratiques : Jouer la stratégie gagnante dans votre contexte mouvementé",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "ameliorons-la-qualite-et-l-adoption-de-nos-api-grace-a-l-approche-api-first",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Améliorons la qualité et l'adoption de nos API grâce à l'approche API-First",
+      "speakers": ["Alexandre Touret — Worldline"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (tool in action, par un architecte logiciel de Worldline, démo préenregistrée) : en code first (Spring Doc, MicroProfile OpenAPI), une ligne de code se paie 15 lignes d'annotations non validées, et les questions viennent ensuite (API publiques et privées, erreurs de génération, évolutions).\n- **Une API est un produit** : la règle des « 5 » (comprendre en 5 secondes, tester en 5 minutes, intégrer en 5 heures), crédibilité (pas de « Controller » ni de DTO dans les URLs), cohérence de nommage, vrais exemples, sécurité documentée, codes d'erreur détaillés.\n- **Contract first** : le contrat OpenAPI devient la source de vérité, stocké dans Git, d'où l'on génère le code (*« coder un DTO, il n'y a aucune valeur métier »*). Inspirations : guides Google, Zalando, GitHub pour le versioning.\n- Chaîne d'outils : OpenAPI Generator, oasdiff (changelog et changements bloquants, environ 80 % détectés avec quelques faux positifs), Vacuum (linter), GitLab CI avec merge request validée, portail Hugo ou Bump.sh, publication du contrat dans Nexus ou Artifactory.\n- Démo : un lint Vacuum sur du code first remonte 7 erreurs et 26 avertissements (operationId manquant, exemples absents) ; en API first, le contrôleur implémente une interface générée et la compilation casse si l'on ajoute un champ sans suivre le contrat. Pour le legacy : valider d'abord, corriger ce qui compte pour les clients, migrer progressivement.\n- Limites : spécification exigeante, bugs du générateur (polymorphisme `allOf`), migration du legacy. En Q&R : codes d'erreur communs réutilisés par includes, API publiques et privées dans un même dépôt, et un API first qui s'impose naturellement quand l'API est le produit.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "nDwLdznNw0c",
+        "title": "Améliorons la qualité et l'adoption de nos API grâce à l'approche API-First - Alexandre Touret",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "comment-debuter-dans-l-accessibilite-numerique",
+      "day": "2025-06-27",
+      "type": "talk",
+      "title": "Comment débuter dans l'accessibilité numérique ?",
+      "speakers": ["Emmanuelle Aboaf — Shodo"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (par une développeuse sourde de naissance, formée à l'accessibilité) : démo en direct avec le lecteur d'écran NVDA sur un site volontairement inaccessible. Constat : moins de 5 % des sites sont pleinement conformes (observatoire sur environ 4 000 sites, étude comparable sur un million de pages), alors que 12 millions de personnes sont concernées en France.\n- **Six erreurs courantes et leur correction** : indicateur de focus clavier supprimé (`:focus-visible`), contrastes insuffisants (ratio de 4,5, vérifiable dans l'inspecteur du navigateur), attribut `lang` oublié (le lecteur lit en anglais), alternatives d'images inutiles (jamais le nom du fichier, vide si décoratif, texte à retranscrire), formulaires sans `label for` ni messages d'erreur (couleur seule interdite, `aria-describedby`, `aria-invalid`), boutons et liens aux intitulés vides ou répétés (`aria-label`, `title`, texte réservé aux lecteurs d'écran).\n- Respecter la sémantique HTML (un lien n'est pas un bouton) ; ARIA seulement si on le maîtrise (*« si vous ne connaissez pas bien ARIA, abstenez-vous »*). Les tests automatisés (axe, Lighthouse) aident dans la CI mais ne détectent pas les pièges clavier ou les images non pertinentes : tests humains au clavier et au lecteur d'écran indispensables.\n- Cadre : loi de 2005, extension aux services aux consommateurs à l'échéance du 28 juin 2025 (« demain »), RGAA d'une centaine de critères. Les outils de surcouche ne tiennent pas leurs promesses, et l'IA (Copilot) a dû être reprise trois fois pour produire des contrastes valides. Penser accessibilité dès la conception du produit.\n- Q&R : les applications mobiles sont couvertes (référentiel RAAM), et confier l'accessibilité à la QA avec axe ne suffit pas.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "0qQjY5W_wYU",
+        "title": "Comment débuter dans l'accessibilité numérique ? - Emmanuelle Aboaf",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "comment-rendre-son-code-java-plus-expressif-et-robuste-avec-le-pattern-matching",
+      "day": "2025-06-27",
+      "type": "lightning",
+      "title": "Comment rendre son code Java plus expressif et robuste avec le pattern matching ?",
+      "speakers": ["Sébastien Buchoux — Onepoint"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (quickie, par un architecte et tech lead de Onepoint) : le pattern matching vérifie une structure de données et en extrait le contenu. En Java : `instanceof` (Java 16), `switch` (Java 21) sur records, interfaces scellées et enums, types primitifs en preview à partir de Java 23.\n- Fil rouge : un message d'accueil selon l'état d'authentification (anonyme, utilisateur ou administrateur, erreur avec code), modélisé par une interface scellée et des records.\n- **Comparaison** : avec `instanceof` et casts, le code n'est pas exhaustif à la compilation (ou alors au prix d'exceptions) ; avec `switch`, aucune clause `default` n'est nécessaire, les gardes (`when`) expriment la première connexion, un `switch` imbriqué couvre les niveaux d'administration, et ajouter une valeur à l'enum casse la compilation tant qu'elle n'est pas traitée.\n- Position : moins de vérifications et de conversions explicites, des cas listés lisiblement ; *« ce n'est pas une simplification syntaxique, c'est une vraie évolution du langage »* pour l'expressivité et la maintenabilité.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "xNscjsEzaBo",
+        "title": "Comment rendre son code Java plus expressif et robuste avec le pattern matching ?",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
+    },
+    {
+      "id": "decodons-nos-pipelines-comprendre-pour-mieux-deployer",
+      "day": "2025-06-25",
+      "type": "talk",
+      "title": "Décodons nos pipelines : comprendre pour mieux déployer",
+      "speakers": ["Hafsa El Maizi — Shodo"],
+      "feedbackFrom": [],
+      "summary": "- Sur scène (première intervention de la speaker au BreizhCamp, niveau débutant, exemples GitLab CI) : la pipeline est une boîte noire pour beaucoup de développeurs ; la comprendre, c'est **responsabiliser** les développeurs sur la qualité de leur livraison, gagner en autonomie et résoudre les blocages sans attendre un DevOps.\n- Analogie de la chaîne de montage : étapes (stages) et tâches (jobs) ordonnées, certaines en parallèle. CI (build, tests avec la pyramide unitaires, intégration, end-to-end, acceptation) puis CD, avec la nuance entre livraison continue (mise en production manuelle) et déploiement continu ; stratégies rolling, blue-green, canary. *« DevOps »* est une culture, pas un poste.\n- GitLab CI en pratique : `.gitlab-ci.yml`, serveur et runner, artefacts contre cache, templates (`include`, `extends`), `rules` plutôt que `only`, `needs`, environnements statiques et dynamiques avec arrêt automatique, déploiement de production manuel, parallélisation des tests.\n- Sécurité : responsabilité partagée (DevSecOps), variables par niveau (projet, groupe, pipeline) et secrets (moindre privilège, rotation, gestion centralisée type SOPS ou Vault), SAST (SonarQube), analyse de dépendances (OWASP Dependency-Check), scan de conteneurs (Trivy). Un bon pipeline est fréquent, rapide, avec des tests robustes, des alertes et des environnements reproductibles.\n- Q&R : les accélérations vécues viennent du cache et de la parallélisation ; un spectateur administrateur GitLab relève que l'ordre de priorité des variables présenté est inversé par rapport à la documentation, ce que la speaker reconnaît.",
+      "summarySources": ["transcript"],
+      "video": {
+        "youtubeId": "eiyCT6LgAYY",
+        "title": "Décodons nos pipelines : comprendre pour mieux déployer - Hafsa El Maizi",
+        "publishedAt": "2025-07-14",
+        "transcript": true
+      }
     }
   ],
   "sessionsWithoutFeedback": [
@@ -361,10 +553,8 @@
     "1re règle du code club : il est interdit de trop coder (Ali El Amrani)",
     "ProgramAtion in Franglais (William Bartlett)",
     "HTMX, ou le retour de l'AJAX (Stéphane Trebel)",
-    "Décodons nos pipelines (Hafsa El Maizi)",
     "Rendre ses tests concis et évolutifs grâce à JUnit 5 (Juliette de Rancourt)",
     "Vous pouvez venir à cet atelier les yeux fermés (François-Xavier Lair, Henri Gauffriau)",
-    "Démystifions nos clean architectures (Yann Schepens, Nicolas Giraud, Thomas Blaisot)",
     "Sortir des ORMs avec jOOQ (Sylvain Decout, Samuel Lefebvre)",
     "Klean Code en Kotlin (Mathieu Durand)",
     "Booster le démarrage des applications Java (Olivier Bourgain)",
@@ -374,7 +564,6 @@
     "Systèmes distribués, pour le meilleur et pour le pire (Sébastien Lecacheur)",
     "HTTP/3 : 36 ans d'histoire du protocole HTTP (Chris Navas)",
     "L'ensaignement vu par la data (Maxime Odye)",
-    "Social Engineering, techniques de manipulation (Pierre Chesneau)",
     "Anonymiser ses données de prod avec DbToolsBundle (Pierre Rineau, Simon Mellerin)",
     "À la découverte du code golf (Sonia Seddiki)",
     "Mob code review : merger sa PR en 10 secondes (Thibaut Cantet)",
@@ -394,7 +583,6 @@
     "Montres cardio-GPS : mythes et réalités (Nicolas Pennec)",
     "Pourquoi les clés de nos HashMap doivent être comparables ? (Gaëtan Eleouet)",
     "Un vieux smartphone Android en machine de CI Jenkins (Bruno Verachten)",
-    "Sécuriser vos pipelines GitHub Actions (Adrien Pessu)",
     "10 trucs et astuces avant de développer en Go (Gwendal Leclerc, Benoît Masson)",
     "Apprends les langues à ton IDE avec LSP (Maxime Reynier)",
     "Tout plaquer et partir Fullstack Kotlin & HTMX (Mathieu Durand)",
@@ -406,7 +594,6 @@
     "Reverse engineering d'un silent piano (Olivier Cloirec)",
     "Angular : 10 ans d'aventures et bonnes pratiques en v19 (Pierre Fervel)",
     "Rendre son back générique grâce au pattern composite (Alexandre Baron)",
-    "Le pouvoir des bonnes pratiques (Fabien Hiegel)",
     "Le Fédivers et le protocole ActivityPub (Antoine Deprez)",
     "20 000 nuages sous les mers (Nicolas Bouron, Antoine Oili)",
     "Au cœur du phishing (Lucas Sécurin)",
@@ -416,24 +603,18 @@
     "Comment sont implémentés les containers sous Linux ? (Christophe Quintard)",
     "Aventuriers du runtime perdu (François Dubrez)",
     "Back to the dev, retour d'expérience (Emmanuel Legros)",
-    "Pattern matching en Java (Sébastien Buchoux)",
     "Transformez votre path-to-production en promenade de santé (Tristan Denmat)",
     "Comment compter les moutons sans perdre la mémoire (Benoît Masson)",
     "API Security 2025 : éviter Have I Been Pwned (Mickaël Barroux)",
     "Le code dont vous êtes le héros (Paul Roye)",
-    "Quand la téléradiologie ralentit (Joffrey Bétourné, Amélie Serrand)",
     "Le Data Mesh (Anthony Dassé)",
     "Le meilleur test, c'est celui qu'on n'a pas à écrire (Sébastien Buchoux)",
-    "Sécuriser son code à l'ère du DevSecOps (Mehdi Chilla, Jean-Baptiste Joffre)",
-    "Comment débuter dans l'accessibilité numérique ? (Emmanuelle Aboaf)",
-    "Tout déléguer, mais à quel prix ? (Alexis Chotard)",
-    "20 min pour réduire l'impact environnemental d'un site (Guillaume Wolf)",
-    "Conteneurisation de Python : chute de performances (Gaston Gary, Luc Sorel-Giffo, Sébastien Baguet)",
-    "L'approche API-First (Alexandre Touret)"
+    "20 min pour réduire l'impact environnemental d'un site (Guillaume Wolf)"
   ],
   "sources": [
     { "label": "Site officiel BreizhCamp 2025", "url": "https://2025.breizhcamp.org/" },
     { "label": "Programme officiel BreizhCamp 2025", "url": "https://2025.breizhcamp.org/conference/programme/" },
+    { "label": "Programme officiel au format JSON (jours et formats des sessions)", "url": "https://2025.breizhcamp.org/json/schedule.json" },
     { "label": "Playlist YouTube « Breizhcamp 2025 » (91 vidéos)", "url": "https://www.youtube.com/playlist?list=PLv7xGPH0RMUSXGK-QkECCuK78GDGH3ddL" },
     { "label": "Estéban Soubiran — BreizhCamp 2025: My First Time in Brittany as a Speaker (29/06/2025)", "url": "https://soubiran.dev/posts/breizhcamp-2025-my-first-time-in-brittany-as-a-speaker" },
     { "label": "Johanna Duigou (Orange Business) — BreizhCamp 2025 : la technique en scène pour un buzz hors champ (22/07/2025)", "url": "https://perspective.orange-business.com/fr/breizhcamp-2025-technique-en-scene-buzz-hors-champ-developpement-et-ia/" },

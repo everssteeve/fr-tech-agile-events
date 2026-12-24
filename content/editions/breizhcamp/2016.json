@@ -9,6 +9,120 @@
   "venue": "Campus de Beaulieu",
   "url": "https://2016.breizhcamp.org/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-24",
+  "corpus": "Peu de matière : le compte rendu Zenika (10 talks, 7 résumés détaillés), l'article Wescale sur l'énigme de la conférence, le descriptif d'une session sur SpeakerDeck et la page d'accueil archivée de 2016.breizhcamp.org. Les comptes rendus Xebia (mercredi et jeudi) sont listés par le site mais n'ont pas pu être lus (domaine blog.xebia.fr inaccessible).",
+  "limits": "Aucun post LinkedIn ni programme complet lu (la page programme archivée est vide), aucune vidéo identifiée : la playlist 2016 de la chaîne YouTube n'a pas pu être consultée. Le corpus vient surtout d'un blog d'entreprise (Zenika) qui couvre ses propres speakers, d'où un biais vers Docker, Jenkins et DevOps.",
+  "tldr": "BreizhCamp 2016 (23 au 25 mars, Rennes) a réuni plus de 100 sujets autour du **conteneur, du DevOps et du web**, avec une énigme de conférence devenue un rituel.",
+  "keyTakeaways": [
+    "Rancher 1.0 permet de monter une plateforme Docker multi-hôtes avec load balancer et rollback sans passer par la ligne de commande (Zenika).",
+    "Pour Docker en production, abandonner root dans les conteneurs, retirer les capabilities inutiles et activer le remapping des user namespaces (Jean-Marc Meessen, via Zenika).",
+    "Jenkins 2.0 vise le « pipeline as code » avec le Jenkinsfile et un assistant de sécurisation (Arnaud Héritier, via Zenika).",
+    "Sur mobile, une livraison toutes les six semaines avec déploiement progressif de 5 % à 100 % remplace le déploiement continu (Jérémie Martinez, CaptainTrain, via Zenika).",
+    "Une spécification est une solution proposée, pas le besoin : l'Impact Mapping, l'Event Storming et le User Story Mapping aident à la faire évoluer (Arnaud Lemaire, via Zenika)."
+  ],
+  "sessions": [
+    {
+      "id": "rancher-le-petit-orchestrateur-docker",
+      "type": "talk",
+      "title": "Rancher, le (petit) orchestrateur Docker",
+      "speakers": ["Christophe Furmaniak", "Youcef Yekhlef"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Rancher venait d'atteindre la **version 1.0** : orchestrateur Docker avec répartition des conteneurs, réseau multi-hôtes, load balancer avec health checks, mises à jour avec rollback.\n- Il peut s'appuyer sur plusieurs moteurs, dont Kubernetes et Docker Swarm.\n- Le talk était surtout une **démo** : un master et quatre nœuds, une pile Redis, Spring Boot et JavaScript en deux instances chacune, DNS interne, load balancer, puis rollback.\n- Tout ce qui se fait dans l'interface se fait aussi en ligne de commande (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "devops-sur-android",
+      "type": "talk",
+      "title": "DevOps sur Android : du git push à la release sur le Play Store",
+      "speakers": ["Jérémie Martinez — CaptainTrain"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Chaîne décrite : build Gradle, tests unitaires (JUnit, Robolectric), tests d'UI (Espresso, Robotium) limités aux parcours principaux, SonarQube et Lint personnalisé.\n- Packaging : filtrage des ressources, ProGuard, signature, zipalign.\n- **Pas de déploiement continu** chez CaptainTrain, car les utilisateurs n'aiment pas les mises à jour mobiles fréquentes : release toutes les six semaines, une semaine de bêta, puis déploiement progressif de 5 % à 100 %.\n- Astuces : captures d'écran du store automatisées, contrôle des permissions ajoutées par les dépendances, publication scriptée via l'API Google Play (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "envoyer-des-informations-sur-le-reseau-sigfox",
+      "type": "talk",
+      "title": "Envoyer des informations sur le réseau Sigfox",
+      "speakers": ["Nicolas Lesconnec"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Sigfox fournit un réseau radio basse consommation pour objets connectés : trames de **12 octets**, jusqu'à 140 messages par jour, sur plusieurs dizaines de kilomètres.\n- Démo avec un Arduino Uno et un modem M2M piloté en commandes AT ; le message apparaît dans une application en ligne avec sa puissance, la station réceptrice et l'horodatage.\n- Bande libre 868 MHz ; une station à Vitré, à environ 30 km, a reçu le message émis depuis Rennes.\n- Des contrôles (somme de contrôle, signature, identifiants) limitent le rejeu et l'homme du milieu (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "docker-en-production-et-la-securite",
+      "type": "talk",
+      "title": "Docker en production ? Et la sécurité ?",
+      "speakers": ["Jean-Marc Meessen"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Menaces passées en revue : exploits du noyau, déni de service, évasion de conteneur, images empoisonnées. Selon le speaker, Docker 1.9 et 1.10 sont **assez robustes pour la production**.\n- Fonctions : capabilities (`cap-add`, `cap-drop`), user namespaces (`--userns-remap`, non activé par défaut), identification des couches par hash depuis la 1.10.\n- Signature et analyse : clés matérielles type YubiKey, Nautilus pour les vulnérabilités, Notary pour l'intégrité, Trusted Registry en TLS.\n- Recommandations : hôtes et images à jour, isolation, journalisation, contrôle d'accès, application non root dans le conteneur (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "jenkins-2-0",
+      "type": "talk",
+      "title": "Jenkins 2.0 : tout jeter et recommencer ?",
+      "speakers": ["Arnaud Héritier"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Constat : base de code vieillissante, architecture monolithique, des centaines de plugins, sécurisation manuelle fastidieuse.\n- Objectifs de la 2.0 : interface rafraîchie sans casser les plugins, code modernisé, **assistant de démarrage sécurisé**, Jenkinsfile (« pipeline as code »), création automatique des jobs par branche.\n- Le monolithe serait traité dans des versions majeures ultérieures ; une image Docker bêta était disponible (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "specifications-agiles",
+      "type": "talk",
+      "title": "Spécifications agiles",
+      "speakers": ["Arnaud Lemaire"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Une spécification n'est pas le besoin du client mais **une solution proposée** : le besoin bouge peu, la solution évolue, donc la spec doit être mise à jour en continu.\n- Démarche : cibler le problème (5 pourquoi, définition récursive), Impact Mapping (qui, comment, quoi), Event Storming (événements métier, proche des bounded contexts du DDD), User Story Mapping (activités, étapes, détails, ligne de coupe).\n- Ces étapes sont à répéter tout au long du projet (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "requetes-http-de-l-extreme",
+      "type": "talk",
+      "title": "Requêtes HTTP de l'extrême",
+      "speakers": ["Vincent Cassé"],
+      "feedbackFrom": ["Blog Zenika"],
+      "summary": "- Retour d'expérience sur une application PHP de stockage de fichiers : téléchargement de plusieurs fichiers (zip en flux plutôt que sur disque), envoi de dossiers (API Filesystem limitée à Chrome).\n- Enquête sur des erreurs « HTTP 0 » à l'envoi de gros fichiers : le coupable était **Firebug**, qui coupait la connexion après environ 100 Mo.\n- Anecdotes de compatibilité : Internet Explorer renommait les .jpeg en .pjpeg, Windows Phone 8.0 sans support d'un bouton (compte rendu Zenika).",
+      "summarySources": ["blog"]
+    },
+    {
+      "id": "ecrire-la-bonne-doc",
+      "day": "2016-03-25",
+      "type": "talk",
+      "title": "Écrire la (bonne) doc",
+      "speakers": ["Florian Strzelecki — Oscaro.com"],
+      "feedbackFrom": [],
+      "summary": "- Talk sur la rédaction de documentation : points d'attention, par où commencer, conseils pratiques et exemples (descriptif des slides publiés par le speaker, titre anglais « Write the (good) doc »).\n- Aucun retour de participant lu : résumé limité au descriptif.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "enigme-breizhcamp",
+      "type": "other",
+      "title": "L'énigme du BreizhCamp",
+      "speakers": ["Michel (organisateur)"],
+      "feedbackFrom": ["Blog Wescale (Pablo Lopez, Aurélien Maury)"],
+      "summary": "- Énigme proposée chaque année par l'organisation, résolue ici par deux participants de Wescale.\n- Chaîne de pistes : QR code à l'accueil, Base64, archive avec **déchiffrement XOR**, PNG aux blancs quasi identiques cachant des coordonnées GPS, mot de passe obtenu auprès de l'accueil de l'université (nom du sculpteur), fichier audio en morse.\n- Réponse finale : la couleur préférée de l'organisateur, orange (blog Wescale).",
+      "summarySources": ["blog"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Traefik, un reverse proxy moderne (Emile Vauge)",
+    "HTTP/2, ce qui change (Julien Landuré)",
+    "Continuous Delivery en contexte breton (Mathieu Pousse, Julie Bourhis, Maxime Odye)",
+    "Une plateforme de continuous delivery en 45 minutes (Sylvain Révéreault, Mathieu Pousse)",
+    "Docker pour les développeurs : 5 conteneurs pour 5 langages (Mario Loriedo)",
+    "Web Dev Experience (Matthieu Lux)",
+    "Pompe à bière connectée sur Arduino Yùn (Gwennaël Buchet)",
+    "Kill all the REST with Falcor (Hugo Wood)",
+    "UX 4 DEV (Guillaume Gaulard)"
+  ],
+  "sources": [
+    { "label": "Site BreizhCamp 2016", "url": "https://2016.breizhcamp.org/" },
+    { "label": "Zenika : retour sur le BreizhCamp 2016", "url": "http://blog.zenika.com/2016/04/06/retour-sur-le-breizhcamp-2016/" },
+    { "label": "Wescale : Cracking BreizhCamp Enigma", "url": "http://blog.wescale.fr/2016/03/30/cracking-breizhcamp-enigma/" },
+    { "label": "Slides : Écrire la (bonne) doc (Florian Strzelecki)", "url": "https://speakerdeck.com/exirel/ecrire-la-bonne-doc" },
+    { "label": "Xebia : compte rendu du mercredi (non lu, domaine inaccessible)", "url": "http://blog.xebia.fr/2016/04/05/breizhcamp-2016-compte-rendu-de-la-journee-du-mercredi" },
+    { "label": "Xebia : compte rendu du jeudi (non lu, domaine inaccessible)", "url": "http://blog.xebia.fr/2016/04/06/breizhcamp-2016-compte-rendu-de-la-journee-du-jeudi" }
+  ],
+  "revisit": "Peu de matière : aucun post LinkedIn, comptes rendus Xebia non lus, programme complet et playlist YouTube 2016 non consultés (Bash refusé, yt-dlp non lancé)."
 }
