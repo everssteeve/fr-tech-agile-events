@@ -8,6 +8,140 @@
   "venue": "Théâtre de Paris",
   "url": "https://web.archive.org/web/20151101/http://www.dotjs.io/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-25",
+  "revisit": "Corpus mince : trois sources secondaires (blog Zenika, billet Women Who Code, slides de revue d'Oleksii Prohonnyi). Programme officiel et vidéos dotconferences non consultés (archive web inaccessible), aucun post LinkedIn ou tweet lu.",
+  "corpus": "Trois comptes-rendus publics de l'époque : le billet « Back From the dotJS 2015 Conference » de Matthieu Lux (blog Zenika, 10/12/2015), un billet Women Who Code (06/01/2016, auteur non nommé) et un diaporama de revue d'Oleksii Prohonnyi sur SlideShare qui liste le programme. Aucune vidéo ni transcription lue.",
+  "limits": "Corpus très mince : trois auteurs, un seul diaporama pour le programme, aucune source officielle. Les retours viennent de développeurs sensibles au back-end ou aux outils, et chacun avoue avoir manqué des talks. Les résumés sont des paraphrases de ces sources, pas du contenu de scène.",
+  "tldr": "**dotJS 2015 a mêlé ES6/ES7 et asynchrone, programmation réactive, web mobile léger, WebRTC et P2P, avec Brendan Eich qui y a misé sur WebAssembly.**",
+  "keyTakeaways": [
+    "Penser mobile d'abord, voire « mobile everything » : viser des applis de quelques Ko, rendu serveur et calculs lourds dans des WebWorkers (Joreteg, d'après Zenika et Women Who Code).",
+    "Utiliser un DOM virtuel et un routeur sans grand framework : Redux tient en environ 8 Ko dans la preuve de concept de Joreteg (d'après Zenika).",
+    "Profiler un point précis à la fois et comparer des snapshots mémoire avant et après une action (Saccone, d'après Zenika).",
+    "Sortir du callback hell : promesses, générateurs, puis async/await (Porteneuve, d'après Women Who Code et les slides de revue).",
+    "Ne pas livrer une fonctionnalité qui ne marche que sur Chrome : WebRTC doit être testé partout, et rtc-everywhere (WebRTC.Works) sert de contournement (Schoffstall).",
+    "Explorer la programmation réactive avec RxJS (Medeiros) et suivre le passage de Jade à Pug (Lindesay, d'après les slides de revue)."
+  ],
+  "sessions": [
+    {
+      "id": "js-in-your-pocket",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "JS in Your Pocket (Minimalistic webapp)",
+      "speakers": ["Henrik Joreteg"],
+      "feedbackFrom": ["Matthieu Lux (blog Zenika)", "Billet Women Who Code", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- Le web doit se penser **d'abord pour le mobile**, avec des connexions et des performances limitées : *« It's not mobile first. It's mobile everything »* (cité par Women Who Code).\n- Recommandations : revenir au **rendu côté serveur**, limiter les frameworks, utiliser un DOM virtuel et déporter les calculs lourds vers des WebWorkers.\n- Une preuve de concept intègre un routeur et Redux pour environ 8 Ko (d'après Zenika).\n- Retour de deux auteurs sur trois : approche appréciée, car à contre-courant des talks centrés sur les frameworks.",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "modern-async-js",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Modern Async.js",
+      "speakers": ["Christophe Porteneuve"],
+      "feedbackFrom": ["Billet Women Who Code", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- Part du **callback hell**, puis passe en revue Async.js, promesses, générateurs, promesses plus générateurs et **async/await** (ES7, inspiré de C#).\n- Exemple cité : les téléchargements s'exécutent en parallèle mais l'affichage reste séquentiel.\n- Traceur est mentionné comme solution en attendant le support navigateur ; les slides de revue ajoutent la programmation réactive et le débogage de l'asynchrone.\n- Citation rapportée : lire la documentation placerait parmi les 1 % de meilleurs développeurs.",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "reactive-javascript",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Reactive JavaScript",
+      "speakers": ["Andre Medeiros"],
+      "feedbackFrom": ["Matthieu Lux (blog Zenika)", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- **Introduction claire et précise** à la programmation réactive, avec exemples (Zenika).\n- Idée centrale selon les slides de revue : *« No state. Only declaration. »* ; pattern Observable, implémentation RxJS, présentation de ReactiveX.\n- Zenika s'attendait à des critiques de React ; la démonstration RxJS concluait le talk.",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "webrtc-everywhere",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "WebRTC (rtc-everywhere / WebRTC.Works)",
+      "speakers": ["Eric Schoffstall"],
+      "feedbackFrom": ["Matthieu Lux (blog Zenika)", "Billet Women Who Code", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- WebRTC permet le pair à pair entre navigateurs, mais seuls Chrome et Firefox le supportent, ce qui le cantonne souvent aux démos.\n- Le speaker raconte avoir voulu rendre son appli de rencontres compatible partout : **une appli qui ne marche que sur Chrome est une démo, pas un projet** (d'après Women Who Code).\n- Contournements testés : Crosswalk (Android), iOSRTC (iOS), Temasys (IE et Safari), regroupés dans un projet annoncé (rtc-everywhere, WebRTC.Works).\n- Zenika regrette qu'il n'ait pas parlé de Gulp, dont il est le créateur.",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "web-profiling-dealing-with-garbage",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Dealing with garbage (web profiling)",
+      "speakers": ["Samuel Saccone — Google"],
+      "feedbackFrom": ["Matthieu Lux (blog Zenika)", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- Talk décrit comme drôle sur la difficulté de lire les outils de profilage ; le speaker admet ne pas savoir interpréter ces données sans méthode.\n- Principe : **ne pas capturer toute l'appli**, isoler un ensemble d'actions précis, mesurer, analyser.\n- Les snapshots mémoire comparés avant et après une action rendent les données exploitables ; exemples sur TodoMVC et les fuites mémoire des frameworks (slides de revue).",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "hyperdrive",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Hyperdrive, partage de fichiers pair à pair",
+      "speakers": ["Mathias Buus"],
+      "feedbackFrom": ["Billet Women Who Code", "Slides de revue d'O. Prohonnyi"],
+      "summary": "- Système de transfert P2P écrit en JavaScript, inspiré de Git et BitTorrent : découpage en morceaux, déduplication, empreintes de Rabin, arbres de Merkle.\n- Principes affichés : diff intelligent, simplicité et modularité, installation via npm.\n- **Démo marquante** : une vidéo diffusée d'un onglet à un autre à partir d'un simple hash passé dans la query string (Women Who Code).",
+      "summarySources": ["blog", "slides"]
+    },
+    {
+      "id": "webassembly",
+      "day": "2015-12-07",
+      "type": "keynote",
+      "title": "WebAssembly",
+      "speakers": ["Brendan Eich"],
+      "feedbackFrom": ["Slides de revue d'O. Prohonnyi", "Billet Women Who Code (mention du speaker)"],
+      "summary": "- Le web ne se limite pas à Chrome, Firefox ou IE ; l'exemple de Flipkart, qui a choisi le web plutôt que le natif, est cité.\n- Une démo de jeu illustre le potentiel du navigateur.\n- Message résumé par les slides de revue : *« Always bet on JavaScript! »*, l'avenir passant par **WebAssembly**.\n- Source unique et indirecte : aucun des deux billets de blog n'en détaille le contenu.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "http2-is-here",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "HTTP/2 is here, now let's make it easy",
+      "speakers": ["Rebecca Murphey — Bazaarvoice"],
+      "feedbackFrom": ["Slides de revue d'O. Prohonnyi"],
+      "summary": "- Questions abordées d'après le diaporama de revue : support par les serveurs, visualisation des connexions, compatibilité des applications, intérêt de migrer.\n- Des solutions utilisables dès maintenant sont présentées.\n- Rebecca Murphey était la seule femme au programme (Women Who Code). Résumé limité au titre et aux slides de revue.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "es6-overview-350-bullet-points",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "ES6 Overview in 350 Bullet Points",
+      "speakers": ["Nicolas Bevacqua"],
+      "feedbackFrom": ["Slides de revue d'O. Prohonnyi", "Blog Zenika (mention des talks ES6)"],
+      "summary": "- Vue d'ensemble d'ES6 : déstructuration, fonctions fléchées, littéraux de template et d'objet, let/const, itérateurs, promesses, modules.\n- Zenika y voit un exemple de l'édition 2015 orientée « apprentissage ».",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "jade-et-compilateurs",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Jade et les compilateurs de templates",
+      "speakers": ["Forbes Lindesay"],
+      "feedbackFrom": ["Slides de revue d'O. Prohonnyi"],
+      "summary": "- Annonce du passage de **Jade à Pug**, avec support prévu des plugins.\n- Explication du fonctionnement : le texte est transformé en arbre, puis en HTML.",
+      "summarySources": ["slides"]
+    },
+    {
+      "id": "teaching-kids-programming",
+      "day": "2015-12-07",
+      "type": "talk",
+      "title": "Teaching Kids Programming using Web Browsers and Real Robots",
+      "speakers": ["Tim Caswell"],
+      "feedbackFrom": ["Slides de revue d'O. Prohonnyi"],
+      "summary": "- Part de la tendance à enseigner le code aux enfants.\n- Solution web : le texte est compilé en bytecode, démontré sur de vrais robots.",
+      "summarySources": ["slides"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Light talks (5 min) : Johannes Fiala (Swagger), Vincent Voyer (modules ES6), Etienne Margraff (Vorlon.js), Maxim Salnikov (AngularJS 2), Nicolas Grenie (JAWS), cités seulement par les slides de revue",
+    "Talk de Rebecca Murphey, contenu non documenté au-delà du titre"
+  ],
+  "sources": [
+    { "label": "Matthieu Lux, Back From the dotJS 2015 Conference (blog Zenika, 10/12/2015)", "url": "https://blog.zenika.com/2015/12/10/back-from-the-dotjs-2015-conference/" },
+    { "label": "Women Who Code, DotJS Paris 2015 (06/01/2016)", "url": "https://www.womenwhocode.com/blog/dotjs-paris-2015" },
+    { "label": "Oleksii Prohonnyi, Conference dotJS 2015 Paris review (SlideShare)", "url": "https://www.slideshare.net/slideshow/conference-dotjs-2015-paris-review/56381400" },
+    { "label": "Site dotJS 2015 (archive web)", "url": "https://web.archive.org/web/20151101/http://www.dotjs.io/" }
+  ]
 }
