@@ -9,6 +9,234 @@
   "url": "https://web.archive.org/web/20151016052019/http://droidcon.fr/",
   "dateConfidence": "ok",
   "note": "Ancien nom : Droidcon Paris, organisée par le Paris Android User Group (PAUG) et BeMyApp, ancêtre d'Android Makers. Dates (9 et 10 novembre 2015) et lieu (Le Tapis Rouge, 67 rue du Faubourg Saint-Martin, Paris) relevés sur droidcon.fr (Wayback Machine). Conférence, barcamps et soirée. Playlist « Droidcon Paris 2015 » sur la chaîne YouTube Android Makers.",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-27",
+  "revisit": "Un seul retour participant lu (deck de Renaud Boulard) ; aucun post LinkedIn ni blog trouvé, transcripts YouTube non récupérés (accès shell refusé), site officiel lu via une seule capture Wayback.",
+  "theme": "Conférence Android : build Gradle, performance, architecture, Kotlin, tests",
+  "edition": "3e édition",
+  "corpus": "Une page d'accueil officielle archivée (droidcon.fr, octobre 2015), la liste des 40 vidéos de la playlist YouTube de l'édition et un retour de participant publié le 1er décembre 2015 (Renaud Boulard, deck Speaker Deck et SlideShare). Deux recherches web de plus n'ont rien trouvé d'autre en français.",
+  "limits": "Un seul témoignage, sous forme de notes de slides à puces et presque sans avis personnel. Aucun transcript lu : les résumés ne couvrent que ce que ce deck rapporte, pas le contenu complet des talks. Le programme complet (jours, salles, barcamp) n'a pas pu être relu.",
+  "tldr": "Droidcon Paris 2015 a surtout parlé **outillage et qualité du code Android** : builds Gradle plus rapides, performance, architecture en couches, et un premier regard sur Kotlin encore en beta.",
+  "keyTakeaways": [
+    "Accélérer ses builds : Gradle daemon, configuration à la demande, versions récentes de Gradle, JVM 1.8, et pas de dépendances dynamiques de la forme x.y.+ (retour de Renaud Boulard).",
+    "Écrire un plugin Gradle pour automatiser analyse statique, publication Play Store ou comptage de méthodes dex.",
+    "Réduire les transferts réseau (regroupement, prefetching), première source de consommation de batterie selon le retour.",
+    "Limiter les ramasse-miettes : images plus petites, primitives plutôt qu'objets, suivi avec AllocationTracker et TraceView.",
+    "Aplatir les hiérarchies de vues avec la balise merge pour des layouts plus légers.",
+    "Choisir une architecture en couches (données, domaine, présentation) et s'y tenir, avec Dagger 2 et RxJava.",
+    "Kotlin séduit (types nullables, lambdas, extensions) mais pose la question de son adoption et d'un surcoût d'environ 924 Ko à l'exécution."
+  ],
+  "sessions": [
+    {
+      "id": "kotlin-on-android",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Kotlin on Android",
+      "speakers": [
+        "Svetlana Isakova — JetBrains"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Présentation de **Kotlin** comme langage compilé en bytecode Java, qui cohabite avec le code Java existant (deck de Renaud Boulard).\n- Atouts retenus : détection des NPE à la compilation grâce aux types nullables, lambdas, inférence de types, extensions de classes.\n- Réserves relevées par le participant : surcoût d'environ 924 Ko à l'exécution, version encore en beta, incertitude sur l'adoption par la communauté.\n- Le programme annonçait un comparatif avec les autres langages JVM et des constructions pour rendre Android plus agréable (liste des talks de la playlist).",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "50lASllvG3Q",
+        "title": "Kotlin on Android (en) - Svetlana Isakova, JetBrains",
+        "transcript": false
+      }
+    },
+    {
+      "id": "squeezing-the-last-drop-of-performance-out-of-your-gradle-builds",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Squeezing the last drop of performance out of your Gradle builds",
+      "speakers": [
+        "Madis Pink — ZeroTurnaround"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Le retour de Renaud Boulard détaille les phases du build : initialisation, configuration, exécution.\n- Cas d'étude cité : l'application Google I/O, avec 28 bibliothèques ; durées mesurées pour packaging, dex et javac.\n- Pistes : **configuration à la demande**, Gradle daemon, versions récentes de Gradle, JVM 1.8, éviter les opérations coûteuses pendant la configuration, bannir les dépendances dynamiques.\n- Le deck renvoie à ce talk comme ressource, sans attribuer précisément chaque chiffre à un intervenant.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "AbNhen_zn-c",
+        "title": "Squeezing the last drop of performance out of your Gradle builds (en) - Madis Pink, ZeroTurnaround",
+        "transcript": false
+      }
+    },
+    {
+      "id": "gradle-plugins-take-it-to-the-next-level",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Gradle plugins: take it to the next level",
+      "speakers": [
+        "Eyal Lezmy — Genymobile"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Le deck de Renaud Boulard décrit la démarche d'un plugin Gradle : créer une tâche, l'injecter dans le graphe de tâches Android, la paramétrer par une extension, puis la packager et la partager.\n- Exemples d'usages cités : checkstyle, publication Google Play, bibliothèque Groovy pour git, comptage de méthodes dex, analyse de bases SQLite.\n- Le rattachement précis de ces exemples à ce talk n'est pas explicite dans le deck.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "QgPrGxDui3c",
+        "title": "Gradle plugins: take it to the next level (en) - Eyal LEZMY, Genymobile",
+        "transcript": false
+      }
+    },
+    {
+      "id": "performance-matter",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Performance Matter",
+      "speakers": [
+        "Ran Nachmany — Google"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Le deck recommande ce talk avec ceux de François Blavoet (Deezer, ViewGroups) et Cyril Mottier (Captain Train, scroll avancé) sur le thème de la performance.\n- Messages du retour : le réseau est la première source de consommation de **batterie**, donc regrouper les requêtes et anticiper les besoins.\n- Les événements de garbage collection dégradent la fluidité : images plus petites, primitives plutôt qu'objets, AllocationTracker et TraceView.\n- Pour les layouts, la balise merge aplatit la hiérarchie de vues.\n- Ces conseils sont rapportés par le participant, sans distinction de leur origine entre les trois talks.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "04igNM9IpwE",
+        "title": "Performance Matter (en) - Ran Nachmany, Google",
+        "transcript": false
+      }
+    },
+    {
+      "id": "ingredients-for-a-healthy-codebase",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Ingredients for a healthy codebase",
+      "speakers": [
+        "Romain Piel — Songkick"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Le retour structure l'architecture en trois couches : **données, domaine, présentation**.\n- Le domaine est un module Java pur, sans dépendance Android ; la couche données s'appuie sur Retrofit, une base, SharedPreferences ou un ContentProvider ; la présentation suit MVP.\n- Pile évoquée : RxJava, Dagger 2, Espresso et JUnit.\n- Conseil principal : choisir une architecture et s'y tenir, écrire les tests en même temps que le code.\n- Le deck cite les slides de Romain Piel comme ressource, le détail exact de sa session n'est pas rapporté.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "-oZswd1j5H0",
+        "title": "Ingredients for a healthy codebase (en) - Romain Piel, Songkick",
+        "transcript": false
+      }
+    },
+    {
+      "id": "dagger-2-back-to-basics",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Dagger 2 - Back to basics",
+      "speakers": [
+        "Jérémie Martinez — Xebia"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Le deck recommande ce talk comme introduction à **Dagger 2** : modules et @Provides, @Inject, @Component et @Singleton.\n- Les composants se hiérarchisent entre application, activité et fragment.\n- Le retour ne rapporte pas d'avis sur la session elle-même.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "IkTST564lA4",
+        "title": "Dagger 2 - Back to basics (fr) - Jérémie Martinez, Xebia",
+        "transcript": false
+      }
+    },
+    {
+      "id": "le-data-binding-sur-android",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Le Data Binding sur Android",
+      "speakers": [
+        "Guillaume Bernard — Koridev"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- Objectif du **Data Binding** selon le retour : réduire le code de liaison entre logique et vue, avec une liaison déclarée en XML vers un objet.\n- Limites notées : encore en beta et compatible à partir de l'API 7 de la support library.",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "fG_93vUfm5s",
+        "title": "Le Data Binding sur Android (fr) - Guillaume Bernard, Koridev",
+        "transcript": false
+      }
+    },
+    {
+      "id": "eddystone-the-open-beacon-format-from-google",
+      "day": "2015-11-09",
+      "type": "talk",
+      "title": "Eddystone, the open beacon format from Google",
+      "speakers": [
+        "Turhan Oz — Socosmoz"
+      ],
+      "feedbackFrom": [
+        "Renaud Boulard"
+      ],
+      "summary": "- **Eddystone** est présenté comme un format de balises ouvert, peu coûteux (15 à 20 euros) et autonome.\n- Trois types de trames : UID (identifiant), URL (Physical Web) et TLM (télémétrie, par exemple le niveau de batterie).",
+      "summarySources": [
+        "feedback",
+        "program"
+      ],
+      "video": {
+        "youtubeId": "HR3X5h9xdno",
+        "title": "Eddystone™, the open beacon format from Google (en) - Turhan Oz, Socosmoz",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Keynote: Evolution inside the build system (Eric Lafortune, GuardSquare)",
+    "Keynote: The Sharing Economy made Amazing by Android (Mark Scheel, Digital Construction)",
+    "Advanced Scrolling Techniques on Android (Cyril Mottier, Captain Train)",
+    "What To Do About Fragments? (Bill Phillips, Big Nerd Ranch)",
+    "Comment tester (vraiment) une application Android (Thomas Guerin et Benjamin Lacroix, Xebia)",
+    "Unidirectional Data Flow Architectures on Android (Brian Egan et un co-speaker)",
+    "Let's sprinkle some #PerfMatters on our ViewGroups (François Blavoet, Deezer)",
+    "Android CI in the cloud (Louis Davin, OCTO)",
+    "Striptease of The Android Permissions System (Alizée Penel et Alexis Rosovsky, Genymobile)",
+    "Improve your app metrics in weeks with Play Store Experiments (Alexis Fogel, Dashlane)",
+    "Une trentaine d'autres talks de la playlist officielle"
+  ],
+  "sources": [
+    {
+      "label": "Page d'accueil droidcon.fr (Wayback Machine, 16 octobre 2015)",
+      "url": "https://web.archive.org/web/20151016052019/http://droidcon.fr/"
+    },
+    {
+      "label": "Playlist YouTube Droidcon Paris 2015",
+      "url": "https://www.youtube.com/playlist?list=PLn7H9CUCuXAv_kAdS0rxL1_jdxXpFVb0r"
+    },
+    {
+      "label": "Droidcon Paris 2015 feedback, Renaud Boulard (Speaker Deck, 1er décembre 2015)",
+      "url": "https://speakerdeck.com/renaudboulard/droidcon-paris-2015-feedback"
+    },
+    {
+      "label": "Droidcon Paris 2015, Renaud Boulard (SlideShare)",
+      "url": "https://www.slideshare.net/slideshow/droidcon-paris-2015/64235081"
+    },
+    {
+      "label": "Journal du Geek, annonce de la conférence (22 octobre 2015)",
+      "url": "https://www.journaldugeek.com/2015/10/22/vous-souhaitez-participer-a-la-droidcon-paris-2015-voici-un-code-promo/"
+    }
+  ]
 }

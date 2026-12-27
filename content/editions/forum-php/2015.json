@@ -5,10 +5,509 @@
   "start": "2015-11-23",
   "end": "2015-11-24",
   "city": "Montrouge",
-  "venue": "Le Beffroi",
+  "venue": "Beffroi de Montrouge",
   "url": "https://event.afup.org/archives/",
-  "dateConfidence": "sec",
-  "note": "Dates d'après joind.in.",
-  "status": "pending",
-  "sessions": []
+  "programUrl": "https://event.afup.org/forum-php-2015/programme/",
+  "dateConfidence": "ok",
+  "note": "23 et 24 novembre 2015 (dates concordantes entre joind.in et la page AFUP des talks). Édition marquée par la sortie de PHP 7 (décembre 2015) : 50 sessions au programme joind.in, dont 2 keynotes, 3 ateliers et des conférences de Zeev Suraski, Rasmus Lerdorf et Nikita Popov.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-27",
+  "corpus": "Programme joind.in (50 sessions) et page AFUP des talks (48 vidéos référencées), environ 370 commentaires de participants sur joind.in (novembre 2015 et après), lus session par session avec les notes de 1 à 5 et quelques réponses de speakers. Aucun compte rendu de blog ni post LinkedIn ou Twitter n'a pu être lu.",
+  "limits": "Les commentaires joind.in sont courts, souvent vides (note seule) et plutôt positifs ; ils ne disent rien des sessions non commentées. Les vidéos n'ont pas été transcrites et les slides n'ont pas été consultées : les résumés reposent sur le descriptif de la session et sur ce que les commentateurs en retiennent. Un billet de retour (PMSIpilot) cité dans les commentaires n'a pas pu être chargé.",
+  "revisit": "Corpus mince : aucun billet de blog ni post de réseau social lu, vidéos non transcrites, pas de thème officiel retrouvé. À compléter avec les transcripts YouTube AFUP et les billets d'avant et d'après événement (PMSIpilot, blogs de speakers).",
+  "tldr": "Le Forum PHP 2015 s'est tenu à l'approche de PHP 7 : **les internals et les performances de PHP 7 d'un côté, l'architecture (CQRS, DDD, indépendance du framework) de l'autre**, avec des participants qui réclament plus de cas concrets et plus de temps par session.",
+  "keyTakeaways": [
+    "Préparer la migration vers PHP 7 : les talks de Zeev Suraski, Rasmus Lerdorf et Nikita Popov ont servi de feuille de route (commentaires joind.in).",
+    "Tester l'accord entre l'écosystème et ses distributions : le talk de Remi Collet donne envie d'améliorer la QA « à l'image de ce qui est fait chez Fedora » (participant).",
+    "Essayer CQRS et l'Event Sourcing sur un sujet qui s'y prête, en acceptant l'investissement (participants au talk de Nicolas Le Nardou).",
+    "Détacher son code du framework et du client HTTP via les standards PSR-7 et les packages agnostiques (Beau Simensen, Joël Wurtz), sans abstraire plus que nécessaire.",
+    "Utiliser les flux PHP (streams) plutôt que de réinventer des outils de lecture et d'écriture (Pascal Martin).",
+    "Découvrir des outils par la pratique : atelier Pomm et PostgreSQL, Behat, Prophecy, RulerZ, API Platform, Glide (retours d'essai de participants).",
+    "Penser le modèle avec des Value Objects et des événements, en gardant en tête la frontière avec l'entité (Damien Alexandre, Mathias Verraes).",
+    "Prévoir un format qui laisse du temps : plusieurs speakers et participants regrettent des créneaux de 30 minutes trop courts."
+  ],
+  "sessions": [
+    {
+      "id": "the-php7-story",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "The PHP7 Story",
+      "speakers": ["Zeev Suraski"],
+      "feedbackFrom": ["participants joind.in (2 commentaires)"],
+      "summary": "- Retour sur **l'histoire de PHP et la route vers PHP 7** par l'un des co-fondateurs de Zend.\n- Un participant y voit un *« very nice review of what was, is and will be PHP over time »* (joind.in).\n- Peu de commentaires : la session est notée 4 et 5, sans détail technique rapporté.",
+      "summarySources": ["feedback", "program"],
+      "video": {
+        "youtubeId": "vi1aorxm3_E",
+        "title": "The PHP 7 Story",
+        "transcript": false
+      }
+    },
+    {
+      "id": "php-7-what-changed-internally",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "PHP 7 : What changed internally?",
+      "speakers": ["Nikita Popov"],
+      "feedbackFrom": ["participants joind.in (9 commentaires)"],
+      "summary": "- Talk sur **les changements internes de PHP 7**, l'un des plus appréciés de la première journée.\n- Les participants saluent la **vulgarisation d'un sujet complexe** : *« How popularizing a complex subject... really brilliant »* ; la salle réclame *« 3 ou 5 Nikitas »* (clin d'oeil repris après Rasmus Lerdorf).\n- Réserve unique : sujet exigeant à écouter à 17 h (« hard to pay attention at the time of the talk »).",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "zekEqhaPmag",
+        "title": "PHP 7 – What changed internally?",
+        "transcript": false
+      }
+    },
+    {
+      "id": "deploying-php-7",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "Deploying PHP 7",
+      "speakers": ["Rasmus Lerdorf"],
+      "feedbackFrom": ["participants joind.in (9 commentaires)"],
+      "summary": "- Tour d'horizon de **PHP 7 côté déploiement et performances**, jugé *« clair et limpide »* (joind.in).\n- Reproche récurrent : le **débit des slides** (benchmarks nombreux) a parfois dépassé la capacité de prise de notes.\n- Rasmus Lerdorf est cité par d'autres commentateurs pour avoir appelé à avoir davantage de contributeurs comme Nikita Popov.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "lzPlL13u0p0",
+        "title": "Deploying PHP 7",
+        "transcript": false
+      }
+    },
+    {
+      "id": "zoom-sur-les-objets-php",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Zoom sur les objets PHP",
+      "speakers": ["Julien Pauli"],
+      "feedbackFrom": ["participants joind.in (6 commentaires)"],
+      "summary": "- Plongée dans **la représentation interne des objets PHP**, reprise d'un article du blog de l'intervenant.\n- Avis partagés : un participant reproche qu'elle ait été *« annoncée concernant PHP 7 »* alors que c'était *« une vieille conf réutilisée »*, tandis que d'autres y trouvent, avec le talk de Nikita Popov, une bonne porte d'entrée vers les changements de PHP 7.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "_84eIkA3j54",
+        "title": "Zoom sur les objets PHP",
+        "transcript": false
+      }
+    },
+    {
+      "id": "collaboration-upstream-downstream",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Collaboration Upstream / Downstream",
+      "speakers": ["Remi Collet"],
+      "feedbackFrom": ["participants joind.in (5 commentaires)"],
+      "summary": "- Explication de **la relation entre PHP et les distributions Linux** : packages, maintenance, tests.\n- Un participant en retire *« une grosse motivation pour améliorer la QA à l'image de ce qui est fait chez Fedora »*, un autre l'envie d'en savoir plus.\n- Les slides de l'intervenant sont publiées sur son blog.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "P50MP0Kwpwk",
+        "title": "Collaboration Upstream / Downstream",
+        "transcript": false
+      }
+    },
+    {
+      "id": "cqrs-de-la-theorie-a-la-pratique",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "CQRS de la théorie à la pratique",
+      "speakers": ["Nicolas Le Nardou"],
+      "feedbackFrom": ["participants joind.in (23 commentaires, le plus commenté de l'édition)"],
+      "summary": "- **Retour d'expérience sur CQRS et l'Event Sourcing** avec des exemples *« du monde réel »*, plébiscité (presque uniquement des 5/5).\n- Les commentaires notent que le talk portait **plus sur l'Event Sourcing que sur CQRS** ; le speaker répond que l'ES est souvent associé à CQRS et que sa démarche était de raconter ce qu'ils ont tenté.\n- Messages retenus : *« un modèle intéressant si le sujet s'y prête et qu'on accepte de s'y investir »*.\n- Limites relevées : pas assez de noms de bibliothèques, peu de code de production montré, une référence jugée supérieure par un participant (le talk de Mathias Verraes sur le sujet).",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "c-yhVUWDR9o",
+        "title": "CQRS de la théorie à la pratique",
+        "transcript": false
+      }
+    },
+    {
+      "id": "halte-a-l-anarchitecture",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Halte à l'anarchitecture !",
+      "speakers": ["Gauthier Delamarre"],
+      "feedbackFrom": ["participants joind.in (21 commentaires, avec réponses du speaker)"],
+      "summary": "- **Plaidoyer pour faire de l'architecture avant de coder**, considéré comme *« un beau pavé dans la mare »* (participant).\n- Critique principale : propos **génériques, sans exemples concrets** ; d'autres y voient trop de rigidité face à l'architecture émergente et à la refactorisation continue.\n- Le speaker (Gauthier Delamarre, en réponse) invoque un créneau de 30 minutes trop court et maintient que penser l'architecture garantit la souplesse.\n- Un des débats les plus vifs de l'édition, avec le talk sur atoum.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "xtReop9oqgU",
+        "title": "Halte à l'Anarchitecture !",
+        "transcript": false
+      }
+    },
+    {
+      "id": "pourquoi-atoum-est-il-un-echec",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Pourquoi atoum est-il un échec ?",
+      "speakers": ["Frédéric Hardy"],
+      "feedbackFrom": ["participants joind.in (8 commentaires)"],
+      "summary": "- **Conférence-bilan sur le framework de tests atoum**, au format volontairement ouvert : une partie de la session laisse la parole à la salle.\n- Appréciée pour sa franchise (*« courageux mais casse-gueule »*) mais jugée par certains trop négative ou mal exécutée : *« l'idée du format était bonne, mais l'exécution moins »* ; le moment « à vous de parler » aurait demandé des sujets de départ.\n- Un contributeur du projet remercie les participants d'avoir confronté l'équipe à ses utilisateurs.\n- Notes très dispersées (de 1 à 4).",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "vR6ZvxUVa5M",
+        "title": "Pourquoi atoum est-il un échec ?",
+        "transcript": false
+      }
+    },
+    {
+      "id": "towards-modelling-processes",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Towards Modelling Processes",
+      "speakers": ["Mathias Verraes"],
+      "feedbackFrom": ["participants joind.in (4 commentaires)"],
+      "summary": "- Introduction à **la modélisation des processus métier** par les événements.\n- Un participant y voit une *« bonne introduction qui ouvre plein de questions et de lectures futures »* ; un autre rapproche explicitement le sujet du talk CQRS de Nicolas Le Nardou.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "p7vEn88vfHU",
+        "title": "Towards Modelling Processes",
+        "transcript": false
+      }
+    },
+    {
+      "id": "mets-du-valueobject-dans-ton-modele",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Mets du ValueObject dans ton modèle",
+      "speakers": ["Damien Alexandre"],
+      "feedbackFrom": ["participants joind.in (15 commentaires)"],
+      "summary": "- **Présentation du Value Object**, au rythme dynamique et plein d'humour, avec un fil rouge sur des capsules.\n- Le point faible cité par plusieurs participants : l'exemple choisi **brouille la frontière entre Value Object et entité** dès qu'on filtre ou liste les valeurs ; certains attendaient un vrai retour d'expérience.\n- Un participant en retient surtout de la **clarté sur le concept** et l'envie d'utiliser davantage ce pattern.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "y9db-XHx2E4",
+        "title": "Mets du ValueObject dans ton modèle",
+        "transcript": false
+      }
+    },
+    {
+      "id": "machine-learning-pour-tous",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Machine learning pour tous",
+      "speakers": ["Damien Seguy"],
+      "feedbackFrom": ["participants joind.in (14 commentaires)"],
+      "summary": "- **Introduction au machine learning en PHP**, avec un exemple concret détaillé.\n- Très bien reçue : *« Excellent orateur, qui vulgarise suffisamment pour que le sujet soit abordable »* ; un participant écrit que *« ce talk m'a donné envie de coder »*.\n- Regret : format court, sans possibilité d'aller plus loin. Les slides sont en ligne sur SlideShare.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "LfYtHfZSS3I",
+        "title": "Machine learning pour tous",
+        "transcript": false
+      }
+    },
+    {
+      "id": "behat-c-est-plus-que-ca",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Behat c'est plus que ça !",
+      "speakers": ["Samuel Roze"],
+      "feedbackFrom": ["participants joind.in (10 commentaires)"],
+      "summary": "- Présentation des **usages de Behat au-delà du test d'acceptation classique**.\n- Notes quasi unanimement à 5 ; les rares commentaires parlent d'une présentation *« claire et parlante »*.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "OioLX7HLt5s",
+        "title": "Behat, c'est plus que ça !",
+        "transcript": false
+      }
+    },
+    {
+      "id": "symfony-3-0-est-sorti",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Symfony 3.0 est sorti !",
+      "speakers": ["Nicolas Grekas"],
+      "feedbackFrom": ["participants joind.in (3 commentaires)"],
+      "summary": "- Présentation de **ce qu'est réellement Symfony 3.0** et de l'outillage de migration depuis la 2.x.\n- Un participant salue *« supprimer du code dans un framework en garantissant le chemin de migration est un exploit en soi »*.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "ESEHqppxX3Y",
+        "title": "Symfony 3.0 est sorti !",
+        "transcript": false
+      }
+    },
+    {
+      "id": "les-flux-meconnus-et-sous-utilises",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Les flux : méconnus et sous-utilisés",
+      "speakers": ["Pascal Martin"],
+      "feedbackFrom": ["participants joind.in (9 commentaires)"],
+      "summary": "- Rappel des **possibilités des flux (streams) PHP**, ambiance détendue et *« bons rappels qui ne font pas de mal »* (participant).\n- Un participant plaide pour que les streams reçoivent *« un peu plus d'amour, y compris par la core team »* ; un autre regrette de ne pas pouvoir faire du REST complet sans Guzzle.\n- Regret : pas le temps d'aborder des exemples plus complexes.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "3tOGhPj8IcA",
+        "title": "Les flux : méconnus et sous-utilisés",
+        "transcript": false
+      }
+    },
+    {
+      "id": "comment-ansible-et-docker-changent-notre-environnement-de-mise-en-production",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Comment Ansible et Docker changent notre environnement de mise en production",
+      "speakers": ["Simon Constans", "Maxime Thoonsen"],
+      "feedbackFrom": ["participants joind.in (11 commentaires)"],
+      "summary": "- **La session la plus critiquée de l'édition** (notes de 2 à 3).\n- Reproches répétés : le titre promettait une coopération entre Ansible et Docker, alors que les **deux parties sont traitées séparément** et se concluent par *« Docker remplace Ansible »* ; slides denses ; peu de profondeur pour les utilisateurs déjà équipés.\n- Un participant en tire malgré tout un atelier interne pour ses collègues, un autre l'invitation à regarder le projet Fansible.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "ta-DwPeYWio",
+        "title": "Comment Ansible et Docker changent notre environnement de mise en production",
+        "transcript": false
+      }
+    },
+    {
+      "id": "unglue-all-the-things",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Unglue all the things!",
+      "speakers": ["Beau Simensen"],
+      "feedbackFrom": ["participants joind.in (8 commentaires)"],
+      "summary": "- Propos sur **les relations entre frameworks, packages « glue » et bibliothèques**, et la posture d'esprit pour contribuer à des packages agnostiques.\n- Apprécié (surtout 5/5) : *« plein de pistes et de motivations pour se détacher intelligemment des frameworks »* ; un participant aurait aimé des exemples plus tangibles.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "tKwomTj2p1c",
+        "title": "Unglue all the things!",
+        "transcript": false
+      }
+    },
+    {
+      "id": "framework-agnostic-for-the-win",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "Framework agnostic for the win",
+      "speakers": ["Jonathan Reinink"],
+      "feedbackFrom": ["participants joind.in (10 commentaires, avec réponse du speaker)"],
+      "summary": "- Talk sur **l'intérêt du code agnostique du framework**, mais jugé trop historique (téléchargements manuels, PEAR, Composer) et pas assez pratique.\n- Un participant : *« il suffit de connaître un peu php-fig pour s'ennuyer durant cette conf »*.\n- Le speaker (Jonathan Reinink) reconnaît *« too much history and not enough practical hands on info »* et annonce l'ajuster.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "qOl4ZVc-k8Y",
+        "title": "Framework agnostic for the win",
+        "transcript": false
+      }
+    },
+    {
+      "id": "liberez-vous-de-votre-client-http-avec-psr7-et-httplug",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Libérez-vous de votre client HTTP avec PSR7 et HTTPlug",
+      "speakers": ["Joël Wurtz"],
+      "feedbackFrom": ["participants joind.in (7 commentaires)"],
+      "summary": "- Présentation de **PSR-7 et d'HTTPlug** pour s'affranchir d'un client HTTP particulier.\n- Débat dans les commentaires : *« HTTPlug, c'était tuer des mouches au marteau-piqueur »* pour l'un, *« jusqu'où faut-il aller dans l'abstraction ! »* pour un autre, tandis que d'autres saluent le travail réalisé autour de PSR-7.",
+      "summarySources": ["feedback"]
+    },
+    {
+      "id": "api-platform-un-framework-dedie-aux-applications-api-first",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "API Platform : un framework dédié aux applications API-first",
+      "speakers": ["Kévin Dunglas"],
+      "feedbackFrom": ["participants joind.in (16 commentaires)"],
+      "summary": "- Présentation d'**API Platform** pour construire des applications centrées sur l'API.\n- Très bien reçue (surtout 5/5) mais **créneau jugé trop court** : *« tellement dommage pour la fin de la conf »* ; un participant écrit avoir extrait le projet après la session.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "taGGa2MAyG4",
+        "title": "API Platform : un framework dédié aux applications API-first",
+        "transcript": false
+      }
+    },
+    {
+      "id": "soyez-specifiques-rulerz",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "Soyez spécifiques ? Un business clair et du code limpide avec RulerZ",
+      "speakers": ["Kévin Gomez"],
+      "feedbackFrom": ["participants joind.in (12 commentaires)"],
+      "summary": "- Présentation du pattern Specification et de la bibliothèque **RulerZ**, première « grosse » conférence de l'intervenant.\n- Accueil chaleureux : *« essayé et adopté, merci pour la lib »* ; un auteur qui écrit un ouvrage sur les design patterns en PHP dit l'avoir découverte via la vidéo.\n- Critiques de forme : passage trop rapide sur le pattern, exemples à rendre plus parlants.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "GYM1pVzs_Wo",
+        "title": "Soyez spécifiques ? Un business clair et du code limpide avec RulerZ",
+        "transcript": false
+      }
+    },
+    {
+      "id": "boostez-vos-developpements-php-avec-postgres-et-pomm",
+      "day": "2015-11-23",
+      "type": "workshop",
+      "title": "Boostez vos développements PHP avec Postgres et Pomm",
+      "speakers": ["Grégoire Hubert"],
+      "feedbackFrom": ["participants joind.in (3 commentaires)"],
+      "summary": "- Atelier de découverte de **Pomm et de PostgreSQL**, animé *« avec humour et talent »* (participant).\n- Un participant envisage de remplacer son ORM préféré par Pomm, à condition de se former sérieusement à PostgreSQL, sujet abordé pendant la séance.",
+      "summarySources": ["feedback"]
+    },
+    {
+      "id": "scrum-et-apres",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Scrum... Et après ?",
+      "speakers": ["Yvan Wibaux", "Johan Girod", "Olivier Madre"],
+      "feedbackFrom": ["participants joind.in (9 commentaires)"],
+      "summary": "- **Retour d'expérience d'équipes sur leur pratique de Scrum** et sur ce qu'elles ont changé ensuite.\n- Les participants apprécient la posture : un retour *« sans assener comme une vérité universelle »* que Scrum serait mauvais, avec les morceaux faciles et difficiles, et des principes réutilisables dans d'autres contextes.\n- Un participant note que le titre et la description ne reflètent pas tout à fait ce qu'on retient du talk.",
+      "summarySources": ["feedback"]
+    },
+    {
+      "id": "insuffler-la-culture-client-dans-une-equipe-de-dev",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Insuffler la culture client dans une équipe de dev",
+      "speakers": ["Xavier Gorse"],
+      "feedbackFrom": ["participants joind.in (3 commentaires)"],
+      "summary": "- Intervention sur **l'agilité au quotidien avec les clients**, décrite comme très concrète et pratique.\n- Un participant la trouve un peu courte : il lui reste des questions sur la relation commerciale dans une démarche agile.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "ITZrDhhR6gw",
+        "title": "Insuffler la culture client dans une équipe de dev",
+        "transcript": false
+      }
+    },
+    {
+      "id": "retour-d-experience-sur-l-edition-d-un-enterprise-software-en-php",
+      "day": "2015-11-23",
+      "type": "talk",
+      "title": "Retour d'expérience sur l'édition d'un « Enterprise Software » en PHP",
+      "speakers": ["Nicolas Dupont"],
+      "feedbackFrom": ["participants joind.in (5 commentaires)"],
+      "summary": "- Récit d'**une startup qui a construit ses produits en PHP**, vu côté équipe de développement.\n- Un participant y relève des *« clever insights »* pour gérer la croissance de la base de code et de l'équipe en gardant la qualité ; un autre loue la *« transparence et l'optimisme »*.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "8lYXFmCGwww",
+        "title": "Retour d'expérience sur l'édition d'un \"Enterprise Software\" en PHP",
+        "transcript": false
+      }
+    },
+    {
+      "id": "l-architecture-evenementielle-chez-meetic",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "L'architecture événementielle chez Meetic",
+      "speakers": ["Benjamin Pineau", "Matthieu Robin"],
+      "feedbackFrom": ["participants joind.in (8 commentaires)"],
+      "summary": "- Retour d'expérience sur **l'architecture événementielle de Meetic**, orientée ops plus que dev selon un participant.\n- Notes moyennes (3 à 4) ; un participant la garde comme piste si son trafic atteint un jour ces problématiques.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "K0nfQyvcxXM",
+        "title": "L'architecture événementielle chez Meetic",
+        "transcript": false
+      }
+    },
+    {
+      "id": "auchan-e-commerce-france-migration-du-back-office",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "Auchan E-Commerce France : retour d'expérience sur la migration du back-office",
+      "speakers": ["Alexandre Salomé"],
+      "feedbackFrom": ["participants joind.in (12 commentaires)"],
+      "summary": "- Retour sur **la migration du back-office d'Auchan E-Commerce**, avec la liste des problèmes adressés et des solutions mises en face.\n- Plébiscité (quasi uniquement 5/5) : *« Quel retour d'expérience ! J'aurais pu en écouter toute l'histoire détaillée pendant des heures »* (participant).\n- Un commentaire indique que la transformation Scrum de l'équipe fait l'objet d'une autre présentation (Agile Tour, Guillaume Magnier).",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "AMf96imU8w8",
+        "title": "Auchan E-Commerce France : Retour d'expérience sur la migration du Back-Office",
+        "transcript": false
+      }
+    },
+    {
+      "id": "what-we-talk-about-when-we-talk-about-distributed-systems",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "What We Talk About When We Talk About Distributed Systems",
+      "speakers": ["Alvaro Videla"],
+      "feedbackFrom": ["participants joind.in (11 commentaires)"],
+      "summary": "- Panorama conceptuel des **systèmes distribués**, avec de nombreuses références académiques.\n- Opinions tranchées : *« the best talk of the conference »* pour un participant, *« closer to a bibliography list than an explanation of anything »* pour un autre ; plusieurs soulignent qu'il fallait s'accrocher.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "J8xW5cQBlXw",
+        "title": "What We Talk About When We Talk About Distributed Systems",
+        "transcript": false
+      }
+    },
+    {
+      "id": "how-i-learned-to-stop-worrying-and-love-regular-expressions",
+      "day": "2015-11-24",
+      "type": "talk",
+      "title": "How I learned to stop worrying and love Regular Expressions",
+      "speakers": ["Jordi Boggiano"],
+      "feedbackFrom": ["participants joind.in (13 commentaires)"],
+      "summary": "- Talk **pédagogique sur les expressions régulières**, très bien noté.\n- Les participants louent les slides propres, les nombreux exemples et le fait d'avoir appris quelque chose même en se croyant expert : *« Every day is a school day »*.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "ayo8zDnd-m8",
+        "title": "How I learned to stop worrying and love Regular Expressions",
+        "transcript": false
+      }
+    },
+    {
+      "id": "lightning-talks-2015",
+      "day": "2015-11-23",
+      "type": "lightning",
+      "title": "Lightning talks",
+      "speakers": ["Olivier Dolbeau"],
+      "feedbackFrom": ["participants joind.in (11 commentaires)"],
+      "summary": "- Format de **fin de première journée** : sujets fun, nombreux GIFs animés, talk sur vim cité en bonus.\n- Participants conquis : *« On a ri, on a appris »* ; *« Finir la journée par une note d'humour, c'était cool »*.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "BbnpVkqi3P0",
+        "title": "Lightning-talks",
+        "transcript": false
+      }
+    },
+    {
+      "id": "table-ronde-2015",
+      "day": "2015-11-24",
+      "type": "roundtable",
+      "title": "Table ronde",
+      "speakers": ["Pascal Martin"],
+      "feedbackFrom": ["participants joind.in (6 commentaires)"],
+      "summary": "- Table ronde de clôture animée par Pascal Martin, notée 4 et 5 par les participants.\n- Les commentaires n'en rapportent pas le contenu.",
+      "summarySources": ["feedback"],
+      "video": {
+        "youtubeId": "oY18TRHu2o8",
+        "title": "Table ronde",
+        "transcript": false
+      }
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Portable PHP (Anatol Belski)",
+    "Drupal : exemple de réussite d'un projet communautaire PHP (Léon Cros)",
+    "WordPress, des blogs personnels aux sites de multinationales (Xavier Borderie)",
+    "Introduction à l'agilité par le jeu (atelier, Yann Gensollen)",
+    "PrestaShop 1.7 (Xavier Borderie, un seul commentaire : « un peu brouillon »)",
+    "Puli : PHP's Next Package Revolution (atelier, Bernhard Schussek)",
+    "One extension, three engines (Derick Rethans)",
+    "PHP7, HHVM & Co (Pierre Joye)",
+    "Les structures de données PHP et l'impact de PHP 7 (Patrick Allaert)",
+    "Keynotes d'ouverture et de clôture (Maxime Teneur)",
+    "Magento 2 in today's PHP universe (Gabriel Somoza)",
+    "Un éléphant dans le monde des licornes (Matthieu Moquet)",
+    "MySQL 5.7 & JSON (Thomas Ulin)",
+    "Suivre ses séries avec des API (Maxime Valette)",
+    "Performance Testing for Modern Apps (Dustin Whittle)",
+    "Chronique d'un projet Domain Driven Design (Alexandre Balmes)",
+    "A deep dive into image manipulations with Glide (Jonathan Reinink)",
+    "Rabbits, indians and... Symfony meets queueing brokers (Gilles Guirand, Gaetano Giunta)",
+    "A la découverte de Prophecy (Sarah Khalil)"
+  ],
+  "sources": [
+    {
+      "label": "Programme officiel Forum PHP 2015",
+      "url": "https://event.afup.org/forum-php-2015/programme/"
+    },
+    {
+      "label": "AFUP, talks et vidéos du Forum PHP 2015",
+      "url": "https://afup.org/talks/evenements/forumphp2015"
+    },
+    {
+      "label": "joind.in, programme et commentaires du Forum PHP 2015",
+      "url": "https://joind.in/event/forum-php-2015"
+    },
+    {
+      "label": "Remi Collet, slides « Collaboration Upstream / Downstream »",
+      "url": "http://blog.remirepo.net/public/Docs/Paris2015.pdf"
+    },
+    {
+      "label": "Damien Seguy, slides « Machine learning pour tous »",
+      "url": "http://fr.slideshare.net/dseguy/machine-learning-pour-tous"
+    },
+    {
+      "label": "Dustin Whittle, slides « Performance Testing for Modern Apps »",
+      "url": "https://speakerdeck.com/dustinwhittle/performance-testing-modern-apps-at-afup"
+    }
+  ]
 }
