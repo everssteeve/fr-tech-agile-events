@@ -7,6 +7,242 @@
   "city": "Rennes",
   "url": "https://www.sstic.org/2015/",
   "dateConfidence": "ok",
-  "status": "pending",
-  "sessions": []
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-29",
+  "edition": "13e édition",
+  "theme": "Sécurité des technologies de l'information et de la communication (systèmes, réseaux, logiciels, matériel, cryptologie, malwares)",
+  "programUrl": "https://www.sstic.org/2015/programme/",
+  "corpus": "Programme officiel archivé (sstic.org/2015), page d'accueil de l'édition et un compte-rendu détaillé en slides (Guillaume Lopes, Intrinsec, présenté à l'OSSIR le 9 juin 2015). Aucun transcript, aucune vidéo, aucun post LinkedIn ni article de blog complémentaire n'ont été lus.",
+  "limits": "Un seul retour participant (celui d'un consultant sécurité, avec son propre top 3 par jour), donc une sélection subjective qui ne couvre pas tout le programme. Les actes, slides et captations existent sur le site mais n'ont pas pu être exploités ici (PDF illisibles par les outils disponibles).",
+  "revisit": "Corpus mince : un seul compte-rendu participant lu, actes, slides et captations du site sstic.org non exploités, aucun billet de blog ni post complémentaire.",
+  "tldr": "SSTIC 2015 : 13e édition à Rennes, **450 participants et un programme très technique** (reverse, CFI, exécution concolique, consoles de jeux, TLS, firmwares), avec un challenge très suivi (36 validations) et des actes de 480 pages, un record.",
+  "keyTakeaways": [
+    "Lier ingénierie logicielle et ingénierie sécurité : dans de nombreux cas, la sécurité implique la qualité (Julien Tinnes, Chromium, d'après le compte-rendu Intrinsec).",
+    "Limiter l'exploitation des failles par la vérification de l'intégrité du flot d'exécution (PICON, ANSSI).",
+    "Éviter d'envoyer des documents suspects à un service en ligne type VirusTotal : IRMA propose une analyse locale modulaire (20 antivirus supportés).",
+    "Les macros Office reviennent à la mode et se réactivent en deux clics : outils d'analyse et désobfuscation à connaître (Philippe Lagadec).",
+    "Les spécifications TLS sont permissives et les développeurs refont souvent les mêmes erreurs (Olivier Levillain).",
+    "Les protocoles SDN et HbbTV manquent d'authentification ou de chiffrement : OpenFlow sans TLS, signal TV non authentifié.",
+    "Une phrase de passe longue mais célèbre se casse : 65 millions de candidats issus de sources publiques suffisent (Hugo Labrande).",
+    "Analyser les firmwares à grande échelle suppose d'abord de réussir à les récupérer (Andrei Costin, firmware.re)."
+  ],
+  "sessions": [
+    {
+      "id": "securite-et-ingenierie-dans-chromium",
+      "day": "2015-06-03",
+      "type": "keynote",
+      "title": "Sécurité et ingénierie (dans Chromium)",
+      "speakers": ["Julien Tinnes — équipe sécurité de Chromium"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Vision de l'évolution de la sécurité depuis 2005, par un membre de l'équipe sécurité de Chromium.\n- Présentation de fonctions de sécurité de Chromium : **isolation des privilèges**, sandboxing, seccomp-bpf, puis celles de ChromeOS.\n- Message central rapporté : **lier ingénierie logicielle et ingénierie sécurité**, car la sécurité implique souvent la qualité.\n- Le participant l'a classé dans son top 3 du jour 1.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "picon-control-flow-integrity-on-llvm-ir",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "PICON : Control Flow Integrity on LLVM IR",
+      "speakers": ["Arnaud Fontaine, Pierre Chifflier, Thomas Coudray"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Outil qui **protège l'intégrité du flot d'exécution** pour limiter les possibilités d'exploitation de failles.\n- Mise en œuvre : protéger les appels et retours de fonction ainsi que les branchements, détecter au plus tôt un flot compromis pour terminer le programme, conserver des informations pour l'analyse forensique.\n- Le compte-rendu note que le code annoncé sur GitHub (ANSSI-FR/picon) n'était pas encore publié à la date du compte-rendu.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "triton-framework-d-execution-concolique",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "Triton : Framework d'exécution concolique",
+      "speakers": ["Florent Saudel, Jonathan Salwan"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Projet de fin d'études : framework d'**exécution concolique**, qui combine exécution concrète (dynamique) et exécution symbolique.\n- Outil disponible sur GitHub (JonathanSalwan/Triton).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "rebus-un-bus-de-communication-entre-outils-d-analyse",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "REbus : un bus de communication facilitant la coopération entre outils d'analyse de sécurité",
+      "speakers": ["Philippe Biondi, Sarah Zennou, Xavier Mehrenberger"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Outil qui permet d'**automatiser l'exécution d'outils d'analyse** et de les faire coopérer.\n- Code et démo publiés sur Bitbucket (iwseclabs/REbus et REbus_demo).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "abyme-hyperviseurs-recursifs",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "Abyme : un voyage au cœur des hyperviseurs récursifs",
+      "speakers": ["Benoît Morgan, Eric Alata, Guillaume Averlant, Vincent Nicomette"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Question posée : peut-on réaliser un **hyperviseur « récursif »** pour isoler les composants d'une machine ?\n- Constat rapporté : les performances ne sont pas au rendez-vous.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "strategies-de-defense-et-d-attaque-consoles-de-jeux",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "Stratégies de défense et d'attaque : le cas des consoles de jeux",
+      "speakers": ["Mathieu Renard, Ryad Benadjila"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Tour d'horizon de l'**évolution de la sécurité des consoles de jeux** : modchips sur PlayStation 1 pour contourner les zones, chaîne de démarrage de confiance et signature des binaires sur Xbox.\n- Xbox 360 : erreur d'implémentation dans l'hyperviseur, exploitable avec le jeu King Kong après downgrade de la console.\n- Record de longueur : 94 pages dans les actes et 107 slides.\n- Dans le top 3 du jour 1 du participant.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "retro-ingenierie-materielle-dd-externe-chiffre",
+      "day": "2015-06-03",
+      "type": "talk",
+      "title": "Rétro-ingénierie matérielle pour les reversers logiciels : cas d'un DD externe chiffré",
+      "speakers": ["Joffrey Czarny, Raphaël Rigo"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Étude d'un disque dur externe chiffré (Zalman ZM-VE400) : le chiffrement est-il robuste et bien implémenté ?\n- Chiffrement indépendant du boîtier, basé sur AES-256-XTS, avec une zone réservée en fin de disque et des mises à jour de firmware chiffrées.\n- Le participant salue une **démarche d'étude très bien détaillée** (top 3 du jour 1).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "rowhammer",
+      "day": "2015-06-03",
+      "type": "lightning",
+      "title": "RowHammer",
+      "speakers": ["Nicolas Ruff"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Explication détaillée des causes de la faille : **forcer des changements d'état de transistors** dans la DRAM.\n- Le participant regrette l'absence d'explication sur le passage de « on flip des bits » à l'obtention des droits root, et renvoie au billet de Google Project Zero sur l'exploitation de RowHammer.",
+      "summarySources": ["blog", "slides", "program"]
+    },
+    {
+      "id": "ssl-tls-3-ans-plus-tard",
+      "day": "2015-06-04",
+      "type": "talk",
+      "title": "SSL/TLS, 3 ans plus tard",
+      "speakers": ["Olivier Levillain"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Revue des vulnérabilités découvertes sur le protocole SSL/TLS et ses implémentations.\n- Constats rapportés : **les développeurs font souvent les mêmes erreurs** et les spécifications sont assez permissives.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "les-risques-d-openflow-et-du-sdn",
+      "day": "2015-06-04",
+      "type": "talk",
+      "title": "Les risques d'OpenFlow et du SDN",
+      "speakers": ["Maxence Tury"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Rappel du principe du SDN (séparation des fonctions de routage et de transfert) puis étude d'OpenFlow.\n- Faiblesses identifiées : **absence de TLS** dans les communications et possibilité de déni de service.\n- Développement de modules Scapy spécifiques.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "vlc-les-drm-des-bluray-et-hadopi",
+      "day": "2015-06-04",
+      "type": "talk",
+      "title": "VLC, les DRM des Bluray et HADOPI",
+      "speakers": ["Jean-Baptiste Kempf"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Histoire du projet : une association née à Centrale Paris, des étudiants qui voulaient un réseau Ethernet **pour jouer à Doom**, et un logiciel multimédia développé pour justifier l'élargissement des tuyaux.\n- Présentation des DRM des DVD et des Bluray.\n- Échanges entre VLC et la HADOPI pour savoir si le projet restait dans la légalité ; appel à soutenir le projet.\n- Dans le top 3 du jour 2 du participant.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "analyse-de-securite-de-technologies-proprietaires-scada",
+      "day": "2015-06-04",
+      "type": "talk",
+      "title": "Analyse de sécurité de technologies propriétaires SCADA",
+      "speakers": ["Alexandre Gazet, Florent Monjalet, Jean-Baptiste Bédrune"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Étude d'un protocole propriétaire entre un automate (PLC) et un système de contrôle, choisi récent pour éviter les technologies déjà largement éprouvées.\n- Démarche de **reverse engineering** : analyse des paquets envoyés par le PLC, puis reverse du client Windows (IHM).\n- Des vulnérabilités ont été identifiées et remontées au constructeur.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "protocole-hbbtv-et-securite",
+      "day": "2015-06-04",
+      "type": "talk",
+      "title": "Protocole HbbTV et sécurité : quelques expérimentations",
+      "speakers": ["Eric Alata et al."],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Aucune authentification du signal reçu par un téléviseur ni des données associées à une chaîne : **le signal le plus puissant est pris en compte**.\n- HbbTV permet d'envoyer du contenu Web à une TV : un signal malveillant peut contenir une URL piégée affichée en overlay (une sorte de XSS sur IoT).\n- Démonstration de payload : paquets UPnP de la TV vers la box pour ouvrir des ports vers l'extérieur.\n- Dans le top 3 du jour 2 du participant.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "large-scale-analysis-of-embedded-firmwares",
+      "day": "2015-06-04",
+      "type": "lightning",
+      "title": "A Large-Scale Analysis of the Security of Embedded Firmwares",
+      "speakers": ["Andrei Costin"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Étude de masse des vulnérabilités dans les firmwares de systèmes embarqués ; **la récupération des firmwares est difficile**.\n- Analyse réalisée avec l'outil BAT (Binary Analysis Toolkit) ; service d'analyse en ligne firmware.re.\n- Dans le top 3 du jour 2 du participant.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "resultats-du-challenge-sstic-2015",
+      "day": "2015-06-04",
+      "type": "other",
+      "title": "Résultats du challenge",
+      "speakers": ["Organisation SSTIC"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Chiffres annoncés : 1498 téléchargements, **36 validations**, 32 solutions détaillées (77 heures pour résoudre le challenge, un record d'après les chiffres de l'édition).\n- Trois parties : facile (crypto, trames USB, forensics, misc), difficile (reverse exotique du ST20), « rage » (stéganographie récursive).\n- Le graphique présenté montre un nombre de validations en nette hausse par rapport à 2009-2014.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "rumps-2015",
+      "day": "2015-06-04",
+      "type": "other",
+      "title": "Rumps",
+      "speakers": ["Organisation SSTIC"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Format : **3 min 30 pour exposer son sujet** ; si le public est conquis il se tait, sinon il applaudit. 33 rumps au total sur l'édition.\n- Sujets cités : donjons, dragons et sécurité, vulnérabilité sur le site Web du SSTIC, évasion HQL vers SQL, recherche d'auteurs pour MISC, S(4)U (su pour Windows), le CERT-SocG qui recrute (FIR), Photorec, DFF, IVRE (scanner d'Internet), reverse d'une poupée connectée, annonce de la Botconf à Paris.\n- Le détail de chaque rump n'est pas documenté dans le compte-rendu lu.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "analyse-de-documents-ms-office-et-macros-malveillantes",
+      "day": "2015-06-05",
+      "type": "lightning",
+      "title": "Analyse de documents MS Office et macros malveillantes",
+      "speakers": ["Philippe Lagadec"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- **Les macros reviennent à la mode** : réactivation en deux clics, actions très larges (déclenchement à l'ouverture, téléchargement et création de fichiers).\n- Techniques d'obfuscation utilisées par les attaquants.\n- Outils présentés : OfficeMalScanner, Officeparser, Oledump, Olevba, ViperMonkey.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "irma-incident-response-and-malware-analysis",
+      "day": "2015-06-05",
+      "type": "talk",
+      "title": "IRMA : Incident Response and Malware Analysis",
+      "speakers": ["Alexandre Quint, Fernand Lone Sang, Guillaume Dedrie"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Plateforme modulaire d'analyse d'un fichier ou binaire inconnu.\n- Objectif : **éviter d'envoyer des documents à un service en ligne** (VirusTotal), qui n'est interrogé que sur l'empreinte du fichier.\n- 20 antivirus supportés, extraction de métadonnées ; la communauté doit encore s'agrandir.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "crack-me-i-m-famous",
+      "day": "2015-06-05",
+      "type": "lightning",
+      "title": "Crack me, I'm famous! Cracking weak passphrases using freely available sources",
+      "speakers": ["Hugo Labrande"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Comment casser de longues phrases de passe : collecte de phrases sur Wikipedia, commentaires YouTube, WikiQuotes, RapDict, etc.\n- Dictionnaire de **65 millions de candidats**, exploité avec John the Ripper sur un PC personnel.\n- Remarque rapportée : la construction d'une phrase de passe à partir d'une citation ne fonctionne pas si la phrase est célèbre.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "snowden-nsa-journalistes-et-securite-informatique",
+      "day": "2015-06-05",
+      "type": "talk",
+      "title": "Snowden, NSA : au secours, les journalistes s'intéressent à la sécurité informatique !",
+      "speakers": ["Martin Untersinger — Le Monde"],
+      "feedbackFrom": ["Guillaume Lopes (Intrinsec)"],
+      "summary": "- Bilan deux ans après les révélations de Snowden, par un journaliste du Monde.\n- Points rapportés : la NSA collecte tout, mais **aucun acte terroriste n'aurait pu être arrêté** grâce à ce dispositif ; la France suit pourtant le même chemin avec la loi Renseignement ; 30 % des Américains auraient changé leurs habitudes.\n- Le participant l'a retenu dans son top 4 du jour 3.",
+      "summarySources": ["blog", "program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [
+    "Injection de commandes vocales sur ordiphone (Chaouki Kasmi, José Lopes Esteves) : seulement le principe rapporté, voir le programme",
+    "FlexTLS (Benjamin Beurdouche, Jean Karim Zinzindohoue)",
+    "CLIP : une approche pragmatique pour la conception d'un OS sécurisé (Vincent Strubel)",
+    "Quatre millions d'échanges de clés par seconde (Adrien Guinet et al.)",
+    "Compromission de carte à puce via ISO 7816-3 (Guillaume Vinet)",
+    "Fuddly (Eric Lacombe) et Avatar (Jonas Zaddach)",
+    "pyCAF, StemJail, Hack yourself defense (Eric Detoisien)",
+    "Entre urgence et exhaustivité en investigation (Amaury Leroy)",
+    "Contextualised and actionable information sharing (Frédéric Garnier)"
+  ],
+  "sources": [
+    { "label": "Programme SSTIC 2015", "url": "https://www.sstic.org/2015/programme/" },
+    { "label": "Page de l'édition SSTIC 2015", "url": "https://www.sstic.org/2015/" },
+    { "label": "Compte-rendu SSTIC 2015, Guillaume Lopes (Intrinsec), OSSIR, 1er juillet 2015", "url": "https://www.ossir.org/paris/supports/afterworks/OSSIR-Paris-Intrinsec-Compte-Rendu-SSTIC-2015.pdf" },
+    { "label": "Slides RowHammer, Nicolas Ruff (actes SSTIC 2015)", "url": "https://www.sstic.org/media/SSTIC2015/SSTIC-actes/rowhammer/SSTIC2015-Slides-rowhammer-ruff.pdf" }
+  ]
 }
