@@ -5,9 +5,197 @@
   "start": "2015-04-09",
   "end": "2015-04-10",
   "city": "Paris",
+  "venue": "Cité Internationale Universitaire",
   "url": "https://live.symfony.com/2015-paris/",
+  "programUrl": "https://live.symfony.com/2015-paris/schedule",
   "dateConfidence": "ok",
-  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu non retrouvé.",
-  "status": "pending",
-  "sessions": []
+  "note": "Dates officielles (live.symfony.com/all) ; talks en français. Lieu : Cité Internationale Universitaire de Paris, d'après le compte-rendu de KnpLabs (jour 1, 9 avril). À ne pas confondre avec SymfonyCon Paris (3-5 décembre 2015, Folies Bergère).",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-30",
+  "revisit": "Un seul compte-rendu participant (blog KnpLabs) et un deck de speaker ; aucune vidéo ni autre retour trouvé. Chercher d'autres billets de blog et les slides des autres talks.",
+  "theme": "10 ans de Symfony et préparation de Symfony 3.0",
+  "corpus": "Programme officiel (18 talks), un compte-rendu de participants (blog KnpLabs, 20 avril 2015) et les slides d'une session (Speaker Deck de Grégoire Pineau). Aucun post LinkedIn, aucune vidéo ni transcript trouvés pour cette édition ancienne.",
+  "limits": "Corpus très mince : un seul billet de participants, qui ne couvre qu'une partie du programme et surtout le premier jour. Les sessions marquées programme reposent uniquement sur le descriptif officiel. Le Wayback Machine n'a pas pu être consulté.",
+  "tldr": "SymfonyLive Paris 2015 a fêté les **10 ans du framework** et annoncé **Symfony 3.0 pour novembre 2015**, avec un programme très orienté production : logs, cache HTTP, APIs, Docker et migrations vers les microservices.",
+  "keyTakeaways": [
+    "Planifier la migration : Symfony 3.0 et 2.8 sortent ensemble en novembre 2015, les versions LTS annoncées sont 2.7, 2.8 et 3.2 (Fabien Potencier, d'après KnpLabs).",
+    "Surveiller la production : structurer les logs avec Monolog, ajouter du contexte via des processors, les envoyer vers Elasticsearch/Kibana, alerter avec Sentry (Grégoire Pineau, Olivier Dolbeau).",
+    "Cacher aussi pour les utilisateurs connectés : un « user context hash » identifie le profil de cache et ne change qu'au login/logout (David Buchmann, Jérôme Vieilledent).",
+    "Construire des APIs sur des standards (schema.org, JSON-LD, Hydra) plutôt que sur des conventions maison (Kévin Dunglas).",
+    "Migrer un legacy par couches d'abstraction remplacées progressivement par des applications Symfony, tendance microservices (retours Canal+, Mediapart, Meetic, d'après KnpLabs).",
+    "Docker est utile en dev et en intégration continue, mais encore imparfait (Jérémy Derussé, d'après KnpLabs)."
+  ],
+  "sessions": [
+    {
+      "id": "10-ans-deja-quid-de-symfony-3-0",
+      "day": "2015-04-09",
+      "type": "keynote",
+      "title": "10 ans déjà... quid de Symfony 3.0 ?",
+      "speakers": ["Fabien Potencier — SensioLabs"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Symfony fête **ses 10 ans** ; Symfony 3 est presque terminé, sortie prévue en novembre 2015.\n- Symfony 2.8 sortira en même temps pour faciliter la migration depuis Symfony 2 ; les versions LTS seront 2.7, 2.8 et 3.2.\n- Fabien Potencier se dit **sceptique sur PSR-7** : la norme ne définit que des interfaces, donc chaque framework risque d'écrire sa propre implémentation sans code partagé. Il aurait préféré une implémentation concrète commune (d'après KnpLabs).\n- Annonce de SymfonyCon à Paris les 3 et 4 décembre 2015.\n- Le programme officiel annonce aussi un retour sur la première décennie et la préparation des applications à Symfony 3.0.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "developper-avec-le-syliusresourcebundle",
+      "type": "talk",
+      "title": "Développer avec le SyliusResourceBundle",
+      "speakers": ["Arnaud Langlade — Clever Age"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Le bundle accélère la création de CRUD avec peu de code dupliqué, plusieurs drivers de stockage et une API rapide (programme).\n- Retour des participants : dès que le besoin sort du cas standard, il faut **beaucoup de configuration YAML**, des FormTypes et des vues sur mesure (KnpLabs).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "repousser-les-limites-http-cache-et-utilisateurs-connectes",
+      "type": "talk",
+      "title": "Repousser les limites : HTTP cache et utilisateurs connectés",
+      "speakers": ["David Buchmann", "Jérôme Vieilledent"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Cacher du contenu personnalisé avec Varnish et **FOSHttpCacheBundle**, en partageant le cache entre utilisateurs de mêmes permissions et en traitant les fragments via ESI (programme).\n- Le « User Context Hash » identifie un utilisateur au fil de la navigation et ne se recalcule qu'au login et au logout (KnpLabs).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "laisse-pas-trainer-ton-log",
+      "type": "talk",
+      "title": "Laisse pas traîner ton log !",
+      "speakers": ["Olivier Dolbeau — BlaBlaCar"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Tirer plus de valeur des logs avec Monolog et la **stack ELK** (Elasticsearch, Logstash, Kibana).\n- Démonstration d'indexation des logs pour repérer les routes, serveurs et domaines les plus générateurs d'erreurs (KnpLabs).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "retour-d-experience-attention-cherie-ca-va-trancher",
+      "type": "talk",
+      "title": "Retour d'expérience : attention chérie, ça va trancher",
+      "speakers": ["Bastien Jaillot"],
+      "feedbackFrom": [],
+      "summary": "- Récit, sur le mode du storytelling, d'une équipe en difficulté qui passe d'un monolithe à des **microservices bâtis sur des composants Symfony**.\n- Le descriptif officiel cite les changements de processus, l'attention portée aux personnes, ELK et Docker comme leviers. Aucun retour de participant trouvé.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "symfony-et-sonata-project-chez-canal-plus",
+      "type": "talk",
+      "title": "Symfony et Sonata Project chez Canal+",
+      "speakers": ["Thomas Rabaix"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Reconstruction d'une partie de la plateforme web de Canal+ en plusieurs applications partageant une même base de code, avec les améliorations apportées à Sonata (programme).\n- KnpLabs range ce talk avec ceux de Mediapart et Meetic parmi les retours sur de **grosses migrations depuis du legacy vers Symfony2** et la gestion de la dette technique.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "elasticsearch-dans-une-infrastructure-symfony2",
+      "type": "talk",
+      "title": "ElasticSearch dans une infrastructure Symfony2",
+      "speakers": ["Nicolas Badey"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Introduction à Elasticsearch avec Elastica, au-delà de la recherche : agrégations, suggesters, ETL via une commande console Symfony (programme).\n- Côté participants : problèmes de production (disques pleins) et tutoriels sur multimatch, highlighting et suggesters (KnpLabs).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "le-pattern-view-model-avec-symfony2",
+      "type": "talk",
+      "title": "OpenClassrooms : le pattern View Model avec Symfony2",
+      "speakers": ["Romain Kuzniak — OpenClassrooms"],
+      "feedbackFrom": [],
+      "summary": "- Découpler logique métier et présentation grâce au **View Model**, pour faciliter tests et refactoring et permettre un travail en parallèle du front et du back, tel que pratiqué à OpenClassrooms (programme).",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "meetic-backend-mutation-with-symfony",
+      "type": "talk",
+      "title": "Meetic backend mutation with Symfony",
+      "speakers": ["Joris Calabrese — Meetic"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Passage de Meetic à des **APIs REST sous Symfony2** et des microservices, avec BDD, TDD, agilité et DevOps, déploiement à grande échelle et prochaines étapes (programme).\n- Le billet KnpLabs signale que ce retour d'expérience a été **particulièrement apprécié**.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "faites-plaisir-a-vos-utilisateurs-surveillez-votre-prod",
+      "day": "2015-04-09",
+      "type": "talk",
+      "title": "Faites plaisir à vos utilisateurs : surveillez votre prod",
+      "speakers": ["Grégoire Pineau — SensioLabs"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Slides (54) : logger via l'interface PSR-3, niveaux de log, **handlers** (fichier, Elasticsearch, Sentry, Slack), **channels** pour filtrer, **processors** pour ajouter URL, IP ou utilisateur au contexte.\n- Les erreurs fatales PHP n'étaient pas loguées avant Symfony 2.6 et les notices avant 2.7/2.8 ; le talk montre comment enregistrer l'ErrorHandler en production avec un channel `php_error` dédié.\n- Stockage avec Elasticsearch et Kibana, alerting avec Sentry, télémétrie avec Graphite.\n- KnpLabs retient la structuration des logs et l'usage des processors.",
+      "summarySources": ["slides", "blog", "program"]
+    },
+    {
+      "id": "symfony-debug-et-vardumper",
+      "type": "talk",
+      "title": "Symfony Debug et VarDumper, ou comment debugger comfortablement",
+      "speakers": ["Nicolas Grekas"],
+      "feedbackFrom": [],
+      "summary": "- Tour des outils de debug de Symfony : **VarDumper**, Web Debug Toolbar, logs, handlers d'erreurs fatales et d'exceptions (programme). Aucun retour de participant trouvé.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "construire-des-applications-api-centric-avec-symfony",
+      "type": "talk",
+      "title": "Construire des applications API-centric avec Symfony",
+      "speakers": ["Kévin Dunglas"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Architecture d'applications interopérables : modèle de données **schema.org**, API REST hypermédia (JSON-LD et Hydra) via DunglasJsonLdApiBundle, authentification stateless JWT, tests Behat et Mink (programme).\n- Dunglas a contribué au Serializer de Symfony comme alternative à JMSSerializer pour des raisons de licence ; le bundle accompagnait la sortie de Symfony 2.7 (KnpLabs).\n- KnpLabs le cite parmi **les meilleurs talks** de l'événement.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "le-dic-ce-chef-d-orchestre",
+      "type": "talk",
+      "title": "Le DIC, ce chef d'orchestre !",
+      "speakers": ["Adrien Brault"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Aller plus loin que la configuration de services avec le conteneur d'injection de dépendances, avec des conseils pour des bundles réutilisables (programme).\n- Avis tranché de KnpLabs : sans intérêt particulier pour qui connaît déjà la documentation du DIC.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "docker-dans-le-developpement-web-et-l-integration-continue",
+      "type": "talk",
+      "title": "Docker dans le développement web et l'intégration continue",
+      "speakers": ["Jérémy Derussé"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Usage de Docker et Docker Compose avec Symfony, en local et en CI, avec l'outil **DNS-gen** pour réduire les ports mappés et l'extension BehatMailCatcherExtension (KnpLabs).\n- Jugement des participants : Docker est utile mais encore imparfait.",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "une-api-et-une-admin-en-moins-de-10-minutes",
+      "type": "talk",
+      "title": "Une API et une admin en moins de 10 minutes ? Challenge accepted !",
+      "speakers": ["Jonathan Petitcolas — Marmelab"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- Démonstration d'une **API REST et d'une interface d'administration** fonctionnelles avec StanLemon/RestBundle et l'outil ng-admin de Marmelab (programme, KnpLabs).",
+      "summarySources": ["blog", "program"]
+    },
+    {
+      "id": "retour-d-experience-sur-l-edition-d-un-enterprise-software-base-sur-symfony",
+      "type": "talk",
+      "title": "Retour d'expérience sur l'édition d'un « Enterprise Software » basé sur Symfony",
+      "speakers": ["Nicolas Dupont — Akeneo"],
+      "feedbackFrom": [],
+      "summary": "- Bilan de la construction d'Akeneo PIM, catalogue produit open source sur Symfony et Doctrine : extensibilité, maintenabilité, pièges techniques et leçons apprises (programme). Aucun retour de participant trouvé.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "symfony-pour-construire-des-sites-e-commerce-de-nouvelle-generation",
+      "type": "talk",
+      "title": "Symfony pour construire des sites e-commerce de nouvelle génération",
+      "speakers": ["Manuel Raynaud — Thelia"],
+      "feedbackFrom": [],
+      "summary": "- Le e-commerce connecté demande plus de flexibilité que les plateformes génériques ; Thelia s'appuie sur le conteneur et l'event dispatcher de Symfony pour s'étendre (programme). Aucun retour de participant trouvé.",
+      "summarySources": ["program"]
+    },
+    {
+      "id": "backbee-the-nextgen-content-manager",
+      "type": "talk",
+      "title": "BackBee - The NextGen Content Manager",
+      "speakers": ["Charles Rouillon", "Mickaël Andrieu"],
+      "feedbackFrom": ["Blog KnpLabs"],
+      "summary": "- CMS open source (GPL3) sur Symfony et Doctrine, centré sur l'**édition inline par glisser-déposer**, des droits flexibles et des contenus versionnés (programme).\n- Types de contenus définis en YAML, version 1.0 jugée imminente (KnpLabs, qui ne nomme pas le présentateur).",
+      "summarySources": ["blog", "program"]
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Site officiel SymfonyLive Paris 2015", "url": "https://live.symfony.com/2015-paris/" },
+    { "label": "Programme officiel", "url": "https://live.symfony.com/2015-paris/schedule" },
+    { "label": "KnpLabs : SymfonyLive 2015 Paris, we were there (20 avril 2015)", "url": "https://knplabs.com/en/blog/symfonylive-2015-paris-we-were-there/" },
+    { "label": "Slides de Grégoire Pineau, Monitorer sa prod (Speaker Deck)", "url": "https://speakerdeck.com/lyrixx/symfony-live-2015-paris-monitorer-sa-prod" }
+  ]
 }

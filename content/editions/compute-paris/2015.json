@@ -8,8 +8,246 @@
   "city": "Paris",
   "venue": "Télécom ParisTech",
   "url": "https://web.archive.org/web/20150304094716/http://pydata.org/paris2015",
+  "programUrl": "https://pyvideo.org/events/pydata-paris-2015.html",
+  "theme": "Python pour la data science et le big data",
   "dateConfidence": "ok",
-  "note": "Ancien nom : PyData Paris, ancêtre de Compute! Paris. Une journée (3 avril 2015) à Télécom ParisTech, 46 rue Barrault, Paris 13e, précédée d'un sprint scikit-learn le 2 avril ; environ 200 participants (page About de PyParis 2017). Dates : pydata.org/past-events, python.org/events et pythondeadlin.es ; site pydata.org/paris2015 (Wayback Machine) et 2015.pydata.fr. Vidéos référencées sur pyvideo.org (événement pydata-paris-2015).",
-  "status": "pending",
-  "sessions": []
+  "note": "Ancien nom : PyData Paris, ancêtre de Compute! Paris. Une journée (3 avril 2015) à Télécom ParisTech, 46 rue Barrault, Paris 13e, précédée d'un sprint scikit-learn le 2 avril ; environ 200 participants (page About de PyParis 2017). Organisée par le groupe thématique Logiciel libre (GTLL) du pôle Systematic Paris-Région, en clôture du cycle Open Source Innovation Spring. Dates : pydata.org/past-events, python.org/events et pythondeadlin.es ; site pydata.org/paris2015 (Wayback Machine) et 2015.pydata.fr. Vidéos référencées sur pyvideo.org (événement pydata-paris-2015) ; les dates affichées par pyvideo (8 au 21 avril) ne correspondent pas à la date de l'événement.",
+  "status": "synthesized",
+  "synthesisUpdatedAt": "2026-12-30",
+  "revisit": "Aucun retour de participant lu (pas de blog ni de post), synthèse fondée sur les descriptifs officiels des 19 vidéos et un article de presse. Les vidéos n'ont pas été transcrites : à compléter par les transcripts YouTube.",
+  "corpus": "Les 19 fiches de talks de pyvideo.org (descriptifs officiels et vidéos YouTube), les slides de la keynote d'ouverture de Gaël Varoquaux (SlideShare du pôle Systematic) et un article annonce du Monde Informatique (31 mars 2015).",
+  "limits": "Aucun retour de participant (blog, LinkedIn, sketchnote) trouvé pour cette édition ancienne. Les résumés décrivent ce que les speakers annonçaient, pas ce qui a été dit sur scène ni ce que le public en a pensé. Le Wayback Machine n'a pas pu être consulté.",
+  "tldr": "Première **PyData Paris** : une journée à Télécom ParisTech où **scikit-learn** (keynote Varoquaux, trois talks, table ronde industrielle) et la **compilation et la mise à l'échelle du Python scientifique** (Numba, Pythran, wendelin) structurent le programme.",
+  "keyTakeaways": [
+    "Penser le machine learning comme un moyen : scikit-learn vise « le machine learning pour tous », avec une API uniforme (estimateur, fit, predict, transform, score) sur des tableaux NumPy (slides de Gaël Varoquaux).",
+    "Prévoir les données plus grandes que la mémoire : partial_fit, réduction de dimension à la volée et hashing dans scikit-learn, tableaux NumPy out-of-core avec wendelin-core (annonces des speakers).",
+    "Accélérer le code numérique par compilation plutôt que réécriture en C : Numba (JIT, CPU et GPU CUDA) ou Pythran (traduction vers C++11, OpenMP).",
+    "Expliquer chaque prédiction individuelle, pas seulement l'importance globale des variables, par exemple en détection de fraude (Bora Eang, Christophe Bourguignat, Marcin Detyniecki).",
+    "Soigner la qualité des données textuelles avant toute modélisation : encodage, typage et normalisation (Ian Ozsvald).",
+    "Montrer des usages industriels : maintenance prédictive chez Airbus, pricing et dispatch chez Lyft, collecte de données énergétiques chez Kpler, éoliennes avec Wendelin."
+  ],
+  "sessions": [
+    {
+      "id": "opening-keynote-gael-varoquaux",
+      "day": "2015-04-03",
+      "type": "keynote",
+      "title": "Opening Keynote : scikit-learn",
+      "speakers": ["Gaël Varoquaux — Inria"],
+      "feedbackFrom": [],
+      "summary": "- **Vision** : le machine learning doit être un moyen et non une fin, utilisable « pour tous et pour tout » sans maîtriser la mécanique interne ; scikit-learn se place au bon niveau d'abstraction, proche de la recherche mais avec d'autres compromis pour l'usage pratique (slides).\n- **L'outil** : une bibliothèque Python (pas un programme autonome), une **API uniforme** autour de l'estimateur, des tableaux NumPy, des méthodes supervisées, non supervisées et de sélection de modèle.\n- **Gros volumes** : partial_fit pour l'apprentissage en ligne, réduction de dimension à la volée, hashing pour les entrées de taille variable.\n- **Le projet** : plus de 200 contributeurs et une douzaine de développeurs cœur, dont un programmeur Inria à plein temps ; revue de code systématique et tests unitaires sur tous les estimateurs.\n- Le speaker insiste sur la valeur de l'infrastructure « ennuyeuse », difficile à financer et peu reconnue (tragédie des biens communs). Résumé établi à partir des slides, pas de la vidéo.",
+      "summarySources": ["slides", "program"],
+      "video": { "youtubeId": "E3p2gX67oBA", "title": "Opening Keynote - Gaël Varoquaux, Inria", "transcript": false }
+    },
+    {
+      "id": "linear-predictions-with-scikit-learn",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Linear predictions with scikit-learn: simple and efficient",
+      "speakers": ["Alexandre Gramfort — Télécom ParisTech"],
+      "feedbackFrom": [],
+      "summary": "- Session consacrée aux modèles linéaires dans scikit-learn, annoncée au programme comme l'un des talks scikit-learn de la journée (Monde Informatique). Le descriptif détaillé n'a pas été retrouvé.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "-kAbFiecIG0", "title": "Linear predictions with scikit-learn: simple and efficient", "transcript": false }
+    },
+    {
+      "id": "tree-models-with-scikit-learn",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Tree models with scikit-learn",
+      "speakers": ["Gilles Louppe"],
+      "feedbackFrom": [],
+      "summary": "- Talk sur les modèles à base d'arbres dans scikit-learn. Seul le titre est documenté ; aucun descriptif ni retour n'a été retrouvé.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "GuRfLbAU9Ho", "title": "Tree models with scikit-learn", "transcript": false }
+    },
+    {
+      "id": "industrial-uses-of-scikit-learn-business-roundtable",
+      "day": "2015-04-03",
+      "type": "roundtable",
+      "title": "Industrial uses of Scikit-Learn (business roundtable)",
+      "speakers": [
+        "Benjamin Guinebertière — Microsoft",
+        "Julien Sananikone — PriceMinister",
+        "Kenji Lefevre",
+        "Samuel Charron — Data Publica"
+      ],
+      "feedbackFrom": [],
+      "summary": "- Table ronde sur les **usages industriels de scikit-learn**, avec des intervenants de PriceMinister, Microsoft, Data Publica et Dataiku selon l'annonce de presse (Monde Informatique).\n- Les bios de pyvideo donnent la couleur du panel : Microsoft pour l'adoption d'Azure en big data et machine learning, Data Publica pour du NLP sur des données web scrapées. Le contenu des échanges n'est pas décrit.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "XROaMMHhVDc", "title": "Industrial uses of Scikit-Learn (business roundtable)", "transcript": false }
+    },
+    {
+      "id": "scikit-learn-for-predictive-maintenance-at-airbus",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "scikit-learn for predictive maintenance at Airbus",
+      "speakers": ["Fabien Mangeant — Airbus", "Vincent Feuillard — Airbus"],
+      "feedbackFrom": [],
+      "summary": "- Retour d'usage de scikit-learn pour la **maintenance prédictive** chez Airbus, présenté dans l'annonce de la journée comme exemple d'adoption industrielle (Monde Informatique). Le descriptif détaillé n'a pas été retrouvé.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "Aue3gdFcFtM", "title": "scikit-learn for predictive maintenance at Airbus", "transcript": false }
+    },
+    {
+      "id": "why-and-how-to-explain-machine-learning-predictions",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Why and how to explain machine learning predictions",
+      "speakers": ["Bora Eang", "Christophe Bourguignat", "Marcin Detyniecki"],
+      "feedbackFrom": [],
+      "summary": "- Constat de départ : **les modèles les plus puissants sont souvent les moins interprétables**.\n- Cas d'usage type : la détection de fraude, où l'utilisateur final veut une explication pour une prédiction individuelle et pas seulement l'importance globale des variables.\n- Approches présentées pour les random forests et le gradient boosting, avec une démonstration basée sur scikit-learn (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "TB3axpIpCiQ", "title": "Why and how to explain machine learning predictions", "transcript": false }
+    },
+    {
+      "id": "introduction-to-scikit-image",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Introduction to scikit-image",
+      "speakers": ["Emmanuelle Gouillart"],
+      "feedbackFrom": [],
+      "summary": "- Introduction à scikit-image, bibliothèque de traitement d'images de l'écosystème scientifique Python, annoncée au programme (Monde Informatique). Aucun descriptif détaillé retrouvé.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "xPrTHRbT1vY", "title": "Introduction to scikit-image", "transcript": false }
+    },
+    {
+      "id": "introduction-to-pandas",
+      "day": "2015-04-03",
+      "type": "workshop",
+      "title": "Introduction to Pandas",
+      "speakers": ["Joris Van Den Bossche"],
+      "feedbackFrom": [],
+      "summary": "- Introduction à pandas pour la manipulation de données. Seul le titre est documenté ; le format exact (tutoriel ou talk) n'est pas confirmé, le type « workshop » est une hypothèse d'après le titre.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "TSsSWuhBpmY", "title": "Introduction to Pandas", "transcript": false }
+    },
+    {
+      "id": "numba-a-jit-compiler-for-fast-numerical-code",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Numba, a JIT compiler for fast numerical code",
+      "speakers": ["Antoine Pitrou"],
+      "feedbackFrom": [],
+      "summary": "- Présentation de **Numba**, compilateur JIT pour accélérer le code numérique que les opérations NumPy seules ne couvrent pas, avec backends CPU et GPU CUDA.\n- Public visé : programmeurs Python et scientifiques qui veulent des routines numériques rapides (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "eKlNEJlSjuE", "title": "Numba, a JIT compiler for fast numerical code", "transcript": false }
+    },
+    {
+      "id": "pythran-static-compilation-of-parallel-scientific-kernels",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Pythran: Static Compilation of Parallel Scientific Kernels",
+      "speakers": ["Pierrick Brunet", "Serge Guelton"],
+      "feedbackFrom": [],
+      "summary": "- Problème posé : Python avec NumPy et SciPy tourne souvent **bien plus lentement** que du C ou du Fortran scientifique.\n- Pythran traduit du Python scientifique en C++11 par compilation statique, en restant compatible avec Python, avec optimisations spécifiques à NumPy, runtime parallèle vectorisé et annotations OpenMP.\n- Le talk situe l'outil parmi Cython, Numba, numexpr et Parakeet (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "Af8B30mXZ7E", "title": "Pythran: Static Compilation of Parallel Scientific Kernels", "transcript": false }
+    },
+    {
+      "id": "out-of-core-numpy-arrays-with-wendelin-core",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Out-of-core NumPy arrays without changing your code with wendelin-core",
+      "speakers": ["Kirill Smelkov"],
+      "feedbackFrom": [],
+      "summary": "- Objectif : analyser des données **plus grandes que la mémoire** avec des ndarray NumPy sans modifier le code utilisateur ni casser les API.\n- wendelin-core agit comme gestionnaire de mémoire virtuelle partagée distribuée entre interpréteurs Python d'un cluster, avec persistance via la base NEO et possibilité d'annuler les modifications en cas d'erreur.\n- Le descriptif officiel avance l'idée de remplacer un serveur à grosse mémoire par un cluster de PC bon marché (déclaration des organisateurs du talk, non vérifiée).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "aQWK9qQubAc", "title": "Out-of-core NumPy arrays without changing your code with wendelin-core", "transcript": false }
+    },
+    {
+      "id": "industrial-monitoring-with-the-wendelin-big-data-platform",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Industrial Monitoring with the Wendelin Big Data platform",
+      "speakers": ["Jean-Paul Smets", "Sébastien Robin"],
+      "feedbackFrom": [],
+      "summary": "- Présentation de la pile **Wendelin** : déploiement automatisé de cluster, stockage distribué de tableaux NumPy, traitement parallèle, ingestion compatible Fluentd et interface JavaScript au standard JIO.\n- Première application : la collecte et l'analyse de **données de vibration d'éoliennes**.\n- Les speakers la présentent comme une alternative open source en Python aux solutions hybrides basées sur Spark, et détaillent ce qui s'exécute côté serveur ou dans le navigateur (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "kyp8vHnpUXE", "title": "Industrial Monitoring with the Wendelin Big Data platform", "transcript": false }
+    },
+    {
+      "id": "using-python-and-data-science-to-tackle-real-time-transportation-problems-at-lyft",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Using Python and Data science to tackle real-time transportation problems at Lyft",
+      "speakers": ["Clément Jambou — Lyft"],
+      "feedbackFrom": [],
+      "summary": "- Comment Lyft s'appuie sur Python (pandas, scikit-learn) pour son backend et ses analyses.\n- Problèmes traités : **tarification dynamique** selon l'offre et la demande, affectation des conducteurs, covoiturage en temps réel (Lyft Line), estimation du temps d'arrivée et du trafic.\n- Argument du descriptif : l'optimisation profite à toute la place de marché, passagers comme conducteurs.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "nb6YiqDCpJo", "title": "Using Python and Data science to tackle real-time transportation problems at Lyft", "transcript": false }
+    },
+    {
+      "id": "python-sqlalchemy-and-scrapy-for-real-time-data-processing-at-kpler",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Python, SQLalchemy and Scrapy for real-time data processing at Kpler",
+      "speakers": ["Jean Maynier — Kpler"],
+      "feedbackFrom": [],
+      "summary": "- Retour d'usage de Python, SQLAlchemy et Scrapy chez Kpler, société parisienne qui agrège des centaines de sources logistiques, commerciales et publiques pour donner de la visibilité sur les marchés de l'énergie.\n- Le descriptif ne détaille pas le contenu technique du talk.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "La8VfalnHnw", "title": "Python, SQLalchemy and Scrapy for real-time data processing at Kpler", "transcript": false }
+    },
+    {
+      "id": "embarrassingly-parallel-database-calls-with-python",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Embarrassingly parallel database calls with Python",
+      "speakers": ["Niels Zeilemaker"],
+      "feedbackFrom": [],
+      "summary": "- Cible : développeurs d'applications temps réel qui ont déjà optimisé leur SQL et trouvent leur application encore trop lente.\n- Pistes proposées : **partitionner (sharding)** les données sur plusieurs bases, adapter la conception, et utiliser le module threading de Python pour paralléliser les appels (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "g0eNQSzIbpQ", "title": "Embarrassingly parallel database calls with Python", "transcript": false }
+    },
+    {
+      "id": "simulating-and-visualising-commuter-flow-through-the-london-underground",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Simulating and visualising commuter flow through the London Underground",
+      "speakers": ["Camilla Montonen"],
+      "feedbackFrom": [],
+      "summary": "- Modélisation du métro de Londres (environ 1,3 milliard de voyageurs par an) en objets analysables avec la bibliothèque **graph-tool**.\n- Simulations à partir des données publiques de Transport for London : effet d'un retard sur une autre ligne, plus court chemin, saturation d'une station sur ses voisines.\n- Visualisation en temps réel avec le serveur Bokeh (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "lSbpt67GBUo", "title": "Simulating and visualising commuter flow through the London Underground", "transcript": false }
+    },
+    {
+      "id": "reaching-your-dreams-with-python",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Reaching your DREAMs with Python",
+      "speakers": ["Chloé-Agathe Azencott"],
+      "feedbackFrom": [],
+      "summary": "- Talk de Chloé-Agathe Azencott dont seul le titre est documenté ; aucun descriptif ni retour n'a été retrouvé.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "IpK9GeYs_KA", "title": "Reaching your DREAMs with Python", "transcript": false }
+    },
+    {
+      "id": "cleaning-confused-collections-of-characters",
+      "day": "2015-04-03",
+      "type": "talk",
+      "title": "Cleaning Confused Collections of Characters",
+      "speakers": ["Ian Ozsvald — ModelInsight"],
+      "feedbackFrom": [],
+      "summary": "- Thèse : **la qualité des données d'entrée fait réussir ou échouer** un projet de data science ; les textes sont souvent mal encodés, sans types corrects et incohérents.\n- Niveau intermédiaire : outils utilisés chez ModelInsight pour nettoyer et normaliser du texte afin de faciliter le démarrage de nouveaux projets (descriptif officiel).",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "W1wVXzyDMX0", "title": "Cleaning Confused Collections of Characters", "transcript": false }
+    },
+    {
+      "id": "closing-keynote-francesc-alted",
+      "day": "2015-04-03",
+      "type": "keynote",
+      "title": "Closing Keynote",
+      "speakers": ["Francesc Alted — UberResearch"],
+      "feedbackFrom": [],
+      "summary": "- Keynote de clôture annoncée comme portant sur les **nouvelles tendances de stockage et d'analyse de très gros volumes** de données avec Python (Monde Informatique).\n- Francesc Alted est présenté comme intéressé par les très grandes bases et par l'exploitation maximale de la performance CPU, mémoire et E/S (pyvideo). Le contenu réel du talk n'est pas documenté.",
+      "summarySources": ["program"],
+      "video": { "youtubeId": "mh_h9_UyEss", "title": "Closing Keynote - Francesc Alted, UberResearch GmbH", "transcript": false }
+    }
+  ],
+  "sessionsWithoutFeedback": [],
+  "sources": [
+    { "label": "Vidéos et fiches de talks (pyvideo.org)", "url": "https://pyvideo.org/events/pydata-paris-2015.html" },
+    { "label": "Site PyData Paris 2015 (Wayback Machine)", "url": "https://web.archive.org/web/20150304094716/http://pydata.org/paris2015" },
+    { "label": "Le Monde Informatique : PyData Paris présente les projets big data réalisés avec Python (31 mars 2015)", "url": "https://www.lemondeinformatique.fr/actualites/lire-pydata-paris-presente-les-projets-big-data-realises-avec-python-60708.html" },
+    { "label": "Slides de la keynote de Gaël Varoquaux (SlideShare, pôle Systematic Paris-Région)", "url": "https://www.slideshare.net/PoleSystematicParisRegion/opening-keynote-gael-varoquaux" },
+    { "label": "Agenda du Libre : Paris PyData Conference", "url": "https://agendadulibre.org/events/9521" }
+  ]
 }
